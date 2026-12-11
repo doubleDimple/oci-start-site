@@ -349,15 +349,13 @@
       var saved = localStorage.getItem("oci_site_lang");
       if (saved === "en" || saved === "zh") return saved;
     } catch (_) {}
-    var navLang = navigator.language || "";
-    if (navLang && navLang.toLowerCase().indexOf("zh") !== 0) return "en";
-    return "zh";
+    return "en";
   }
 
   var lang = detectLanguage();
 
   function t(key) {
-    return (I18N[lang] && I18N[lang][key]) || I18N.zh[key] || "";
+    return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || "";
   }
 
   var langBtn = document.getElementById("langBtn");
@@ -740,7 +738,7 @@
 
   /* ---------- Language switcher ---------- */
   function applyLanguage(next, persist) {
-    lang = next === "en" ? "en" : "zh";
+    lang = next === "zh" ? "zh" : "en";
     document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
     document.title = t("doc.title");
     updateMetaContent('meta[name="description"]', t("doc.desc"));
@@ -760,6 +758,9 @@
     document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
       var v = I18N[lang][el.getAttribute("data-i18n-alt")];
       if (v !== undefined) el.setAttribute("alt", v);
+    });
+    document.querySelectorAll("a[data-href-en]").forEach(function (link) {
+      link.href = lang === "zh" ? link.dataset.hrefZh : link.dataset.hrefEn;
     });
     document.querySelectorAll("img[data-screenshot]").forEach(function (img) {
       var base = "./assets/shots/" + img.dataset.screenshot + "-" + lang;
@@ -789,7 +790,7 @@
       applyLanguage(lang === "zh" ? "en" : "zh", true);
     });
   }
-  if (lang === "en") applyLanguage("en", false);
+  if (lang === "zh") applyLanguage("zh", false);
 
   window.addEventListener("storage", function (e) {
     if (e.key === "color-scheme" && schemeMeta) {
