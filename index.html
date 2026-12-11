@@ -15,18 +15,18 @@
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
   <title>OCI-Start | Open-source Oracle Cloud Instance Management Panel</title>
-  <meta name="description" content="OCI-Start is an open-source, self-hosted Oracle Cloud (OCI) instance management panel with multi-tenant API management, concurrent ARM/AMD provisioning, IP/IPv6 rotation, VNICs, boot volume resizing, web SSH and VNC console. Your private keys never leave your server.">
+  <meta name="description" content="OCI-Start is a self-hosted Oracle Cloud console for desktop and mobile browsers, with a native macOS app. Manage tenants, instances, networking and billing on your own server.">
   <link rel="canonical" href="https://oci.objboy.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="OCI-Start | Open-source Oracle Cloud Instance Panel">
-  <meta property="og:description" content="Open-source, self-hosted Oracle Cloud instance panel. One-command deployment; private keys stay on your own server.">
+  <meta property="og:description" content="Manage Oracle Cloud from a desktop browser, your phone or the native macOS app. Explore all three interfaces with sample data.">
   <meta property="og:url" content="https://oci.objboy.com/">
   <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="715">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OCI-Start | Open-source Oracle Cloud Instance Panel">
-  <meta name="twitter:description" content="Open-source, self-hosted Oracle Cloud instance panel. One-command deployment; private keys stay on your own server.">
+  <meta name="twitter:description" content="Manage Oracle Cloud from a desktop browser, your phone or the native macOS app. Explore all three interfaces with sample data.">
   <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
   <script type="application/ld+json">
     {
@@ -34,7 +34,8 @@
       "@type": "SoftwareApplication",
       "name": "OCI-Start",
       "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Linux, Docker",
+      "operatingSystem": "Linux (server), macOS (native client)",
+      "featureList": ["Desktop web console", "Mobile web interface", "Native macOS client"],
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "url": "https://oci.objboy.com/",
       "codeRepository": "https://github.com/doubleDimple/oci-start",
@@ -47,7 +48,7 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
   <link rel="stylesheet" href="./styles.css?v=12">
-  <link rel="stylesheet" href="./sections.css?v=12">
+  <link rel="stylesheet" href="./sections.css?v=13">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -58,7 +59,7 @@
       </a>
       <nav class="nav-links" aria-label="Main" data-i18n-aria="aria.nav">
         <a href="#features" data-i18n="nav.features">Features</a>
-        <a href="#screenshots" data-i18n="nav.shots">Interface</a>
+        <a href="#screenshots" data-i18n="nav.shots">Platforms</a>
         <a href="#quick-start" data-i18n="nav.start">Get Started</a>
         <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" data-href-en="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" data-href-zh="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.docs">Docs</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
       </nav>
@@ -91,7 +92,7 @@
         </div>
         <ul class="nav-drawer-list">
           <li><a href="#features" data-i18n="nav.features">Features</a></li>
-          <li><a href="#screenshots" data-i18n="nav.shots">Interface</a></li>
+          <li><a href="#screenshots" data-i18n="nav.shots">Platforms</a></li>
           <li><a href="#quick-start" data-i18n="nav.start">Get Started</a></li>
           <li><a href="#all-features" data-i18n="nav.all">All Features</a></li>
           <li><a href="#community" data-i18n="com.title">Community</a></li>
@@ -113,10 +114,10 @@
         <div class="hero-copy">
           <div class="hero-kicker"><span class="open-label"><i aria-hidden="true"></i>OPEN SOURCE</span><span class="kicker-rule" aria-hidden="true"></span><span data-i18n="hero.kicker">Self-hosted console</span></div>
           <h1 id="hero-title"><span data-i18n="hero.headline">Manage your</span><span class="hero-product">Oracle Cloud<span class="accent-dot">.</span></span></h1>
-          <p class="hero-summary" data-i18n="hero.tagline">Run OCI-Start on your own server. Manage tenants, provision instances and monitor your Oracle Cloud resources in one place. Your private keys stay local.</p>
+          <p class="hero-summary" data-i18n="hero.tagline">Manage Oracle Cloud tenancies, instances and networks from your desktop browser, your phone or the native macOS app. Your private keys stay on your own server.</p>
           <div class="hero-actions">
             <a class="action action-primary" href="#quick-start"><span data-i18n="hero.start">Quick start</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-            <a class="action action-secondary" href="#screenshots"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8m-4-3v3M3 8h18"/></svg> <span data-i18n="hero.shots">Preview UI</span></a>
+            <a class="action action-secondary" href="#screenshots"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8m-4-3v3M3 8h18"/></svg> <span data-i18n="hero.shots">Explore the interfaces</span></a>
           </div>
           <a class="release-link" href="https://github.com/doubleDimple/oci-start/releases" target="_blank" rel="noopener noreferrer"><span class="release-mark" aria-hidden="true"></span><span id="releaseText" data-i18n="hero.release">See the latest release</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
         </div>
@@ -171,59 +172,135 @@
       <div class="container">
         <div class="section-head">
           <div class="chapter-heading"><span class="eyebrow" lang="en">INTERFACE</span>
-          <h2 id="shots-title" data-i18n="shots.title">Screenshots</h2></div>
-          <p data-i18n="shots.lead">Explore the OCI-Start Redwood interface with fictional accounts, instances, network addresses, and costs.</p>
+          <h2 id="shots-title" data-i18n="shots.title">Explore the interfaces</h2></div>
+          <p data-i18n="shots.lead">Choose a platform to see how it handles everyday tasks. All screenshots use fictional accounts, resources and billing data.</p>
         </div>
 
-        <div class="tabs">
-          <div class="tablist" id="shotTabs" role="tablist" aria-label="Screenshots" data-i18n-aria="aria.shots">
-            <button type="button" role="tab" id="tab-s1" aria-controls="panel-s1" aria-selected="true" data-i18n="shots.t1">Business overview</button>
-            <button type="button" role="tab" id="tab-s2" aria-controls="panel-s2" aria-selected="false" data-i18n="shots.t2">Tenancies</button>
-            <button type="button" role="tab" id="tab-s3" aria-controls="panel-s3" aria-selected="false" data-i18n="shots.t3">Instances</button>
-            <button type="button" role="tab" id="tab-s4" aria-controls="panel-s4" aria-selected="false" data-i18n="shots.t4">Virtual networks</button>
-            <button type="button" role="tab" id="tab-s5" aria-controls="panel-s5" aria-selected="false" data-i18n="shots.t5">Budgets and alerts</button>
-            <button type="button" role="tab" id="tab-s6" aria-controls="panel-s6" aria-selected="false" data-i18n="shots.t6">Security settings</button>
-            <button type="button" role="tab" id="tab-s7" aria-controls="panel-s7" aria-selected="false" data-i18n="shots.t7">Operations notes</button>
+        <div id="platformTabs" class="platform-switch" role="tablist" aria-label="Choose a platform" data-i18n-aria="platforms.label">
+          <button type="button" role="tab" id="tab-web" aria-controls="platform-web" aria-selected="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+            <span data-i18n="platforms.web">Web console</span>
+          </button>
+          <button type="button" role="tab" id="tab-mobile" aria-controls="platform-mobile" aria-selected="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 5h4m-3 14h2"/></svg>
+            <span data-i18n="platforms.mobile">Mobile web</span>
+          </button>
+          <button type="button" role="tab" id="tab-mac" aria-controls="platform-mac" aria-selected="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="1.5"/><path d="m4 16-2 3a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1l-2-3"/></svg>
+            <span data-i18n="platforms.mac">macOS app</span>
+          </button>
+        </div>
+        <div class="platform-panel" data-platform="web" id="platform-web" role="tabpanel" aria-labelledby="tab-web" tabindex="0">
+          <div class="platform-intro">
+            <p data-i18n="platforms.webLead">Compare tenancy details, instance configurations and monthly budgets in your desktop browser.</p>
           </div>
+          <div class="tabs">
+            <div class="tablist" id="shotTabs" role="tablist" aria-label="Screenshots" data-i18n-aria="aria.shots">
+              <button type="button" role="tab" id="tab-s1" aria-controls="panel-s1" aria-selected="true" data-i18n="shots.t1">Business overview</button>
+              <button type="button" role="tab" id="tab-s2" aria-controls="panel-s2" aria-selected="false" data-i18n="shots.t2">Tenancies</button>
+              <button type="button" role="tab" id="tab-s3" aria-controls="panel-s3" aria-selected="false" data-i18n="shots.t3">Instances</button>
+              <button type="button" role="tab" id="tab-s4" aria-controls="panel-s4" aria-selected="false" data-i18n="shots.t4">Virtual networks</button>
+              <button type="button" role="tab" id="tab-s5" aria-controls="panel-s5" aria-selected="false" data-i18n="shots.t5">Budgets and alerts</button>
+              <button type="button" role="tab" id="tab-s6" aria-controls="panel-s6" aria-selected="false" data-i18n="shots.t6">Security settings</button>
+              <button type="button" role="tab" id="tab-s7" aria-controls="panel-s7" aria-selected="false" data-i18n="shots.t7">Operations notes</button>
+            </div>
 
-          <div class="gallery-mat">
-          <div class="browser">
-            <div class="browser-bar">
-              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="browser-url" aria-hidden="true">http://your-ip:9856</span>
-              <button type="button" class="browser-zoom-btn" id="shotZoomBtn" aria-label="Zoom current screenshot" data-i18n-aria="shots.zoom">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
-                <span data-i18n="shots.zoomShort">Zoom</span>
+            <div class="gallery-mat">
+            <div class="browser">
+              <div class="browser-bar">
+                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="browser-url" aria-hidden="true">http://your-ip:9856</span>
+                <button type="button" class="browser-zoom-btn" id="shotZoomBtn" aria-label="Zoom current screenshot" data-i18n-aria="shots.zoom">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+                  <span data-i18n="shots.zoomShort">Zoom</span>
+                </button>
+              </div>
+              <div class="panels">
+                <div role="tabpanel" id="panel-s1" aria-labelledby="tab-s1" tabindex="0">
+                  <img data-screenshot="dashboard" data-full-width="3328" src="./assets/shots/dashboard-en-small.png" srcset="./assets/shots/dashboard-en-small.png 1280w, ./assets/shots/dashboard-en.png 3328w" sizes="(min-width: 1320px) 1140px, (min-width: 730px) 88vw, 94vw" width="1280" height="715" loading="lazy" decoding="async" alt="Account and instance totals, monitoring coverage, and a breakdown of resources across accounts." data-i18n-alt="shots.a1">
+                </div>
+                <div role="tabpanel" id="panel-s2" aria-labelledby="tab-s2" hidden="until-found">
+                  <img data-screenshot="tenants" data-full-width="2610" src="./assets/shots/tenants-en-small.png" srcset="./assets/shots/tenants-en-small.png 1280w, ./assets/shots/tenants-en.png 2610w" sizes="(min-width: 1320px) 1140px, (min-width: 730px) 88vw, 94vw" width="1280" height="603" fetchpriority="low" loading="lazy" decoding="async" alt="Compare subscribed regions, account types, and API status across tenancies." data-i18n-alt="shots.a2">
+                </div>
+                <div role="tabpanel" id="panel-s3" aria-labelledby="tab-s3" hidden="until-found">
+                  <img data-screenshot="instances" data-full-width="3328" src="./assets/shots/instances-en-small.png" srcset="./assets/shots/instances-en-small.png 1280w, ./assets/shots/instances-en.png 3328w" sizes="(min-width: 1320px) 1140px, (min-width: 730px) 88vw, 94vw" width="1280" height="715" fetchpriority="low" loading="lazy" decoding="async" alt="Filter instances by state or architecture and inspect their shapes, boot volumes, and IP addresses." data-i18n-alt="shots.a3">
+                </div>
+                <div role="tabpanel" id="panel-s4" aria-labelledby="tab-s4" hidden="until-found">
+                  <img data-screenshot="network" data-full-width="3328" src="./assets/shots/network-en-small.png" srcset="./assets/shots/network-en-small.png 1280w, ./assets/shots/network-en.png 3328w" sizes="(min-width: 1320px) 1140px, (min-width: 730px) 88vw, 94vw" width="1280" height="715" fetchpriority="low" loading="lazy" decoding="async" alt="CIDR blocks, subnets, gateways, and route tables for each virtual cloud network." data-i18n-alt="shots.a4">
+                </div>
+                <div role="tabpanel" id="panel-s5" aria-labelledby="tab-s5" hidden="until-found">
+                  <img data-screenshot="budgets" data-full-width="3328" src="./assets/shots/budgets-en-small.png" srcset="./assets/shots/budgets-en-small.png 1280w, ./assets/shots/budgets-en.png 3328w" sizes="(min-width: 1320px) 1140px, (min-width: 730px) 88vw, 94vw" width="1280" height="715" fetchpriority="low" loading="lazy" decoding="async" alt="Compare monthly budgets with actual and forecast spend, and see which budgets have warnings." data-i18n-alt="shots.a5">
+                </div>
+                <div role="tabpanel" id="panel-s6" aria-labelledby="tab-s6" hidden="until-found">
+                  <img data-screenshot="settings" data-full-width="2268" src="./assets/shots/settings-en-small.png" srcset="./assets/shots/settings-en-small.png 1280w, ./assets/shots/settings-en.png 2268w" sizes="(min-width: 1320px) 1140px, (min-width: 730px) 88vw, 94vw" width="1280" height="711" fetchpriority="low" loading="lazy" decoding="async" alt="Login account details, the site name, and security settings." data-i18n-alt="shots.a6">
+                </div>
+                <div role="tabpanel" id="panel-s7" aria-labelledby="tab-s7" hidden="until-found">
+                  <img data-screenshot="notes" data-full-width="2370" src="./assets/shots/notes-en-small.png" srcset="./assets/shots/notes-en-small.png 1280w, ./assets/shots/notes-en.png 2370w" sizes="(min-width: 1320px) 1140px, (min-width: 730px) 88vw, 94vw" width="1280" height="664" fetchpriority="low" loading="lazy" decoding="async" alt="Browse operations notes with summaries and last-updated dates." data-i18n-alt="shots.a7">
+                </div>
+              </div>
+            </div>
+            </div>
+              <div class="browser-foot">
+                <p id="shotCaption" data-i18n="shots.a1">Account and instance totals, monitoring coverage, and a breakdown of resources across accounts.</p>
+              </div>
+          </div>
+        </div>
+        <div class="platform-panel" data-platform="mobile" id="platform-mobile" role="tabpanel" aria-labelledby="tab-mobile" hidden="until-found">
+          <div class="platform-intro">
+            <p data-i18n="platforms.mobileLead">Open the same console URL on your phone. Tap a network, volume or invoice to see its details.</p>
+          </div>
+          <div class="platform-gallery mobile-gallery">
+            <figure class="platform-example">
+              <button type="button" class="platform-shot" aria-haspopup="dialog" aria-labelledby="title-mobile-network">
+                <img data-screenshot="mobile-network" data-format="webp" data-full-width="804" src="./assets/shots/mobile-network-en-small.webp" srcset="./assets/shots/mobile-network-en-small.webp 402w, ./assets/shots/mobile-network-en.webp 804w" sizes="(max-width: 700px) 72vw, 248px" width="402" height="860" loading="lazy" decoding="async" alt="Check the network range and subnet count, then open a VCN for its configuration." data-i18n-alt="platforms.mobileNetworkAlt">
+                <span class="enlarge-icon" aria-hidden="true">↗</span>
               </button>
-            </div>
-            <div class="panels">
-              <div role="tabpanel" id="panel-s1" aria-labelledby="tab-s1" tabindex="0">
-                <img data-screenshot="dashboard" data-full-width="3328" src="./assets/shots/dashboard-en-small.png" srcset="./assets/shots/dashboard-en-small.png 1280w, ./assets/shots/dashboard-en.png 3328w" sizes="(min-width: 1320px) 1140px, (min-width: 730px) 88vw, 94vw" width="1280" height="715" loading="lazy" decoding="async" alt="Account and instance totals, monitoring coverage, and a breakdown of resources across accounts." data-i18n-alt="shots.a1">
-              </div>
-              <div role="tabpanel" id="panel-s2" aria-labelledby="tab-s2" hidden="until-found">
-                <img data-screenshot="tenants" data-full-width="2610" src="./assets/shots/tenants-en-small.png" srcset="./assets/shots/tenants-en-small.png 1280w, ./assets/shots/tenants-en.png 2610w" sizes="(min-width: 1320px) 1140px, (min-width: 730px) 88vw, 94vw" width="1280" height="603" fetchpriority="low" loading="lazy" decoding="async" alt="Compare subscribed regions, account types, and API status across tenancies." data-i18n-alt="shots.a2">
-              </div>
-              <div role="tabpanel" id="panel-s3" aria-labelledby="tab-s3" hidden="until-found">
-                <img data-screenshot="instances" data-full-width="3328" src="./assets/shots/instances-en-small.png" srcset="./assets/shots/instances-en-small.png 1280w, ./assets/shots/instances-en.png 3328w" sizes="(min-width: 1320px) 1140px, (min-width: 730px) 88vw, 94vw" width="1280" height="715" fetchpriority="low" loading="lazy" decoding="async" alt="Filter instances by state or architecture and inspect their shapes, boot volumes, and IP addresses." data-i18n-alt="shots.a3">
-              </div>
-              <div role="tabpanel" id="panel-s4" aria-labelledby="tab-s4" hidden="until-found">
-                <img data-screenshot="network" data-full-width="3328" src="./assets/shots/network-en-small.png" srcset="./assets/shots/network-en-small.png 1280w, ./assets/shots/network-en.png 3328w" sizes="(min-width: 1320px) 1140px, (min-width: 730px) 88vw, 94vw" width="1280" height="715" fetchpriority="low" loading="lazy" decoding="async" alt="CIDR blocks, subnets, gateways, and route tables for each virtual cloud network." data-i18n-alt="shots.a4">
-              </div>
-              <div role="tabpanel" id="panel-s5" aria-labelledby="tab-s5" hidden="until-found">
-                <img data-screenshot="budgets" data-full-width="3328" src="./assets/shots/budgets-en-small.png" srcset="./assets/shots/budgets-en-small.png 1280w, ./assets/shots/budgets-en.png 3328w" sizes="(min-width: 1320px) 1140px, (min-width: 730px) 88vw, 94vw" width="1280" height="715" fetchpriority="low" loading="lazy" decoding="async" alt="Compare monthly budgets with actual and forecast spend, and see which budgets have warnings." data-i18n-alt="shots.a5">
-              </div>
-              <div role="tabpanel" id="panel-s6" aria-labelledby="tab-s6" hidden="until-found">
-                <img data-screenshot="settings" data-full-width="2268" src="./assets/shots/settings-en-small.png" srcset="./assets/shots/settings-en-small.png 1280w, ./assets/shots/settings-en.png 2268w" sizes="(min-width: 1320px) 1140px, (min-width: 730px) 88vw, 94vw" width="1280" height="711" fetchpriority="low" loading="lazy" decoding="async" alt="Login account details, the site name, and security settings." data-i18n-alt="shots.a6">
-              </div>
-              <div role="tabpanel" id="panel-s7" aria-labelledby="tab-s7" hidden="until-found">
-                <img data-screenshot="notes" data-full-width="2370" src="./assets/shots/notes-en-small.png" srcset="./assets/shots/notes-en-small.png 1280w, ./assets/shots/notes-en.png 2370w" sizes="(min-width: 1320px) 1140px, (min-width: 730px) 88vw, 94vw" width="1280" height="664" fetchpriority="low" loading="lazy" decoding="async" alt="Browse operations notes with summaries and last-updated dates." data-i18n-alt="shots.a7">
-              </div>
-            </div>
+              <figcaption><h3 id="title-mobile-network" data-i18n="platforms.mobileNetwork">Virtual networks</h3><p data-i18n="platforms.mobileNetworkAlt">Check the network range and subnet count, then open a VCN for its configuration.</p></figcaption>
+            </figure>
+            <figure class="platform-example">
+              <button type="button" class="platform-shot" aria-haspopup="dialog" aria-labelledby="title-mobile-storage">
+                <img data-screenshot="mobile-storage" data-format="webp" data-full-width="804" src="./assets/shots/mobile-storage-en-small.webp" srcset="./assets/shots/mobile-storage-en-small.webp 402w, ./assets/shots/mobile-storage-en.webp 804w" sizes="(max-width: 700px) 72vw, 248px" width="402" height="860" loading="lazy" decoding="async" alt="Check volume capacity and attachment status, then open the actions for that disk." data-i18n-alt="platforms.mobileStorageAlt">
+                <span class="enlarge-icon" aria-hidden="true">↗</span>
+              </button>
+              <figcaption><h3 id="title-mobile-storage" data-i18n="platforms.mobileStorage">Volumes and backups</h3><p data-i18n="platforms.mobileStorageAlt">Check volume capacity and attachment status, then open the actions for that disk.</p></figcaption>
+            </figure>
+            <figure class="platform-example">
+              <button type="button" class="platform-shot" aria-haspopup="dialog" aria-labelledby="title-mobile-invoices">
+                <img data-screenshot="mobile-invoices" data-format="webp" data-full-width="804" src="./assets/shots/mobile-invoices-en-small.webp" srcset="./assets/shots/mobile-invoices-en-small.webp 402w, ./assets/shots/mobile-invoices-en.webp 804w" sizes="(max-width: 700px) 72vw, 248px" width="402" height="860" loading="lazy" decoding="async" alt="Read the invoice number, payment status and balance due together on a phone screen." data-i18n-alt="platforms.mobileInvoicesAlt">
+                <span class="enlarge-icon" aria-hidden="true">↗</span>
+              </button>
+              <figcaption><h3 id="title-mobile-invoices" data-i18n="platforms.mobileInvoices">Invoices</h3><p data-i18n="platforms.mobileInvoicesAlt">Read the invoice number, payment status and balance due together on a phone screen.</p></figcaption>
+            </figure>
           </div>
+        </div>
+        <div class="platform-panel" data-platform="mac" id="platform-mac" role="tabpanel" aria-labelledby="tab-mac" hidden="until-found">
+          <div class="platform-intro">
+            <p data-i18n="platforms.macLead">Connect the native Mac app to your OCI-Start server to review account activity, manage instances and track budgets.</p>
+            <a href="https://github.com/doubleDimple/oci-start/tree/master/oci-start-mac" target="_blank" rel="noopener noreferrer"><span data-i18n="platforms.macLink">macOS project on GitHub</span> <span aria-hidden="true">↗</span></a>
           </div>
-            <div class="browser-foot">
-              <p id="shotCaption" data-i18n="shots.a1">Account and instance totals, monitoring coverage, and a breakdown of resources across accounts.</p>
-            </div>
+          <div class="platform-gallery mac-gallery">
+            <figure class="platform-example">
+              <button type="button" class="platform-shot" aria-haspopup="dialog" aria-labelledby="title-mac-dashboard">
+                <img data-screenshot="mac-dashboard" data-format="webp" data-full-width="2560" src="./assets/shots/mac-dashboard-en-small.webp" srcset="./assets/shots/mac-dashboard-en-small.webp 1280w, ./assets/shots/mac-dashboard-en.webp 2560w" sizes="(min-width: 900px) 700px, (min-width: 701px) 60vw, 94vw" width="1280" height="828" loading="lazy" decoding="async" alt="Review account and instance totals in the native Mac workspace." data-i18n-alt="platforms.macDashboardAlt">
+                <span class="enlarge-icon" aria-hidden="true">↗</span>
+              </button>
+              <figcaption><h3 id="title-mac-dashboard" data-i18n="platforms.macDashboard">Account overview</h3><p data-i18n="platforms.macDashboardAlt">Review account and instance totals in the native Mac workspace.</p></figcaption>
+            </figure>
+            <figure class="platform-example">
+              <button type="button" class="platform-shot" aria-haspopup="dialog" aria-labelledby="title-mac-instances">
+                <img data-screenshot="mac-instances" data-format="webp" data-full-width="2560" src="./assets/shots/mac-instances-en-small.webp" srcset="./assets/shots/mac-instances-en-small.webp 1280w, ./assets/shots/mac-instances-en.webp 2560w" sizes="(min-width: 900px) 375px, (min-width: 701px) 38vw, 94vw" width="1280" height="828" loading="lazy" decoding="async" alt="Browse your compute instances and their resource details in the Mac client." data-i18n-alt="platforms.macInstancesAlt">
+                <span class="enlarge-icon" aria-hidden="true">↗</span>
+              </button>
+              <figcaption><h3 id="title-mac-instances" data-i18n="platforms.macInstances">Compute instances</h3><p data-i18n="platforms.macInstancesAlt">Browse your compute instances and their resource details in the Mac client.</p></figcaption>
+            </figure>
+            <figure class="platform-example">
+              <button type="button" class="platform-shot" aria-haspopup="dialog" aria-labelledby="title-mac-governance">
+                <img data-screenshot="mac-governance" data-format="webp" data-full-width="2560" src="./assets/shots/mac-governance-en-small.webp" srcset="./assets/shots/mac-governance-en-small.webp 1280w, ./assets/shots/mac-governance-en.webp 2560w" sizes="(min-width: 900px) 375px, (min-width: 701px) 38vw, 94vw" width="1280" height="828" loading="lazy" decoding="async" alt="Compare budget limits and spending in the Mac budgeting workspace." data-i18n-alt="platforms.macGovernanceAlt">
+                <span class="enlarge-icon" aria-hidden="true">↗</span>
+              </button>
+              <figcaption><h3 id="title-mac-governance" data-i18n="platforms.macGovernance">Budgets and alerts</h3><p data-i18n="platforms.macGovernanceAlt">Compare budget limits and spending in the Mac budgeting workspace.</p></figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -259,7 +336,7 @@
             </li>
             <li>
               <h3 data-i18n="start.s3t">Open the panel</h3>
-              <p data-i18n="start.s3d">Visit the address below and sign in with the username and password you configured.</p>
+              <p data-i18n="start.s3d">Open the address below on your computer or phone and sign in. In the macOS app, enter the same server address on the sign-in screen.</p>
               <div class="code-sm-box">
                 <pre class="code-sm"><code id="codeUrl">http://your-ip:9856</code></pre>
                 <span class="copy">
@@ -414,7 +491,7 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
               <li data-i18n="all.g6i3">GitHub / Google login, Turnstile and TOTP</li>
               <li data-i18n="all.g6i4">MFA code backup, notes and encrypted data migration</li>
               <li data-i18n="all.g6i5">System logs, host monitoring and developer API tokens</li>
-              <li data-i18n="all.g6i6">Light and dark themes, Chinese and English, mobile layout</li>
+              <li data-i18n="all.g6i6">Desktop and mobile browser layouts, native macOS client, English and Chinese</li>
             </ul>
             </details>
           </div>
@@ -543,6 +620,6 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
     </div>
   </footer>
 
-  <script src="./app.js?v=13" defer></script>
+  <script src="./app.js?v=14" defer></script>
 </body>
 </html>

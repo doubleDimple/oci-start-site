@@ -6,9 +6,9 @@
   var I18N = {
     zh: {
       "doc.title": "OCI-Start | 开源的甲骨文云 (Oracle Cloud) 实例管理面板",
-      "doc.desc": "OCI-Start 是一个开源、可自托管的 Oracle Cloud (OCI) 实例管理面板：多租户 API 管理、ARM/AMD 并发开机、换 IP / IPv6、VNIC、引导卷调整、Web SSH 与 VNC 控制台，私钥只保存在你自己的服务器。",
+      "doc.desc": "OCI-Start 是自托管的 Oracle Cloud 管理面板。通过电脑浏览器、手机浏览器或 macOS 原生客户端，在自己的服务器上管理租户、实例、网络和账单。",
       "doc.ogTitle": "OCI-Start | 开源的甲骨文云实例管理面板",
-      "doc.ogDesc": "开源、自托管的 Oracle Cloud 实例管理面板。一条命令部署，私钥只保存在你自己的服务器。",
+      "doc.ogDesc": "通过电脑浏览器、手机浏览器或 macOS 原生客户端管理 Oracle Cloud。浏览三端界面，所有截图均使用虚拟数据。",
       "skip": "跳到主要内容",
       "aria.home": "OCI-Start 首页",
       "aria.nav": "主导航",
@@ -19,7 +19,7 @@
       "aria.shots": "界面截图",
       "aria.install": "部署方式",
       "nav.features": "功能概览",
-      "nav.shots": "界面预览",
+      "nav.shots": "使用平台",
       "nav.start": "快速开始",
       "nav.all": "功能清单",
       "nav.faq": "常见问题",
@@ -29,9 +29,9 @@
       "theme.toLight": "切换到浅色主题",
       "hero.release": "查看最新版本",
       "hero.releaseTpl": "最新版本 {v}",
-      "hero.tagline": "在自己的服务器上运行 OCI-Start，集中管理多租户、云实例与网络资源。从并发开机到日常监控，私钥始终保存在本机。",
+      "hero.tagline": "在电脑浏览器、手机浏览器或 macOS 原生客户端上管理 Oracle Cloud 租户、实例和网络，私钥保存在你自己的服务器上。",
       "hero.start": "快速部署",
-      "hero.shots": "界面预览",
+      "hero.shots": "浏览各端界面",
       "copy.jdk": "复制环境安装命令",
       "copy.url": "复制访问地址",
       "copy.script": "复制脚本部署命令",
@@ -41,8 +41,28 @@
       "meta.license": "开源协议",
       "meta.runtime": "部署方式",
       "feat.title": "一个面板，管理云上日常",
-      "shots.title": "界面预览",
-      "shots.lead": "以下截图展示 OCI-Start 的 Redwood 界面，账号、实例、地址和费用均为演示数据。",
+      "platforms.label": "选择使用平台",
+      "platforms.web": "Web 控制台",
+      "platforms.mobile": "手机网页版",
+      "platforms.mac": "macOS 客户端",
+      "platforms.webLead": "在电脑浏览器中对照租户资料、实例配置和月度预算。",
+      "platforms.mobileLead": "用手机浏览器打开同一控制台地址，点开卡片即可查看网络、云盘或发票详情。",
+      "platforms.macLead": "将 Mac 原生客户端连接到你的 OCI-Start 服务，即可查看账号概况、管理实例和跟踪预算。",
+      "platforms.macLink": "在 GitHub 查看 macOS 项目",
+      "platforms.mobileNetwork": "虚拟云网络",
+      "platforms.mobileNetworkAlt": "查看网段和子网数量，点进虚拟云网络了解配置。",
+      "platforms.mobileStorage": "云盘与备份",
+      "platforms.mobileStorageAlt": "查看容量和挂载状态，在对应云盘卡片上打开操作菜单。",
+      "platforms.mobileInvoices": "发票记录",
+      "platforms.mobileInvoicesAlt": "在手机上同时查看发票编号、付款状态和待付金额。",
+      "platforms.macDashboard": "业务概览",
+      "platforms.macDashboardAlt": "在 Mac 原生工作区查看账号与实例总数。",
+      "platforms.macInstances": "云实例",
+      "platforms.macInstancesAlt": "在 Mac 客户端浏览云实例列表和资源详情。",
+      "platforms.macGovernance": "预算与预警",
+      "platforms.macGovernanceAlt": "在 Mac 预算工作区对照预算额度和支出。",
+      "shots.title": "浏览三端界面",
+      "shots.lead": "选择一个平台，看看日常管理在各端如何操作。所有截图中的账号、资源和账单均为虚拟数据。",
       "shots.t1": "业务概览",
       "shots.t2": "租户管理",
       "shots.t3": "实例列表",
@@ -69,7 +89,7 @@
       "start.s2t": "运行安装命令",
       "start.s2d": "复制所选部署方式的命令，在服务器上执行。新版本会自动检测并安装 Redis，如本机已有 Redis 请先评估端口冲突。",
       "start.s3t": "打开面板",
-      "start.s3d": "浏览器访问下面的地址，使用配置的用户名和密码登录。",
+      "start.s3d": "在电脑或手机浏览器打开下方地址并登录。使用 macOS 客户端时，在登录页填写同一服务地址即可连接。",
       "start.tScript": "脚本部署（推荐）",
       "start.common": "常用命令",
       "start.note": "使用 Nginx 或宝塔反向代理、需要 VNC 控制台转发时，请参考",
@@ -123,7 +143,7 @@
       "all.g6i3": "GitHub / Google 登录、Turnstile、TOTP 二次验证",
       "all.g6i4": "MFA 验证码备份、笔记、加密数据迁移",
       "all.g6i5": "系统日志、宿主机监控、开发者 API Token",
-      "all.g6i6": "深浅色主题、中英文界面、手机端适配",
+      "all.g6i6": "电脑和手机浏览器布局、macOS 原生客户端、中英文界面",
       "com.title": "社区与贡献者",
       "com.lead": "OCI-Start 由社区共同维护。欢迎提交 Issue、Pull Request，或者点一个 Star。",
       "com.contrib": "贡献者",
@@ -173,9 +193,9 @@
     },
     en: {
       "doc.title": "OCI-Start | Open-source Oracle Cloud Instance Management Panel",
-      "doc.desc": "OCI-Start is an open-source, self-hosted Oracle Cloud (OCI) instance management panel with multi-tenant API management, concurrent ARM/AMD provisioning, IP/IPv6 rotation, VNICs, boot volume resizing, web SSH and VNC console. Your private keys never leave your server.",
+      "doc.desc": "OCI-Start is a self-hosted Oracle Cloud console for desktop and mobile browsers, with a native macOS app. Manage tenants, instances, networking and billing on your own server.",
       "doc.ogTitle": "OCI-Start | Open-source Oracle Cloud Instance Panel",
-      "doc.ogDesc": "Open-source, self-hosted Oracle Cloud instance panel. One-command deployment; private keys stay on your own server.",
+      "doc.ogDesc": "Manage Oracle Cloud from a desktop browser, your phone or the native macOS app. Explore all three interfaces with sample data.",
       "skip": "Skip to main content",
       "aria.home": "OCI-Start home",
       "aria.nav": "Main",
@@ -186,7 +206,7 @@
       "aria.shots": "Screenshots",
       "aria.install": "Install method",
       "nav.features": "Features",
-      "nav.shots": "Interface",
+      "nav.shots": "Platforms",
       "nav.start": "Get Started",
       "nav.all": "All Features",
       "nav.faq": "FAQ",
@@ -196,9 +216,9 @@
       "theme.toLight": "Switch to light theme",
       "hero.release": "See the latest release",
       "hero.releaseTpl": "Latest release {v}",
-      "hero.tagline": "Run OCI-Start on your own server. Manage tenants, provision instances and monitor your Oracle Cloud resources in one place. Your private keys stay local.",
+      "hero.tagline": "Manage Oracle Cloud tenancies, instances and networks from your desktop browser, your phone or the native macOS app. Your private keys stay on your own server.",
       "hero.start": "Quick start",
-      "hero.shots": "Preview UI",
+      "hero.shots": "Explore the interfaces",
       "copy.jdk": "Copy JDK install command",
       "copy.url": "Copy panel URL",
       "copy.script": "Copy script install commands",
@@ -208,8 +228,28 @@
       "meta.license": "License",
       "meta.runtime": "Deployment",
       "feat.title": "Everyday cloud operations",
-      "shots.title": "Screenshots",
-      "shots.lead": "Explore the OCI-Start Redwood interface with fictional accounts, instances, network addresses, and costs.",
+      "platforms.label": "Choose a platform",
+      "platforms.web": "Web console",
+      "platforms.mobile": "Mobile web",
+      "platforms.mac": "macOS app",
+      "platforms.webLead": "Compare tenancy details, instance configurations and monthly budgets in your desktop browser.",
+      "platforms.mobileLead": "Open the same console URL on your phone. Tap a network, volume or invoice to see its details.",
+      "platforms.macLead": "Connect the native Mac app to your OCI-Start server to review account activity, manage instances and track budgets.",
+      "platforms.macLink": "macOS project on GitHub",
+      "platforms.mobileNetwork": "Virtual networks",
+      "platforms.mobileNetworkAlt": "Check the network range and subnet count, then open a VCN for its configuration.",
+      "platforms.mobileStorage": "Volumes and backups",
+      "platforms.mobileStorageAlt": "Check volume capacity and attachment status, then open the actions for that disk.",
+      "platforms.mobileInvoices": "Invoices",
+      "platforms.mobileInvoicesAlt": "Read the invoice number, payment status and balance due together on a phone screen.",
+      "platforms.macDashboard": "Account overview",
+      "platforms.macDashboardAlt": "Review account and instance totals in the native Mac workspace.",
+      "platforms.macInstances": "Compute instances",
+      "platforms.macInstancesAlt": "Browse your compute instances and their resource details in the Mac client.",
+      "platforms.macGovernance": "Budgets and alerts",
+      "platforms.macGovernanceAlt": "Compare budget limits and spending in the Mac budgeting workspace.",
+      "shots.title": "Explore the interfaces",
+      "shots.lead": "Choose a platform to see how it handles everyday tasks. All screenshots use fictional accounts, resources and billing data.",
       "shots.t1": "Business overview",
       "shots.t2": "Tenancies",
       "shots.t3": "Instances",
@@ -236,7 +276,7 @@
       "start.s2t": "Run the installer",
       "start.s2d": "Run the commands for your chosen deployment method on your server. New versions install Redis automatically, so check for port conflicts if Redis is already running.",
       "start.s3t": "Open the panel",
-      "start.s3d": "Visit the address below and sign in with the username and password you configured.",
+      "start.s3d": "Open the address below on your computer or phone and sign in. In the macOS app, enter the same server address on the sign-in screen.",
       "start.tScript": "Script (recommended)",
       "start.common": "Common commands",
       "start.note": "Using Nginx or BT Panel as a reverse proxy, or forwarding the VNC console? See",
@@ -290,7 +330,7 @@
       "all.g6i3": "GitHub / Google login, Turnstile and TOTP",
       "all.g6i4": "MFA code backup, notes and encrypted data migration",
       "all.g6i5": "System logs, host monitoring and developer API tokens",
-      "all.g6i6": "Light and dark themes, Chinese and English, mobile layout",
+      "all.g6i6": "Desktop and mobile browser layouts, native macOS client, English and Chinese",
       "com.title": "Community",
       "com.lead": "OCI-Start is maintained with help from the community. Issues, pull requests and stars are all welcome.",
       "com.contrib": "Contributors",
@@ -631,11 +671,15 @@
   shotTabsCtrl = initTabs(document.getElementById("shotTabs"), function (_idx, _tab, panel) {
     syncShotCaption(panel);
   });
+  var platformTabs = initTabs(document.getElementById("platformTabs"));
   initTabs(document.getElementById("installTabs"));
   document.querySelectorAll("[data-shot]").forEach(function (link) {
     link.addEventListener("click", function () {
       var tab = document.getElementById(link.dataset.shot);
-      if (tab) tab.click();
+      if (tab) {
+        platformTabs.selectIndex(0, false);
+        tab.click();
+      }
     });
   });
 
@@ -659,47 +703,58 @@
     return img.getAttribute("src") || "";
   }
 
-  function renderShotDialog(index) {
-    if (!shotTabsCtrl || !shotDialog) return;
-    var item = shotTabsCtrl.getItem(index);
-    if (!item || !item.tab || !item.panel) return;
-    var img = item.panel.querySelector("img");
-    if (!img) return;
-    var titleText = item.tab.textContent || "";
-    var altKey = img.getAttribute("data-i18n-alt");
-    var captionText = (altKey && t(altKey)) || img.getAttribute("alt") || "";
+  var dialogImages = [];
+  var dialogIndex = 0;
+  var dialogOpener = null;
 
-    if (shotDialogTitle) shotDialogTitle.textContent = titleText;
-    if (shotDialogCount) shotDialogCount.textContent = (index + 1) + " / " + shotTabsCtrl.count;
-    if (shotDialogImg) {
-      shotDialogImg.src = getHiResSrc(img);
-      shotDialogImg.width = Number(img.getAttribute("width"));
-      shotDialogImg.height = Number(img.getAttribute("height"));
-      shotDialogImg.alt = captionText;
-    }
-    if (shotDialogCaption) shotDialogCaption.textContent = captionText;
+  function renderShotDialog(index) {
+    var img = dialogImages[index];
+    if (!img) return;
+    dialogIndex = index;
+    var platform = img.closest(".platform-panel").dataset.platform;
+    var labelledBy = platform === "web"
+      ? img.closest('[role="tabpanel"]').getAttribute("aria-labelledby")
+      : img.closest("button").getAttribute("aria-labelledby");
+    var title = document.getElementById(labelledBy);
+    shotDialog.dataset.platform = platform;
+    shotDialogTitle.textContent = title.textContent;
+    shotDialogCount.textContent = (index + 1) + " / " + dialogImages.length;
+    shotDialogImg.width = Number(img.getAttribute("width"));
+    shotDialogImg.height = Number(img.getAttribute("height"));
+    shotDialogImg.src = getHiResSrc(img);
+    shotDialogImg.alt = img.alt;
+    shotDialogCaption.textContent = img.alt;
+    shotDialogImg.parentElement.scrollTo(0, 0);
   }
 
-  function openShotDialog() {
-    if (!shotDialog || !shotTabsCtrl) return;
-    renderShotDialog(shotTabsCtrl.getSelectedIndex());
-    if (!shotDialog.hasAttribute("open")) shotDialog.showModal();
+  function openShotDialog(img, opener) {
+    dialogImages = Array.from(img.closest(".platform-panel").querySelectorAll("img[data-screenshot]"));
+    dialogOpener = opener;
+    renderShotDialog(dialogImages.indexOf(img));
+    if (!shotDialog.open) shotDialog.showModal();
   }
 
   function stepShotDialog(delta) {
-    if (!shotTabsCtrl) return;
-    var next = (shotTabsCtrl.getSelectedIndex() + delta + shotTabsCtrl.count) % shotTabsCtrl.count;
-    shotTabsCtrl.selectIndex(next, false);
+    var next = (dialogIndex + delta + dialogImages.length) % dialogImages.length;
+    if (shotDialog.dataset.platform === "web") shotTabsCtrl.selectIndex(next, false);
     renderShotDialog(next);
   }
 
-  if (shotZoomBtn) shotZoomBtn.addEventListener("click", openShotDialog);
-
-  document.querySelectorAll("#screenshots .panels img").forEach(function (img) {
-    img.addEventListener("click", openShotDialog);
+  shotZoomBtn.addEventListener("click", function () {
+    var item = shotTabsCtrl.getItem(shotTabsCtrl.getSelectedIndex());
+    openShotDialog(item.panel.querySelector("img"), shotZoomBtn);
+  });
+  document.querySelectorAll("#platform-web .panels img").forEach(function (img) {
+    img.addEventListener("click", function () { openShotDialog(img, shotZoomBtn); });
+  });
+  document.querySelectorAll(".platform-shot").forEach(function (button) {
+    button.addEventListener("click", function () { openShotDialog(button.querySelector("img"), button); });
   });
 
   if (shotDialog) {
+    shotDialog.addEventListener("close", function () {
+      if (dialogOpener) dialogOpener.focus({ preventScroll: true });
+    });
     if (shotPrevBtn) shotPrevBtn.addEventListener("click", function () { stepShotDialog(-1); });
     if (shotNextBtn) shotNextBtn.addEventListener("click", function () { stepShotDialog(1); });
     if (shotCloseBtn) shotCloseBtn.addEventListener("click", function () { shotDialog.close(); });
@@ -764,8 +819,9 @@
     });
     document.querySelectorAll("img[data-screenshot]").forEach(function (img) {
       var base = "./assets/shots/" + img.dataset.screenshot + "-" + lang;
-      var preview = base + "-small.png";
-      img.srcset = preview + " " + img.getAttribute("width") + "w, " + base + ".png " + img.dataset.fullWidth + "w";
+      var extension = "." + (img.dataset.format || "png");
+      var preview = base + "-small" + extension;
+      img.srcset = preview + " " + img.getAttribute("width") + "w, " + base + extension + " " + img.dataset.fullWidth + "w";
       img.src = preview;
     });
     if (langBtn) {
@@ -778,7 +834,7 @@
       var activeIdx = shotTabsCtrl.getSelectedIndex();
       var activeItem = shotTabsCtrl.getItem(activeIdx);
       if (activeItem) syncShotCaption(activeItem.panel);
-      if (shotDialog && shotDialog.hasAttribute("open")) renderShotDialog(activeIdx);
+      if (shotDialog && shotDialog.hasAttribute("open")) renderShotDialog(dialogIndex);
     }
     if (persist !== false) {
       try { localStorage.setItem("oci_site_lang", lang); } catch (_) {}

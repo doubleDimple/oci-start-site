@@ -34,6 +34,125 @@
   text-wrap: pretty;
 }
 
+/* Platform selection and device-specific screenshot galleries. */
+.platform-switch {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-alt);
+}
+.platform-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px clamp(10px, 2vw, 24px);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-2);
+  font-weight: 560;
+}
+.platform-switch svg { flex-shrink: 0; }
+.platform-switch button:hover { color: var(--text-1); }
+.platform-switch button[aria-selected="true"] {
+  background: var(--bg-elv);
+  border-color: var(--border);
+  color: var(--text-1);
+  box-shadow: 0 1px 3px rgb(25 28 25 / .1);
+}
+.platform-switch button[aria-selected="true"] svg { color: var(--brand); }
+.platform-panel[hidden] { display: none; }
+.platform-intro {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding: 18px 0 21px;
+  color: var(--text-2);
+  font-size: .94rem;
+}
+.platform-intro a { color: var(--brand); font-weight: 600; }
+.platform-intro a:hover { text-decoration: underline; }
+.platform-gallery {
+  display: grid;
+  gap: clamp(18px, 2.7vw, 38px);
+  padding: clamp(16px, 3.5vw, 46px);
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+.platform-example { min-width: 0; }
+.platform-shot {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-elv);
+  box-shadow: 0 4px 15px rgb(23 27 21 / .09);
+  cursor: zoom-in;
+}
+.platform-shot img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.enlarge-icon {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-elv);
+  color: var(--text-1);
+  font: 600 1.05rem/1 var(--sans);
+  box-shadow: 0 1px 4px rgb(0 0 0 / .14);
+}
+.platform-shot:hover .enlarge-icon, .platform-shot:focus-visible .enlarge-icon { color: var(--brand); }
+.platform-example figcaption { padding-top: 13px; }
+.platform-example h3 { color: var(--text-1); font-size: 1.02rem; line-height: 1.35; }
+.platform-example p { margin-top: 4px; color: var(--text-2); font-size: .85rem; line-height: 1.55; }
+.mobile-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mobile-gallery .platform-example { width: 100%; max-width: 250px; justify-self: center; }
+.mobile-gallery .platform-shot { border: 3px solid #333632; border-radius: 14px; }
+.mac-gallery { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; }
+.mac-gallery .platform-example:first-child { grid-row: span 2; position: sticky; top: calc(var(--header) + 18px); }
+.shot-dialog[data-platform="mobile"] { width: min(96vw, 500px); }
+.shot-dialog[data-platform="mobile"] .shot-dialog-body img {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  max-height: 70vh;
+  max-height: 70dvh;
+  object-fit: contain;
+}
+.shot-dialog[data-platform="mobile"] .shot-dialog-body { background: var(--bg-alt); }
+@media (max-width: 700px) {
+  .platform-switch { width: 100%; gap: 0; }
+  .platform-switch button { flex: 1; min-width: 0; gap: 5px; padding: 6px 3px; font-size: .85rem; }
+  .platform-switch svg { width: 16px; height: 16px; }
+  .mobile-gallery {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 16px;
+    overscroll-behavior-x: contain;
+  }
+  .mobile-gallery .platform-example { flex: 0 0 min(77%, 260px); scroll-snap-align: start; }
+  .mac-gallery { grid-template-columns: minmax(0, 1fr); }
+  .mac-gallery .platform-example:first-child { grid-row: auto; position: static; }
+  .platform-example figcaption { padding-top: 9px; }
+}
+
 /* The interface examples share a single frame and a horizontally scrollable tab bar. */
 #screenshots .tabs {
   border: 1px solid var(--border);
