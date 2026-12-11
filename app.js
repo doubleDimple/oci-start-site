@@ -42,26 +42,26 @@
       "meta.runtime": "部署方式",
       "feat.title": "一个面板，管理云上日常",
       "shots.title": "界面预览",
-      "shots.lead": "以下截图来自项目 README，界面会随版本持续更新。",
-      "shots.t1": "系统监控",
-      "shots.t2": "API 管理",
-      "shots.t3": "开机配置",
-      "shots.t4": "快速添加 API",
-      "shots.t5": "账号批量检测",
-      "shots.t6": "系统设置",
-      "shots.t7": "笔记",
+      "shots.lead": "以下截图展示 OCI-Start 的 Redwood 界面，账号、实例、地址和费用均为演示数据。",
+      "shots.t1": "业务概览",
+      "shots.t2": "租户管理",
+      "shots.t3": "实例列表",
+      "shots.t4": "虚拟云网络",
+      "shots.t5": "预算与告警",
+      "shots.t6": "安全设置",
+      "shots.t7": "运维笔记",
       "shots.zoom": "放大查看当前截图",
       "shots.zoomShort": "放大",
       "shots.prev": "上一张截图",
       "shots.next": "下一张截图",
       "shots.close": "关闭大图预览",
-      "shots.a1": "系统监控页：API 数、开机实例数、抢机次数，以及 CPU、内存和系统信息仪表盘",
-      "shots.a2": "API 管理页：租户列表与添加、导入、导出、批量检测等操作",
-      "shots.a3": "添加实例页：ARM 与 AMD 配置模板以及部署数量设置",
-      "shots.a4": "快速添加 API 页：粘贴 OCI 配置后自动填写各字段",
-      "shots.a5": "账号批量检测结果：总账号、存活账号与失效账号数量柱状图",
-      "shots.a6": "系统设置页：账号安全、Telegram 通知、GitHub 登录和钉钉通知配置",
-      "shots.a7": "笔记页：添加速记标题和内容",
+      "shots.a1": "查看账号和实例总数、探针覆盖率，以及各账号的资源分布。",
+      "shots.a2": "对照各租户的订阅区域、账号类型和 API 有效状态。",
+      "shots.a3": "按状态或架构筛选实例，查看规格、引导卷和 IP 地址。",
+      "shots.a4": "查看每个虚拟云网络的 CIDR 网段、子网、网关和路由表。",
+      "shots.a5": "对照月度预算、实际支出和预测支出，查看哪些预算触发了预警。",
+      "shots.a6": "管理登录账号、站点名称与安全设置。",
+      "shots.a7": "在笔记列表中查看运维记录、内容摘要和最近更新时间。",
       "start.title": "三步完成部署",
       "start.lead": "支持脚本和 Docker 两种方式，任选其一。",
       "start.s1t": "准备环境",
@@ -209,26 +209,26 @@
       "meta.runtime": "Deployment",
       "feat.title": "Everyday cloud operations",
       "shots.title": "Screenshots",
-      "shots.lead": "These screenshots come from the project README. The UI keeps evolving with each release.",
-      "shots.t1": "Monitoring",
-      "shots.t2": "API Management",
-      "shots.t3": "Boot Config",
-      "shots.t4": "Quick Add API",
-      "shots.t5": "Account Check",
-      "shots.t6": "Settings",
-      "shots.t7": "Notes",
+      "shots.lead": "Explore the OCI-Start Redwood interface with fictional accounts, instances, network addresses, and costs.",
+      "shots.t1": "Business overview",
+      "shots.t2": "Tenancies",
+      "shots.t3": "Instances",
+      "shots.t4": "Virtual networks",
+      "shots.t5": "Budgets and alerts",
+      "shots.t6": "Security settings",
+      "shots.t7": "Operations notes",
       "shots.zoom": "Zoom current screenshot",
       "shots.zoomShort": "Zoom",
       "shots.prev": "Previous screenshot",
       "shots.next": "Next screenshot",
       "shots.close": "Close preview",
-      "shots.a1": "Monitoring page with API, instance and boot counts plus CPU, memory and system gauges",
-      "shots.a2": "API management page with the tenant list and add, import, export and batch check actions",
-      "shots.a3": "Add instance page with ARM and AMD shape templates and instance count",
-      "shots.a4": "Quick add API page that fills in fields from a pasted OCI config",
-      "shots.a5": "Account check result: bar chart of total, active and dead accounts",
-      "shots.a6": "Settings page with account security, Telegram, GitHub login and DingTalk options",
-      "shots.a7": "Notes page for adding a quick memo",
+      "shots.a1": "Account and instance totals, monitoring coverage, and a breakdown of resources across accounts.",
+      "shots.a2": "Compare subscribed regions, account types, and API status across tenancies.",
+      "shots.a3": "Filter instances by state or architecture and inspect their shapes, boot volumes, and IP addresses.",
+      "shots.a4": "CIDR blocks, subnets, gateways, and route tables for each virtual cloud network.",
+      "shots.a5": "Compare monthly budgets with actual and forecast spend, and see which budgets have warnings.",
+      "shots.a6": "Login account details, the site name, and security settings.",
+      "shots.a7": "Browse operations notes with summaries and last-updated dates.",
       "start.title": "Up and running in three steps",
       "start.lead": "Install with a script or with Docker. Pick one.",
       "start.s1t": "Prepare a server",
@@ -675,8 +675,8 @@
     if (shotDialogCount) shotDialogCount.textContent = (index + 1) + " / " + shotTabsCtrl.count;
     if (shotDialogImg) {
       shotDialogImg.src = getHiResSrc(img);
-      shotDialogImg.width = img.width || 1440;
-      shotDialogImg.height = img.height || 751;
+      shotDialogImg.width = Number(img.getAttribute("width"));
+      shotDialogImg.height = Number(img.getAttribute("height"));
       shotDialogImg.alt = captionText;
     }
     if (shotDialogCaption) shotDialogCaption.textContent = captionText;
@@ -760,6 +760,12 @@
     document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
       var v = I18N[lang][el.getAttribute("data-i18n-alt")];
       if (v !== undefined) el.setAttribute("alt", v);
+    });
+    document.querySelectorAll("img[data-screenshot]").forEach(function (img) {
+      var base = "./assets/shots/" + img.dataset.screenshot + "-" + lang;
+      var preview = base + "-small.png";
+      img.srcset = preview + " " + img.getAttribute("width") + "w, " + base + ".png " + img.dataset.fullWidth + "w";
+      img.src = preview;
     });
     if (langBtn) {
       langBtn.textContent = lang === "en" ? "中文" : "EN";

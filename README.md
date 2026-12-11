@@ -12,7 +12,7 @@ oci-start-site/
 ├── assets/
 │   ├── fonts/                     # 自托管 Geist 字体与 OFL 许可证
 │   ├── hero/                      # 浅色与深色主题的服务器主视觉
-│   └── shots/                     # 七组真实面板截图，含高清版本
+│   └── shots/                     # 七组中英文 Redwood 界面截图，使用演示数据，含高清版本
 ├── index.html                     # 单页：项目介绍、核心功能、界面截图、快速开始、完整功能清单、社区与赞助、FAQ
 ├── styles.css                     # 主题、导航、首屏与响应式布局
 ├── sections.css                   # 界面预览、部署步骤、功能清单、社区与 FAQ
