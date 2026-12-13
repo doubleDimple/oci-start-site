@@ -197,7 +197,7 @@ function formatInline(str) {
 function renderShell({ lang, title, description, canonicalUrl, altZhUrl, altEnUrl, ogType, ogImage, jsonLd, altSwitchHref, mainHtml }) {
   const t = UI[lang];
   const rootPrefix = lang === "en" ? "../../" : "../";
-  const guidesCssHref = lang === "en" ? "../guides.css?v=5" : "./guides.css?v=5";
+  const guidesCssHref = lang === "en" ? "../guides.css?v=6" : "./guides.css?v=6";
   const guidesJsHref = lang === "en" ? "../guides.js?v=3" : "./guides.js?v=3";
   const homeHref = rootPrefix;
   const guidesIndexHref = "./";
@@ -242,7 +242,7 @@ function renderShell({ lang, title, description, canonicalUrl, altZhUrl, altEnUr
   <link rel="stylesheet" href="${rootPrefix}sections.css?v=18">
   <link rel="stylesheet" href="${guidesCssHref}">
 </head>
-<body>
+<body${ogType === "article" ? ' class="reader-page"' : ""}>
   <a class="skip-link" href="#main">${esc(t.skip)}</a>
   <header class="nav" id="nav">
     <div class="container nav-inner">
