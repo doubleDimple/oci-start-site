@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/create-linux-instance-basic-image.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"在 OCI 创建 Linux 实例并核对预估费用","description":"从一台能通过公网 SSH 登录的虚拟机开始。选好镜像和规格，配好主网卡，再逐项核对费用。","url":"https://oci.objboy.com/guides/create-linux-instance.html","articleSection":"创建与扩容","image":["https://oci.objboy.com/assets/guides/create-linux-instance-basic-image.png","https://oci.objboy.com/assets/guides/create-linux-instance-shape-picker.png","https://oci.objboy.com/assets/guides/create-linux-instance-networking-page.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/launchinginstance.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/create-linux-instance.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"创建 Linux 实例","item":"https://oci.objboy.com/guides/create-linux-instance.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
-  <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>切换章节（12 / 21）</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回教程目录</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
@@ -220,27 +219,42 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#image">选区域、区间和系统镜像</a>
+            <a href="#shape">根据软件选处理器，再分配内存</a>
+            <a href="#network">让主网卡有一条能从家里连进来的路径</a>
+            <a href="#review">核对预估月费，创建后再看一次实例详情</a>
+            <a href="#oci-start">把已创建的实例同步到 OCI-Start</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">创建与扩容</span>
+                <span>12 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 5 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>在 OCI 创建 Linux 实例并核对预估费用</h1>
+              <p class="article-summary">从一台能通过公网 SSH 登录的虚拟机开始。选好镜像和规格，配好主网卡，再逐项核对费用。</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">创建与扩容</span>
-            <span>12 / 21</span>
-            <span>约 5 分钟阅读</span>
-            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>在 OCI 创建 Linux 实例并核对预估费用</h1>
-          <p class="article-summary">从一台能通过公网 SSH 登录的虚拟机开始。选好镜像和规格，配好主网卡，再逐项核对费用。</p>
-          <div class="author-note">
-            <div class="author-note-label">开始前</div>
-            <p>假设你要装的软件只提供 x86_64 安装包。即使控制台能选到 Arm 机器，装软件时也可能卡住。把软件支持的架构、需要的内存和能接受的月费先写下来，选规格就有了依据。</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>假设你要装的软件只提供 x86_64 安装包。即使控制台能选到 Arm 机器，装软件时也可能卡住。把软件支持的架构、需要的内存和能接受的月费先写下来，选规格就有了依据。</p>
+            </div>
+          </header>
           <section class="article-section" id="image" tabindex="-1">
+          <div class="guide-instructions">
           <h2>选区域、区间和系统镜像</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">创建实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">基本信息</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">创建实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">基本信息</span></div>
           <ol class="article-steps"><li>看右上角区域和实例列表的区间筛选，切到准备放机器的位置，点 Create instance。给实例起名，例如 <code>web-test-01</code>，再核对创建区间。</li><li>在「放置」里选可用性域。需要长期运行时，检查容量类型，抢占式实例可能被回收。</li><li>在 Image 下点 Change image，选 Oracle Linux 或 Ubuntu 的官方平台镜像，检查发行版本和架构。已有部署脚本时，先看脚本支持哪个系统版本。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/create-linux-instance-basic-image.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/create-linux-instance-basic-image.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/create-linux-instance-basic-image.png" width="1280" height="710" loading="lazy" decoding="async" alt="在 Basic information 里找到 Image。示例当前是 Oracle Linux 8，点 Change image 可以切换系统和版本。">
             </a>
             <figcaption><span>在 Basic information 里找到 Image。示例当前是 Oracle Linux 8，点 Change image 可以切换系统和版本。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/database/blob/6e41c87fb1e9c69cebd9554757950c1274c2e75a/heatwave-migration/create-dbs/images/compute-image-new.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -249,10 +263,12 @@
           </figure>
           </section>
           <section class="article-section" id="shape" tabindex="-1">
+          <div class="guide-instructions">
           <h2>根据软件选处理器，再分配内存</h2>
           <p>点 Change shape，实例类型选 Virtual machine。运行 x86_64 软件时看 AMD 或 Intel。若应用和依赖都有 arm64 版本，也可以看 Ampere。换过架构后再核对一次镜像。</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/create-linux-instance-shape-picker.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/create-linux-instance-shape-picker.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/create-linux-instance-shape-picker.png" width="1280" height="710" loading="lazy" decoding="async" alt="先在上排选 Virtual machine。图中下排框出的是旧款和特殊规格入口。要开 Arm A1，请选它左边的 Ampere，再核对具体机型。">
             </a>
             <figcaption><span>先在上排选 Virtual machine。图中下排框出的是旧款和特殊规格入口。要开 Arm A1，请选它左边的 Ampere，再核对具体机型。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/database/blob/6e41c87fb1e9c69cebd9554757950c1274c2e75a/heatwave-machine-learning/connect-dbs/images/compute-create-select-shape.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -262,12 +278,14 @@
           <ul class="article-bullets"><li>选中 Flex 规格，填需要的 OCPU 数和内存。控制台会显示当前组合能选的范围。保存后回到摘要，检查两个数字是否都对。</li><li>希望用免费资源时，先<a href="./concepts-free-tier.html">核对主区域和剩余额度</a>，再查目标规格是否符合条件。图里的 AMD 是处理器分类，同一分类下也有收费规格。</li></ul>
           </section>
           <section class="article-section" id="network" tabindex="-1">
+          <div class="guide-instructions">
           <h2>让主网卡有一条能从家里连进来的路径</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">主 VNIC</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">公共 IPv4 地址分配</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">主 VNIC</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">公共 IPv4 地址分配</span></div>
           <p>本例从自己的电脑经公网直连。如果这台机器只供内网使用，选择私有子网并保留私网访问方式即可。</p>
           <ol class="article-steps"><li>有现成网络时，选择虚拟云网络（VCN）和公共子网。第一次创建可用表单里的新建选项。如果还要给后台服务单独留一个私有子网，可以先<a href="./vcn-wizard.html">用 VCN 向导创建两个子网</a>。</li><li>私网 IPv4 选自动分配。继续往下，打开「自动分配公共 IPv4 地址」。如果开关不可用，检查选中的子网是否允许公网地址。</li><li>核对子网到互联网网关的默认路由。检查安全列表和网络安全组，将 SSH 入站来源限定为自己的公网出口地址加 <code>/32</code>，目标端口为 TCP 22。已有宽泛规则时，另加一条窄规则不会缩小访问范围。</li><li>在「添加 SSH 密钥」上传自己的公钥，或生成密钥对并当场下载私钥。提交前确认文件已保存在本机。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/create-linux-instance-networking-page.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/create-linux-instance-networking-page.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/create-linux-instance-networking-page.png" width="1280" height="710" loading="lazy" decoding="async" alt="在 Networking 页先核对 VCN 和公共子网。下方框出的是自动分配私网 IPv4，公网 IPv4 需要继续向下单独设置。">
             </a>
             <figcaption><span>在 Networking 页先核对 VCN 和公共子网。下方框出的是自动分配私网 IPv4，公网 IPv4 需要继续向下单独设置。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/database/blob/6e41c87fb1e9c69cebd9554757950c1274c2e75a/heatwave-machine-learning/connect-dbs/images/compute-create-networking-select.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -283,14 +301,14 @@
           <section class="article-section" id="oci-start" tabindex="-1">
           <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
           <h2>把已创建的实例同步到 OCI-Start</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">租户区域列表</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">同步</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例列表</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">租户区域列表</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">同步</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例列表</span></div>
           <p>已经在官网建好机器时，找到对应租户和区域，点「同步」。完成后从该区域的「实例列表」按名称和公网 IP 核对这台机器。</p>
           <p>下次需要新机器时，才用「添加开机 → 自定义配置」。选模板、镜像和规格，核对引导卷、目标数量及实例预估价格。点「创建开机任务」会提交新的创建请求，可在「查看开机任务」里跟踪进度。</p>
           <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle 官方文档</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/launchinginstance.htm" target="_blank" rel="noopener noreferrer">创建实例 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm" target="_blank" rel="noopener noreferrer">计算实例规格 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm" target="_blank" rel="noopener noreferrer">预估每月费用 ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/launchinginstance.htm" target="_blank" rel="noopener noreferrer">创建实例<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm" target="_blank" rel="noopener noreferrer">计算实例规格<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm" target="_blank" rel="noopener noreferrer">预估每月费用<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./vnc-rescue-recovery.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">11 · 串口、VNC 与引导卷恢复</span></a>
@@ -298,16 +316,25 @@
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
-          <p class="reader-toc-title">本篇目录</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#image">选区域、区间和系统镜像</a>
             <a href="#shape">根据软件选处理器，再分配内存</a>
             <a href="#network">让主网卡有一条能从家里连进来的路径</a>
             <a href="#review">核对预估月费，创建后再看一次实例详情</a>
             <a href="#oci-start">把已创建的实例同步到 OCI-Start</a>
+            <a href="#official-docs">Oracle 官方文档</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -327,6 +354,6 @@
     </div>
   </footer>
 
-  <script src="./guides.js?v=4" defer></script>
+  <script src="./guides.js?v=5" defer></script>
 </body>
 </html>

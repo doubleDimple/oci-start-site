@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/vcn-firewall-ports-subnet.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"网站在实例里能打开，公网却超时，怎么查？","description":"以 HTTP 的 80 端口为例，查清服务监听在哪个地址、子网用了哪张安全列表，以及系统防火墙是否允许访问。","url":"https://oci.objboy.com/guides/vcn-firewall-ports.html","articleSection":"连接与排错","image":["https://oci.objboy.com/assets/guides/vcn-firewall-ports-subnet.png","https://oci.objboy.com/assets/guides/vcn-firewall-ports-ingress.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securitylists.htm","https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/vcn-firewall-ports.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"安全列表与端口放行","item":"https://oci.objboy.com/guides/vcn-firewall-ports.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
-  <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>切换章节（9 / 21）</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回教程目录</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
@@ -220,21 +219,34 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#two-layers">在实例内确认 80 端口有人接</a>
+            <a href="#find-list">从实例找到实际生效的安全列表</a>
+            <a href="#cloud-security-list">添加一条入站规则，80 填在目标端口</a>
+            <a href="#os-firewall">检查系统防火墙，再从外部试一次</a>
+            <a href="#oci-start">用 OCI-Start 复查云端路径</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">连接与排错</span>
+                <span>09 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 5 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>网站在实例里能打开，公网却超时，怎么查？</h1>
+              <p class="article-summary">以 HTTP 的 80 端口为例，查清服务监听在哪个地址、子网用了哪张安全列表，以及系统防火墙是否允许访问。</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">连接与排错</span>
-            <span>09 / 21</span>
-            <span>约 5 分钟阅读</span>
-            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>网站在实例里能打开，公网却超时，怎么查？</h1>
-          <p class="article-summary">以 HTTP 的 80 端口为例，查清服务监听在哪个地址、子网用了哪张安全列表，以及系统防火墙是否允许访问。</p>
-          <div class="author-note">
-            <div class="author-note-label">开始前</div>
-            <p>能 SSH 登录，只能说明 22 端口可达。排查网站时，用同一个端口做两次测试，一次在实例里，一次在自己的电脑上。两次的结果往往能省掉好几轮改规则。</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>能 SSH 登录，只能说明 22 端口可达。排查网站时，用同一个端口做两次测试，一次在实例里，一次在自己的电脑上。两次的结果往往能省掉好几轮改规则。</p>
+            </div>
+          </header>
           <section class="article-section" id="two-layers" tabindex="-1">
           <h2>在实例内确认 80 端口有人接</h2>
           <p>假设这台 Linux 实例直接对外提供 HTTP 服务，没有前置负载均衡器。先在 SSH 终端执行下面两条命令。</p>
@@ -243,12 +255,14 @@
 curl -I --connect-timeout 5 http://127.0.0.1/</code></pre></div>
           </section>
           <section class="article-section" id="find-list" tabindex="-1">
+          <div class="guide-instructions">
           <h2>从实例找到实际生效的安全列表</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例名称</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">主 VNIC</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">子网</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">安全</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例名称</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">主 VNIC</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">子网</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">安全</span></div>
           <p>在主网卡下确认公网 IPv4 地址和通往互联网网关的路由，再点子网名称。打开 Security 页，点列表中已关联的安全列表名称。一个子网可以关联多张表，名称不一定带 Default。</p>
           <p>安全列表的规则会影响关联子网里的所有网卡。如果只想给一台机器开端口，可将规则加到只绑定这张网卡的网络安全组（NSG）。两处的允许规则合并生效，已有的宽泛规则仍然有效。</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/vcn-firewall-ports-subnet.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/vcn-firewall-ports-subnet.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/vcn-firewall-ports-subnet.png" width="1280" height="737" loading="lazy" decoding="async" alt="在子网的 Security 页点击已有安全列表的蓝色名称。Add Security List 是给子网再关联一张表。"><svg class="guide-shot-marks" viewBox="0 0 1280 737" aria-hidden="true" focusable="false"><rect x="32" y="589" width="348" height="59" rx="3"/></svg>
             </a>
             <figcaption><span>在子网的 Security 页点击已有安全列表的蓝色名称。Add Security List 是给子网再关联一张表。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/subnet-security-list.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -257,11 +271,13 @@ curl -I --connect-timeout 5 http://127.0.0.1/</code></pre></div>
           </figure>
           </section>
           <section class="article-section" id="cloud-security-list" tabindex="-1">
+          <div class="guide-instructions">
           <h2>添加一条入站规则，80 填在目标端口</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">安全列表</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">入站规则</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">添加入站规则</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">安全列表</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">入站规则</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">添加入站规则</span></div>
           <ol class="article-steps"><li>保持 Stateless 关闭，使用有状态规则。源类型选 CIDR。</li><li>仅供自己测试，Source CIDR 填自己的公网出口地址加 <code>/32</code>。确实要公开 HTTP 网站时，才使用图里的 <code>0.0.0.0/0</code>。</li><li>协议选 TCP，Source Port Range 留空，Destination Port Range 填 <code>80</code>，点 Add Ingress Rules 保存。HTTPS 用 <code>443</code>，需要有对应的 TLS 服务监听。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/vcn-firewall-ports-ingress.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/vcn-firewall-ports-ingress.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/vcn-firewall-ports-ingress.png" width="1280" height="838" loading="lazy" decoding="async" alt="公开 HTTP 站点的示例。浏览器会临时选择源端口，右侧的目标端口才是服务器的 80。"><svg class="guide-shot-marks" viewBox="0 0 1280 838" aria-hidden="true" focusable="false"><rect x="601" y="437" width="614" height="77" rx="3"/></svg>
             </a>
             <figcaption><span>公开 HTTP 站点的示例。浏览器会临时选择源端口，右侧的目标端口才是服务器的 80。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/ingress-rule.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -283,9 +299,9 @@ sudo firewall-cmd --zone=public --add-service=http --timeout=10m</code></pre></d
           <p>需要调整规则时，从「租户区域列表」打开对应区域的「安全规则 → 入站规则」。确认对应目标子网后再添加规则。80 和 443 要分两条填，端口留空会放行全部端口。系统防火墙仍在实例内维护。</p>
           <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle 官方文档</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securitylists.htm" target="_blank" rel="noopener noreferrer">安全列表 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm" target="_blank" rel="noopener noreferrer">安全规则 ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securitylists.htm" target="_blank" rel="noopener noreferrer">安全列表<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm" target="_blank" rel="noopener noreferrer">安全规则<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./instance-init-checklist.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">08 · 第一次 SSH 登录</span></a>
@@ -293,16 +309,25 @@ sudo firewall-cmd --zone=public --add-service=http --timeout=10m</code></pre></d
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
-          <p class="reader-toc-title">本篇目录</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#two-layers">在实例内确认 80 端口有人接</a>
             <a href="#find-list">从实例找到实际生效的安全列表</a>
             <a href="#cloud-security-list">添加一条入站规则，80 填在目标端口</a>
             <a href="#os-firewall">检查系统防火墙，再从外部试一次</a>
             <a href="#oci-start">用 OCI-Start 复查云端路径</a>
+            <a href="#official-docs">Oracle 官方文档</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -322,6 +347,6 @@ sudo firewall-cmd --zone=public --add-service=http --timeout=10m</code></pre></d
     </div>
   </footer>
 
-  <script src="./guides.js?v=4" defer></script>
+  <script src="./guides.js?v=5" defer></script>
 </body>
 </html>

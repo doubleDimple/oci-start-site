@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/public-ip-ipv6-edit.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Replace an ephemeral public IPv4 or add IPv6 alongside it","description":"Edit the primary VNIC’s public IP. For dual stack, check the IPv6 prefixes, routing and address inside Linux.","url":"https://oci.objboy.com/guides/en/public-ip-ipv6.html","articleSection":"Troubleshooting","image":["https://oci.objboy.com/assets/guides/public-ip-ipv6-edit.png","https://oci.objboy.com/assets/guides/public-ip-ipv6-release.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/deleting-ephemeral-public-ip-from-instance.htm","https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/assigning-ephemeral-public-existing-private-ip.htm","https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/ipv6.htm"],"inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/public-ip-ipv6.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Public IPv4 and IPv6","item":"https://oci.objboy.com/guides/en/public-ip-ipv6.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
-  <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../../sections.css?v=18">
-  <link rel="stylesheet" href="../guides.css?v=8">
+  <link rel="stylesheet" href="../../styles.css?v=14">
+  <link rel="stylesheet" href="../../sections.css?v=19">
+  <link rel="stylesheet" href="../guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← All guides</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>Switch guide (10 / 21)</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← All guides</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>All guides<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a><div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
@@ -220,28 +219,43 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="On this page"><a href="#rotate-ipv4">Check whether the public address is ephemeral</a>
+            <a href="#replace-ephemeral">Release the address, then request another</a>
+            <a href="#enable-ipv6">Add IPv6 to an instance in an existing public subnet</a>
+            <a href="#verify-ipv6">Verify the address and route in Linux</a>
+            <a href="#oci-start">Manage addresses per VNIC in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">Troubleshooting</span>
+                <span>10 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>5 min read</span>
+                <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>Replace an ephemeral public IPv4 or add IPv6 alongside it</h1>
+              <p class="article-summary">Edit the primary VNIC’s public IP. For dual stack, check the IPv6 prefixes, routing and address inside Linux.</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">Troubleshooting</span>
-            <span>10 / 21</span>
-            <span>5 min read</span>
-            <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>Replace an ephemeral public IPv4 or add IPv6 alongside it</h1>
-          <p class="article-summary">Edit the primary VNIC’s public IP. For dual stack, check the IPv6 prefixes, routing and address inside Linux.</p>
-          <div class="author-note">
-            <div class="author-note-label">Before you begin</div>
-            <p>To add IPv6, skip to section three and keep your existing IPv4 and SSH session. Releasing an ephemeral IPv4 drops connections using it. You can’t request that exact address back.</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>Before you begin</div>
+              <p>To add IPv6, skip to section three and keep your existing IPv4 and SSH session. Releasing an ephemeral IPv4 drops connections using it. You can’t request that exact address back.</p>
+            </div>
+          </header>
           <section class="article-section" id="rotate-ipv4" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Check whether the public address is ephemeral</h2>
           <div class="console-path" aria-label="Console path"><span class="console-path-step">Compute</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instances</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Your instance</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Networking</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Attached VNICs</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Primary VNIC</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">IP administration</span></div>
           <p>Under IPv4 addresses, locate the Primary IP row. The <strong>Public IP address</strong> column identifies the address as Ephemeral or Reserved. Consider a reserved IP if you need a stable endpoint.</p>
           <p>For an ephemeral address, first list the DNS records, external allowlists and SSH configuration entries that use it. Confirm that you can assign a public IP in the Console. Open the row menu and choose Edit.</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/public-ip-ipv6-edit.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/public-ip-ipv6-edit.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/public-ip-ipv6-edit.png" width="1280" height="512" loading="lazy" decoding="async" alt="The public address is marked Ephemeral. Choose Edit on the row for the primary private IP."><svg class="guide-shot-marks" viewBox="0 0 1280 512" aria-hidden="true" focusable="false"><rect x="980" y="315" width="267" height="53" rx="3"/></svg>
             </a>
             <figcaption><span>The public address is marked Ephemeral. Choose Edit on the row for the primary private IP. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/edit-ip-address.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -250,10 +264,12 @@
           </figure>
           </section>
           <section class="article-section" id="replace-ephemeral" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Release the address, then request another</h2>
           <ol class="article-steps"><li>Select No public IP under Public IP type. Check the old address in the caution box and select Update when the connection can drop.</li><li>Wait for the public address to show as unassigned. Edit the same row again, choose Ephemeral public IP and save. Start here if the VM is in a public subnet and has no public IP.</li><li>Copy the assigned IP and connect to it directly. Then update the DNS A record, allowlists and client settings.</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/public-ip-ipv6-release.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/public-ip-ipv6-release.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/public-ip-ipv6-release.png" width="1280" height="1162" loading="lazy" decoding="async" alt="No public IP releases the ephemeral address. On the second edit choose Ephemeral public IP just below it."><svg class="guide-shot-marks" viewBox="0 0 1280 1162" aria-hidden="true" focusable="false"><rect x="16" y="556" width="248" height="52" rx="3"/></svg>
             </a>
             <figcaption><span>No public IP releases the ephemeral address. On the second edit choose Ephemeral public IP just below it. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/unassign-ephemeral-public-ip.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -281,9 +297,9 @@ curl -6 -I --connect-timeout 5 https://www.cloudflare.com/</code></pre></div>
           <p>Schedule downtime before using Add IPv6 in the VNIC menu. The service requests a hard reset after attempting allocation, even if allocation fails. Save your work first, then refresh the interfaces and reconnect to verify networking.</p>
           <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle documentation</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/deleting-ephemeral-public-ip-from-instance.htm" target="_blank" rel="noopener noreferrer">Deleting an Ephemeral Public IP From an Instance ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/assigning-ephemeral-public-existing-private-ip.htm" target="_blank" rel="noopener noreferrer">Assigning an Ephemeral Public IP to an Existing Primary Private IP ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/ipv6.htm" target="_blank" rel="noopener noreferrer">IPv6 Addresses ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/deleting-ephemeral-public-ip-from-instance.htm" target="_blank" rel="noopener noreferrer">Deleting an Ephemeral Public IP From an Instance<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/assigning-ephemeral-public-existing-private-ip.htm" target="_blank" rel="noopener noreferrer">Assigning an Ephemeral Public IP to an Existing Primary Private IP<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/ipv6.htm" target="_blank" rel="noopener noreferrer">IPv6 Addresses<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./vcn-firewall-ports.html"><span class="pager-dir">← Previous</span><span class="pager-title">09 · Security lists and web ports</span></a>
@@ -291,16 +307,25 @@ curl -6 -I --connect-timeout 5 https://www.cloudflare.com/</code></pre></div>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
-          <p class="reader-toc-title">On this page</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#rotate-ipv4">Check whether the public address is ephemeral</a>
             <a href="#replace-ephemeral">Release the address, then request another</a>
             <a href="#enable-ipv6">Add IPv6 to an instance in an existing public subnet</a>
             <a href="#verify-ipv6">Verify the address and route in Linux</a>
             <a href="#oci-start">Manage addresses per VNIC in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="Enlarge screenshot">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">Full size <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="Close preview" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -320,6 +345,6 @@ curl -6 -I --connect-timeout 5 https://www.cloudflare.com/</code></pre></div>
     </div>
   </footer>
 
-  <script src="../guides.js?v=4" defer></script>
+  <script src="../guides.js?v=5" defer></script>
 </body>
 </html>

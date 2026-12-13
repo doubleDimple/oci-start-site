@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/region-speed-test-regions.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"在哪看 OCI 主区域？怎么测不同区域的延迟？","description":"查出主区域和区域标识符，再用同一条网络线路比较东京、首尔两个区域的响应时间。","url":"https://oci.objboy.com/guides/region-speed-test.html","articleSection":"入门基础","image":["https://oci.objboy.com/assets/guides/region-speed-test-regions.png","https://oci.objboy.com/assets/guides/region-speed-test-home-menu.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Identity/regions/managingregions.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/regions/To_subscribe_to_an_infrastructure_region.htm","https://docs.oracle.com/en-us/iaas/api/"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/region-speed-test.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"主区域与延迟测试","item":"https://oci.objboy.com/guides/region-speed-test.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
-  <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>切换章节（4 / 21）</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回教程目录</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
@@ -220,27 +219,42 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#home-region-rule">找到带 Home Region 标记的那一行</a>
+            <a href="#switch-region">切换后实例列表空了怎么办</a>
+            <a href="#speed-test-steps">用自己的网络测东京和首尔</a>
+            <a href="#how-to-choose">怎样比较两条线路</a>
+            <a href="#oci-start">用 OCI-Start 批量测速并核对订阅</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">入门基础</span>
+                <span>04 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 3 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1><span class="title-part">在哪看 OCI 主区域？</span><span class="title-part">怎么测不同区域的延迟？</span></h1>
+              <p class="article-summary">查出主区域和区域标识符，再用同一条网络线路比较东京、首尔两个区域的响应时间。</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">入门基础</span>
-            <span>04 / 21</span>
-            <span>约 3 分钟阅读</span>
-            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>在哪看 OCI 主区域？怎么测不同区域的延迟？</h1>
-          <p class="article-summary">查出主区域和区域标识符，再用同一条网络线路比较东京、首尔两个区域的响应时间。</p>
-          <div class="author-note">
-            <div class="author-note-label">开始前</div>
-            <p>如果你正在注册，先跳到下面的测速步骤。已经有账号的话，先看一次区域列表。顶部显示的城市可能只是你上次切换到的区域。</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>如果你正在注册，先跳到下面的测速步骤。已经有账号的话，先看一次区域列表。顶部显示的城市可能只是你上次切换到的区域。</p>
+            </div>
+          </header>
           <section class="article-section" id="home-region-rule" tabindex="-1">
+          <div class="guide-instructions">
           <h2>找到带 Home Region 标记的那一行</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">顶部区域菜单</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">管理区域（Manage regions）</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">基础设施区域</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">顶部区域菜单</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">管理区域（Manage regions）</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">基础设施区域</span></div>
           <ol class="article-steps"><li>点控制台顶部的区域名称，选择「管理区域」。在列表中找到带 <strong>Home Region</strong> 标记的区域。</li><li>记下同一行的区域标识符（Region identifier）。填写 API 配置里的 <code>region</code> 时，用目标资源所在区域的这串代码。</li><li>检查订阅状态。<code>Subscribed</code> 表示租户已订阅该区域。查看列表和测试延迟都不需要新增订阅。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/region-speed-test-regions.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/region-speed-test-regions.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/region-speed-test-regions.png" width="1280" height="740" loading="lazy" decoding="async" alt="示例租户的主区域是美国东部的阿什本，标识符为 us-ashburn-1。东京也已订阅，但没有 Home Region 标记。"><svg class="guide-shot-marks" viewBox="0 0 1280 740" aria-hidden="true" focusable="false"><rect x="13" y="263" width="892" height="43" rx="3"/></svg>
             </a>
             <figcaption><span>示例租户的主区域是美国东部的阿什本，标识符为 us-ashburn-1。东京也已订阅，但没有 Home Region 标记。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/manage-regions.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -250,10 +264,12 @@
           <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">主区域在租户创建后就固定了</p><p>新增区域订阅无法撤销。PAYG 租户按同一费率合并计量的 A1 共用月度免费量。主区的 200 GB 免费磁盘额度只在主区有效，详见<a href="./first-day-account.html">扩区后的计算费和硬盘费</a>。</p></aside>
           </section>
           <section class="article-section" id="switch-region" tabindex="-1">
+          <div class="guide-instructions">
           <h2>切换后实例列表空了怎么办</h2>
           <p>回到顶部区域菜单，选回创建实例时使用的区域。再打开「计算 → 实例」，核对区间筛选。切换区域只改变控制台展示的资源范围，已有实例仍在原区域运行。</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/region-speed-test-home-menu.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/region-speed-test-home-menu.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/region-speed-test-home-menu.png" width="1280" height="504" loading="lazy" decoding="async" alt="点顶部的区域名称展开菜单。这张图来自另一个租户，主区域是凤凰城。点其他城市可切换区域，点底部的 Manage regions 查看订阅列表。">
             </a>
             <figcaption><span>点顶部的区域名称展开菜单。这张图来自另一个租户，主区域是凤凰城。点其他城市可切换区域，点底部的 Manage regions 查看订阅列表。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/changeregion.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -279,14 +295,14 @@ done</code></pre></div>
           <section class="article-section" id="oci-start" tabindex="-1">
           <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
           <h2>用 OCI-Start 批量测速并核对订阅</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 延迟测试</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">重新测试</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 延迟测试</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">重新测试</span></div>
           <p>在平时使用的网络下打开网页版「延迟测试」。浏览器会并行请求多个区域的对象存储地址。每个区域首次请求成功后再测一次，取有效样本中较小的值。点「重新测试」多跑几轮，留意经常超时的区域。</p>
           <p>已经导入租户并有相应权限时，打开「OCI 租户管理」，从目标账号的操作菜单进入「区域订阅」。在「已订阅」里搜索区域标识，就能核对主区域和订阅状态。仅做测速时无须点击「订阅」。</p>
           <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle 官方文档</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/regions/managingregions.htm" target="_blank" rel="noopener noreferrer">管理区域 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/regions/To_subscribe_to_an_infrastructure_region.htm" target="_blank" rel="noopener noreferrer">订阅基础设施区域 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/api/" target="_blank" rel="noopener noreferrer">OCI API 参考与端点 ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/regions/managingregions.htm" target="_blank" rel="noopener noreferrer">管理区域<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/regions/To_subscribe_to_an_infrastructure_region.htm" target="_blank" rel="noopener noreferrer">订阅基础设施区域<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/api/" target="_blank" rel="noopener noreferrer">OCI API 参考与端点<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./concepts-free-tier.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">03 · 核对实例与磁盘免费额度</span></a>
@@ -294,16 +310,25 @@ done</code></pre></div>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
-          <p class="reader-toc-title">本篇目录</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#home-region-rule">找到带 Home Region 标记的那一行</a>
             <a href="#switch-region">切换后实例列表空了怎么办</a>
             <a href="#speed-test-steps">用自己的网络测东京和首尔</a>
             <a href="#how-to-choose">怎样比较两条线路</a>
             <a href="#oci-start">用 OCI-Start 批量测速并核对订阅</a>
+            <a href="#official-docs">Oracle 官方文档</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -323,6 +348,6 @@ done</code></pre></div>
     </div>
   </footer>
 
-  <script src="./guides.js?v=4" defer></script>
+  <script src="./guides.js?v=5" defer></script>
 </body>
 </html>

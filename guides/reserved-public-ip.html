@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/reserved-public-ip-create.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"换实例也能保留原地址？申请和迁移 OCI 保留公网 IP","description":"给网站申请固定的公网 IPv4，绑定到网卡上的私有 IP。迁移时在新实例上接过同一地址，再核对服务是否切换成功。","url":"https://oci.objboy.com/guides/reserved-public-ip.html","articleSection":"云网络","image":["https://oci.objboy.com/assets/guides/reserved-public-ip-create.png","https://oci.objboy.com/assets/guides/reserved-public-ip-assign.png","https://oci.objboy.com/assets/guides/reserved-public-ip-target-vnic.png","https://oci.objboy.com/assets/guides/reserved-public-ip-check.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingpublicIPs.htm","https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/reserved-public-ip-create.htm","https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/reserved-public-ip-reassign.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/reserved-public-ip.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"保留公网 IP 与迁移","item":"https://oci.objboy.com/guides/reserved-public-ip.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
-  <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>切换章节（19 / 21）</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回教程目录</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
@@ -220,27 +219,42 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#reserve">在实例所在区域申请地址</a>
+            <a href="#assign">第一次绑定，先找对私有 IP 那一行</a>
+            <a href="#move">迁移时从新实例接过地址</a>
+            <a href="#verify">确认新网卡和网站都已切换</a>
+            <a href="#oci-start">在 OCI-Start 管理区域里的保留地址</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">云网络</span>
+                <span>19 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 5 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1><span class="title-part">换实例也能保留原地址？</span><span class="title-part">申请和迁移 OCI 保留公网 IP</span></h1>
+              <p class="article-summary">给网站申请固定的公网 IPv4，绑定到网卡上的私有 IP。迁移时在新实例上接过同一地址，再核对服务是否切换成功。</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">云网络</span>
-            <span>19 / 21</span>
-            <span>约 5 分钟阅读</span>
-            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>换实例也能保留原地址？申请和迁移 OCI 保留公网 IP</h1>
-          <p class="article-summary">给网站申请固定的公网 IPv4，绑定到网卡上的私有 IP。迁移时在新实例上接过同一地址，再核对服务是否切换成功。</p>
-          <div class="author-note">
-            <div class="author-note-label">开始前</div>
-            <p>先在旧实例上看公网 IP 类型。标着 Reserved 的地址可以在同一区域内迁移，直接看第三节。标着 Ephemeral 的临时地址无法原样转成保留地址，首次切换需要更新域名解析和引用旧 IP 的白名单。</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>先在旧实例上看公网 IP 类型。标着 Reserved 的地址可以在同一区域内迁移，直接看第三节。标着 Ephemeral 的临时地址无法原样转成保留地址，首次切换需要更新域名解析和引用旧 IP 的白名单。</p>
+            </div>
+          </header>
           <section class="article-section" id="reserve" tabindex="-1">
+          <div class="guide-instructions">
           <h2>在实例所在区域申请地址</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">IP 管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">保留的公共 IP</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">保留公共 IP 地址</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">IP 管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">保留的公共 IP</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">保留公共 IP 地址</span></div>
           <ol class="article-steps"><li>切到网站实例所在的区域，打开 Reserved public IPs，点 Reserve public IP address。</li><li>填一个能认出用途的名称，例如 <code>reserved-ip-for-web</code>，选好区间。没有自带的地址池时，IP address source 保持 Oracle。</li><li>确认申请后回到列表，记下分配到的 IPv4 和所在区间。此时地址已经归入租户的保留池，还没有指向任何实例。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/reserved-public-ip-create.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/reserved-public-ip-create.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/reserved-public-ip-create.png" width="1280" height="694" loading="lazy" decoding="async" alt="示例中地址来自 Oracle 的地址池，保留在 oci-hol-xx 区间。下一步选择已有地址时会用到这个区间。"><svg class="guide-shot-marks" viewBox="0 0 1280 694" aria-hidden="true" focusable="false"><rect x="16" y="423" width="1246" height="105" rx="3"/></svg>
             </a>
             <figcaption><span>示例中地址来自 Oracle 的地址池，保留在 oci-hol-xx 区间。下一步选择已有地址时会用到这个区间。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/reserve-public-ip.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -249,12 +263,14 @@
           </figure>
           </section>
           <section class="article-section" id="assign" tabindex="-1">
+          <div class="guide-instructions">
           <h2>第一次绑定，先找对私有 IP 那一行</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">附加的 VNIC</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">目标网卡</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">IP 管理</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">附加的 VNIC</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">目标网卡</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">IP 管理</span></div>
           <p>公网地址绑定到网卡上的一个私有 IP。先确认网卡位于公有子网，再打开 IP administration。在 IPv4 表里找到目标私有地址，只有一张网卡的常见配置可选 Primary IP 那行。</p>
           <ol class="article-steps"><li>点行尾「… → 编辑」。如果已绑定其他公网地址，先确认有可用的备用管理通道，再选 No public IP，点 Update，重新打开编辑窗口。</li><li>选 Reserved public IP，再选 Select Existing Reserved IP Address。切到刚才的区间，核对地址和名称，点 Update。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/reserved-public-ip-assign.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/reserved-public-ip-assign.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/reserved-public-ip-assign.png" width="1280" height="1118" loading="lazy" decoding="async" alt="图中把已有保留地址绑定到 10.0.0.107。下方两个下拉框分别选择地址所在的区间和具体的保留地址。"><svg class="guide-shot-marks" viewBox="0 0 1280 1118" aria-hidden="true" focusable="false"><rect x="15" y="717" width="1250" height="238" rx="3"/></svg>
             </a>
             <figcaption><span>图中把已有保留地址绑定到 10.0.0.107。下方两个下拉框分别选择地址所在的区间和具体的保留地址。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/assign-reserved-public-ip.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -264,11 +280,13 @@
           <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">移除临时地址前，先确认还能登录</p><p>改成 No public IP 会中断通过该地址建立的连接。<a href="./public-ip-ipv6.html">临时公网 IPv4</a> 会被释放，无法保证能拿回。可先用私网或已配置好的堡垒机测试登录，再安排切换。</p></aside>
           </section>
           <section class="article-section" id="move" tabindex="-1">
+          <div class="guide-instructions">
           <h2>迁移时从新实例接过地址</h2>
           <p>这一步适用于已经绑定保留地址的旧实例 A。新实例 B 必须在同一租户、同一区域，允许使用公网 IPv4。先把应用和数据迁好，通过私网检查 B 的服务，再安排切换时间。</p>
           <ol class="article-steps"><li>在 B 的网卡上找到没有公网地址的私有 IP，按上一节选择已有保留地址。这次选 A 正在使用的那一个。</li><li>确认更新后，OCI 会自动解除 A 上的绑定并把地址移给 B。原有连接可能断开。只要域名原先指向的就是这个保留地址，A 记录可以保持原值。</li><li>如果只想暂时停用公网入口，在 A 上编辑私有 IP，选 No public IP 并更新。保留地址会回到租户池中，供以后重新绑定。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/reserved-public-ip-target-vnic.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/reserved-public-ip-target-vnic.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/reserved-public-ip-target-vnic.png" width="1280" height="509" loading="lazy" decoding="async" alt="先在目标网卡的 IP administration 页核对 Public IP address。图中显示 (Not Assigned)，可以点这一行的 Edit，选择要迁入的保留地址。"><svg class="guide-shot-marks" viewBox="0 0 1280 509" aria-hidden="true" focusable="false"><rect x="209" y="404" width="128" height="96" rx="3"/><rect x="977" y="310" width="273" height="55" rx="3"/></svg>
             </a>
             <figcaption><span>先在目标网卡的 IP administration 页核对 Public IP address。图中显示 (Not Assigned)，可以点这一行的 Edit，选择要迁入的保留地址。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/edit-ip-address-for-assign.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -277,10 +295,12 @@
           </figure>
           </section>
           <section class="article-section" id="verify" tabindex="-1">
+          <div class="guide-instructions">
           <h2>确认新网卡和网站都已切换</h2>
           <ol class="article-steps"><li>刷新 B 的 IP 管理页，核对 Public IP address 一栏里的数字和 Reserved 标记。回到 A，确认它已不再使用这个公网地址。</li><li>从外部网络访问网站，同时查看 B 的访问日志，确认新请求确实到了 B。只有首次换用新地址时，才需要把旧的 DNS A 记录改成新值。</li><li>如需回退，保留 A 的服务，在 A 原来的私有 IP 上重新选中同一保留地址。涉及数据库写入时，先核对两端数据状态。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/reserved-public-ip-check.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/reserved-public-ip-check.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/reserved-public-ip-check.png" width="1280" height="633" loading="lazy" decoding="async" alt="看 Public IP address 后面的 Reserved。右边 IP lifetime 显示的是私有 IP 的生命周期，这两个字段可以不同。"><svg class="guide-shot-marks" viewBox="0 0 1280 633" aria-hidden="true" focusable="false"><rect x="262" y="507" width="286" height="117" rx="3"/></svg>
             </a>
             <figcaption><span>看 Public IP address 后面的 Reserved。右边 IP lifetime 显示的是私有 IP 的生命周期，这两个字段可以不同。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/reserved-public-ip-assigned.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -291,16 +311,16 @@
           <section class="article-section" id="oci-start" tabindex="-1">
           <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
           <h2>在 OCI-Start 管理区域里的保留地址</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start · Redwood</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">网络管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">保留公网 IP</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">OCI-Start · Redwood</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">网络管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">保留公网 IP</span></div>
           <p>在 Redwood 顶栏选好租户和区域。进入「保留公网 IP」后，有管理权限的用户可以申请新地址，或在已有地址旁点「编辑/绑定」。</p>
           <ol class="article-steps"><li>在「绑定 Private IP OCID」中填入目标私有 IP 的资源标识，形如 <code>ocid1.privateip.oc1...</code>。填入实例 ID、网卡 ID 或 10 开头的内网地址都会选错对象。</li><li>点「保存更改」，刷新列表核对绑定结果。只想暂时解绑时，选「更多 → 解绑」。请保留需要复用的地址，「释放保留 IP」会永久归还地址。</li></ol>
           <div class="guide-code"><div class="guide-code-head"><span>OCI Cloud Shell</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-18-4" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-18-4">oci network private-ip list --vnic-id VNIC_OCID --all</code></pre></div>
           <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">只有网卡 OCID 时</p><p>在同区域的 Cloud Shell 运行上方只读命令，把 VNIC_OCID 替换成网卡 OCID。在结果中按 ip-address 找到目标内网地址，复制同一条记录的 id。</p></aside>
           <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle 官方文档</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingpublicIPs.htm" target="_blank" rel="noopener noreferrer">临时与保留公网 IP 的区别 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/reserved-public-ip-create.htm" target="_blank" rel="noopener noreferrer">创建保留公网 IP ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/reserved-public-ip-reassign.htm" target="_blank" rel="noopener noreferrer">把保留公网 IP 移到另一个私有 IP ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingpublicIPs.htm" target="_blank" rel="noopener noreferrer">临时与保留公网 IP 的区别<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/reserved-public-ip-create.htm" target="_blank" rel="noopener noreferrer">创建保留公网 IP<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/reserved-public-ip-reassign.htm" target="_blank" rel="noopener noreferrer">把保留公网 IP 移到另一个私有 IP<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./vcn-wizard.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">18 · VCN 向导与子网路由</span></a>
@@ -308,16 +328,25 @@
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
-          <p class="reader-toc-title">本篇目录</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#reserve">在实例所在区域申请地址</a>
             <a href="#assign">第一次绑定，先找对私有 IP 那一行</a>
             <a href="#move">迁移时从新实例接过地址</a>
             <a href="#verify">确认新网卡和网站都已切换</a>
             <a href="#oci-start">在 OCI-Start 管理区域里的保留地址</a>
+            <a href="#official-docs">Oracle 官方文档</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -337,6 +366,6 @@
     </div>
   </footer>
 
-  <script src="./guides.js?v=4" defer></script>
+  <script src="./guides.js?v=5" defer></script>
 </body>
 </html>

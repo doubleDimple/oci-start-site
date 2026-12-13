@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/domain-security-alerts-domains.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Missing a password change email from OCI?","description":"Check alerts for password changes, account locks and unfamiliar devices. Use the delivery report to trace a missing message.","url":"https://oci.objboy.com/guides/en/domain-security-alerts.html","articleSection":"Account security","image":["https://oci.objboy.com/assets/guides/domain-security-alerts-domains.png","https://oci.objboy.com/assets/guides/domain-security-alerts-edit.jpg"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/about-notifications-concepts.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/select-notifications.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/reports/notifications.htm"],"inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/domain-security-alerts.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Identity domain email","item":"https://oci.objboy.com/guides/en/domain-security-alerts.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
-  <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../../sections.css?v=18">
-  <link rel="stylesheet" href="../guides.css?v=8">
+  <link rel="stylesheet" href="../../styles.css?v=14">
+  <link rel="stylesheet" href="../../sections.css?v=19">
+  <link rel="stylesheet" href="../guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← All guides</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>Switch guide (7 / 21)</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← All guides</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>All guides<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a><div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
@@ -220,27 +219,41 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="On this page"><a href="#where-to-enable">Check whether the domain can send email</a>
+            <a href="#key-events">Choose the matching end-user event</a>
+            <a href="#audit-and-panel">Trace the email in the delivery report</a>
+            <a href="#oci-start">Cross-check audit events and test recipients in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">Account security</span>
+                <span>07 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>3 min read</span>
+                <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>Missing a password change email from OCI?</h1>
+              <p class="article-summary">Check alerts for password changes, account locks and unfamiliar devices. Use the delivery report to trace a missing message.</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">Account security</span>
-            <span>07 / 21</span>
-            <span>3 min read</span>
-            <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>Missing a password change email from OCI?</h1>
-          <p class="article-summary">Check alerts for password changes, account locks and unfamiliar devices. Use the delivery report to trace a missing message.</p>
-          <div class="author-note">
-            <div class="author-note-label">Before you begin</div>
-            <p>When a user changes a password, the email goes to that user. Administrators don’t automatically get a copy. Record the time, the user’s email address and the identity domain they used to sign in.</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>Before you begin</div>
+              <p>When a user changes a password, the email goes to that user. Administrators don’t automatically get a copy. Record the time, the user’s email address and the identity domain they used to sign in.</p>
+            </div>
+          </header>
           <section class="article-section" id="where-to-enable" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Check whether the domain can send email</h2>
           <div class="console-path" aria-label="Console path"><span class="console-path-step">Identity &amp; Security</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Domains</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Your domain</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Notifications</span></div>
           <p>Ask an identity domain administrator or security administrator to open the domain. Find the Notifications tab, scrolling right on narrow screens, and check two settings.</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/domain-security-alerts-domains.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/domain-security-alerts-domains.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/domain-security-alerts-domains.png" width="1280" height="590" loading="lazy" decoding="async" alt="Choose Identity &amp; Security in the left menu, then Domains under Identity. Open the domain that contains the user and select Notifications.">
             </a>
             <figcaption><span>Choose Identity &amp; Security in the left menu, then Domains under Identity. Open the domain that contains the user and select Notifications. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/id-domains.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -250,12 +263,14 @@
           <ul class="article-bullets"><li>Under General notifications, look for Enabled on the domain-wide switch. Check the sender address and verification status. You can keep the verified default sender.</li><li>Under Recipients, check Limited recipients list. When enabled, it restricts delivery to test recipients. Once testing is complete, clear the option and save.</li></ul>
           </section>
           <section class="article-section" id="key-events" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Choose the matching end-user event</h2>
           <p>Select Edit notifications and expand End user notifications. In the older layout, expand the same group on the Configure tab.</p>
           <ul class="article-bullets"><li>For a user who knows their password and changes it, check Password change. For a forgotten password, Password recovery sends the reset link and Password reset confirms completion.</li><li>To alert a user when their primary address changes, check Primary email update. The message goes to the previous primary address.</li><li>For unfamiliar sign-ins and lockouts after failed attempts, look for New device sign in and User account locked.</li></ul>
           <ol class="article-steps"><li>Enable the events you need, leaving unrelated settings intact. Select Save changes and confirm.</li><li>Have a test user change their password normally. Note the time and check that user’s inbox for the confirmation.</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/domain-security-alerts-edit.jpg" target="_blank" rel="noopener">
+            <a href="../../assets/guides/domain-security-alerts-edit.jpg" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/domain-security-alerts-edit.jpg" width="1123" height="463" loading="lazy" decoding="async" alt="The Notifications tab shows Enabled for all users and No for Limited recipients list. Select Edit notifications on the left, then expand End user notifications to find the event.">
             </a>
             <figcaption><span>The Notifications tab shows Enabled for all users and No for Limited recipients list. Select Edit notifications on the left, then expand End user notifications to find the event. <span class="guide-credit"><a href="https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/4_managing_epm_cloud_users_roles_manage_notification_emails.html" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
@@ -278,9 +293,9 @@
           <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Changing recipients enables test mode</p><p>Saving changes to this list enables test mode in the identity domain and may interrupt delivery to other users. For diagnosis, just inspect the list. After testing, clear Limited recipients list in the OCI Console and save.</p></aside>
           <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle documentation</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/about-notifications-concepts.htm" target="_blank" rel="noopener noreferrer">About Email Notifications ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/select-notifications.htm" target="_blank" rel="noopener noreferrer">Selecting Notifications ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/reports/notifications.htm" target="_blank" rel="noopener noreferrer">Notification Delivery Status Report ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/about-notifications-concepts.htm" target="_blank" rel="noopener noreferrer">About Email Notifications<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/select-notifications.htm" target="_blank" rel="noopener noreferrer">Selecting Notifications<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/reports/notifications.htm" target="_blank" rel="noopener noreferrer">Notification Delivery Status Report<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./mfa-bypass-code.html"><span class="pager-dir">← Previous</span><span class="pager-title">06 · MFA and bypass codes</span></a>
@@ -288,15 +303,24 @@
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
-          <p class="reader-toc-title">On this page</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#where-to-enable">Check whether the domain can send email</a>
             <a href="#key-events">Choose the matching end-user event</a>
             <a href="#audit-and-panel">Trace the email in the delivery report</a>
             <a href="#oci-start">Cross-check audit events and test recipients in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="Enlarge screenshot">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">Full size <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="Close preview" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -316,6 +340,6 @@
     </div>
   </footer>
 
-  <script src="../guides.js?v=4" defer></script>
+  <script src="../guides.js?v=5" defer></script>
 </body>
 </html>

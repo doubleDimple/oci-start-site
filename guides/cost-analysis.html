@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/cost-analysis-daily-details.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"OCI 实例已删除，怎么查哪些资源还在计费？","description":"从每天的费用里找出仍在计费的服务，再按资源 OCID 分组，核对留下来的引导卷、数据盘或备份。","url":"https://oci.objboy.com/guides/cost-analysis.html","articleSection":"费用与预算","image":["https://oci.objboy.com/assets/guides/cost-analysis-daily-details.png","https://oci.objboy.com/assets/guides/cost-analysis-navigation.png","https://oci.objboy.com/assets/guides/cost-analysis-report-settings.png","https://oci.objboy.com/assets/guides/cost-analysis-report-grouping.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/download-cost-usage-report.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/cost-analysis.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"按资源追查费用","item":"https://oci.objboy.com/guides/cost-analysis.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
-  <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>切换章节（20 / 21）</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回教程目录</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
@@ -220,28 +219,43 @@
             <li><a class="sidebar-link" href="./cost-analysis.html" aria-current="page"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#open-report">打开按服务统计的报表</a>
+            <a href="#daily-cost">让删除前后的费用出现在同一张图上</a>
+            <a href="#daily-chart">对比完整的两天，找出没降的那一项</a>
+            <a href="#resource">从服务名查到具体的卷</a>
+            <a href="#oci-start">在 OCI-Start 里逐个租户核账</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">费用与预算</span>
+                <span>20 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 4 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>OCI 实例已删除，怎么查哪些资源还在计费？</h1>
+              <p class="article-summary">从每天的费用里找出仍在计费的服务，再按资源 OCID 分组，核对留下来的引导卷、数据盘或备份。</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">费用与预算</span>
-            <span>20 / 21</span>
-            <span>约 4 分钟阅读</span>
-            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>OCI 实例已删除，怎么查哪些资源还在计费？</h1>
-          <p class="article-summary">从每天的费用里找出仍在计费的服务，再按资源 OCID 分组，核对留下来的引导卷、数据盘或备份。</p>
-          <div class="author-note">
-            <div class="author-note-label">开始前</div>
-            <p>先记下终止实例的时间，换算成 UTC。北京时间周一早上 7 点对应 UTC 周日晚上 11 点，查周一的报表就会漏掉操作当天。</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>先记下终止实例的时间，换算成 UTC。北京时间周一早上 7 点对应 UTC 周日晚上 11 点，查周一的报表就会漏掉操作当天。</p>
+            </div>
+          </header>
           <section class="article-section" id="open-report" tabindex="-1">
+          <div class="guide-instructions">
           <h2>打开按服务统计的报表</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">账单和成本管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">成本管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">成本分析</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">账单和成本管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">成本管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">成本分析</span></div>
           <p>打开控制台左上角菜单，选「账单和成本管理」（Billing &amp; Cost Management）。在右侧点 <strong>Cost Analysis</strong>，报表选 <strong>Costs by Service</strong>。</p>
           <p>如果看不到费用数据，先核对当前租户和查看成本的权限。能操作实例的账号未必能读取整个租户的账单。</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/cost-analysis-navigation.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/cost-analysis-navigation.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/cost-analysis-navigation.png" width="1280" height="699" loading="lazy" decoding="async" alt="从左侧的 Billing &amp; Cost Management 进入，右侧 Cost Management 栏里点 Cost Analysis。下一行是下载明细报表的入口。">
             </a>
             <figcaption><span>从左侧的 Billing &amp; Cost Management 进入，右侧 Cost Management 栏里点 Cost Analysis。下一行是下载明细报表的入口。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-tagging-masterclass/3-cost-management/images/navigate-to-cost-analysis.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -250,10 +264,12 @@
           </figure>
           </section>
           <section class="article-section" id="daily-cost" tabindex="-1">
+          <div class="guide-instructions">
           <h2>让删除前后的费用出现在同一张图上</h2>
           <ol class="article-steps"><li>日期选到能覆盖终止实例前后几天的范围。先把粒度（Granularity）设为 Daily，显示内容（Show）选 Cost。</li><li>取消 Show Forecast，清除上次留下的筛选条件。分组维度（Grouping dimensions）选 Service，点 Apply。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/cost-analysis-report-settings.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/cost-analysis-report-settings.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/cost-analysis-report-settings.png" width="1280" height="291" loading="lazy" decoding="async" alt="在 Cost analysis 页按 UTC 选起止日期，Granularity 设为 Daily，Show 选 Cost。下方的 Add filter 用来缩小范围，Grouping dimensions 决定按哪一项汇总。">
             </a>
             <figcaption><span>在 Cost analysis 页按 UTC 选起止日期，Granularity 设为 Daily，Show 选 Cost。下方的 Add filter 用来缩小范围，Grouping dimensions 决定按哪一项汇总。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/budget-cost-analyse/images/cost_analyse_1.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -262,11 +278,13 @@
           </figure>
           </section>
           <section class="article-section" id="daily-chart" tabindex="-1">
+          <div class="guide-instructions">
           <h2>对比完整的两天，找出没降的那一项</h2>
           <p>图表选 Bars，关闭 Cumulative（累计）。把鼠标移到操作前后两个完整日期的柱子上，再看下方明细表里每项服务的日费用。</p>
           <p>举个例子，删除前一天计算费用 0.60 美元、存储 0.12 美元。两天后计算已经归零，存储仍是 0.12 美元。下一步就查这笔存储费用。</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/cost-analysis-daily-details.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/cost-analysis-daily-details.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/cost-analysis-daily-details.png" width="1280" height="680" loading="lazy" decoding="async" alt="右侧图例中，蓝色代表 Block Storage。在下方 Details 表里找同名列，按 UTC 日期对比每天的磁盘费用。"><svg class="guide-shot-marks" viewBox="0 0 1280 680" aria-hidden="true" focusable="false"><rect x="180" y="510" width="319" height="40" rx="3"/></svg>
             </a>
             <figcaption><span>右侧图例中，蓝色代表 Block Storage。在下方 Details 表里找同名列，按 UTC 日期对比每天的磁盘费用。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/budget-cost-analyse/images/cost_analyse_2.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -276,11 +294,13 @@
           <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">刚删完，图上还有费用</p><p>成本分析里的数据最多可能延迟 48 小时。按用量发生的日期核对，等相应日期的数据到齐再判断。</p></aside>
           </section>
           <section class="article-section" id="resource" tabindex="-1">
+          <div class="guide-instructions">
           <h2>从服务名查到具体的卷</h2>
           <ul class="article-bullets"><li>遇到 no value，说明这部分记录缺少该分组字段。改按 SKU 或区间分组，再下载成本报告核对用量时间和产品描述。</li><li>有些卷是终止实例时特意留下的唯一数据副本。先确认恢复需要，并<a href="./boot-volume-backup.html">验证引导卷备份</a>是否可用。</li></ul>
           <ol class="article-steps"><li>点 Add filter，选 Service，勾选上一步查到的服务。日期范围保持不变。</li><li>把分组切到 <strong>Resource OCID</strong>，点 Apply。在明细表里找出删除之后仍有用量费用的那一行，记下资源 ID。</li><li>到对应区域的「存储 → 块存储」，分别打开引导卷、块存储卷和备份，按 OCID 核对。检查卷的挂载状态和备份用途，再决定是否保留。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/cost-analysis-report-grouping.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/cost-analysis-report-grouping.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/cost-analysis-report-grouping.png" width="1038" height="394" loading="lazy" decoding="async" alt="这是旧版 Cost Analysis 页面。红框中的 Grouping Dimensions 当前按 Service 汇总。要逐个核对资源，打开这个下拉框，改选 Resource OCID 后点 Apply。">
             </a>
             <figcaption><span>这是旧版 Cost Analysis 页面。红框中的 Grouping Dimensions 当前按 Service 汇总。要逐个核对资源，打开这个下拉框，改选 Resource OCID 后点 Apply。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/Step3.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -291,14 +311,14 @@
           <section class="article-section" id="oci-start" tabindex="-1">
           <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
           <h2>在 OCI-Start 里逐个租户核账</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI 租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">费用查询</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">费用统计</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">OCI 租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">费用查询</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">费用统计</span></div>
           <p>从目标租户的操作菜单打开「费用查询」，时间范围选「自定义」，填入同一段 UTC 日期，点「查询费用」。在「每日费用趋势」里只保留计算和存储两条线，看看它们分别在哪天变化。</p>
           <p>在「费用明细」打开「仅显示费用大于 0 的记录」，核对产品、SKU 和资源 ID。这个开关只筛选明细表，总费用和趋势图仍按全部记录计算。页面提示「未返回费用记录」时，回到官方报表核实金额。</p>
           <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle 官方文档</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm" target="_blank" rel="noopener noreferrer">成本分析、筛选和分组 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/download-cost-usage-report.htm" target="_blank" rel="noopener noreferrer">下载成本报告 ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm" target="_blank" rel="noopener noreferrer">成本分析、筛选和分组<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/download-cost-usage-report.htm" target="_blank" rel="noopener noreferrer">下载成本报告<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./reserved-public-ip.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">19 · 保留公网 IP 与迁移</span></a>
@@ -306,16 +326,25 @@
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
-          <p class="reader-toc-title">本篇目录</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#open-report">打开按服务统计的报表</a>
             <a href="#daily-cost">让删除前后的费用出现在同一张图上</a>
             <a href="#daily-chart">对比完整的两天，找出没降的那一项</a>
             <a href="#resource">从服务名查到具体的卷</a>
             <a href="#oci-start">在 OCI-Start 里逐个租户核账</a>
+            <a href="#official-docs">Oracle 官方文档</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -335,6 +364,6 @@
     </div>
   </footer>
 
-  <script src="./guides.js?v=4" defer></script>
+  <script src="./guides.js?v=5" defer></script>
 </body>
 </html>

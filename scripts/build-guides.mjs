@@ -103,21 +103,22 @@ const UI = {
     heroEyebrow: "OCI FIELD GUIDES",
     heroTitle: "甲骨文云控制台实战指南",
     heroLead: "刚注册账号？先看[第 01 篇的免费开机与跨区费用指南](./first-day-account.html)。已有实例？按[第 02 篇获取 API 配置](./api-key-least-privilege.html)，再接入 OCI-Start。",
-    stat1: "篇图文教程",
-    stat2: `${STAGES.length} 个主题`,
     updated: "更新于",
-    stat3: "中英双语",
+    search: "搜索教程",
+    noResults: "没有找到匹配的教程。试试其他关键词或主题。",
+    topics: "教程主题",
     filterLabel: "按主题筛选教程",
     filterAll: "全部篇章",
     stages: { basics: "入门基础", security: "账号安全", ops: "连接与排错", compute: "创建与扩容", storage: "存储与备份", network: "云网络", billing: "费用与预算" },
-    countTpl: "共 {n} / {total} 篇",
+    countTpl: "共 {n} 篇教程",
     readTime: "约 {m} 分钟阅读",
-    readCta: "开始阅读 →",
-    backToAll: "← 返回教程目录",
-    chaptersTpl: "切换章节（{n} / {total}）",
+    backToAll: "教程目录",
+    chapters: "全部教程",
     authorNote: "开始前",
     tocTitle: "本篇目录",
     fullSize: "查看原图",
+    preview: "查看大图",
+    closePreview: "关闭大图",
     docs: "Oracle 官方文档",
     panel: "面板操作",
     setup: "部署 OCI-Start",
@@ -160,21 +161,22 @@ const UI = {
     heroEyebrow: "OCI FIELD GUIDES",
     heroTitle: "Oracle Cloud Console Field Guides",
     heroLead: "New to OCI? [Plan your first VM and check regional costs in guide 01](./first-day-account.html). Already running a VM? [Get your API configuration in guide 02](./api-key-least-privilege.html) to connect OCI-Start.",
-    stat1: "guides",
-    stat2: `${STAGES.length} topics`,
     updated: "Updated",
-    stat3: "English / 中文",
+    search: "Search guides",
+    noResults: "No guides found. Try another keyword or topic.",
+    topics: "Topics",
     filterLabel: "Filter guides by topic",
     filterAll: "All guides",
     stages: { basics: "Basics", security: "Account security", ops: "Troubleshooting", compute: "Compute", storage: "Storage", network: "Networking", billing: "Costs" },
-    countTpl: "Showing {n} / {total} guides",
+    countTpl: "Showing {n} of {total} guides",
     readTime: "{m} min read",
-    readCta: "Read guide →",
-    backToAll: "← All guides",
-    chaptersTpl: "Switch guide ({n} / {total})",
+    backToAll: "Guide index",
+    chapters: "All guides",
     authorNote: "Before you begin",
     tocTitle: "On this page",
     fullSize: "Full size",
+    preview: "Enlarge screenshot",
+    closePreview: "Close preview",
     docs: "Oracle documentation",
     panel: "In the panel",
     setup: "Install OCI-Start",
@@ -198,6 +200,13 @@ function esc(str) {
     .replace(/"/g, "&quot;");
 }
 
+// Prefer a break between questions over one in the middle of a word.
+function formatTitle(title) {
+  const questions = title.split(/(?<=？)(?=.)/u);
+  return questions.length === 1 ? esc(title) :
+    questions.map((part) => `<span class="title-part">${esc(part)}</span>`).join("");
+}
+
 function formatInline(str) {
   let safe = esc(str);
   safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
@@ -209,8 +218,8 @@ function formatInline(str) {
 function renderShell({ lang, title, description, canonicalUrl, altZhUrl, altEnUrl, ogType, ogImage, jsonLd, altSwitchHref, mainHtml }) {
   const t = UI[lang];
   const rootPrefix = lang === "en" ? "../../" : "../";
-  const guidesCssHref = lang === "en" ? "../guides.css?v=8" : "./guides.css?v=8";
-  const guidesJsHref = lang === "en" ? "../guides.js?v=4" : "./guides.js?v=4";
+  const guidesCssHref = lang === "en" ? "../guides.css?v=9" : "./guides.css?v=9";
+  const guidesJsHref = lang === "en" ? "../guides.js?v=5" : "./guides.js?v=5";
   const homeHref = rootPrefix;
   const guidesIndexHref = "./";
 
@@ -250,11 +259,11 @@ function renderShell({ lang, title, description, canonicalUrl, altZhUrl, altEnUr
   <meta name="twitter:image" content="${esc(ogImage)}">
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <link rel="icon" type="image/svg+xml" href="${rootPrefix}favicon.svg?v=2">
-  <link rel="stylesheet" href="${rootPrefix}styles.css?v=13">
-  <link rel="stylesheet" href="${rootPrefix}sections.css?v=18">
+  <link rel="stylesheet" href="${rootPrefix}styles.css?v=14">
+  <link rel="stylesheet" href="${rootPrefix}sections.css?v=19">
   <link rel="stylesheet" href="${guidesCssHref}">
 </head>
-<body${ogType === "article" ? ' class="reader-page"' : ""}>
+<body class="${ogType === "article" ? "reader-page" : "catalog-page"}">
   <a class="skip-link" href="#main">${esc(t.skip)}</a>
   <header class="nav" id="nav">
     <div class="container nav-inner">
@@ -360,7 +369,7 @@ function renderScreenshot({ file, caption }, lang) {
   const href = (lang === "en" ? "../../" : "../") + "assets/guides/" + file;
   const credit = source ? (source.includes("oracle-livelabs") ? "Oracle LiveLabs" : "Oracle") : "OCI-Start";
   return `<figure class="guide-shot">
-            <a href="${esc(href)}" target="_blank" rel="noopener">
+            <a href="${esc(href)}" target="_blank" rel="noopener" title="${esc(t.preview)}">
               <img src="${esc(href)}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${esc(caption)}">${overlay}
             </a>
             <figcaption><span>${formatInline(caption)} <span class="guide-credit">${source ? `<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${credit}</a>` : credit}</span></span>
@@ -379,6 +388,22 @@ function articleImages(guide, lang) {
 
 function ogShotUrl(guide, lang) {
   return `${SITE_ORIGIN}/assets/guides/${coverFile(guide, lang)}`;
+}
+
+const icons = {
+  back: "M20 12H4m7-7-7 7 7 7",
+  down: "m6 9 6 6 6-6",
+  search: "M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5",
+  clock: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2",
+  toc: "M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1",
+  book: "M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14",
+  info: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01",
+  close: "M5 5l14 14M5 19 19 5",
+  external: "M6 18 18 6M7 6h11v11",
+};
+
+function icon(name) {
+  return `<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
 }
 
 function buildSidebar(lang, currentId) {
@@ -416,48 +441,50 @@ function generateIndexPage(lang) {
 
   const cards = GUIDES.map((g, index) => {
     const d = g[lang];
-    const tags = d.tags.map((tag) => `<span>${esc(tag)}</span>`).join("");
+    const cover = coverFile(g, lang);
+    const { width, height } = SHOTS[cover];
     return `<article class="guide-card" data-stage="${g.stage}">
-          <div class="guide-card-media">
-            <img src="${lang === "en" ? "../../" : "../"}assets/guides/${esc(coverFile(g, lang))}" alt="" loading="${index < 2 ? "eager" : "lazy"}" decoding="async">
-          </div>
           <div class="guide-card-body">
             <div class="guide-card-meta">
               <span class="guide-card-num">${esc(g.num)}</span>
               <span class="guide-card-stage">${esc(t.stages[g.stage])}</span>
+              <span class="guide-time">${icon("clock")}${esc(t.readTime.replace("{m}", String(g.readMin)))}</span>
             </div>
-            <h2><a class="guide-card-link" href="./${esc(g.id)}.html">${esc(d.title)}</a></h2>
+            <h2><a class="guide-card-link" href="./${esc(g.id)}.html">${formatTitle(d.title)}</a></h2>
             <p>${esc(d.summary)}</p>
+            <div class="guide-tags">${d.tags.map((tag) => `<span>${esc(tag)}</span>`).join("")}</div>
           </div>
-          <footer>
-            <div class="guide-tags">${tags}</div>
-            <span class="guide-read-cta">${esc(t.readCta)}</span>
-          </footer>
+          <div class="guide-card-media">
+            <img src="${lang === "en" ? "../../" : "../"}assets/guides/${esc(cover)}" width="${width}" height="${height}" alt="" loading="${index < 3 ? "eager" : "lazy"}" decoding="async">
+          </div>
         </article>`;
   }).join("\n        ");
 
   const countText = t.countTpl.replace("{n}", String(GUIDES.length)).replace("{total}", String(GUIDES.length));
-  const mainHtml = `<header class="guides-hero">
-        <div class="guides-hero-copy">
+  const mainHtml = `<div class="guides-catalog">
+      <header class="guides-hero">
+        <div class="guides-heading">
           <span class="eyebrow" lang="en">${esc(t.heroEyebrow)}</span>
-          <h1>${esc(t.heroTitle)}</h1>
-          <p>${formatInline(t.heroLead)}</p>
+          <span class="guides-count" id="guidesCount" data-tpl="${esc(t.countTpl)}" aria-live="polite">${esc(countText)}</span>
         </div>
-        <div class="guides-hero-meta">
-          <span class="guides-stat-chip"><b>${GUIDES.length}</b> ${esc(t.stat1)}</span>
-          <span class="guides-stat-chip">${esc(t.stat2)}</span>
-          <span class="guides-stat-chip">${esc(t.stat3)}</span>
-        </div>
+        <h1>${esc(t.heroTitle)}</h1>
+        <p>${formatInline(t.heroLead)}</p>
       </header>
-      <div class="guides-toolbar">
+      <aside class="guides-toolbar" aria-label="${esc(t.filterLabel)}" hidden>
+        <label class="guide-search">
+          ${icon("search")}
+          <input type="search" aria-label="${esc(t.search)}" placeholder="${esc(t.search)}" id="guideSearch">
+        </label>
+        <h2>${esc(t.topics)}</h2>
         <div class="guides-filters" id="stageFilters" role="group" aria-label="${esc(t.filterLabel)}">
           ${filters}
         </div>
-        <p class="guides-count" id="guidesCount" data-tpl="${esc(t.countTpl)}" aria-live="polite">${esc(countText)}</p>
-      </div>
+      </aside>
       <div class="guides-grid" id="guidesGrid">
         ${cards}
-      </div>`;
+        <p class="guides-empty" hidden>${esc(t.noResults)}</p>
+      </div>
+    </div>`;
 
   const altZhUrl = `${SITE_ORIGIN}/guides/`;
   const altEnUrl = `${SITE_ORIGIN}/guides/en/`;
@@ -542,18 +569,34 @@ function renderComparison({ caption, headings, rows }) {
   </table>`;
 }
 
+function renderDocs(groups, lang) {
+  const list = (docs) => `<ul>${docs.map((doc) =>
+    `<li><a href="${esc(doc.url)}" target="_blank" rel="noopener noreferrer">${esc(doc[lang])}${icon("external")}</a></li>`
+  ).join("")}</ul>`;
+  const content = groups.length === 1 ? list(groups[0].docs) :
+    `<div class="doc-groups" style="--docs-per-column: ${Math.max(...groups.map((group) => group.docs.length))}">${groups.map((group) =>
+      `<div><h3>${esc(group[lang])}</h3>${list(group.docs)}</div>`
+    ).join("")}</div>`;
+  return `<aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title">${icon("book")}${esc(UI[lang].docs)}</h2>
+            ${content}
+          </aside>`;
+}
+
 function generateArticlePage(guide, idx, lang) {
   const t = UI[lang];
   const d = guide[lang];
   const modified = guide.updated || guide.published;
   const sidebarHtml = buildSidebar(lang, guide.id);
-  const tocHtml = d.sections
-    .map((sec) => `<a href="#${esc(sec.id)}">${esc(sec.heading)}</a>`)
+  const docGroups = guide.docGroups || [{ docs: guide.docs }];
+  const tocHtml = [...d.sections, { id: "official-docs", heading: t.docs }]
+    .map((sec) => `<a href="#${esc(sec.id)}">${esc(sec.toc || sec.heading)}</a>`)
     .join("\n            ");
 
   const sectionsHtml = d.sections
     .map((sec, sIdx) => {
       const parts = [`<section class="article-section" id="${esc(sec.id)}" tabindex="-1">`];
+      if (sec.shot) parts.push('<div class="guide-instructions">');
       if (sec.id === "oci-start") {
         parts.push(`<div class="guide-panel-label"><img src="${lang === "en" ? "../../" : "../"}assets/brand/oci-start.svg" width="20" height="20" alt="">${esc(t.panel)}</div>`);
       }
@@ -562,12 +605,12 @@ function generateArticlePage(guide, idx, lang) {
         const crumbs = sec.consolePath
           .map((step) => `<span class="console-path-step">${esc(step)}</span>`)
           .join('<span class="console-path-sep" aria-hidden="true">→</span>');
-        parts.push(`<div class="console-path" aria-label="Console path">${crumbs}</div>`);
+        parts.push(`<div class="console-path" aria-label="${lang === "en" ? "Console path" : "控制台路径"}">${crumbs}</div>`);
       }
       (sec.paragraphs || []).forEach((p) => {
         parts.push(`<p>${formatInline(p)}</p>`);
       });
-      if (sec.shot && !sec.steps) parts.push(renderScreenshot(sec.shot, lang));
+      if (sec.shot && !sec.steps) parts.push("</div>", renderScreenshot(sec.shot, lang));
       if (sec.list && sec.list.length) {
         parts.push(
           `<ul class="article-bullets">${sec.list.map((item) => `<li>${formatInline(item)}</li>`).join("")}</ul>`
@@ -578,7 +621,7 @@ function generateArticlePage(guide, idx, lang) {
           `<ol class="article-steps">${sec.steps.map((step) => `<li>${formatInline(step)}</li>`).join("")}</ol>`
         );
       }
-      if (sec.shot && sec.steps) parts.push(renderScreenshot(sec.shot, lang));
+      if (sec.shot && sec.steps) parts.push("</div>", renderScreenshot(sec.shot, lang));
       if (sec.code) {
         const codeId = `guide-code-${idx}-${sIdx}`;
         parts.push(
@@ -632,48 +675,60 @@ function generateArticlePage(guide, idx, lang) {
   }
   pagerParts.push("</nav>");
 
-  const chaptersText = t.chaptersTpl.replace("{n}", String(idx + 1)).replace("{total}", String(GUIDES.length));
+  const backLink = `<a class="sidebar-back" href="./">${icon("back")}${esc(t.backToAll)}</a>`;
   const readTimeText = t.readTime.replace("{m}", String(guide.readMin));
 
   const mainHtml = `<div class="reader-layout">
         <aside class="reader-sidebar" aria-label="${esc(t.navGuides)}">
-          <a class="sidebar-back" href="./">${esc(t.backToAll)}</a>
+          ${backLink}
           ${sidebarHtml}
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>${esc(chaptersText)}</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">${esc(t.backToAll)}</a>
-              ${sidebarHtml}
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary>${icon("book")}${esc(t.chapters)}${icon("down")}</summary>
+              <div class="mobile-menu">${backLink}${sidebarHtml}</div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary>${icon("toc")}${esc(t.tocTitle)}${icon("down")}</summary>
+              <nav class="mobile-menu" aria-label="${esc(t.tocTitle)}">${tocHtml}</nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">${esc(t.stages[guide.stage])}</span>
+                <span>${esc(guide.num)} / ${GUIDES.length}</span>
+                <span class="guide-time">${icon("clock")}${esc(readTimeText)}</span>
+                <span>${esc(t.updated)} <time datetime="${modified}">${modified}</time></span>
+              </div>
+              <h1>${formatTitle(d.title)}</h1>
+              <p class="article-summary">${esc(d.summary)}</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">${esc(t.stages[guide.stage])}</span>
-            <span>${esc(guide.num)} / ${GUIDES.length}</span>
-            <span>${esc(readTimeText)}</span>
-            <span>${esc(t.updated)} <time datetime="${modified}">${modified}</time></span>
-          </div>
-          <h1>${esc(d.title)}</h1>
-          <p class="article-summary">${esc(d.summary)}</p>
-          <div class="author-note">
-            <div class="author-note-label">${esc(t.authorNote)}</div>
-            <p>${formatInline(d.note)}</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label">${icon("info")}${esc(t.authorNote)}</div>
+              <p>${formatInline(d.note)}</p>
+            </div>
+          </header>
           ${sectionsHtml}
-          <aside class="guide-docs">
-            <h2>${esc(t.docs)}</h2>
-            <ul>${guide.docs.map((doc) => `<li><a href="${esc(doc.url)}" target="_blank" rel="noopener noreferrer">${esc(doc[lang])} ↗</a></li>`).join("")}</ul>
-          </aside>
+          ${renderDocs(docGroups, lang)}
           ${pagerParts.join("\n          ")}
         </article>
         <aside class="reader-toc" aria-label="${esc(t.tocTitle)}">
-          <p class="reader-toc-title">${esc(t.tocTitle)}</p>
+          <p class="reader-toc-title">${icon("toc")}${esc(t.tocTitle)}</p>
           <nav class="toc-nav" id="articleToc">
             ${tocHtml}
           </nav>
         </aside>
-      </div>`;
+      </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="${esc(t.preview)}">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">${esc(t.fullSize)} ${icon("external")}</a>
+          <form method="dialog"><button class="tool-btn" aria-label="${esc(t.closePreview)}" autofocus>${icon("close")}</button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>`;
 
   const altZhUrl = `${SITE_ORIGIN}/guides/${guide.id}.html`;
   const altEnUrl = `${SITE_ORIGIN}/guides/en/${guide.id}.html`;
@@ -690,7 +745,7 @@ function generateArticlePage(guide, idx, lang) {
       url: canonicalUrl,
       articleSection: t.stages[guide.stage],
       image: articleImages(guide, lang),
-      citation: guide.docs.map((doc) => doc.url),
+      citation: docGroups.flatMap((group) => group.docs.map((doc) => doc.url)),
       inLanguage: t.htmlLang,
       datePublished: guide.published,
       dateModified: modified,

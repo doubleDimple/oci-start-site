@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/region-speed-test-regions.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Find your OCI home region and compare latency","description":"Locate the home region and its identifier, then compare request times for Tokyo and Seoul from the same network.","url":"https://oci.objboy.com/guides/en/region-speed-test.html","articleSection":"Basics","image":["https://oci.objboy.com/assets/guides/region-speed-test-regions.png","https://oci.objboy.com/assets/guides/region-speed-test-home-menu.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Identity/regions/managingregions.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/regions/To_subscribe_to_an_infrastructure_region.htm","https://docs.oracle.com/en-us/iaas/api/"],"inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/region-speed-test.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Home region and latency","item":"https://oci.objboy.com/guides/en/region-speed-test.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
-  <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../../sections.css?v=18">
-  <link rel="stylesheet" href="../guides.css?v=8">
+  <link rel="stylesheet" href="../../styles.css?v=14">
+  <link rel="stylesheet" href="../../sections.css?v=19">
+  <link rel="stylesheet" href="../guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← All guides</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>Switch guide (4 / 21)</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← All guides</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>All guides<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a><div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
@@ -220,27 +219,42 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="On this page"><a href="#home-region-rule">Find the row marked Home Region</a>
+            <a href="#switch-region">Recover an empty instance list after switching</a>
+            <a href="#speed-test-steps">Compare Tokyo and Seoul from your network</a>
+            <a href="#how-to-choose">Compare consistency at the times you use the service</a>
+            <a href="#oci-start">Compare regions and check subscriptions in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">Basics</span>
+                <span>04 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>3 min read</span>
+                <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>Find your OCI home region and compare latency</h1>
+              <p class="article-summary">Locate the home region and its identifier, then compare request times for Tokyo and Seoul from the same network.</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">Basics</span>
-            <span>04 / 21</span>
-            <span>3 min read</span>
-            <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>Find your OCI home region and compare latency</h1>
-          <p class="article-summary">Locate the home region and its identifier, then compare request times for Tokyo and Seoul from the same network.</p>
-          <div class="author-note">
-            <div class="author-note-label">Before you begin</div>
-            <p>If you are still signing up, skip to the latency test. If you already have an account, check the region list first. The city at the top of the Console may simply be the last region you selected.</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>Before you begin</div>
+              <p>If you are still signing up, skip to the latency test. If you already have an account, check the region list first. The city at the top of the Console may simply be the last region you selected.</p>
+            </div>
+          </header>
           <section class="article-section" id="home-region-rule" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Find the row marked Home Region</h2>
           <div class="console-path" aria-label="Console path"><span class="console-path-step">Region menu</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Manage regions</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Infrastructure regions</span></div>
           <ol class="article-steps"><li>Open the region menu in the top bar, select Manage regions and look for the <strong>Home Region</strong> label.</li><li>Read the Region identifier in the same row. For the <code>region</code> field in an API configuration, use the identifier of the region that hosts your target resources.</li><li>Check the subscription status. <code>Subscribed</code> marks a region your tenancy has already joined. You can view the list and run latency tests without adding a subscription.</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/region-speed-test-regions.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/region-speed-test-regions.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/region-speed-test-regions.png" width="1280" height="740" loading="lazy" decoding="async" alt="This tenancy’s home region is US East (Ashburn), identified by us-ashburn-1. Tokyo is also subscribed, but only Ashburn carries the Home Region label."><svg class="guide-shot-marks" viewBox="0 0 1280 740" aria-hidden="true" focusable="false"><rect x="13" y="263" width="892" height="43" rx="3"/></svg>
             </a>
             <figcaption><span>This tenancy’s home region is US East (Ashburn), identified by us-ashburn-1. Tokyo is also subscribed, but only Ashburn carries the Home Region label. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/manage-regions.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -250,10 +264,12 @@
           <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Your home region is fixed when the tenancy is created</p><p>Region subscriptions are permanent. Eligible A1 usage billed under the same PAYG tenancy’s pricing tier shares one monthly allowance. The 200 GB storage allowance stays in the home region. See <a href="./first-day-account.html">compute and storage costs across regions</a>.</p></aside>
           </section>
           <section class="article-section" id="switch-region" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Recover an empty instance list after switching</h2>
           <p>Open the region menu and select the region where you created the VM. Go to Compute → Instances and check the compartment filter. Switching regions changes the Console view while existing instances stay in their original region.</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/region-speed-test-home-menu.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/region-speed-test-home-menu.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/region-speed-test-home-menu.png" width="1280" height="504" loading="lazy" decoding="async" alt="Open the region menu in the top bar. This screenshot shows a different tenancy, with Phoenix as its home region. Select another city to switch regions or Manage regions at the bottom to review subscriptions.">
             </a>
             <figcaption><span>Open the region menu in the top bar. This screenshot shows a different tenancy, with Phoenix as its home region. Select another city to switch regions or Manage regions at the bottom to review subscriptions. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/changeregion.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -284,9 +300,9 @@ done</code></pre></div>
           <p>If you have imported the tenant and have permission, open OCI Tenants and select Region subscriptions from its actions menu. Search for the region identifier under Subscribed to check the home region and subscription status. Latency testing requires no new subscriptions.</p>
           <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle documentation</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/regions/managingregions.htm" target="_blank" rel="noopener noreferrer">Managing Regions ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/regions/To_subscribe_to_an_infrastructure_region.htm" target="_blank" rel="noopener noreferrer">Subscribing to an Infrastructure Region ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/api/" target="_blank" rel="noopener noreferrer">Oracle Cloud Infrastructure API Reference and Endpoints ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/regions/managingregions.htm" target="_blank" rel="noopener noreferrer">Managing Regions<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/regions/To_subscribe_to_an_infrastructure_region.htm" target="_blank" rel="noopener noreferrer">Subscribing to an Infrastructure Region<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/api/" target="_blank" rel="noopener noreferrer">Oracle Cloud Infrastructure API Reference and Endpoints<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./concepts-free-tier.html"><span class="pager-dir">← Previous</span><span class="pager-title">03 · Free compute and storage</span></a>
@@ -294,16 +310,25 @@ done</code></pre></div>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
-          <p class="reader-toc-title">On this page</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#home-region-rule">Find the row marked Home Region</a>
             <a href="#switch-region">Recover an empty instance list after switching</a>
             <a href="#speed-test-steps">Compare Tokyo and Seoul from your network</a>
             <a href="#how-to-choose">Compare consistency at the times you use the service</a>
             <a href="#oci-start">Compare regions and check subscriptions in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="Enlarge screenshot">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">Full size <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="Close preview" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -323,6 +348,6 @@ done</code></pre></div>
     </div>
   </footer>
 
-  <script src="../guides.js?v=4" defer></script>
+  <script src="../guides.js?v=5" defer></script>
 </body>
 </html>

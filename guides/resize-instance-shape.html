@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/resize-instance-shape-edit-panel.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"如何调整 OCI 实例的 CPU 和内存？","description":"看懂 Flex 规格的可调范围，安排一次重启，在原实例上改配置，再对照 Linux 和控制台的读数。","url":"https://oci.objboy.com/guides/resize-instance-shape.html","articleSection":"创建与扩容","image":["https://oci.objboy.com/assets/guides/resize-instance-shape-edit-panel.png","https://oci.objboy.com/assets/guides/resize-instance-shape-flex.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resizinginstances.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/resize-instance-shape.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"调整 CPU 与内存","item":"https://oci.objboy.com/guides/resize-instance-shape.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
-  <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>切换章节（13 / 21）</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回教程目录</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
@@ -220,21 +219,34 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#maintenance">记下当前配置，留出重启时间</a>
+            <a href="#edit-shape">找到规格摘要里的编辑入口</a>
+            <a href="#target">填目标总量，保存前再看一遍规格名</a>
+            <a href="#verify">为什么选了 2 OCPU，系统里却看到 4 个 CPU？</a>
+            <a href="#oci-start">在 OCI-Start 修改同一台机器的配置</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">创建与扩容</span>
+                <span>13 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 4 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>如何调整 OCI 实例的 CPU 和内存？</h1>
+              <p class="article-summary">看懂 Flex 规格的可调范围，安排一次重启，在原实例上改配置，再对照 Linux 和控制台的读数。</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">创建与扩容</span>
-            <span>13 / 21</span>
-            <span>约 4 分钟阅读</span>
-            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>如何调整 OCI 实例的 CPU 和内存？</h1>
-          <p class="article-summary">看懂 Flex 规格的可调范围，安排一次重启，在原实例上改配置，再对照 Linux 和控制台的读数。</p>
-          <div class="author-note">
-            <div class="author-note-label">开始前</div>
-            <p>一台 1 OCPU、4 GB 内存的机器，编译时内存吃紧，CPU 却很空闲。可以先看当前 Flex 规格能否只把内存调到 8 GB。下面以只挂引导卷、使用主网卡的普通虚拟机为例。</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>一台 1 OCPU、4 GB 内存的机器，编译时内存吃紧，CPU 却很空闲。可以先看当前 Flex 规格能否只把内存调到 8 GB。下面以只挂引导卷、使用主网卡的普通虚拟机为例。</p>
+            </div>
+          </header>
           <section class="article-section" id="maintenance" tabindex="-1">
           <h2>记下当前配置，留出重启时间</h2>
           <p>打开实例详情，记录实例 OCID、规格全名、OCPU、内存和 IP。查看高峰期的内存用量，特别是打算缩减内存时。调整规格可能同时改变网络带宽和可用网卡数，目标规格的费用也要重新核算。</p>
@@ -244,11 +256,13 @@ free -h</code></pre></div>
           <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">运行中的实例会重启</p><p>先备份关键数据。需要保留系统盘时，参照<a href="./boot-volume-backup.html">引导卷备份与还原</a>。停止写入，正常关闭需要较长退出时间的应用。若挂了多块数据卷，先查文末的官方限制，按维护计划处理挂载关系。运行中的服务会中断，请在维护窗口操作。</p></aside>
           </section>
           <section class="article-section" id="edit-shape" tabindex="-1">
+          <div class="guide-instructions">
           <h2>找到规格摘要里的编辑入口</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例名称</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">更多操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">编辑</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例名称</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">更多操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">编辑</span></div>
           <p>有些界面直接显示 More actions。进入 Edit instance，找到 Shape summary，点 Edit shape。若需要保持平台不变，先在当前 Flex 系列内调整。固定规格没有独立的 CPU 和内存输入框，只能在兼容列表里另选规格。</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/resize-instance-shape-edit-panel.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/resize-instance-shape-edit-panel.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/resize-instance-shape-edit-panel.png" width="1280" height="592" loading="lazy" decoding="async" alt="Edit instance 面板中，Shape summary 列出当前的 2 OCPU 和 16 GB 内存。点右上角的 Edit shape 修改配置。"><svg class="guide-shot-marks" viewBox="0 0 1280 592" aria-hidden="true" focusable="false"><rect x="1166" y="209" width="82" height="32" rx="3"/></svg>
             </a>
             <figcaption><span>Edit instance 面板中，Shape summary 列出当前的 2 OCPU 和 16 GB 内存。点右上角的 Edit shape 修改配置。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-migration/blob/c58ceaa8a9e6faa224c2232b4fe22646c3f7a75e/ecc-hol/query/images/editshape2.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -257,10 +271,12 @@ free -h</code></pre></div>
           </figure>
           </section>
           <section class="article-section" id="target" tabindex="-1">
+          <div class="guide-instructions">
           <h2>填目标总量，保存前再看一遍规格名</h2>
           <ol class="article-steps"><li>展开要用的规格。只加内存时先保留原来的 OCPU，检查 Amount of memory 的范围是否覆盖目标值。</li><li>例如从 4 GB 调到 8 GB，内存框填 <code>8</code>。若上限不够，重新比较增加 OCPU 和换兼容规格的成本。目标组合还受区域容量和服务限额影响。</li><li>对照保存前后的差异，点 Save changes，按提示确认重启。状态变化期间避免重复提交。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/resize-instance-shape-flex.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/resize-instance-shape-flex.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/resize-instance-shape-flex.png" width="1280" height="936" loading="lazy" decoding="async" alt="这里展开的是 E5.Flex，两个输入框分别是 OCPU 和内存。只想调整原规格时，请保持自己的规格行选中。">
             </a>
             <figcaption><span>这里展开的是 E5.Flex，两个输入框分别是 OCPU 和内存。只想调整原规格时，请保持自己的规格行选中。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/multicloud/blob/9262b8cde8c0f60b3647d83c6759a613f64a8dfe/weblogic-to-oci/scale-wls/images/scale-compute-edit-shape2.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -276,15 +292,15 @@ free -h</code></pre></div>
           <section class="article-section" id="oci-start" tabindex="-1">
           <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
           <h2>在 OCI-Start 修改同一台机器的配置</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 实例列表</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">调整 CPU / 内存</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 实例列表</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">调整 CPU / 内存</span></div>
           <p>按租户和区域找到实例，打开「调整 CPU / 内存」。页面会带出当前数字，改成目标总量。只打算在本次维护窗口执行时，保持「后台轮询扩容」关闭，点「保存」。</p>
           <p>开启轮询后，面板会按指定间隔和时段重试，实例可能在稍后重启。等变更完成，再登录系统核对。</p>
           <p>如果已在官网调整过，无须重复提交。到「租户区域列表」找到目标区域，点「同步」。等同步完成，再刷新实例列表，核对 CPU 和内存。</p>
           <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle 官方文档</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resizinginstances.htm" target="_blank" rel="noopener noreferrer">更改实例规格 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm" target="_blank" rel="noopener noreferrer">灵活规格与 OCPU ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resizinginstances.htm" target="_blank" rel="noopener noreferrer">更改实例规格<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm" target="_blank" rel="noopener noreferrer">灵活规格与 OCPU<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./create-linux-instance.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">12 · 创建 Linux 实例</span></a>
@@ -292,16 +308,25 @@ free -h</code></pre></div>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
-          <p class="reader-toc-title">本篇目录</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#maintenance">记下当前配置，留出重启时间</a>
             <a href="#edit-shape">找到规格摘要里的编辑入口</a>
             <a href="#target">填目标总量，保存前再看一遍规格名</a>
             <a href="#verify">为什么选了 2 OCPU，系统里却看到 4 个 CPU？</a>
             <a href="#oci-start">在 OCI-Start 修改同一台机器的配置</a>
+            <a href="#official-docs">Oracle 官方文档</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -321,6 +346,6 @@ free -h</code></pre></div>
     </div>
   </footer>
 
-  <script src="./guides.js?v=4" defer></script>
+  <script src="./guides.js?v=5" defer></script>
 </body>
 </html>

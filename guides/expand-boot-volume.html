@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/expand-boot-volume-instance-list.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？","description":"确认占满的是哪块盘，备份后在控制台扩大引导卷，最后在 Oracle Linux 中核对磁盘、分区和文件系统。","url":"https://oci.objboy.com/guides/expand-boot-volume.html","articleSection":"创建与扩容","image":["https://oci.objboy.com/assets/guides/expand-boot-volume-instance-list.png","https://oci.objboy.com/assets/guides/expand-boot-volume-edit-size.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-bv-boot-volume-backup.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm","https://docs.oracle.com/en-us/iaas/oracle-linux/oci/oci-utilities-reference.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/expand-boot-volume.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"扩容引导卷","item":"https://oci.objboy.com/guides/expand-boot-volume.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
-  <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>切换章节（14 / 21）</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回教程目录</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
@@ -220,27 +219,42 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#locate">把写满的目录对到具体设备上</a>
+            <a href="#backup">备份完成后再改容量</a>
+            <a href="#resize">在引导卷菜单选 Edit，输入新的总容量</a>
+            <a href="#growfs">让 Oracle Linux 根文件系统使用新增空间</a>
+            <a href="#oci-start">从 OCI-Start 提交引导卷扩容</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">创建与扩容</span>
+                <span>14 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 5 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？</h1>
+              <p class="article-summary">确认占满的是哪块盘，备份后在控制台扩大引导卷，最后在 Oracle Linux 中核对磁盘、分区和文件系统。</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">创建与扩容</span>
-            <span>14 / 21</span>
-            <span>约 5 分钟阅读</span>
-            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？</h1>
-          <p class="article-summary">确认占满的是哪块盘，备份后在控制台扩大引导卷，最后在 Oracle Linux 中核对磁盘、分区和文件系统。</p>
-          <div class="author-note">
-            <div class="author-note-label">开始前</div>
-            <p>控制台显示的是云盘总容量，df 显示的是文件系统容量。两边中间还隔着分区，有时也有逻辑卷。先确认空间卡在哪一层，能避免给同一块盘重复加容量。</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>控制台显示的是云盘总容量，df 显示的是文件系统容量。两边中间还隔着分区，有时也有逻辑卷。先确认空间卡在哪一层，能避免给同一块盘重复加容量。</p>
+            </div>
+          </header>
           <section class="article-section" id="locate" tabindex="-1">
+          <div class="guide-instructions">
           <h2>把写满的目录对到具体设备上</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例名称</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">引导卷</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例名称</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">引导卷</span></div>
           <p>从实例列表点进目标机器，在存储页记下引导卷的名称、OCID 和可用性域。登录 Linux，先查根目录和实际报错的目录。这里用 <code>/var/log</code> 举例。</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/expand-boot-volume-instance-list.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/expand-boot-volume-instance-list.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/expand-boot-volume-instance-list.png" width="1280" height="688" loading="lazy" decoding="async" alt="先看顶部区域和左侧 Compartment。红框内是实例名称和状态，点目标实例的蓝色名称，进入详情后再核对 OCID。">
             </a>
             <figcaption><span>先看顶部区域和左侧 Compartment。红框内是实例名称和状态，点目标实例的蓝色名称，进入详情后再核对 OCID。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/cloud-partners/check-point/common/images/running-web-db-instances.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -254,15 +268,17 @@ lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT</code></pre></div>
           </section>
           <section class="article-section" id="backup" tabindex="-1">
           <h2>备份完成后再改容量</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">块存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">引导卷</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">目标卷</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">备份</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">块存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">引导卷</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">目标卷</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">备份</span></div>
           <ol class="article-steps"><li>核对源卷 OCID。暂停需要保持一致的写入，数据库另做应用级备份。进入 Backups，点 Create boot volume backup。第一次操作可以对照<a href="./boot-volume-backup.html">引导卷备份与还原</a>。</li><li>起一个含日期的名称，按需选择备份类型和保留时间，核对费用再创建。等备份状态为 Available，记录备份 OCID，确认有恢复权限。</li><li>确认新增容量和备份占用都符合预算。原卷只能往大调，无法通过编辑把 80 GB 改回 50 GB。</li></ol>
           </section>
           <section class="article-section" id="resize" tabindex="-1">
+          <div class="guide-instructions">
           <h2>在引导卷菜单选 Edit，输入新的总容量</h2>
           <p>回到 Boot volumes 列表，核对目标卷的 Size。在行尾「⋯」菜单选 <strong>Edit</strong>。例如要从 50 GB 扩到 80 GB，Volume size (in GB) 填 <code>80</code>，其余性能设置保持原样。</p>
           <ol class="article-steps"><li>点 Save changes。如果弹出 Linux 磁盘重扫提示，先复制下来。等卷更新完成，确认控制台显示新容量。</li><li>重新执行 <code>lsblk</code>。若 TYPE 为 disk 的整盘仍是旧大小，先核对设备路径，再按本次控制台提示重扫对应磁盘。等整盘识别到新容量后再继续。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/expand-boot-volume-edit-size.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/expand-boot-volume-edit-size.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/expand-boot-volume-edit-size.png" width="1037" height="757" loading="lazy" decoding="async" alt="Oracle 用数据卷演示 Edit volume 的容量输入框。实际操作请从 Boot volumes 打开目标引导卷，核对名称。示例从 50 GB 扩到 80 GB 时，在 Volume Size (in GB) 中填 80，保留原有性能设置。"><svg class="guide-shot-marks" viewBox="0 0 1037 757" aria-hidden="true" focusable="false"><rect x="40" y="204" width="759" height="64" rx="3"/></svg>
             </a>
             <figcaption><span>Oracle 用数据卷演示 Edit volume 的容量输入框。实际操作请从 Boot volumes 打开目标引导卷，核对名称。示例从 50 GB 扩到 80 GB 时，在 Volume Size (in GB) 中填 80，保留原有性能设置。 <span class="guide-credit"><a href="https://docs.oracle.com/en/programs/research/resize-block-volume/images/image6.png" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
@@ -280,14 +296,14 @@ lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT</code></pre></div>
           <section class="article-section" id="oci-start" tabindex="-1">
           <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
           <h2>从 OCI-Start 提交引导卷扩容</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 实例列表</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">扩容引导卷</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 实例列表</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">扩容引导卷</span></div>
           <p>完成备份和设备核对后，也可以从实例操作菜单打开「扩容引导卷」。确认当前容量，在「新容量（GB）」里填目标总量，点「确认扩容」。旁边的「调整 VPU」管的是性能。</p>
           <p>已经在控制台扩过的卷无须再次提交。等卷更新完成，到「租户区域列表」对目标区域点「同步」，再刷新实例列表核对容量。Linux 里仍要按前面的方法检查整盘和文件系统。</p>
           <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle 官方文档</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-bv-boot-volume-backup.htm" target="_blank" rel="noopener noreferrer">创建引导卷备份 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm" target="_blank" rel="noopener noreferrer">在线扩容引导卷 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/oracle-linux/oci/oci-utilities-reference.htm" target="_blank" rel="noopener noreferrer">Oracle Linux 的 oci-growfs 工具 ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-bv-boot-volume-backup.htm" target="_blank" rel="noopener noreferrer">创建引导卷备份<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm" target="_blank" rel="noopener noreferrer">在线扩容引导卷<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/oracle-linux/oci/oci-utilities-reference.htm" target="_blank" rel="noopener noreferrer">Oracle Linux 的 oci-growfs 工具<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./resize-instance-shape.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">13 · 调整 CPU 与内存</span></a>
@@ -295,16 +311,25 @@ lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT</code></pre></div>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
-          <p class="reader-toc-title">本篇目录</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#locate">把写满的目录对到具体设备上</a>
             <a href="#backup">备份完成后再改容量</a>
             <a href="#resize">在引导卷菜单选 Edit，输入新的总容量</a>
             <a href="#growfs">让 Oracle Linux 根文件系统使用新增空间</a>
             <a href="#oci-start">从 OCI-Start 提交引导卷扩容</a>
+            <a href="#official-docs">Oracle 官方文档</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -324,6 +349,6 @@ lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT</code></pre></div>
     </div>
   </footer>
 
-  <script src="./guides.js?v=4" defer></script>
+  <script src="./guides.js?v=5" defer></script>
 </body>
 </html>

@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/private-bucket-create.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Create a private OCI Object Storage bucket and verify an upload","description":"Create a private Standard bucket, verify its visibility, upload a small file and download it without enabling public access.","url":"https://oci.objboy.com/guides/en/private-bucket.html","articleSection":"Storage","image":["https://oci.objboy.com/assets/guides/private-bucket-create.png","https://oci.objboy.com/assets/guides/private-bucket-upload.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingbuckets_topic-To_create_a_bucket.htm","https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingobjects_topic-To_upload_objects_to_a_bucket.htm","https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingobjects_topic-To_download_an_object_from_a_bucket.htm"],"inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/private-bucket.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Private bucket transfers","item":"https://oci.objboy.com/guides/en/private-bucket.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
-  <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../../sections.css?v=18">
-  <link rel="stylesheet" href="../guides.css?v=8">
+  <link rel="stylesheet" href="../../styles.css?v=14">
+  <link rel="stylesheet" href="../../sections.css?v=19">
+  <link rel="stylesheet" href="../guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← All guides</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>Switch guide (17 / 21)</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← All guides</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>All guides<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a><div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
@@ -220,27 +219,41 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="On this page"><a href="#create-bucket">Choose Standard and verify visibility</a>
+            <a href="#upload-file">Upload the file at the top level of the bucket</a>
+            <a href="#download-file">Download a separate copy and compare</a>
+            <a href="#oci-start">Preview files or resume uploads in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">Storage</span>
+                <span>17 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>3 min read</span>
+                <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>Create a private OCI Object Storage bucket and verify an upload</h1>
+              <p class="article-summary">Create a private Standard bucket, verify its visibility, upload a small file and download it without enabling public access.</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">Storage</span>
-            <span>17 / 21</span>
-            <span>3 min read</span>
-            <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>Create a private OCI Object Storage bucket and verify an upload</h1>
-          <p class="article-summary">Create a private Standard bucket, verify its visibility, upload a small file and download it without enabling public access.</p>
-          <div class="author-note">
-            <div class="author-note-label">Before you begin</div>
-            <p>Create sample-file.txt on your computer and write one line you will recognize. Later you will download it to a second folder and compare the two files. Keep certificates, private keys and customer records out of this exercise.</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>Before you begin</div>
+              <p>Create sample-file.txt on your computer and write one line you will recognize. Later you will download it to a second folder and compare the two files. Keep certificates, private keys and customer records out of this exercise.</p>
+            </div>
+          </header>
           <section class="article-section" id="create-bucket" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Choose Standard and verify visibility</h2>
           <div class="console-path" aria-label="Console path"><span class="console-path-step">Storage</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Object Storage &amp; Archive Storage</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Buckets</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Create bucket</span></div>
           <ol class="article-steps"><li>Select a region and compartment, then choose Create bucket. Keep the generated name or choose a recognizable name without sensitive information.</li><li>Choose Standard as the default storage tier for immediate access. Archive objects must be restored before download. Choose encryption settings that meet your organization’s requirements and select Create bucket.</li><li>Open the new bucket. Under Details, verify that Visibility is <strong>Private</strong>. New buckets are private by default. If you see Public, stop and check that you opened the right bucket.</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/private-bucket-create.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/private-bucket-create.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/private-bucket-create.png" width="1280" height="857" loading="lazy" decoding="async" alt="The example uses bucket-demo. Standard controls how files are retrieved. Check Visibility after creation to confirm access settings.">
             </a>
             <figcaption><span>The example uses bucket-demo. Standard controls how files are retrieved. Check Visibility after creation to confirm access settings. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/object-storage/object-storage/images/bucket-details.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -249,11 +262,13 @@
           </figure>
           </section>
           <section class="article-section" id="upload-file" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Upload the file at the top level of the bucket</h2>
           <div class="console-path" aria-label="Console path"><span class="console-path-step">Bucket details</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Objects</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Upload</span></div>
           <ol class="article-steps"><li>Select Upload under Objects. Some layouts show Upload objects at the top right of the details page. Leave Object name prefix blank and keep Standard as the storage tier.</li><li>Drag <code>sample-file.txt</code> into the file picker. Verify the name and size. If you see an overwrite warning, cancel and choose another file name.</li><li>If Next appears, open the review step and select Upload. Wait for completion, then refresh Objects and locate the uploaded file.</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/private-bucket-upload.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/private-bucket-upload.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/private-bucket-upload.png" width="1280" height="704" loading="lazy" decoding="async" alt="File upload lists the selected files. In this layout, choose Next at the lower right to review them before submitting.">
             </a>
             <figcaption><span>File upload lists the selected files. In this layout, choose Next at the lower right to review them before submitting. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/object-storage/object-storage/images/upload-sample-file.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -276,9 +291,9 @@
           <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Use Download for your own copy</p><p>Share link grants temporary read access to anyone who has the link. Verify the bucket’s actual Visibility in the OCI Console.</p></aside>
           <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle documentation</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingbuckets_topic-To_create_a_bucket.htm" target="_blank" rel="noopener noreferrer">Creating an Object Storage Bucket ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingobjects_topic-To_upload_objects_to_a_bucket.htm" target="_blank" rel="noopener noreferrer">Uploading an Object to a Bucket ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingobjects_topic-To_download_an_object_from_a_bucket.htm" target="_blank" rel="noopener noreferrer">Downloading an Object from a Bucket ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingbuckets_topic-To_create_a_bucket.htm" target="_blank" rel="noopener noreferrer">Creating an Object Storage Bucket<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingobjects_topic-To_upload_objects_to_a_bucket.htm" target="_blank" rel="noopener noreferrer">Uploading an Object to a Bucket<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingobjects_topic-To_download_an_object_from_a_bucket.htm" target="_blank" rel="noopener noreferrer">Downloading an Object from a Bucket<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./attach-data-volume.html"><span class="pager-dir">← Previous</span><span class="pager-title">16 · Attach a data volume</span></a>
@@ -286,15 +301,24 @@
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
-          <p class="reader-toc-title">On this page</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#create-bucket">Choose Standard and verify visibility</a>
             <a href="#upload-file">Upload the file at the top level of the bucket</a>
             <a href="#download-file">Download a separate copy and compare</a>
             <a href="#oci-start">Preview files or resume uploads in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="Enlarge screenshot">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">Full size <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="Close preview" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -314,6 +338,6 @@
     </div>
   </footer>
 
-  <script src="../guides.js?v=4" defer></script>
+  <script src="../guides.js?v=5" defer></script>
 </body>
 </html>

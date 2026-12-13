@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/budget-alerts-rules.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"如何设置 OCI 月度预算和邮件预警？","description":"以每月 20 美元为例，把预警设在实际支出达到 15 美元时。核对目标区间、统计周期和收件地址，了解邮件为什么可能延迟。","url":"https://oci.objboy.com/guides/budget-alerts.html","articleSection":"费用与预算","image":["https://oci.objboy.com/assets/guides/budget-alerts-rules.png","https://oci.objboy.com/assets/guides/budget-alerts-create-entry.png","https://oci.objboy.com/assets/guides/budget-alerts-create-scope.png","https://oci.objboy.com/assets/guides/budget-alerts-create-monthly.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-budget.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-alert-rule.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/budget-alerts.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"月度预算与邮件预警","item":"https://oci.objboy.com/guides/budget-alerts.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
-  <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>切换章节（21 / 21）</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回教程目录</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
@@ -220,28 +219,43 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html" aria-current="page"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#existing">先看目标区间有没有预算</a>
+            <a href="#target">决定这笔预算要管哪些资源</a>
+            <a href="#schedule">按自然月统计，起始日填 1</a>
+            <a href="#alert">给实际支出加一条 75% 的规则</a>
+            <a href="#oci-start">在 OCI-Start 检查哪些租户还缺提醒</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">费用与预算</span>
+                <span>21 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 4 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>如何设置 OCI 月度预算和邮件预警？</h1>
+              <p class="article-summary">以每月 20 美元为例，把预警设在实际支出达到 15 美元时。核对目标区间、统计周期和收件地址，了解邮件为什么可能延迟。</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">费用与预算</span>
-            <span>21 / 21</span>
-            <span>约 4 分钟阅读</span>
-            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>如何设置 OCI 月度预算和邮件预警？</h1>
-          <p class="article-summary">以每月 20 美元为例，把预警设在实际支出达到 15 美元时。核对目标区间、统计周期和收件地址，了解邮件为什么可能延迟。</p>
-          <div class="author-note">
-            <div class="author-note-label">开始前</div>
-            <p>预算只负责提醒。即使支出超过设定金额，实例和存储仍会继续计费。Oracle 通常每 24 小时评估一次预警，收到邮件时实际支出可能已经更高。</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>预算只负责提醒。即使支出超过设定金额，实例和存储仍会继续计费。Oracle 通常每 24 小时评估一次预警，收到邮件时实际支出可能已经更高。</p>
+            </div>
+          </header>
           <section class="article-section" id="existing" tabindex="-1">
+          <div class="guide-instructions">
           <h2>先看目标区间有没有预算</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">账单和成本管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">成本管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">预算</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">账单和成本管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">成本管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">预算</span></div>
           <p>在控制台打开 <strong>Budgets</strong>，先看 Target（目标）列。一个区间只能有一份预算。如果你的区间已经在列表里，点预算名称，直接去<a href="#alert">添加预警规则</a>。</p>
           <p>列表中没有目标区间，点 Create Budget。即使只给一个子区间设预算，也需要根区间的预算管理权限。</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/budget-alerts-create-entry.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/budget-alerts-create-entry.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/budget-alerts-create-entry.png" width="1280" height="444" loading="lazy" decoding="async" alt="在 Budgets 页先查列表中的 Budget Scope 和 Target。要管理的区间还没有预算时，点左上方的 Create Budget。">
             </a>
             <figcaption><span>在 Budgets 页先查列表中的 Budget Scope 和 Target。要管理的区间还没有预算时，点左上方的 Create Budget。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/budget-cost-analyse/images/budgets_create.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -250,11 +264,13 @@
           </figure>
           </section>
           <section class="article-section" id="target" tabindex="-1">
+          <div class="guide-instructions">
           <h2>决定这笔预算要管哪些资源</h2>
           <p>在 Budget Scope 选 <strong>Compartment</strong>。如果想看当前租户的总体开销，Target Compartment 就选带 <code>(root)</code> 的根区间。只管一个项目时，选项目所在的区间。</p>
           <p>名称可以填 <code>lab-monthly</code>。需要把不同区间的项目分开看时，名称里带上项目名，收到邮件时容易分辨。</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/budget-alerts-create-scope.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/budget-alerts-create-scope.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/budget-alerts-create-scope.png" width="1280" height="566" loading="lazy" decoding="async" alt="在 Create Budget 中，Budget Scope 选了 Compartment，下面的 Target Compartment 指向 Sandbox。要跟踪整个租户的支出，在这里改选带 (root) 的根区间。">
             </a>
             <figcaption><span>在 Create Budget 中，Budget Scope 选了 Compartment，下面的 Target Compartment 指向 Sandbox。要跟踪整个租户的支出，在这里改选带 (root) 的根区间。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/budget-cost-analyse/images/budgets_creation.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -263,10 +279,12 @@
           </figure>
           </section>
           <section class="article-section" id="schedule" tabindex="-1">
+          <div class="guide-instructions">
           <h2>按自然月统计，起始日填 1</h2>
           <ol class="article-steps"><li>在 Schedule 里选 Monthly。先看 Budget Amount 标注的币种。本例假设是美元，希望当月花到 15 美元时收到提醒，预算填 <code>20</code>。</li><li>把每月开始处理预算的日期设为 <code>1</code>。检查下方预览里的起止时间是否覆盖你想统计的月份，时间按 UTC 显示。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/budget-alerts-create-monthly.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/budget-alerts-create-monthly.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/budget-alerts-create-monthly.png" width="1280" height="562" loading="lazy" decoding="async" alt="图中选了 Monthly，100 美元是演示金额。按本文示例填 20 美元，起始日保留 1，再核对下方的 UTC 日期范围。">
             </a>
             <figcaption><span>图中选了 Monthly，100 美元是演示金额。按本文示例填 20 美元，起始日保留 1，再核对下方的 UTC 日期范围。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/budget-cost-analyse/images/budgets_creation_amount.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -275,11 +293,13 @@
           </figure>
           </section>
           <section class="article-section" id="alert" tabindex="-1">
+          <div class="guide-instructions">
           <h2>给实际支出加一条 75% 的规则</h2>
           <p>新建预算时展开 Budget Alert Rule。已有预算就进入详情页的 <strong>Budget Alert Rules</strong>，点 Create Budget Alert Rule。</p>
           <ol class="article-steps"><li>Threshold Metric 选 Actual Spend（实际支出），Threshold Type 选 Percentage of Budget（预算百分比），阈值填 <code>75</code>。按这份预算计算，<code>20 × 75% = 15</code> 美元。</li><li>在 Email Recipients 填能收到信的地址。多个地址用逗号分隔。可以在邮件正文里写上收到提醒后要核对的项目。</li><li>点 Create。重新打开预算详情，核对状态、统计周期和目标区间，再到规则列表确认 75% 和 Actual Spend 都在。通过行末菜单查看收件人。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/budget-alerts-rules.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/budget-alerts-rules.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/budget-alerts-rules.png" width="1280" height="457" loading="lazy" decoding="async" alt="这里显示的是实际支出达到 75% 的规则。若希望提前获知本月预计超支，可以另加一条 Forecast Spend 规则。"><svg class="guide-shot-marks" viewBox="0 0 1280 457" aria-hidden="true" focusable="false"><rect x="23" y="367" width="583" height="82" rx="3"/></svg>
             </a>
             <figcaption><span>这里显示的是实际支出达到 75% 的规则。若希望提前获知本月预计超支，可以另加一条 Forecast Spend 规则。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/budget/images/alert-rules.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -291,31 +311,40 @@
           <section class="article-section" id="oci-start" tabindex="-1">
           <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
           <h2>在 OCI-Start 检查哪些租户还缺提醒</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI 体检与预算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">预算与预警</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">OCI 体检与预算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">预算与预警</span></div>
           <p>在面板选好租户，查看每条预算的目标范围、周期、实际支出和预警规则。已有预算但规则为空，点「新增规则」，填入触发依据、阈值和收件邮箱。</p>
           <p>需要给整个租户新建月度预算时，点「新建预算」，勾选「同时创建首条邮箱预警规则」。当前面板默认针对根区间。要精确选子区间时，使用上面的控制台步骤。</p>
           <p>保存后重新打开列表。若提示预算已创建、规则添加失败，只补规则即可，避免重复创建预算。</p>
           <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle 官方文档</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm" target="_blank" rel="noopener noreferrer">预算评估与通知 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-budget.htm" target="_blank" rel="noopener noreferrer">创建预算 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-alert-rule.htm" target="_blank" rel="noopener noreferrer">创建预算预警规则 ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm" target="_blank" rel="noopener noreferrer">预算评估与通知<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-budget.htm" target="_blank" rel="noopener noreferrer">创建预算<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-alert-rule.htm" target="_blank" rel="noopener noreferrer">创建预算预警规则<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./cost-analysis.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">20 · 按资源追查费用</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
-          <p class="reader-toc-title">本篇目录</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#existing">先看目标区间有没有预算</a>
             <a href="#target">决定这笔预算要管哪些资源</a>
             <a href="#schedule">按自然月统计，起始日填 1</a>
             <a href="#alert">给实际支出加一条 75% 的规则</a>
             <a href="#oci-start">在 OCI-Start 检查哪些租户还缺提醒</a>
+            <a href="#official-docs">Oracle 官方文档</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -335,6 +364,6 @@
     </div>
   </footer>
 
-  <script src="./guides.js?v=4" defer></script>
+  <script src="./guides.js?v=5" defer></script>
 </body>
 </html>

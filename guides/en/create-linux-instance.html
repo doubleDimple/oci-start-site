@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/create-linux-instance-basic-image.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Create your first Linux VM in OCI and check its estimated cost","description":"Choose an image and shape, set up a primary VNIC for public SSH and review the estimate before launching.","url":"https://oci.objboy.com/guides/en/create-linux-instance.html","articleSection":"Compute","image":["https://oci.objboy.com/assets/guides/create-linux-instance-basic-image.png","https://oci.objboy.com/assets/guides/create-linux-instance-shape-picker.png","https://oci.objboy.com/assets/guides/create-linux-instance-networking-page.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/launchinginstance.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm"],"inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/create-linux-instance.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Create a Linux VM","item":"https://oci.objboy.com/guides/en/create-linux-instance.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
-  <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../../sections.css?v=18">
-  <link rel="stylesheet" href="../guides.css?v=8">
+  <link rel="stylesheet" href="../../styles.css?v=14">
+  <link rel="stylesheet" href="../../sections.css?v=19">
+  <link rel="stylesheet" href="../guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← All guides</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>Switch guide (12 / 21)</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← All guides</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>All guides<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a><div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
@@ -220,27 +219,42 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="On this page"><a href="#image">Choose a region, compartment and image</a>
+            <a href="#shape">Match the processor to your software and set memory</a>
+            <a href="#network">Set up the primary VNIC for SSH from home</a>
+            <a href="#review">Review the monthly estimate and verify the running VM</a>
+            <a href="#oci-start">Sync the new VM to OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">Compute</span>
+                <span>12 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>5 min read</span>
+                <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>Create your first Linux VM in OCI and check its estimated cost</h1>
+              <p class="article-summary">Choose an image and shape, set up a primary VNIC for public SSH and review the estimate before launching.</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">Compute</span>
-            <span>12 / 21</span>
-            <span>5 min read</span>
-            <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>Create your first Linux VM in OCI and check its estimated cost</h1>
-          <p class="article-summary">Choose an image and shape, set up a primary VNIC for public SSH and review the estimate before launching.</p>
-          <div class="author-note">
-            <div class="author-note-label">Before you begin</div>
-            <p>Suppose your application ships only as an x86_64 binary. An Arm VM might launch successfully but leave you unable to install the application. Start with the supported architecture, memory requirement and monthly budget.</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>Before you begin</div>
+              <p>Suppose your application ships only as an x86_64 binary. An Arm VM might launch successfully but leave you unable to install the application. Start with the supported architecture, memory requirement and monthly budget.</p>
+            </div>
+          </header>
           <section class="article-section" id="image" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Choose a region, compartment and image</h2>
           <div class="console-path" aria-label="Console path"><span class="console-path-step">Compute</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instances</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Create instance</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Basic information</span></div>
           <ol class="article-steps"><li>Check the region selector and compartment filter, then select Create instance. Give the VM a name such as <code>web-test-01</code> and verify the destination compartment.</li><li>Under Placement, choose an availability domain. Check the capacity type for a long-running server. OCI can reclaim preemptible capacity.</li><li>Under Image, choose Change image and select an Oracle Linux or Ubuntu platform image. Match the release and architecture to your deployment scripts.</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/create-linux-instance-basic-image.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/create-linux-instance-basic-image.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/create-linux-instance-basic-image.png" width="1280" height="710" loading="lazy" decoding="async" alt="Find Image under Basic information. This example shows Oracle Linux 8. Select Change image to choose the operating system and release.">
             </a>
             <figcaption><span>Find Image under Basic information. This example shows Oracle Linux 8. Select Change image to choose the operating system and release. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/database/blob/6e41c87fb1e9c69cebd9554757950c1274c2e75a/heatwave-migration/create-dbs/images/compute-image-new.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -249,10 +263,12 @@
           </figure>
           </section>
           <section class="article-section" id="shape" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Match the processor to your software and set memory</h2>
           <p>Select Change shape and choose Virtual machine. For x86_64 software, check AMD or Intel. Consider Ampere if the application and its dependencies support arm64. Recheck the image after switching architectures.</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/create-linux-instance-shape-picker.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/create-linux-instance-shape-picker.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/create-linux-instance-shape-picker.png" width="1280" height="710" loading="lazy" decoding="async" alt="Choose Virtual machine at the top. The lower box marks specialty and previous-generation shapes. For Arm A1, select Ampere directly to its left and check the exact shape.">
             </a>
             <figcaption><span>Choose Virtual machine at the top. The lower box marks specialty and previous-generation shapes. For Arm A1, select Ampere directly to its left and check the exact shape. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/database/blob/6e41c87fb1e9c69cebd9554757950c1274c2e75a/heatwave-machine-learning/connect-dbs/images/compute-create-select-shape.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -262,12 +278,14 @@
           <ul class="article-bullets"><li>For a Flex shape, choose the OCPU and memory values within the displayed ranges. Check both numbers in the summary after selecting the shape.</li><li>For free resources, <a href="./concepts-free-tier.html">check your home region and remaining allowance</a>, then verify the exact shape’s eligibility. AMD is a processor category that also includes paid shapes.</li></ul>
           </section>
           <section class="article-section" id="network" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Set up the primary VNIC for SSH from home</h2>
           <div class="console-path" aria-label="Console path"><span class="console-path-step">Networking</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Primary VNIC</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Public IPv4 address assignment</span></div>
           <p>This example connects directly over the internet. For an internal server, choose a private subnet and use your private access path.</p>
           <ol class="article-steps"><li>Select an existing virtual cloud network (VCN) and public subnet. You can also create both in the form. If you need a private subnet for background services too, <a href="./vcn-wizard.html">use the VCN wizard first</a>.</li><li>Assign the private IPv4 automatically. Scroll down and enable automatic public IPv4 assignment. If the control is unavailable, check whether the subnet permits public IPs.</li><li>Check for a default route to the internet gateway. Review security lists and network security groups to restrict inbound TCP 22 to your public IP followed by <code>/32</code>. Adding a narrower rule leaves any broader existing rule in effect.</li><li>Under Add SSH keys, upload your public key or generate a pair and download the private key. Verify the local file before submitting.</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/create-linux-instance-networking-page.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/create-linux-instance-networking-page.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/create-linux-instance-networking-page.png" width="1280" height="710" loading="lazy" decoding="async" alt="Check the VCN and public subnet under Networking. The lower box selects automatic private IPv4 assignment. Scroll down to configure public IPv4 separately.">
             </a>
             <figcaption><span>Check the VCN and public subnet under Networking. The lower box selects automatic private IPv4 assignment. Scroll down to configure public IPv4 separately. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/database/blob/6e41c87fb1e9c69cebd9554757950c1274c2e75a/heatwave-machine-learning/connect-dbs/images/compute-create-networking-select.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -288,9 +306,9 @@
           <p>When you need another VM, choose Add boot task → Custom configuration. Select a template, image and shape, then check disk size, target count and estimated price. Create launch task submits a new request. Track it under View launch tasks.</p>
           <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle documentation</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/launchinginstance.htm" target="_blank" rel="noopener noreferrer">Creating an Instance ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm" target="_blank" rel="noopener noreferrer">Compute Shapes ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm" target="_blank" rel="noopener noreferrer">Estimating Monthly Costs ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/launchinginstance.htm" target="_blank" rel="noopener noreferrer">Creating an Instance<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm" target="_blank" rel="noopener noreferrer">Compute Shapes<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm" target="_blank" rel="noopener noreferrer">Estimating Monthly Costs<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./vnc-rescue-recovery.html"><span class="pager-dir">← Previous</span><span class="pager-title">11 · Serial console, VNC and recovery</span></a>
@@ -298,16 +316,25 @@
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
-          <p class="reader-toc-title">On this page</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#image">Choose a region, compartment and image</a>
             <a href="#shape">Match the processor to your software and set memory</a>
             <a href="#network">Set up the primary VNIC for SSH from home</a>
             <a href="#review">Review the monthly estimate and verify the running VM</a>
             <a href="#oci-start">Sync the new VM to OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="Enlarge screenshot">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">Full size <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="Close preview" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -327,6 +354,6 @@
     </div>
   </footer>
 
-  <script src="../guides.js?v=4" defer></script>
+  <script src="../guides.js?v=5" defer></script>
 </body>
 </html>

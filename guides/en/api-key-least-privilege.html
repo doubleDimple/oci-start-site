@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/api-config-file-preview.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Get your API configuration and private key from OCI","description":"Download the private key before selecting Add. Copy the configuration immediately afterwards. If you close the window early, only the configuration can be recovered.","url":"https://oci.objboy.com/guides/en/api-key-least-privilege.html","articleSection":"Basics","image":["https://oci.objboy.com/assets/guides/api-config-file-preview.png","https://oci.objboy.com/assets/guides/api-home-user-settings.png","https://oci.objboy.com/assets/guides/api-add-api-key-redwood.png","https://oci.objboy.com/assets/guides/api-add-api-key-panel-redwood.png","https://oci.objboy.com/assets/guides/api-tokens-keys-page.png","https://oci.objboy.com/assets/guides/oci-start-import-en.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/API/Concepts/apisigningkey.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcredentials.htm","https://docs.oracle.com/en-us/iaas/Content/API/References/apierrors.htm"],"inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/api-key-least-privilege.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"API configuration and private key","item":"https://oci.objboy.com/guides/en/api-key-least-privilege.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
-  <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../../sections.css?v=18">
-  <link rel="stylesheet" href="../guides.css?v=8">
+  <link rel="stylesheet" href="../../styles.css?v=14">
+  <link rel="stylesheet" href="../../sections.css?v=19">
+  <link rel="stylesheet" href="../guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← All guides</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>Switch guide (2 / 21)</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← All guides</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>All guides<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a><div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
@@ -220,27 +219,44 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="On this page"><a href="#user-settings">Check which user is signed in</a>
+            <a href="#api-keys">Find the API keys section</a>
+            <a href="#generate-key">Download the private key before selecting Add</a>
+            <a href="#config-preview">Copy the whole [DEFAULT] profile</a>
+            <a href="#check-key">Verify the fingerprint and reopen the preview</a>
+            <a href="#oci-start">Connect your tenancy to OCI-Start</a>
+            <a href="#fix-401">If OCI-Start cannot list instances</a>
+            <a href="#official-docs">Oracle documentation</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">Basics</span>
+                <span>02 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>5 min read</span>
+                <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>Get your API configuration and private key from OCI</h1>
+              <p class="article-summary">Download the private key before selecting Add. Copy the configuration immediately afterwards. If you close the window early, only the configuration can be recovered.</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">Basics</span>
-            <span>02 / 21</span>
-            <span>5 min read</span>
-            <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>Get your API configuration and private key from OCI</h1>
-          <p class="article-summary">Download the private key before selecting Add. Copy the configuration immediately afterwards. If you close the window early, only the configuration can be recovered.</p>
-          <div class="author-note">
-            <div class="author-note-label">Before you begin</div>
-            <p>An API key carries the permissions of its OCI user. Start with a dedicated user who has just the access you need. Set aside a folder that only you can read for the key and configuration.</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>Before you begin</div>
+              <p>An API key carries the permissions of its OCI user. Start with a dedicated user who has just the access you need. Set aside a folder that only you can read for the key and configuration.</p>
+            </div>
+          </header>
           <section class="article-section" id="user-settings" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Check which user is signed in</h2>
           <p>Sign in to the <a href="https://cloud.oracle.com/" target="_blank" rel="noopener noreferrer">OCI Console</a> and open the profile menu in the upper right. Check the email, identity domain and tenancy, then choose <strong>User settings</strong>.</p>
           <p>If you use the same email in several tenancies, take a moment to check the tenancy name. Each account has its own user and tenancy IDs.</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/api-home-user-settings.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/api-home-user-settings.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/api-home-user-settings.png" width="1280" height="589" loading="lazy" decoding="async" alt="Select the avatar at the top right of the Console, then choose the highlighted User settings entry under Profile.">
             </a>
             <figcaption><span>Select the avatar at the top right of the Console, then choose the highlighted User settings entry under Profile. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/user-settings.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -249,12 +265,14 @@
           </figure>
           </section>
           <section class="article-section" id="api-keys" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Find the API keys section</h2>
           <div class="console-path" aria-label="Console path"><span class="console-path-step">User settings</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Tokens and keys</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">API keys</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Add API key</span></div>
           <p>Open <strong>Tokens and keys</strong> and find the <strong>API keys</strong> section. On pages with a Resources sidebar, choose API keys there.</p>
           <p>For a new key, select <strong>Add API key</strong>. If you still have the private key and only need the configuration, <a href="#check-key">reopen the preview</a>.</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/api-add-api-key-redwood.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/api-add-api-key-redwood.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/api-add-api-key-redwood.png" width="1167" height="1280" loading="lazy" decoding="async" alt="The fingerprint list is empty for a new user. The Auth tokens section below it is for a different type of credential.">
             </a>
             <figcaption><span>The fingerprint list is empty for a new user. The Auth tokens section below it is for a different type of credential. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/add-api-key-redwood.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -263,10 +281,12 @@
           </figure>
           </section>
           <section class="article-section" id="generate-key" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Download the private key before selecting Add</h2>
           <ol class="article-steps"><li>Select <strong>Generate API key pair</strong>, then <strong>Download private key</strong>. Find the new <code>.pem</code> file in your downloads and move it to a location only you can read.</li><li>If you want a copy of the public key, choose Download public key as well. Its name usually ends in <code>_public.pem</code>. Keep it separate from the private key.</li><li>Once you have the private key, select <strong>Add</strong>. OCI registers the public key with the current user.</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/api-add-api-key-panel-redwood.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/api-add-api-key-panel-redwood.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/api-add-api-key-panel-redwood.png" width="1154" height="898" loading="lazy" decoding="async" alt="The private key is on the left. Add is disabled here because the download has yet to start.">
             </a>
             <figcaption><span>The private key is on the left. Add is disabled here because the download has yet to start. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/add-api-key-panel-redwood.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -276,10 +296,12 @@
           <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">The private key download is only available once</p><p>Keep this file out of chats and support tickets. An SSH key for signing in to a VM can also have a .pem extension, but it serves a different purpose.</p></aside>
           </section>
           <section class="article-section" id="config-preview" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Copy the whole [DEFAULT] profile</h2>
           <p>After you select Add, OCI opens <strong>Configuration file preview</strong>. Select <strong>Copy</strong> and save the text in a local plain text file named <code>config</code>.</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/api-config-file-preview.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/api-config-file-preview.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/api-config-file-preview.png" width="1253" height="744" loading="lazy" decoding="async" alt="Copy everything from [DEFAULT] through key_file. Use the region in your own preview. The sample identifiers here are obscured.">
             </a>
             <figcaption><span>Copy everything from [DEFAULT] through key_file. Use the region in your own preview. The sample identifiers here are obscured. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/config-file-preview.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -289,10 +311,12 @@
           <ul class="article-bullets"><li><strong>User and tenancy.</strong> The <code>user</code> value starts with <code>ocid1.user.</code> and <code>tenancy</code> starts with <code>ocid1.tenancy.</code>.</li><li><strong>Fingerprint and region.</strong> The <code>fingerprint</code> identifies one of this user’s keys. The <code>region</code> value is a code such as <code>us-ashburn-1</code>.</li><li><strong>Private key path.</strong> The <code>key_file</code> value is a placeholder. For the local OCI CLI, replace it with the path to your private key.</li></ul>
           </section>
           <section class="article-section" id="check-key" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Verify the fingerprint and reopen the preview</h2>
           <p>Close the preview. Compare the new entry in the API keys list with the <code>fingerprint</code> in your configuration. Open the three-dot menu at the end of that row and select <strong>View configuration file</strong>.</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/api-tokens-keys-page.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/api-tokens-keys-page.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/api-tokens-keys-page.png" width="1280" height="658" loading="lazy" decoding="async" alt="Each row corresponds to one key. View configuration file reopens its preview.">
             </a>
             <figcaption><span>Each row corresponds to one key. View configuration file reopens its preview. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/tokens-keys-page.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -302,14 +326,16 @@
           <ul class="article-bullets"><li><strong>Lost the private key?</strong> Generate a new pair and switch to its configuration. OCI allows three keys per user. Check which services still depend on an old key before retiring it. Revoke a suspected compromised key immediately.</li></ul>
           </section>
           <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-instructions">
           <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
           <h2>Connect your tenancy to OCI-Start</h2>
           <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Tenant list</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">API import</span></div>
           <p>With the configuration and private key ready, open <strong>API import</strong> on an OCI-Start installation you trust. If the key already belongs to a dedicated user, choose <strong>Import the original API</strong>. OCI-Start stores those credentials and keeps the user’s current permissions.</p>
           <p>For an administrator key, prefer <strong>Create a restricted API</strong>. This creates or updates a dedicated user in OCI and requires permission to manage users, groups and policies. Review the default selections. For example, clear the power and launch permissions if you only need to list instances.</p>
           <ol class="article-steps"><li>Paste the copied text into <strong>Account configuration</strong>. Check the user, fingerprint, tenancy and region that appear on the right and enter a recognizable account name.</li><li>Leave the <code>key_file</code> placeholder in place. Under <strong>Private key file</strong>, select the downloaded private key. Check the filename for the <code>_public</code> suffix to avoid picking the public key.</li><li>Select <strong>Save tenant</strong>. In the tenant list, open <strong>Tenant details</strong>, confirm the home region and select a subscribed region by name. Check that its instance list loads successfully.</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/oci-start-import-en.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/oci-start-import-en.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/oci-start-import-en.png" width="1110" height="894" loading="lazy" decoding="async" alt="OCI-Start filled the fields on the right from sample data. You still need to select the private key file below Region.">
             </a>
             <figcaption><span>OCI-Start filled the fields on the right from sample data. You still need to select the private key file below Region. <span class="guide-credit">OCI-Start</span></span>
@@ -323,9 +349,9 @@
           <h2>If OCI-Start cannot list instances</h2>
           <ul class="article-bullets"><li><strong>Getting <code>401 NotAuthenticated</code>?</strong> Check the fingerprint, user and tenancy. Confirm that the private key and configuration came from the same pair. Check the clock on the OCI-Start host too. A difference of more than five minutes can invalidate a request.</li><li><strong>One operation returns <code>NotAuthorizedOrNotFound</code>?</strong> Check the region, compartment and resource ID, then review the user’s access to that resource.</li></ul>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle documentation</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/API/Concepts/apisigningkey.htm" target="_blank" rel="noopener noreferrer">Required Keys and OCIDs ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcredentials.htm" target="_blank" rel="noopener noreferrer">Managing User Credentials ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/API/References/apierrors.htm" target="_blank" rel="noopener noreferrer">API Errors ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/API/Concepts/apisigningkey.htm" target="_blank" rel="noopener noreferrer">Required Keys and OCIDs<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcredentials.htm" target="_blank" rel="noopener noreferrer">Managing User Credentials<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/API/References/apierrors.htm" target="_blank" rel="noopener noreferrer">API Errors<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./first-day-account.html"><span class="pager-dir">← Previous</span><span class="pager-title">01 · Your first VM and its costs</span></a>
@@ -333,7 +359,7 @@
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
-          <p class="reader-toc-title">On this page</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#user-settings">Check which user is signed in</a>
             <a href="#api-keys">Find the API keys section</a>
@@ -342,9 +368,18 @@
             <a href="#check-key">Verify the fingerprint and reopen the preview</a>
             <a href="#oci-start">Connect your tenancy to OCI-Start</a>
             <a href="#fix-401">If OCI-Start cannot list instances</a>
+            <a href="#official-docs">Oracle documentation</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="Enlarge screenshot">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">Full size <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="Close preview" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -364,6 +399,6 @@
     </div>
   </footer>
 
-  <script src="../guides.js?v=4" defer></script>
+  <script src="../guides.js?v=5" defer></script>
 </body>
 </html>

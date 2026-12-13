@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/api-config-file-preview.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"从甲骨文云控制台获取 API 配置和私钥","description":"常说的「提取 API」，要拿到一份配置和一个私钥文件。私钥在点「添加」前下载，配置在点完之后复制。","url":"https://oci.objboy.com/guides/api-key-least-privilege.html","articleSection":"入门基础","image":["https://oci.objboy.com/assets/guides/api-config-file-preview.png","https://oci.objboy.com/assets/guides/api-home-user-settings.png","https://oci.objboy.com/assets/guides/api-add-api-key-redwood.png","https://oci.objboy.com/assets/guides/api-add-api-key-panel-redwood.png","https://oci.objboy.com/assets/guides/api-tokens-keys-page.png","https://oci.objboy.com/assets/guides/oci-start-import-zh.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/API/Concepts/apisigningkey.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcredentials.htm","https://docs.oracle.com/en-us/iaas/Content/API/References/apierrors.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/api-key-least-privilege.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"获取 API 配置和私钥","item":"https://oci.objboy.com/guides/api-key-least-privilege.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
-  <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>切换章节（2 / 21）</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回教程目录</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
@@ -220,27 +219,44 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#user-settings">先看右上角的头像</a>
+            <a href="#api-keys">在「令牌和密钥」里找到 API 密钥</a>
+            <a href="#generate-key">先下载私钥，再点「添加」</a>
+            <a href="#config-preview">复制从 [DEFAULT] 开始的整段配置</a>
+            <a href="#check-key">回到列表核对指纹，重新查看配置</a>
+            <a href="#oci-start">把租户导入 OCI-Start</a>
+            <a href="#fix-401">在面板里查不到实例，先看报错</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">入门基础</span>
+                <span>02 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 5 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>从甲骨文云控制台获取 API 配置和私钥</h1>
+              <p class="article-summary">常说的「提取 API」，要拿到一份配置和一个私钥文件。私钥在点「添加」前下载，配置在点完之后复制。</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">入门基础</span>
-            <span>02 / 21</span>
-            <span>约 5 分钟阅读</span>
-            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>从甲骨文云控制台获取 API 配置和私钥</h1>
-          <p class="article-summary">常说的「提取 API」，要拿到一份配置和一个私钥文件。私钥在点「添加」前下载，配置在点完之后复制。</p>
-          <div class="author-note">
-            <div class="author-note-label">开始前</div>
-            <p>API 签名密钥沿用所属用户的权限。建议用只具备所需权限的专用用户来操作。准备一个只有自己能读取的文件夹，稍后把私钥和配置保存在里面。</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>API 签名密钥沿用所属用户的权限。建议用只具备所需权限的专用用户来操作。准备一个只有自己能读取的文件夹，稍后把私钥和配置保存在里面。</p>
+            </div>
+          </header>
           <section class="article-section" id="user-settings" tabindex="-1">
+          <div class="guide-instructions">
           <h2>先看右上角的头像</h2>
           <p>登录 <a href="https://cloud.oracle.com/" target="_blank" rel="noopener noreferrer">OCI 控制台</a>，点右上角的头像。菜单里先对一下邮箱、身份域和租户名，再点「用户设置」（User settings）。</p>
           <p>如果你管理着几个租户，这一步值得停一下。同一个邮箱切到另一个租户后，接下来拿到的用户 ID 和租户 ID 也会跟着变。</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/api-home-user-settings.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/api-home-user-settings.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/api-home-user-settings.png" width="1280" height="589" loading="lazy" decoding="async" alt="点控制台右上角的头像，在 Profile 菜单中选择红框标出的 User settings。">
             </a>
             <figcaption><span>点控制台右上角的头像，在 Profile 菜单中选择红框标出的 User settings。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/user-settings.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -249,12 +265,14 @@
           </figure>
           </section>
           <section class="article-section" id="api-keys" tabindex="-1">
+          <div class="guide-instructions">
           <h2>在「令牌和密钥」里找到 API 密钥</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">用户设置</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">令牌和密钥</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">API 密钥</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">添加 API 密钥</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">用户设置</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">令牌和密钥</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">API 密钥</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">添加 API 密钥</span></div>
           <p>切到 <strong>Tokens and keys</strong>，找到 <strong>API keys</strong>。如果页面左侧还有「资源」（Resources）菜单，就从那里打开 API keys。</p>
           <p>第一次用，点「添加 API 密钥」（Add API key）。如果手里已经有这把密钥的私钥文件，只缺配置，直接跳到<a href="#check-key">查看已有配置</a>。</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/api-add-api-key-redwood.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/api-add-api-key-redwood.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/api-add-api-key-redwood.png" width="1167" height="1280" loading="lazy" decoding="async" alt="第一次添加时，指纹列表是空的。下方的 Auth tokens 用来生成认证令牌，这次用不到。">
             </a>
             <figcaption><span>第一次添加时，指纹列表是空的。下方的 Auth tokens 用来生成认证令牌，这次用不到。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/add-api-key-redwood.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -263,10 +281,12 @@
           </figure>
           </section>
           <section class="article-section" id="generate-key" tabindex="-1">
+          <div class="guide-instructions">
           <h2>先下载私钥，再点「添加」</h2>
           <ol class="article-steps"><li>选「生成 API 密钥对」（Generate API key pair），点 <strong>Download private key</strong>。在下载目录里找到刚保存的 <code>.pem</code> 文件，把它移到只有你能读取的位置。</li><li>需要留存公钥时，也可以点 Download public key。它的文件名通常以 <code>_public.pem</code> 结尾，和私钥分开放好。</li><li>确认私钥已经保存，再点面板底部的 <strong>Add</strong>。OCI 会把这对密钥的公钥登记到当前用户名下。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/api-add-api-key-panel-redwood.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/api-add-api-key-panel-redwood.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/api-add-api-key-panel-redwood.png" width="1154" height="898" loading="lazy" decoding="async" alt="左边下载私钥，右边下载公钥。图中还没下载，所以底部的 Add 是灰色的。">
             </a>
             <figcaption><span>左边下载私钥，右边下载公钥。图中还没下载，所以底部的 Add 是灰色的。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/add-api-key-panel-redwood.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -276,10 +296,12 @@
           <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">关闭窗口后，私钥不能补下载</p><p>不要把私钥发到群里或贴到工单里。登录服务器用的 SSH 密钥和这里的 API 签名密钥用途不同，即使文件都叫 <code>.pem</code> 也不能混用。</p></aside>
           </section>
           <section class="article-section" id="config-preview" tabindex="-1">
+          <div class="guide-instructions">
           <h2>复制从 [DEFAULT] 开始的整段配置</h2>
           <p>点「添加」后会弹出「配置文件预览」（Configuration file preview）。点 <strong>Copy</strong>，把整段内容粘到本地纯文本文件里，保存为 <code>config</code>。</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/api-config-file-preview.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/api-config-file-preview.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/api-config-file-preview.png" width="1253" height="744" loading="lazy" decoding="async" alt="从 [DEFAULT] 一直复制到 key_file 那行。图里的账号信息已遮盖，区域也要用自己预览框里的值。">
             </a>
             <figcaption><span>从 [DEFAULT] 一直复制到 key_file 那行。图里的账号信息已遮盖，区域也要用自己预览框里的值。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/config-file-preview.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -289,10 +311,12 @@
           <ul class="article-bullets"><li><strong>用户和租户</strong>分别对应 <code>user</code> 和 <code>tenancy</code>。前者以 <code>ocid1.user.</code> 开头，后者以 <code>ocid1.tenancy.</code> 开头。</li><li><strong>指纹和区域</strong>分别对应 <code>fingerprint</code> 和 <code>region</code>。同一用户有多把密钥时，靠指纹区分。区域填的是类似 <code>us-ashburn-1</code> 的代码。</li><li><strong>私钥路径</strong> <code>key_file</code> 是一个占位符。若要给本机 OCI CLI 使用，把它改为私钥在本机的实际路径。</li></ul>
           </section>
           <section class="article-section" id="check-key" tabindex="-1">
+          <div class="guide-instructions">
           <h2>回到列表核对指纹，重新查看配置</h2>
           <p>关闭预览，回到 API 密钥列表。新增加的那行指纹应当与配置里的 <code>fingerprint</code> 一致。要重新复制配置，点对应行末的「⋯」，选「查看配置文件」（View configuration file）。</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/api-tokens-keys-page.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/api-tokens-keys-page.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/api-tokens-keys-page.png" width="1280" height="658" loading="lazy" decoding="async" alt="同一用户有多把密钥时，先按指纹确认是哪一把。右边的 Created 是添加时间。">
             </a>
             <figcaption><span>同一用户有多把密钥时，先按指纹确认是哪一把。右边的 Created 是添加时间。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/tokens-keys-page.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -302,14 +326,16 @@
           <ul class="article-bullets"><li><strong>私钥丢了</strong>，重新生成一对并换上新配置。每个用户最多有三把 API 密钥，删除旧密钥前先查清哪些服务还在用它。怀疑私钥泄露时应立即撤销对应的密钥。</li></ul>
           </section>
           <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-instructions">
           <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
           <h2>把租户导入 OCI-Start</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">API 导入</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">API 导入</span></div>
           <p>到这里，控制台的操作就完成了。如果想在一个面板里管理多个租户，打开自己信任的 OCI-Start 网页版，点「API 导入」。手里是专用用户的密钥时，选「直接导入原 API」，面板会保存这份凭证，沿用该用户的权限。</p>
           <p>如果手上是管理员的密钥，建议选「创建受限 API」。这会在云端创建或更新专用用户，需要有管理用户、组和策略的权限。逐项检查默认勾选的操作，比如只查实例时就取消开关机和创建实例。</p>
           <ol class="article-steps"><li>把刚才复制的配置粘进「账号配置」。等右边填好用户、指纹、租户和区域，给账号起一个好认的名字。</li><li>这里可以保留 <code>key_file</code> 占位符。在「私钥文件」下点「选择文件」，选刚才下载的私钥。对照一下文件名，避开带 <code>_public</code> 的那个。</li><li>点「保存租户」。回到租户列表，打开「租户详情」，核对主区域，再点一个已订阅的区域名，打开实例列表。能正常读到列表就完成了验证。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/oci-start-import-zh.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/oci-start-import-zh.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/oci-start-import-zh.png" width="1110" height="894" loading="lazy" decoding="async" alt="OCI-Start 网页版用示例配置自动填好了右栏。还差右下方的私钥文件，填路径并不会上传文件。">
             </a>
             <figcaption><span>OCI-Start 网页版用示例配置自动填好了右栏。还差右下方的私钥文件，填路径并不会上传文件。 <span class="guide-credit">OCI-Start</span></span>
@@ -323,9 +349,9 @@
           <h2>在面板里查不到实例，先看报错</h2>
           <ul class="article-bullets"><li><strong>出现 <code>401 NotAuthenticated</code></strong>，先核对指纹、用户和租户，确认所选私钥与这段配置来自同一次生成。再检查部署 OCI-Start 的服务器时间，和 OCI 相差超过 5 分钟也会导致签名校验失败。</li><li><strong>列表能打开，某个操作却返回 <code>NotAuthorizedOrNotFound</code></strong>，先核对区域、区间和资源是否还存在，再检查该用户对目标资源的权限。</li></ul>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle 官方文档</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/API/Concepts/apisigningkey.htm" target="_blank" rel="noopener noreferrer">签名密钥和 OCID ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcredentials.htm" target="_blank" rel="noopener noreferrer">管理用户凭证 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/API/References/apierrors.htm" target="_blank" rel="noopener noreferrer">API 错误代码 ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/API/Concepts/apisigningkey.htm" target="_blank" rel="noopener noreferrer">签名密钥和 OCID<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcredentials.htm" target="_blank" rel="noopener noreferrer">管理用户凭证<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/API/References/apierrors.htm" target="_blank" rel="noopener noreferrer">API 错误代码<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./first-day-account.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">01 · 新账号开机与收费规则</span></a>
@@ -333,7 +359,7 @@
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
-          <p class="reader-toc-title">本篇目录</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#user-settings">先看右上角的头像</a>
             <a href="#api-keys">在「令牌和密钥」里找到 API 密钥</a>
@@ -342,9 +368,18 @@
             <a href="#check-key">回到列表核对指纹，重新查看配置</a>
             <a href="#oci-start">把租户导入 OCI-Start</a>
             <a href="#fix-401">在面板里查不到实例，先看报错</a>
+            <a href="#official-docs">Oracle 官方文档</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -364,6 +399,6 @@
     </div>
   </footer>
 
-  <script src="./guides.js?v=4" defer></script>
+  <script src="./guides.js?v=5" defer></script>
 </body>
 </html>

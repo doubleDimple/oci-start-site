@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/concepts-free-tier-instance-list.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"再开一台免费实例，A1 和磁盘额度还够吗？","description":"从实例列表查规格，再把引导卷和块存储卷加起来。用一台 1 OCPU、6 GB 内存的 A1 试算还剩多少空间。","url":"https://oci.objboy.com/guides/concepts-free-tier.html","articleSection":"入门基础","image":["https://oci.objboy.com/assets/guides/concepts-free-tier-instance-list.png","https://oci.objboy.com/assets/guides/concepts-free-tier-volume.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm","https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/list-bv-boot-volume.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/concepts-free-tier.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"核对实例与磁盘免费额度","item":"https://oci.objboy.com/guides/concepts-free-tier.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
-  <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>切换章节（3 / 21）</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回教程目录</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
@@ -220,27 +219,42 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#core-terms">在主区域列出已有实例</a>
+            <a href="#quota-math">把系统盘和数据盘合并计算</a>
+            <a href="#remaining-capacity">算一遍第二台 A1 能分到多少</a>
+            <a href="#account-types">试用到期前再查一次</a>
+            <a href="#oci-start">在 OCI-Start 复查配额和磁盘用量</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">入门基础</span>
+                <span>03 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 4 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>再开一台免费实例，A1 和磁盘额度还够吗？</h1>
+              <p class="article-summary">从实例列表查规格，再把引导卷和块存储卷加起来。用一台 1 OCPU、6 GB 内存的 A1 试算还剩多少空间。</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">入门基础</span>
-            <span>03 / 21</span>
-            <span>约 4 分钟阅读</span>
-            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>再开一台免费实例，A1 和磁盘额度还够吗？</h1>
-          <p class="article-summary">从实例列表查规格，再把引导卷和块存储卷加起来。用一台 1 OCPU、6 GB 内存的 A1 试算还剩多少空间。</p>
-          <div class="author-note">
-            <div class="author-note-label">开始前</div>
-            <p>假设你已经有一台 A1，想再开一台跑测试。即使第一台的系统盘只写了 3 GB 文件，OCI 计算免费额度时也会计入整块盘的容量。先把两张清单列出来。</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>假设你已经有一台 A1，想再开一台跑测试。即使第一台的系统盘只写了 3 GB 文件，OCI 计算免费额度时也会计入整块盘的容量。先把两张清单列出来。</p>
+            </div>
+          </header>
           <section class="article-section" id="core-terms" tabindex="-1">
+          <div class="guide-instructions">
           <h2>在主区域列出已有实例</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">区间（Compartment）</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">区间（Compartment）</span></div>
           <ol class="article-steps"><li>打开控制台顶部的区域菜单，切到标有 <strong>Home region</strong> 的主区域。未升级的免费账号在这里开机。PAYG 租户还要逐区统计当月的 A1 用量。</li><li>打开「实例」，检查列表上方的区间筛选条件。同一租户下的多个区间共用免费额度，有多个区间就逐个查看。</li><li>按「配置（Shape）」区分机型。把 <code>VM.Standard.A1.Flex</code> 各行的 OCPU 数量、内存分别相加。另数一下 <code>VM.Standard.E2.1.Micro</code> 有几台。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/concepts-free-tier-instance-list.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/concepts-free-tier-instance-list.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/concepts-free-tier-instance-list.png" width="1280" height="585" loading="lazy" decoding="async" alt="先看红框内的 Compartment，再读右侧的 Shape、OCPU count 和 Memory。图中这台 E2.1.Micro 单独计数，不占 A1 额度。">
             </a>
             <figcaption><span>先看红框内的 Compartment，再读右侧的 Shape、OCPU count 和 Memory。图中这台 E2.1.Micro 单独计数，不占 A1 额度。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/compute-instance-compartment.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -249,12 +263,14 @@
           </figure>
           </section>
           <section class="article-section" id="quota-math" tabindex="-1">
+          <div class="guide-instructions">
           <h2>把系统盘和数据盘合并计算</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">块存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">块存储卷（Block Volumes）</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">块存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">块存储卷（Block Volumes）</span></div>
           <p>主区域的引导卷（系统盘）和块存储卷（数据盘）合计有 <strong>200 GB</strong> 免费容量。关机不会释放这些容量。</p>
           <ol class="article-steps"><li>打开「块存储卷」，记下每块现有卷的「大小（Size）」。再从侧栏进入「引导卷（Boot Volumes）」，把系统盘也加进去。</li><li>核对每个区间。以前终止实例时保留下来的引导卷、已卸载但仍保留的数据盘，都要算进去。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/concepts-free-tier-volume.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/concepts-free-tier-volume.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/concepts-free-tier-volume.png" width="1280" height="479" loading="lazy" decoding="async" alt="图中的块存储卷大小为 50 GB。红框里的 Available 表示卷可用，右侧的 Always Free 才是免费标记。左栏还能切到 Boot Volumes。">
             </a>
             <figcaption><span>图中的块存储卷大小为 50 GB。红框里的 Available 表示卷可用，右侧的 Always Free 才是免费标记。左栏还能切到 Boot Volumes。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/block-volume/bv/images/available.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -276,14 +292,14 @@
           <section class="article-section" id="oci-start" tabindex="-1">
           <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
           <h2>在 OCI-Start 复查配额和磁盘用量</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">查看配额</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">查看配额</span></div>
           <ol class="article-steps"><li>在租户列表找到要核对的账号，从操作菜单打开「查看配额」。选中主区域，分别选择「计算」和「块存储」，各点一次「查询配额」，对照总量、已用和可用三列。</li><li>使用 Redwood 界面时，在顶栏选好账号和主区域，打开「块存储与快照」。在「当前区域块存储总量」下核对引导卷和数据盘各占多少 GB。按上面的例子，两项合计应为 150 GB。</li></ol>
           <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">「可用」列代表服务配额余量</p><p>按量付费账号的服务配额可能高于免费额度。即使面板显示还有配额，也要按前面的免费用量单独算一次。部分受限账号看不到「查看配额」，可以直接用控制台里的实例和卷清单核对。</p></aside>
           <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle 官方文档</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm" target="_blank" rel="noopener noreferrer">永久免费资源 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm" target="_blank" rel="noopener noreferrer">免费套餐与试用期 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/list-bv-boot-volume.htm" target="_blank" rel="noopener noreferrer">列出引导卷 ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm" target="_blank" rel="noopener noreferrer">永久免费资源<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm" target="_blank" rel="noopener noreferrer">免费套餐与试用期<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/list-bv-boot-volume.htm" target="_blank" rel="noopener noreferrer">列出引导卷<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./api-key-least-privilege.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">02 · 获取 API 配置和私钥</span></a>
@@ -291,16 +307,25 @@
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
-          <p class="reader-toc-title">本篇目录</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#core-terms">在主区域列出已有实例</a>
             <a href="#quota-math">把系统盘和数据盘合并计算</a>
             <a href="#remaining-capacity">算一遍第二台 A1 能分到多少</a>
             <a href="#account-types">试用到期前再查一次</a>
             <a href="#oci-start">在 OCI-Start 复查配额和磁盘用量</a>
+            <a href="#official-docs">Oracle 官方文档</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -320,6 +345,6 @@
     </div>
   </footer>
 
-  <script src="./guides.js?v=4" defer></script>
+  <script src="./guides.js?v=5" defer></script>
 </body>
 </html>

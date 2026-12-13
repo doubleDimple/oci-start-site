@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/vcn-wizard-start.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"用 OCI VCN 向导创建公共和私有子网，核对出站路由","description":"给网站和后台任务各留一个子网。用向导创建 VCN，沿着两张路由表检查互联网网关、NAT 网关和服务网关。","url":"https://oci.objboy.com/guides/vcn-wizard.html","articleSection":"云网络","image":["https://oci.objboy.com/assets/guides/vcn-wizard-start.png","https://oci.objboy.com/assets/guides/vcn-wizard-cidr.png","https://oci.objboy.com/assets/guides/vcn-wizard-route.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/quickstartnetworking.htm","https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/Overview_of_VCNs_and_Subnets.htm","https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingroutetables.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/vcn-wizard.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"VCN 向导与子网路由","item":"https://oci.objboy.com/guides/vcn-wizard.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
-  <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>切换章节（18 / 21）</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回教程目录</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
@@ -220,27 +219,41 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#start-wizard">选创建新网络的向导</a>
+            <a href="#cidr-plan">填好三个网段，确认子网没有重叠</a>
+            <a href="#verify-routes">同样是 0.0.0.0/0，下一跳应该不同</a>
+            <a href="#oci-start">在 OCI-Start 从子网跳转到关联路由表</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">云网络</span>
+                <span>18 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 4 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>用 OCI VCN 向导创建公共和私有子网，核对出站路由</h1>
+              <p class="article-summary">给网站和后台任务各留一个子网。用向导创建 VCN，沿着两张路由表检查互联网网关、NAT 网关和服务网关。</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">云网络</span>
-            <span>18 / 21</span>
-            <span>约 4 分钟阅读</span>
-            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>用 OCI VCN 向导创建公共和私有子网，核对出站路由</h1>
-          <p class="article-summary">给网站和后台任务各留一个子网。用向导创建 VCN，沿着两张路由表检查互联网网关、NAT 网关和服务网关。</p>
-          <div class="author-note">
-            <div class="author-note-label">开始前</div>
-            <p>假设网站需要直接接收访客请求，后台任务只需定时下载更新。网站实例放在公有子网，分配公网 IP。后台实例放在私有子网，借 NAT 网关主动访问互联网。下面先把网络搭好，无需创建实例。</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>假设网站需要直接接收访客请求，后台任务只需定时下载更新。网站实例放在公有子网，分配公网 IP。后台实例放在私有子网，借 NAT 网关主动访问互联网。下面先把网络搭好，无需创建实例。</p>
+            </div>
+          </header>
           <section class="article-section" id="start-wizard" tabindex="-1">
+          <div class="guide-instructions">
           <h2>选创建新网络的向导</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">虚拟云网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">启动 VCN 向导</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">虚拟云网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">启动 VCN 向导</span></div>
           <ol class="article-steps"><li>在控制台顶栏切到准备运行实例的区域。打开「网络 → 虚拟云网络」，点「操作」（Actions）里的「启动 VCN 向导」。有些布局直接显示这个按钮。</li><li>选左边的 Create VCN with Internet Connectivity，再点右下角的 Start VCN Wizard。右边的选项用于把站点到站点 VPN 接入已有网络。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/vcn-wizard-start.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/vcn-wizard-start.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/vcn-wizard-start.png" width="1280" height="756" loading="lazy" decoding="async" alt="左侧方案会一起创建公有和私有子网。图里的 IG、NAT 和 SG 分别代表互联网网关、NAT 网关和服务网关。">
             </a>
             <figcaption><span>左侧方案会一起创建公有和私有子网。图里的 IG、NAT 和 SG 分别代表互联网网关、NAT 网关和服务网关。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/virtual-cloud-networks/vcn/images/start-wizard.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -249,12 +262,14 @@
           </figure>
           </section>
           <section class="article-section" id="cidr-plan" tabindex="-1">
+          <div class="guide-instructions">
           <h2>填好三个网段，确认子网没有重叠</h2>
           <p>填入 VCN 名称，选择资源所在区间。下面按截图配置 IPv4。将来要与办公室或其他 VCN 互通，先核对对端网段，避开已经占用的地址范围。</p>
           <ul class="article-bullets"><li>VCN 的 IPv4 CIDR 填 <code>10.0.0.0/16</code>，这是整个网络的地址范围。</li><li>公有子网填 <code>10.0.2.0/24</code>，留给需要直接分配公网 IPv4 的实例。</li><li>私有子网填 <code>10.0.1.0/24</code>。它和公有子网都落在上面的 /16 内，两个 /24 彼此独立。</li></ul>
           <ol class="article-steps"><li>保留图中的 DNS 主机名选项，点「下一步」。在预览中逐项核对区间、两个子网的类型和网段，再点「创建」。</li><li>等待任务结束，进入新建的 VCN。在「子网」中确认两行都显示 Available，各自的访问类型与网段一致。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/vcn-wizard-cidr.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/vcn-wizard-cidr.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/vcn-wizard-cidr.png" width="1280" height="948" loading="lazy" decoding="async" alt="最上方填 VCN 网段。下面先填公有子网 10.0.2.0/24，再填私有子网 10.0.1.0/24。Demo 是示例区间。"><svg class="guide-shot-marks" viewBox="0 0 1280 948" aria-hidden="true" focusable="false"><rect x="49" y="371" width="800" height="62" rx="3"/><rect x="636" y="687" width="596" height="63" rx="3"/><rect x="636" y="864" width="596" height="64" rx="3"/></svg>
             </a>
             <figcaption><span>最上方填 VCN 网段。下面先填公有子网 10.0.2.0/24，再填私有子网 10.0.1.0/24。Demo 是示例区间。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/virtual-cloud-networks/vcn/images/vcn-configuration.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -263,11 +278,13 @@
           </figure>
           </section>
           <section class="article-section" id="verify-routes" tabindex="-1">
+          <div class="guide-instructions">
           <h2>同样是 0.0.0.0/0，下一跳应该不同</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">VCN 详情</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">路由</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">路由表名称</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">路由规则</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">VCN 详情</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">路由</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">路由表名称</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">路由规则</span></div>
           <p>先点开两个子网，分别记下关联的路由表。回到 VCN 的「路由」（Routing）页，按名称打开正确的表，在「路由规则」里对照目标地址和目标类型。</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/vcn-wizard-route.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/vcn-wizard-route.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/vcn-wizard-route.png" width="1280" height="425" loading="lazy" decoding="async" alt="这张公有路由表示例中，Destination 是 0.0.0.0/0，Target Type 是 Internet Gateway。网关名称由各自环境决定。">
             </a>
             <figcaption><span>这张公有路由表示例中，Destination 是 0.0.0.0/0，Target Type 是 Internet Gateway。网关名称由各自环境决定。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/virtual-cloud-networks/vcn/images/route-rules-1.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -280,14 +297,14 @@
           <section class="article-section" id="oci-start" tabindex="-1">
           <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
           <h2>在 OCI-Start 从子网跳转到关联路由表</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start · Redwood</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">网络管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">虚拟云网络 (VCN)</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">子网</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">OCI-Start · Redwood</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">网络管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">虚拟云网络 (VCN)</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">子网</span></div>
           <ol class="article-steps"><li>在 Redwood 顶栏选中已导入的租户和区域，打开「网络管理」。按名称或网段搜索 VCN，点进详情。</li><li>用「公有子网」和「私有子网」分别筛选，点每行「关联路由表」下的链接，直接查看对应的默认路由。切到「网关」可核对目标资源。</li></ol>
           <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">已有网络直接查，避免重复创建</p><p>面板「创建 VCN」里的「一键初始化」会配置公有子网、互联网网关和默认路由。要获得本文这一对公私子网及 NAT、服务网关，可先用官方向导建好，再回面板管理。</p></aside>
           <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle 官方文档</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/quickstartnetworking.htm" target="_blank" rel="noopener noreferrer">虚拟网络向导 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/Overview_of_VCNs_and_Subnets.htm" target="_blank" rel="noopener noreferrer">VCN 与子网 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingroutetables.htm" target="_blank" rel="noopener noreferrer">VCN 路由表 ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/quickstartnetworking.htm" target="_blank" rel="noopener noreferrer">虚拟网络向导<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/Overview_of_VCNs_and_Subnets.htm" target="_blank" rel="noopener noreferrer">VCN 与子网<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingroutetables.htm" target="_blank" rel="noopener noreferrer">VCN 路由表<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./private-bucket.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">17 · 私有桶与文件传输</span></a>
@@ -295,15 +312,24 @@
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
-          <p class="reader-toc-title">本篇目录</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#start-wizard">选创建新网络的向导</a>
             <a href="#cidr-plan">填好三个网段，确认子网没有重叠</a>
             <a href="#verify-routes">同样是 0.0.0.0/0，下一跳应该不同</a>
             <a href="#oci-start">在 OCI-Start 从子网跳转到关联路由表</a>
+            <a href="#official-docs">Oracle 官方文档</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -323,6 +349,6 @@
     </div>
   </footer>
 
-  <script src="./guides.js?v=4" defer></script>
+  <script src="./guides.js?v=5" defer></script>
 </body>
 </html>

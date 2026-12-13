@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/domain-security-alerts-domains.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"OCI 改了密码却没收到邮件？检查身份域通知","description":"核对密码变更、账号锁定和陌生设备登录提醒。用投递报告查邮件发给了谁、有没有送达。","url":"https://oci.objboy.com/guides/domain-security-alerts.html","articleSection":"账号安全","image":["https://oci.objboy.com/assets/guides/domain-security-alerts-domains.png","https://oci.objboy.com/assets/guides/domain-security-alerts-edit.jpg"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/about-notifications-concepts.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/select-notifications.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/reports/notifications.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/domain-security-alerts.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"身份域邮件通知","item":"https://oci.objboy.com/guides/domain-security-alerts.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
-  <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=8">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>切换章节（7 / 21）</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回教程目录</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
@@ -220,27 +219,41 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#where-to-enable">先看域内是否允许发信</a>
+            <a href="#key-events">在最终用户通知里选对事件</a>
+            <a href="#audit-and-panel">用投递报告定位问题</a>
+            <a href="#oci-start">在 OCI-Start 对照审计记录和测试名单</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">账号安全</span>
+                <span>07 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 3 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1><span class="title-part">OCI 改了密码却没收到邮件？</span><span class="title-part">检查身份域通知</span></h1>
+              <p class="article-summary">核对密码变更、账号锁定和陌生设备登录提醒。用投递报告查邮件发给了谁、有没有送达。</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">账号安全</span>
-            <span>07 / 21</span>
-            <span>约 3 分钟阅读</span>
-            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>OCI 改了密码却没收到邮件？检查身份域通知</h1>
-          <p class="article-summary">核对密码变更、账号锁定和陌生设备登录提醒。用投递报告查邮件发给了谁、有没有送达。</p>
-          <div class="author-note">
-            <div class="author-note-label">开始前</div>
-            <p>用户自己改密码，通知会发给这个用户。管理员不会自动收到一份副本。排查前先记下操作时间、用户邮箱和登录时选择的身份域，方便后面查记录。</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>用户自己改密码，通知会发给这个用户。管理员不会自动收到一份副本。排查前先记下操作时间、用户邮箱和登录时选择的身份域，方便后面查记录。</p>
+            </div>
+          </header>
           <section class="article-section" id="where-to-enable" tabindex="-1">
+          <div class="guide-instructions">
           <h2>先看域内是否允许发信</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">身份与安全</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">目标身份域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">通知</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">身份与安全</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">目标身份域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">通知</span></div>
           <p>请身份域管理员或安全管理员打开对应的域。在顶部标签里找「通知」（Notifications），窄屏下可能需要向右滚动。这里有两处值得先看。</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/domain-security-alerts-domains.png" target="_blank" rel="noopener">
+            <a href="../assets/guides/domain-security-alerts-domains.png" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/domain-security-alerts-domains.png" width="1280" height="590" loading="lazy" decoding="async" alt="在左栏选 Identity &amp; Security，再点 Identity 下的 Domains。打开目标用户所在的身份域，进入 Notifications。">
             </a>
             <figcaption><span>在左栏选 Identity &amp; Security，再点 Identity 下的 Domains。打开目标用户所在的身份域，进入 Notifications。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/id-domains.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -250,12 +263,14 @@
           <ul class="article-bullets"><li>「常规通知」里的全域通知开关应为 Enabled。核对发件地址和验证状态。沿用已验证的默认地址即可。</li><li>「收件人」里的 Limited recipients list 用于测试。若它仍处于开启状态，邮件会受测试名单限制。确认测试结束后再取消限制并保存。</li></ul>
           </section>
           <section class="article-section" id="key-events" tabindex="-1">
+          <div class="guide-instructions">
           <h2>在最终用户通知里选对事件</h2>
           <p>点「编辑通知」，展开「最终用户通知」（End user notifications）。如果看到的是旧版页面，在 Configure 标签下展开同名分组。</p>
           <ul class="article-bullets"><li>用户知道旧密码，主动改密，检查 Password change。用户走找回流程，检查发送重置链接的 Password recovery 和重置成功后的 Password reset。</li><li>想在主邮箱被更改时收到提醒，检查 Primary email update。这类通知会发到原来的主邮箱。</li><li>需要关注陌生设备或登录失败导致的锁定时，查找 New device sign in 和 User account locked。</li></ul>
           <ol class="article-steps"><li>保留其他业务需要的选项，打开所需事件，点「保存更改」并确认。</li><li>让一个测试用户正常修改自己的密码，记下时间。用该用户的邮箱查收一次改密通知。</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../assets/guides/domain-security-alerts-edit.jpg" target="_blank" rel="noopener">
+            <a href="../assets/guides/domain-security-alerts-edit.jpg" target="_blank" rel="noopener" title="查看大图">
               <img src="../assets/guides/domain-security-alerts-edit.jpg" width="1123" height="463" loading="lazy" decoding="async" alt="图中 Notifications 页的全域开关为 Enabled，Limited recipients list 为 No。点左侧的 Edit notifications，再展开 End user notifications 查找具体事件。">
             </a>
             <figcaption><span>图中 Notifications 页的全域开关为 Enabled，Limited recipients list 为 No。点左侧的 Edit notifications，再展开 End user notifications 查找具体事件。 <span class="guide-credit"><a href="https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/4_managing_epm_cloud_users_roles_manage_notification_emails.html" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
@@ -265,22 +280,22 @@
           </section>
           <section class="article-section" id="audit-and-panel" tabindex="-1">
           <h2>用投递报告定位问题</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">目标身份域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">报告</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">通知投递状态</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">查看报告</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">目标身份域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">报告</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">通知投递状态</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">查看报告</span></div>
           <p>请有报告权限的管理员进入「报告」（Reporting），找到 Notification Delivery Status，点 View report。按收件地址筛选最近 14 天的记录，对照时间和描述。</p>
           <ul class="article-bullets"><li>查不到记录时，重新核对域、事件类型和实际收件人。通过公司单点登录改的密码，还要查公司身份服务的通知。</li><li>状态为 Delivered 时，核对收件地址，再去垃圾邮件、归档和企业邮件隔离区查找。</li><li>如果收到自己没有触发的改密通知，直接从平时使用的控制台入口登录，联系管理员按通知时间查 Audit Log 并尽快保护账号。</li></ul>
           </section>
           <section class="article-section" id="oci-start" tabindex="-1">
           <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
           <h2>在 OCI-Start 对照审计记录和测试名单</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">审计日志</span></div>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">审计日志</span></div>
           <p>从租户的「…」菜单打开「审计日志」，按 UTC 日期查询。对照邮件时间，检查记录里的用户名、来源 IP 和事件类型。要核实邮件是否送达，仍需查看控制台的投递报告。</p>
           <p>如果怀疑通知被限制在测试名单内，有域安全管理权限的管理员可从同一菜单进入「用户管理 → 通知收件人」核对地址。</p>
           <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">更改收件人会开启测试模式</p><p>当前版本在保存收件人变更时会启用身份域的测试模式，可能影响其他用户收信。仅排查时只查看名单。测试完成后，回到 OCI 控制台取消 Limited recipients list 并保存。</p></aside>
           <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle 官方文档</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/about-notifications-concepts.htm" target="_blank" rel="noopener noreferrer">电子邮件通知 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/select-notifications.htm" target="_blank" rel="noopener noreferrer">选择通知事件 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/reports/notifications.htm" target="_blank" rel="noopener noreferrer">通知投递状态报告 ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/about-notifications-concepts.htm" target="_blank" rel="noopener noreferrer">电子邮件通知<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/select-notifications.htm" target="_blank" rel="noopener noreferrer">选择通知事件<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/reports/notifications.htm" target="_blank" rel="noopener noreferrer">通知投递状态报告<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./mfa-bypass-code.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">06 · MFA 与绕过码</span></a>
@@ -288,15 +303,24 @@
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
-          <p class="reader-toc-title">本篇目录</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#where-to-enable">先看域内是否允许发信</a>
             <a href="#key-events">在最终用户通知里选对事件</a>
             <a href="#audit-and-panel">用投递报告定位问题</a>
             <a href="#oci-start">在 OCI-Start 对照审计记录和测试名单</a>
+            <a href="#official-docs">Oracle 官方文档</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -316,6 +340,6 @@
     </div>
   </footer>
 
-  <script src="./guides.js?v=4" defer></script>
+  <script src="./guides.js?v=5" defer></script>
 </body>
 </html>

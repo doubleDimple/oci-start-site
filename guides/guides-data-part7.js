@@ -9,28 +9,43 @@ window.OCI_GUIDES.push(
     stage: "basics",
     cover: "launch",
     readMin: 12,
-    docs: [
-      { zh: "注册免费账号", en: "Sign up for Free Tier", url: "https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingup_topic-Sign_Up_for_Free_Oracle_Cloud_Promotion.htm" },
-      { zh: "首次登录", en: "First sign-in", url: "https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingin_topic-Signing_In_for_the_First_Time.htm" },
-      { zh: "免费试用与到期处理", en: "Free Trial and expiry", url: "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm" },
-      { zh: "免费套餐常见问题", en: "Free Tier FAQ", url: "https://www.oracle.com/cloud/free/faq/" },
-      { zh: "升级和信用卡预授权", en: "Upgrades and card authorizations", url: "https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/changingpaymentmethod.htm" },
-      { zh: "永久免费资源清单", en: "Always Free resources", url: "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm" },
-      { zh: "订阅区域上限与提额", en: "Subscribed region limits", url: "https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm" },
-      { zh: "查看租户服务限额", en: "Check tenancy limits", url: "https://docs.oracle.com/en-us/iaas/Content/General/service-limits/view-tenancy.htm" },
-      { zh: "付费租户 A1 价目表", en: "Paid tenancy A1 pricing", url: "https://www.oracle.com/cloud/price-list/" },
-      { zh: "A1 月度计费规则（PDF 第 236 页）", en: "A1 monthly tiers (PDF, p. 236)", url: "https://www.oracle.com/contracts/docs/paas_iaas_universal_credits_3940775.pdf#page=236" },
-      { zh: "查看订阅和费率表", en: "Subscriptions and rate cards", url: "https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/infrastructure_subscriptions.htm" },
-      { zh: "估算每月费用", en: "Estimate monthly costs", url: "https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm" },
-      { zh: "服务条款及备份上限（PDF）", en: "Service terms and backup limits (PDF)", url: "https://www.oracle.com/contracts/docs/paas_iaas_universal_credits_3940775.pdf#page=264" },
-      { zh: "公网流量计费", en: "Network pricing", url: "https://www.oracle.com/cloud/networking/virtual-cloud-network/pricing/" },
-      { zh: "块存储性能", en: "Volume performance", url: "https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumeperformance.htm" },
-      { zh: "Windows 授权", en: "Windows licensing", url: "https://docs.oracle.com/en-us/iaas/Content/Compute/References/microsoftlicensing.htm" },
-      { zh: "关机后的计费规则", en: "Billing for stopped instances", url: "https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resource-billing-stopped-instances.htm" },
-      { zh: "终止实例与保留引导卷", en: "Termination and boot volumes", url: "https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/terminatinginstance.htm" },
-      { zh: "成本分析", en: "Cost Analysis", url: "https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm" },
-      { zh: "预算邮件", en: "Budget alerts", url: "https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm" },
-      { zh: "账单和付款周期", en: "Invoice and payment cycle", url: "https://docs.oracle.com/get-started/subscriptions-cloud/ocpib/understanding-your-invoice.html" }
+    docGroups: [
+      {
+        zh: "账号与免费额度", en: "Accounts and limits",
+        docs: [
+          { zh: "注册免费账号", en: "Sign up for Free Tier", url: "https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingup_topic-Sign_Up_for_Free_Oracle_Cloud_Promotion.htm" },
+          { zh: "首次登录", en: "First sign-in", url: "https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingin_topic-Signing_In_for_the_First_Time.htm" },
+          { zh: "免费试用与到期处理", en: "Free Trial and expiry", url: "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm" },
+          { zh: "免费套餐常见问题", en: "Free Tier FAQ", url: "https://www.oracle.com/cloud/free/faq/" },
+          { zh: "永久免费资源清单", en: "Always Free resources", url: "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm" },
+          { zh: "订阅区域上限与提额", en: "Subscribed region limits", url: "https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm" },
+          { zh: "查看租户服务限额", en: "Check tenancy limits", url: "https://docs.oracle.com/en-us/iaas/Content/General/service-limits/view-tenancy.htm" }
+        ]
+      },
+      {
+        zh: "资源与计费", en: "Resource pricing",
+        docs: [
+          { zh: "付费租户 A1 价目表", en: "Paid tenancy A1 pricing", url: "https://www.oracle.com/cloud/price-list/" },
+          { zh: "A1 月度计费规则（PDF 第 236 页）", en: "A1 monthly tiers (PDF, p. 236)", url: "https://www.oracle.com/contracts/docs/paas_iaas_universal_credits_3940775.pdf#page=236" },
+          { zh: "服务条款及备份上限（PDF）", en: "Service terms and backup limits (PDF)", url: "https://www.oracle.com/contracts/docs/paas_iaas_universal_credits_3940775.pdf#page=264" },
+          { zh: "公网流量计费", en: "Network pricing", url: "https://www.oracle.com/cloud/networking/virtual-cloud-network/pricing/" },
+          { zh: "块存储性能", en: "Volume performance", url: "https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumeperformance.htm" },
+          { zh: "Windows 授权", en: "Windows licensing", url: "https://docs.oracle.com/en-us/iaas/Content/Compute/References/microsoftlicensing.htm" },
+          { zh: "关机后的计费规则", en: "Billing for stopped instances", url: "https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resource-billing-stopped-instances.htm" }
+        ]
+      },
+      {
+        zh: "账单与成本管理", en: "Billing and costs",
+        docs: [
+          { zh: "升级和信用卡预授权", en: "Upgrades and card authorizations", url: "https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/changingpaymentmethod.htm" },
+          { zh: "查看订阅和费率表", en: "Subscriptions and rate cards", url: "https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/infrastructure_subscriptions.htm" },
+          { zh: "估算每月费用", en: "Estimate monthly costs", url: "https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm" },
+          { zh: "成本分析", en: "Cost Analysis", url: "https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm" },
+          { zh: "预算邮件", en: "Budget alerts", url: "https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm" },
+          { zh: "账单和付款周期", en: "Invoice and payment cycle", url: "https://docs.oracle.com/get-started/subscriptions-cloud/ocpib/understanding-your-invoice.html" },
+          { zh: "终止实例与保留引导卷", en: "Termination and boot volumes", url: "https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/terminatinginstance.htm" }
+        ]
+      }
     ],
     zh: {
       title: "甲骨文云新手怎么免费开机？升级和扩区后怎么收费？",
@@ -41,6 +56,7 @@ window.OCI_GUIDES.push(
       sections: [
         {
           id: "sign-in",
+          toc: "首次登录控制台",
           heading: "用欢迎邮件里的云账号名登录",
           steps: [
             "还没注册的话，从 [Oracle 注册页](https://signup.oraclecloud.com/)验证邮箱，设置密码，记下 Cloud Account Name。选 Home Region 前可以[测一下所在网络的延迟](./region-speed-test.html)。账号建好后主区域就固定了。按页面提示验证联系信息和付款方式，再提交试用申请。",
@@ -54,6 +70,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "billing-plan",
+          toc: "验卡与扣费时间",
           heading: "绑了卡，什么时候才会真的扣钱？",
           consolePath: ["账单和成本管理", "升级和管理付款", "订阅信息", "Plan Type"],
           paragraphs: [
@@ -73,6 +90,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "profile",
+          toc: "登录身份和租户",
           heading: "点头像，找到登录身份和租户",
           consolePath: ["右上角头像", "Profile", "Tenancy"],
           paragraphs: [
@@ -85,6 +103,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "home-region",
+          toc: "确认主区域",
           heading: "确认开机地点，别只看右上角的城市",
           paragraphs: [
             "在租户详情里找到 **Home region**。再打开顶部区域菜单，点 Manage regions，在带 Home Region 标记的行里核对名称，切回这里开第一台机器。"
@@ -96,6 +115,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "instances",
+          toc: "A1 和 AMD 免费额度",
           heading: "免费账号能开几台？先选 A1 还是 AMD",
           consolePath: ["计算", "实例", "创建实例", "镜像和配置"],
           paragraphs: [
@@ -115,6 +135,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "storage",
+          toc: "引导卷与数据盘",
           heading: "三台机器还能加一块数据盘吗？",
           paragraphs: [
             "主区域的引导卷（系统盘）和块存储卷（数据盘）共用 **200 GB**。按分配容量算，空盘也占额度。下表假设所有新机的系统盘一样大，已有卷包括保留的旧系统盘和独立数据盘。请按创建页允许的大小填写，试算表不校验镜像的最小磁盘要求。"
@@ -128,6 +149,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "launch",
+          toc: "创建前核对费用",
           heading: "点「创建」前，再查一次收费项",
           steps: [
             "回到主区域，打开 Create a VM instance。优先选兼容的 Oracle Linux 或 Ubuntu 官方镜像。复查规格全名、OCPU、内存、引导卷大小和性能。保存好 SSH 私钥，公网 SSH 来源只放行自己的出口 IP。",
@@ -141,6 +163,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "charge-list",
+          toc: "常见资源计费",
           heading: "常见资源分别怎么收费？",
           paragraphs: [
             "下面这些项目在试用时可能消耗赠金，转为 PAYG 后就要看实际应付金额。建一台普通 Linux 虚拟机，无需顺手把它们都开通。"
@@ -155,6 +178,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "regions",
+          toc: "升级与扩区",
           heading: "升级后能多开两个区域吗？副区域怎么算？",
           consolePath: ["治理和管理", "租户管理", "限制、配额和使用情况"],
           steps: [
@@ -174,6 +198,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "volume-bill",
+          toc: "副区系统盘月费",
           heading: "副区域只开一台，系统盘一个月要多少钱？",
           paragraphs: [
             "**副区的引导卷（系统盘）从创建时就开始计费。** 只订阅区域不会创建硬盘。新建虚拟机时，控制台会一起创建引导卷。关机后只要保留这块盘，费用就会继续累积。主区 200 GB 的免费空间即使还没用完，也不能抵扣副区的引导卷或数据盘。",
@@ -182,6 +207,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "lowest-cost",
+          toc: "主副区各开一台 2+12",
           heading: "主副区各一台 2+12，每月多花多少？",
           paragraphs: [
             "**这个例子每月只多付约 2.13 美元，花在副区的系统盘上。** 假设你已升级到 PAYG，主区有一台 2 核 12 GB 的 A1，副区也开一台同样的机器。两台按同一租户的 A1 费率合并计量，当月没有其他 A1 用量。",
@@ -206,6 +232,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "pick-a-plan",
+          toc: "按用途选择配置",
           heading: "按用途选一套开法",
           list: [
             "**只需要更多算力**。先看主区能否给现有 A1 [调整配置](./resize-instance-shape.html)。同样用到 4+24，留在主区能省下一块副区系统盘。之前跑过又删掉的 A1，当月用过的小时数仍要算进去。",
@@ -216,6 +243,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "check-costs",
+          toc: "查账与停止扣费",
           heading: "怎么查是哪项在花钱，怎样避免继续扣费？",
           consolePath: ["账单和成本管理", "成本管理", "成本分析"],
           steps: [
@@ -232,6 +260,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "oci-start",
+          toc: "在 OCI-Start 里复查",
           heading: "在 OCI-Start 里复查区域、配额和费用",
           consolePath: ["OCI-Start", "OCI 租户管理", "目标租户的操作菜单"],
           paragraphs: [
@@ -254,6 +283,7 @@ window.OCI_GUIDES.push(
       sections: [
         {
           id: "sign-in",
+          toc: "First sign-in",
           heading: "Sign in with the cloud account name in your welcome email",
           steps: [
             "New to OCI? [Sign up with Oracle](https://signup.oraclecloud.com/), verify your email, set a password and save your Cloud Account Name. You can [test latency from your network](./region-speed-test.html) before choosing a Home Region. You can’t change it later. Verify your contact and payment details, then submit the trial request.",
@@ -267,6 +297,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "billing-plan",
+          toc: "Card charges",
           heading: "When will Oracle charge my card?",
           consolePath: ["Billing & Cost Management", "Upgrade and Manage Payment", "Subscription Information", "Plan Type"],
           paragraphs: [
@@ -286,6 +317,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "profile",
+          toc: "Domain and tenancy",
           heading: "Find your sign-in domain and tenancy",
           consolePath: ["Profile icon at the top right", "Profile", "Tenancy"],
           paragraphs: [
@@ -298,6 +330,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "home-region",
+          toc: "Home region",
           heading: "Confirm your home region before you launch",
           paragraphs: [
             "Find **Home region** on the tenancy details page. Open the region menu at the top of the Console and select Manage regions. Check which region carries the Home Region label and switch to it for your first VM."
@@ -309,6 +342,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "instances",
+          toc: "Free A1 and AMD limits",
           heading: "How many A1 and AMD VMs can I run for free?",
           consolePath: ["Compute", "Instances", "Create instance", "Image and shape"],
           paragraphs: [
@@ -328,6 +362,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "storage",
+          toc: "Boot and data volumes",
           heading: "Will a data disk fit alongside three VMs?",
           paragraphs: [
             "In your home region, boot volumes (system disks) and block volumes (data disks) share **200 GB**. The full size of each volume counts, even when it’s empty. The table assumes all new VMs have the same boot volume size. Include any old boot volumes you kept and any separate data disks in the existing volume total. Use a size allowed by your image. The calculator only checks capacity."
@@ -341,6 +376,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "launch",
+          toc: "Check the estimate",
           heading: "Check the cost estimate before you select Create",
           steps: [
             "In your home region, select Create a VM instance. Start with a compatible Oracle Linux or Ubuntu platform image. Check the full shape name, OCPUs, memory, boot volume size and performance. Save your SSH private key securely and allow public SSH access only from your own public IP address.",
@@ -354,6 +390,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "charge-list",
+          toc: "Resource charges",
           heading: "Which resources can add to my bill?",
           paragraphs: [
             "These services can use up trial credits or add charges to a PAYG account. You can launch a basic Linux VM without enabling every service below."
@@ -368,6 +405,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "regions",
+          toc: "Upgrades and regions",
           heading: "Can I add two regions after upgrading? What will they cost?",
           consolePath: ["Governance & Administration", "Tenancy Management", "Limits, Quotas and Usage"],
           steps: [
@@ -387,6 +425,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "volume-bill",
+          toc: "Boot volume costs",
           heading: "What does one boot volume cost outside my home region?",
           paragraphs: [
             "**A boot volume outside your home region starts accruing charges when you create it.** Subscribing to a region creates no disk. Launching a new VM with a new boot volume does. The disk keeps accruing charges while the VM is stopped. The home region’s 200 GB allowance can’t cover boot or data volumes in other regions.",
@@ -395,6 +434,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "lowest-cost",
+          toc: "Two A1 VMs across regions",
           heading: "What do two A1 VMs with 2 OCPUs and 12 GB each cost across two regions?",
           paragraphs: [
             "**The only extra cost in this example is about $2.13 a month for the second boot volume.** You have a PAYG tenancy with one A1 VM in your home region and another of the same size in a second region. Both use the same A1 pricing tier, with no other A1 usage that month.",
@@ -419,6 +459,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "pick-a-plan",
+          toc: "Choose a configuration",
           heading: "Match the deployment to the workload",
           list: [
             "**More capacity at home.** See if you can [resize your A1](./resize-instance-shape.html) to 4 OCPUs and 24 GB in the home region. That saves the cost of a second boot volume elsewhere. Include any A1 hours you used earlier this month, even on VMs you’ve since deleted.",
@@ -429,6 +470,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "check-costs",
+          toc: "Track and stop charges",
           heading: "Find the source of a charge and stop further spending",
           consolePath: ["Billing & Cost Management", "Cost Management", "Cost Analysis"],
           steps: [
@@ -445,6 +487,7 @@ window.OCI_GUIDES.push(
         },
         {
           id: "oci-start",
+          toc: "Review in OCI-Start",
           heading: "Review regions, quotas and costs in OCI-Start",
           consolePath: ["OCI-Start", "OCI Tenants", "Tenant actions menu"],
           paragraphs: [

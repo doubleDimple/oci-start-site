@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/expand-boot-volume-instance-list.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Expand an OCI boot volume and grow the Linux filesystem","description":"Identify the full disk, back it up, expand the boot volume in OCI and check the disk, partition and filesystem in Oracle Linux.","url":"https://oci.objboy.com/guides/en/expand-boot-volume.html","articleSection":"Compute","image":["https://oci.objboy.com/assets/guides/expand-boot-volume-instance-list.png","https://oci.objboy.com/assets/guides/expand-boot-volume-edit-size.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-bv-boot-volume-backup.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm","https://docs.oracle.com/en-us/iaas/oracle-linux/oci/oci-utilities-reference.htm"],"inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/expand-boot-volume.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Expand a boot volume","item":"https://oci.objboy.com/guides/en/expand-boot-volume.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
-  <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../../sections.css?v=18">
-  <link rel="stylesheet" href="../guides.css?v=8">
+  <link rel="stylesheet" href="../../styles.css?v=14">
+  <link rel="stylesheet" href="../../sections.css?v=19">
+  <link rel="stylesheet" href="../guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← All guides</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>Switch guide (14 / 21)</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← All guides</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>All guides<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a><div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
@@ -220,27 +219,42 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="On this page"><a href="#locate">Identify the device behind the full directory</a>
+            <a href="#backup">Finish a backup before resizing</a>
+            <a href="#resize">Choose Edit on the boot volume and enter the new total</a>
+            <a href="#growfs">Extend the Oracle Linux root filesystem</a>
+            <a href="#oci-start">Request a boot volume expansion in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">Compute</span>
+                <span>14 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>5 min read</span>
+                <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>Expand an OCI boot volume and grow the Linux filesystem</h1>
+              <p class="article-summary">Identify the full disk, back it up, expand the boot volume in OCI and check the disk, partition and filesystem in Oracle Linux.</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">Compute</span>
-            <span>14 / 21</span>
-            <span>5 min read</span>
-            <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>Expand an OCI boot volume and grow the Linux filesystem</h1>
-          <p class="article-summary">Identify the full disk, back it up, expand the boot volume in OCI and check the disk, partition and filesystem in Oracle Linux.</p>
-          <div class="author-note">
-            <div class="author-note-label">Before you begin</div>
-            <p>OCI reports the size of the entire volume. The df command reports filesystem size. A partition and sometimes a logical volume sit between the two. Find which layer needs more space before requesting another increase.</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>Before you begin</div>
+              <p>OCI reports the size of the entire volume. The df command reports filesystem size. A partition and sometimes a logical volume sit between the two. Find which layer needs more space before requesting another increase.</p>
+            </div>
+          </header>
           <section class="article-section" id="locate" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Identify the device behind the full directory</h2>
           <div class="console-path" aria-label="Console path"><span class="console-path-step">Compute</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instances</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Your instance</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Storage</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Boot volume</span></div>
           <p>Open the instance and record its boot volume name, OCID and availability domain under Storage. Sign in to Linux and inspect both the root filesystem and the affected directory. This example uses <code>/var/log</code>.</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/expand-boot-volume-instance-list.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/expand-boot-volume-instance-list.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/expand-boot-volume-instance-list.png" width="1280" height="688" loading="lazy" decoding="async" alt="Check the region at the top and the Compartment filter on the left. The box marks instance names and states. Select the target VM’s name and verify its OCID on the details page.">
             </a>
             <figcaption><span>Check the region at the top and the Compartment filter on the left. The box marks instance names and states. Select the target VM’s name and verify its OCID on the details page. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/cloud-partners/check-point/common/images/running-web-db-instances.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -258,11 +272,13 @@ lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT</code></pre></div>
           <ol class="article-steps"><li>Match the source volume OCID. Pause writes that require consistency and take an application-level database backup if applicable. Under Backups, select Create boot volume backup. See <a href="./boot-volume-backup.html">how to back up and restore the boot volume</a> for details.</li><li>Use a dated name, select the backup type and retention period, review costs and create the backup. Wait for Available, record the backup OCID and confirm restore permissions.</li><li>Include the extra storage and backup in your budget. In-place changes only increase capacity. You can’t edit an 80 GB volume back to 50 GB.</li></ol>
           </section>
           <section class="article-section" id="resize" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Choose Edit on the boot volume and enter the new total</h2>
           <p>Return to Boot volumes and check the Size column. Open the row menu and select <strong>Edit</strong>. To grow from 50 GB to 80 GB, enter <code>80</code> under Volume size (in GB). Leave performance settings unchanged.</p>
           <ol class="article-steps"><li>Select Save changes. Copy any Linux disk rescan instructions shown in the dialog. Wait for the update to finish and confirm the new size in OCI.</li><li>Run <code>lsblk</code> again. If the whole device marked disk still shows the old size, verify its path and follow the rescan instructions for that device from this operation. Continue once Linux recognizes the new disk size.</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/expand-boot-volume-edit-size.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/expand-boot-volume-edit-size.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/expand-boot-volume-edit-size.png" width="1037" height="757" loading="lazy" decoding="async" alt="Oracle illustrates the Edit volume form with a data volume. For this task, open your boot volume from Boot volumes and verify its name. To grow from 50 GB to 80 GB, enter 80 under Volume Size (in GB) and keep the current performance settings."><svg class="guide-shot-marks" viewBox="0 0 1037 757" aria-hidden="true" focusable="false"><rect x="40" y="204" width="759" height="64" rx="3"/></svg>
             </a>
             <figcaption><span>Oracle illustrates the Edit volume form with a data volume. For this task, open your boot volume from Boot volumes and verify its name. To grow from 50 GB to 80 GB, enter 80 under Volume Size (in GB) and keep the current performance settings. <span class="guide-credit"><a href="https://docs.oracle.com/en/programs/research/resize-block-volume/images/image6.png" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
@@ -285,9 +301,9 @@ lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT</code></pre></div>
           <p>If you resized the volume in the console, skip the resize request here. Wait for the change to complete, select Sync for the target region in Tenant regions, then refresh the instance list. Check the disk and filesystem in Linux as described above.</p>
           <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle documentation</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-bv-boot-volume-backup.htm" target="_blank" rel="noopener noreferrer">Creating a Boot Volume Backup ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm" target="_blank" rel="noopener noreferrer">Online Resizing a Block or Boot Volume ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/oracle-linux/oci/oci-utilities-reference.htm" target="_blank" rel="noopener noreferrer">OCI Utilities Reference ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-bv-boot-volume-backup.htm" target="_blank" rel="noopener noreferrer">Creating a Boot Volume Backup<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm" target="_blank" rel="noopener noreferrer">Online Resizing a Block or Boot Volume<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/oracle-linux/oci/oci-utilities-reference.htm" target="_blank" rel="noopener noreferrer">OCI Utilities Reference<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./resize-instance-shape.html"><span class="pager-dir">← Previous</span><span class="pager-title">13 · Adjust CPU and memory</span></a>
@@ -295,16 +311,25 @@ lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT</code></pre></div>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
-          <p class="reader-toc-title">On this page</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#locate">Identify the device behind the full directory</a>
             <a href="#backup">Finish a backup before resizing</a>
             <a href="#resize">Choose Edit on the boot volume and enter the new total</a>
             <a href="#growfs">Extend the Oracle Linux root filesystem</a>
             <a href="#oci-start">Request a boot volume expansion in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="Enlarge screenshot">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">Full size <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="Close preview" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -324,6 +349,6 @@ lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT</code></pre></div>
     </div>
   </footer>
 
-  <script src="../guides.js?v=4" defer></script>
+  <script src="../guides.js?v=5" defer></script>
 </body>
 </html>

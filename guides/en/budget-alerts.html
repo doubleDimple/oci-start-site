@@ -34,9 +34,9 @@
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/budget-alerts-rules.png">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Set an email alert when OCI spending reaches 75% of a monthly budget","description":"Set a monthly spending target and choose when to get an email. A $20 example shows how scope, dates and the alert threshold work together.","url":"https://oci.objboy.com/guides/en/budget-alerts.html","articleSection":"Costs","image":["https://oci.objboy.com/assets/guides/budget-alerts-rules.png","https://oci.objboy.com/assets/guides/budget-alerts-create-entry.png","https://oci.objboy.com/assets/guides/budget-alerts-create-scope.png","https://oci.objboy.com/assets/guides/budget-alerts-create-monthly.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-budget.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-alert-rule.htm"],"inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/budget-alerts.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Monthly budgets and email alerts","item":"https://oci.objboy.com/guides/en/budget-alerts.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
-  <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../../sections.css?v=18">
-  <link rel="stylesheet" href="../guides.css?v=8">
+  <link rel="stylesheet" href="../../styles.css?v=14">
+  <link rel="stylesheet" href="../../sections.css?v=19">
+  <link rel="stylesheet" href="../guides.css?v=9">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -102,7 +102,7 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← All guides</a>
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
@@ -161,11 +161,10 @@
         </div>
         </aside>
         <article class="reader-article">
-          <details class="mobile-chapters">
-            <summary><span>Switch guide (21 / 21)</span><span aria-hidden="true">▾</span></summary>
-            <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← All guides</a>
-              <div class="sidebar-group">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>All guides<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a><div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
@@ -220,28 +219,43 @@
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html" aria-current="page"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
           </ul>
-        </div>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="On this page"><a href="#existing">Check for a budget on the compartment</a>
+            <a href="#target">Choose what counts toward the budget</a>
+            <a href="#schedule">Start on day 1 for a calendar month</a>
+            <a href="#alert">Add a 75% rule for actual spending</a>
+            <a href="#oci-start">Check for missing alerts in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">Costs</span>
+                <span>21 / 21</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>4 min read</span>
+                <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
+              </div>
+              <h1>Set an email alert when OCI spending reaches 75% of a monthly budget</h1>
+              <p class="article-summary">Set a monthly spending target and choose when to get an email. A $20 example shows how scope, dates and the alert threshold work together.</p>
             </div>
-          </details>
-          <div class="article-meta-bar">
-            <span class="article-stage-pill">Costs</span>
-            <span>21 / 21</span>
-            <span>4 min read</span>
-            <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
-          </div>
-          <h1>Set an email alert when OCI spending reaches 75% of a monthly budget</h1>
-          <p class="article-summary">Set a monthly spending target and choose when to get an email. A $20 example shows how scope, dates and the alert threshold work together.</p>
-          <div class="author-note">
-            <div class="author-note-label">Before you begin</div>
-            <p>A budget sends alerts. Instances and storage can continue to accrue charges above the budget amount. OCI generally evaluates alerts every 24 hours, so spending may already be higher when an email arrives.</p>
-          </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>Before you begin</div>
+              <p>A budget sends alerts. Instances and storage can continue to accrue charges above the budget amount. OCI generally evaluates alerts every 24 hours, so spending may already be higher when an email arrives.</p>
+            </div>
+          </header>
           <section class="article-section" id="existing" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Check for a budget on the compartment</h2>
           <div class="console-path" aria-label="Console path"><span class="console-path-step">Billing &amp; Cost Management</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Cost Management</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Budgets</span></div>
           <p>Open <strong>Budgets</strong> and check the Target column. Each compartment can have one budget. If yours is already listed, select its name and <a href="#alert">add an alert rule</a>.</p>
           <p>Otherwise, choose Create Budget. You need permission to manage budgets at the root compartment even when the budget targets a child compartment.</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/budget-alerts-create-entry.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/budget-alerts-create-entry.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/budget-alerts-create-entry.png" width="1280" height="444" loading="lazy" decoding="async" alt="On the Budgets page, check Budget Scope and Target in the list. If the compartment has no budget, select Create Budget above the table.">
             </a>
             <figcaption><span>On the Budgets page, check Budget Scope and Target in the list. If the compartment has no budget, select Create Budget above the table. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/budget-cost-analyse/images/budgets_create.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -250,11 +264,13 @@
           </figure>
           </section>
           <section class="article-section" id="target" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Choose what counts toward the budget</h2>
           <p>Set Budget Scope to <strong>Compartment</strong>. To track the whole tenancy, choose the entry marked <code>(root)</code> under Target Compartment. For a single project, choose its compartment instead.</p>
           <p>Give the budget a recognizable name such as <code>lab-monthly</code>. A project name helps identify the right budget in an email.</p>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/budget-alerts-create-scope.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/budget-alerts-create-scope.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/budget-alerts-create-scope.png" width="1280" height="566" loading="lazy" decoding="async" alt="In Create Budget, the scope is Compartment and the target is Sandbox. To track the whole tenancy, select the compartment marked (root) under Target Compartment.">
             </a>
             <figcaption><span>In Create Budget, the scope is Compartment and the target is Sandbox. To track the whole tenancy, select the compartment marked (root) under Target Compartment. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/budget-cost-analyse/images/budgets_creation.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -263,10 +279,12 @@
           </figure>
           </section>
           <section class="article-section" id="schedule" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Start on day 1 for a calendar month</h2>
           <ol class="article-steps"><li>Choose Monthly under Schedule. Check the currency next to Budget Amount. In this example we want a warning at $15, so enter <code>20</code> for a budget in USD.</li><li>Set the processing start day to <code>1</code>. Check the preview of the current processing period, which uses UTC.</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/budget-alerts-create-monthly.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/budget-alerts-create-monthly.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/budget-alerts-create-monthly.png" width="1280" height="562" loading="lazy" decoding="async" alt="Monthly is selected and the screenshot shows a sample budget of $100. For this exercise, enter $20, keep the start day at 1 and check the UTC period below.">
             </a>
             <figcaption><span>Monthly is selected and the screenshot shows a sample budget of $100. For this exercise, enter $20, keep the start day at 1 and check the UTC period below. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/budget-cost-analyse/images/budgets_creation_amount.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -275,11 +293,13 @@
           </figure>
           </section>
           <section class="article-section" id="alert" tabindex="-1">
+          <div class="guide-instructions">
           <h2>Add a 75% rule for actual spending</h2>
           <p>On a new budget, expand Budget Alert Rule. For an existing budget, open <strong>Budget Alert Rules</strong> in its details and select Create Budget Alert Rule.</p>
           <ol class="article-steps"><li>Choose Actual Spend as the metric and Percentage of Budget as the threshold type. Enter <code>75</code> for the percentage. With a $20 monthly budget, this works out to $15.</li><li>Enter a monitored address in Email Recipients. Separate multiple addresses with commas. The optional message can tell recipients which project to check.</li><li>Select Create, reopen the budget and verify its status, period and target. In the rules list, confirm 75% and Actual Spend. Open the row menu to check the recipients.</li></ol>
+          </div>
           <figure class="guide-shot">
-            <a href="../../assets/guides/budget-alerts-rules.png" target="_blank" rel="noopener">
+            <a href="../../assets/guides/budget-alerts-rules.png" target="_blank" rel="noopener" title="Enlarge screenshot">
               <img src="../../assets/guides/budget-alerts-rules.png" width="1280" height="457" loading="lazy" decoding="async" alt="The saved rule watches actual spending at 75%. For a warning based on projected spending, add a separate Forecast Spend rule."><svg class="guide-shot-marks" viewBox="0 0 1280 457" aria-hidden="true" focusable="false"><rect x="23" y="367" width="583" height="82" rx="3"/></svg>
             </a>
             <figcaption><span>The saved rule watches actual spending at 75%. For a warning based on projected spending, add a separate Forecast Spend rule. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/budget/images/alert-rules.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
@@ -297,25 +317,34 @@
           <p>Reopen the list after saving. If the budget was created but its alert failed, add only the missing rule.</p>
           <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
           </section>
-          <aside class="guide-docs">
-            <h2>Oracle documentation</h2>
-            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm" target="_blank" rel="noopener noreferrer">Budgets ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-budget.htm" target="_blank" rel="noopener noreferrer">Creating a Budget ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-alert-rule.htm" target="_blank" rel="noopener noreferrer">Creating a Budget Alert Rule ↗</a></li></ul>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm" target="_blank" rel="noopener noreferrer">Budgets<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-budget.htm" target="_blank" rel="noopener noreferrer">Creating a Budget<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-alert-rule.htm" target="_blank" rel="noopener noreferrer">Creating a Budget Alert Rule<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./cost-analysis.html"><span class="pager-dir">← Previous</span><span class="pager-title">20 · Trace costs to a resource</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
-          <p class="reader-toc-title">On this page</p>
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page</p>
           <nav class="toc-nav" id="articleToc">
             <a href="#existing">Check for a budget on the compartment</a>
             <a href="#target">Choose what counts toward the budget</a>
             <a href="#schedule">Start on day 1 for a calendar month</a>
             <a href="#alert">Add a 75% rule for actual spending</a>
             <a href="#oci-start">Check for missing alerts in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a>
           </nav>
         </aside>
       </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="Enlarge screenshot">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">Full size <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="Close preview" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
     </div>
   </main>
 
@@ -335,6 +364,6 @@
     </div>
   </footer>
 
-  <script src="../guides.js?v=4" defer></script>
+  <script src="../guides.js?v=5" defer></script>
 </body>
 </html>

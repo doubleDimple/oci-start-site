@@ -74,6 +74,14 @@ for (const url of discovered) {
     continue;
   }
   assert.equal(page["@type"], "Article", url);
+  const [references] = matches(html, /<aside class="guide-docs"[^>]*>([\s\S]*?)<\/aside>/g);
+  assert(references && page.citation.length, "Missing documentation at " + url);
+  const docs = matches(references, /<a href="([^"]+)"/g).map((href) => href.replaceAll("&amp;", "&"));
+  assert.deepEqual(docs, page.citation, "Documentation must match article citations at " + url);
+  assert.equal(new Set(docs).size, docs.length, "Duplicate documentation URL at " + url);
+  const [outline] = matches(html, /<nav class="toc-nav"[^>]*>([\s\S]*?)<\/nav>/g);
+  const sections = matches(html, /<(?:section class="article-section"|aside class="guide-docs") id="([^"]+)"/g);
+  assert.deepEqual(matches(outline, /href="#([^"]+)"/g), sections, "Article outline at " + url);
   assert(data.some((item) => item["@type"] === "BreadcrumbList" && item.itemListElement.at(-1).item === url), url);
   assert(page.datePublished <= page.dateModified && entry.includes("<lastmod>" + page.dateModified + "</lastmod>"), url);
   const photos = matches(html, /<img [^>]*?src="([^"]*\/assets\/guides\/[^"]+)"[^>]*?alt="[^"]+"/g)

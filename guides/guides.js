@@ -43,6 +43,11 @@
   /* ---------- Persist chosen language when switching static EN/ZH page ---------- */
   var langLink = document.getElementById("langSwitchLink");
   if (langLink) {
+    var syncSection = function () {
+      langLink.hash = document.getElementById(location.hash.slice(1)) ? location.hash : "";
+    };
+    syncSection();
+    window.addEventListener("hashchange", syncSection);
     langLink.addEventListener("click", function () {
       var targetLang = langLink.dataset.targetLang;
       if (targetLang === "zh" || targetLang === "en") {
@@ -67,36 +72,105 @@
     });
   }
 
-  /* Keep the selected guide visible without moving the article. */
   var sidebar = document.querySelector(".reader-sidebar");
-  var activeGuide = sidebar && sidebar.querySelector('[aria-current="page"]');
-  if (activeGuide && activeGuide.offsetTop + activeGuide.offsetHeight > sidebar.clientHeight) {
-    sidebar.scrollTop = activeGuide.offsetTop - sidebar.clientHeight / 2;
+  function revealCurrent(list) {
+    var item = list.querySelector("[aria-current]");
+    if (!item || !list.clientHeight) return;
+    var top = item.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    if (top < 0 || top + item.offsetHeight > list.clientHeight) {
+      list.scrollTop += top - list.clientHeight / 2;
+    }
   }
 
-  /* ---------- Stage filter on Guides index ---------- */
+  /* The index remains a full list of article links without JavaScript. */
   var stageFilters = document.getElementById("stageFilters");
-  var guidesGrid = document.getElementById("guidesGrid");
-  var guidesCount = document.getElementById("guidesCount");
-  if (stageFilters && guidesGrid) {
-    var countTpl = (guidesCount && guidesCount.dataset.tpl) || "{n} / {total}";
-    stageFilters.addEventListener("click", function (event) {
-      var btn = event.target.closest("button[data-stage]");
-      if (!btn) return;
-      var stage = btn.dataset.stage || "all";
-      stageFilters.querySelectorAll("button[data-stage]").forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b === btn));
-      });
-      var cards = Array.from(guidesGrid.querySelectorAll(".guide-card"));
+  if (stageFilters) {
+    var search = document.getElementById("guideSearch");
+    var count = document.getElementById("guidesCount");
+    var empty = document.querySelector(".guides-empty");
+    var articles = Array.from(document.querySelectorAll(".guide-card"));
+    var selectedStage = "all";
+    var filterGuides = function () {
+      var query = search.value.trim().toLowerCase();
       var visible = 0;
-      cards.forEach(function (card) {
-        var show = stage === "all" || card.dataset.stage === stage;
-        card.hidden = !show;
-        if (show) visible += 1;
+      articles.forEach(function (article) {
+        var matches = selectedStage === "all" || article.dataset.stage === selectedStage;
+        article.hidden = !matches || !article.textContent.toLowerCase().includes(query);
+        if (!article.hidden) visible++;
       });
-      if (guidesCount) {
-        guidesCount.textContent = countTpl.replace("{n}", String(visible)).replace("{total}", String(cards.length));
+      count.textContent = count.dataset.tpl.replace("{n}", String(visible)).replace("{total}", String(articles.length));
+      empty.hidden = visible > 0;
+    };
+    var applyFilter = function () {
+      if (window.scrollY > document.getElementById("guidesGrid").offsetTop) {
+        window.scrollTo({ top: 0, behavior: "instant" });
       }
+      filterGuides();
+    };
+    stageFilters.addEventListener("click", function (event) {
+      var button = event.target.closest("button[data-stage]");
+      if (!button) return;
+      selectedStage = button.dataset.stage;
+      stageFilters.querySelectorAll("button").forEach(function (item) {
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+      applyFilter();
+    });
+    search.addEventListener("input", applyFilter);
+    stageFilters.closest(".guides-toolbar").hidden = false;
+    filterGuides();
+  }
+
+  /* Close an open mobile menu without intercepting native anchor navigation. */
+  var menus = document.querySelector(".mobile-reader-nav");
+  if (menus) {
+    menus.querySelectorAll("details").forEach(function (menu) {
+      menu.addEventListener("toggle", function () {
+        if (menu.open) revealCurrent(menu.querySelector(".mobile-menu"));
+      });
+    });
+    document.addEventListener("click", function (event) {
+      var open = menus.querySelector("details[open]");
+      if (open && (!open.contains(event.target) || event.target.closest("a"))) open.open = false;
+    });
+    menus.addEventListener("keydown", function (event) {
+      var open = menus.querySelector("details[open]");
+      if (event.key === "Escape" && open) {
+        open.open = false;
+        open.querySelector("summary").focus();
+      }
+    });
+  }
+
+  /* Keep the console highlights in the enlarged view. The original links
+     still work for modified clicks and when the browser lacks dialog support. */
+  var viewer = document.querySelector(".guide-viewer");
+  if (viewer && typeof viewer.showModal === "function") {
+    var frame = viewer.querySelector(".zoom-image");
+    var viewport = viewer.querySelector(".shot-dialog-body");
+    document.querySelectorAll(".guide-shot > a").forEach(function (link) {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        var img = link.querySelector("img");
+        viewer.querySelector("a").href = link.href;
+        viewer.querySelector(".shot-dialog-caption").textContent = img.alt;
+        frame.replaceChildren(...link.cloneNode(true).children);
+        frame.querySelector("img").loading = "eager";
+        viewer.showModal();
+        viewport.scrollTo(0, 0);
+        var mark = frame.querySelector("rect");
+        if (mark) {
+          var box = mark.getBoundingClientRect();
+          var origin = viewport.getBoundingClientRect();
+          viewport.scrollTo(box.left - origin.left + (box.width - origin.width) / 2,
+            box.top - origin.top + (box.height - origin.height) / 2);
+        }
+      });
+    });
+    viewer.addEventListener("click", function (event) {
+      if (event.target === viewer) viewer.close();
     });
   }
 
@@ -161,40 +235,59 @@
     }
   });
 
-  /* ---------- Article TOC scrollspy ---------- */
-  var tocNav = document.getElementById("articleToc");
-  if (tocNav) {
-    var links = Array.from(tocNav.querySelectorAll('a[href^="#"]'));
-    if (links.length) {
-      if (typeof CSS !== "undefined" && CSS.supports("scroll-target-group", "auto")) {
-        var syncAria = function () {
-          var current = tocNav.querySelector("a:target-current") || links[0];
-          links.forEach(function (link) {
-            if (link === current) link.setAttribute("aria-current", "true");
-            else link.removeAttribute("aria-current");
-          });
-        };
-        syncAria();
-        document.addEventListener("scrollend", syncAria, { passive: true });
-      } else if ("IntersectionObserver" in window) {
-        var sections = links.map(function (l) { return document.getElementById(l.getAttribute("href").slice(1)); }).filter(Boolean);
-        var mark = function (id) {
-          links.forEach(function (l) {
-            var active = l.getAttribute("href") === "#" + id;
-            l.classList.toggle("target-current", active);
-            if (active) l.setAttribute("aria-current", "true");
-            else l.removeAttribute("aria-current");
-          });
-        };
-        if (sections[0]) mark(sections[0].id);
-        var spy = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) mark(entry.target.id);
-          });
-        }, { rootMargin: "-25% 0px -65% 0px" });
-        sections.forEach(function (sec) { spy.observe(sec); });
+  /* Both TOCs track the same heading. Scroll only the sidebar to reveal it. */
+  var toc = document.querySelector(".reader-toc");
+  if (toc) {
+    var links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+    var mobileLinks = menus.querySelectorAll(".mobile-toc a");
+    var sections = links.map(function (link) { return document.getElementById(link.hash.slice(1)); });
+    var header = document.getElementById("nav");
+    var layout = document.querySelector(".reader-layout");
+    var current = -1;
+    var pending = false;
+    var updateToc = function () {
+      pending = false;
+      // Shorten the sticky columns as the footer comes into view.
+      if (sidebar.clientHeight) {
+        var available = Math.floor(layout.getBoundingClientRect().bottom) - header.offsetHeight - 24;
+        var limit = available < window.innerHeight - header.offsetHeight - 48 ? Math.max(160, available) + "px" : "";
+        if (sidebar.style.maxHeight !== limit) {
+          sidebar.style.maxHeight = limit;
+          toc.style.maxHeight = limit;
+        }
       }
+      var offset = header.offsetHeight + menus.offsetHeight + 44;
+      var index = sections.length - 1;
+      if (window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 2) {
+        while (index > 0 && sections[index].getBoundingClientRect().top > offset) index--;
+      }
+      if (current === index) return;
+      if (current !== -1) {
+        links[current].removeAttribute("aria-current");
+        mobileLinks[current].removeAttribute("aria-current");
+      }
+      current = index;
+      var active = links[index];
+      active.setAttribute("aria-current", "location");
+      mobileLinks[index].setAttribute("aria-current", "location");
+      revealCurrent(toc);
+    };
+    var scheduleToc = function () {
+      if (!pending) window.requestAnimationFrame(updateToc);
+      pending = true;
+    };
+    document.addEventListener("scroll", scheduleToc, { passive: true });
+    window.addEventListener("resize", scheduleToc);
+    window.addEventListener("load", scheduleToc);
+    if ("ResizeObserver" in window) {
+      var sizes = new ResizeObserver(function (entries) {
+        entries.forEach(function (entry) { revealCurrent(entry.target); });
+      });
+      sizes.observe(sidebar);
+      sizes.observe(toc);
     }
+    revealCurrent(sidebar);
+    updateToc();
   }
 
   window.addEventListener("storage", function (e) {
