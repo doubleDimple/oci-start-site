@@ -65,7 +65,7 @@ const UI = {
   zh: {
     htmlLang: "zh-CN",
     indexTitle: "甲骨文云控制台实战指南 | OCI-Start",
-    indexDesc: "甲骨文云 OCI 控制台图文教程，从生成 API 密钥、导入 OCI-Start 到创建 Linux 实例、扩容引导卷、配置 VCN、迁移公网 IP 和设置费用预警。",
+    indexDesc: "甲骨文云 OCI 控制台图文教程，介绍新账号登录、免费开机与跨区域收费、API 密钥、Linux 实例、磁盘、网络和预算预警，再用 OCI-Start 管理租户。",
     skip: "跳到主要内容",
     homeAria: "OCI-Start 首页",
     navAria: "主导航",
@@ -90,7 +90,7 @@ const UI = {
     footCopy: "基于 Apache-2.0 协议发布 · Copyright © 2024–present",
     heroEyebrow: "OCI FIELD GUIDES",
     heroTitle: "甲骨文云控制台实战指南",
-    heroLead: "先在控制台完成操作，再用 OCI-Start 管理租户。第一次接入请从第 01 篇开始。",
+    heroLead: "刚注册账号？先看[免费开机与跨区域收费](./first-day-account.html)。已有实例？从[第 01 篇获取 API 配置](./api-key-least-privilege.html)，再接入 OCI-Start。",
     stat1: "篇图文教程",
     stat2: `${STAGES.length} 个主题`,
     updated: "更新于",
@@ -122,7 +122,7 @@ const UI = {
   en: {
     htmlLang: "en",
     indexTitle: "Oracle Cloud Console Field Guides | OCI-Start",
-    indexDesc: "Oracle Cloud Console walkthroughs for API keys, OCI-Start, Free Tier, Linux VMs, boot volume backups, VCN routing, reserved public IPs and spending alerts.",
+    indexDesc: "Oracle Cloud Console guides for first sign-in, Free Tier, regional costs, API keys, Linux VMs, storage, networking, spending alerts and OCI-Start.",
     skip: "Skip to main content",
     homeAria: "OCI-Start home",
     navAria: "Main",
@@ -147,7 +147,7 @@ const UI = {
     footCopy: "Released under the Apache-2.0 License · Copyright © 2024–present",
     heroEyebrow: "OCI FIELD GUIDES",
     heroTitle: "Oracle Cloud Console Field Guides",
-    heroLead: "Start with guide 01 to connect your first tenancy. Each guide walks through the Oracle Cloud Console first, then shows where to manage the same resources in OCI-Start.",
+    heroLead: "New to OCI? [Plan your first VM and check regional costs](./first-day-account.html). Already running a VM? [Get your API configuration in guide 01](./api-key-least-privilege.html) to connect OCI-Start.",
     stat1: "guides",
     stat2: `${STAGES.length} topics`,
     updated: "Updated",
@@ -191,14 +191,14 @@ function formatInline(str) {
   safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
   safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   safe = safe.replace(/\[([^\]]+)\]\((#[a-z0-9-]+|\.\/[a-z0-9-]+\.html)\)/g, '<a href="$2">$1</a>');
-  return safe.replace(/\[([^\]]+)\]\((https:\/\/cloud\.oracle\.com\/)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  return safe.replace(/\[([^\]]+)\]\((https:\/\/(?:cloud\.oracle\.com|signup\.oraclecloud\.com)\/)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
 }
 
 function renderShell({ lang, title, description, canonicalUrl, altZhUrl, altEnUrl, ogType, ogImage, jsonLd, altSwitchHref, mainHtml }) {
   const t = UI[lang];
   const rootPrefix = lang === "en" ? "../../" : "../";
-  const guidesCssHref = lang === "en" ? "../guides.css?v=6" : "./guides.css?v=6";
-  const guidesJsHref = lang === "en" ? "../guides.js?v=3" : "./guides.js?v=3";
+  const guidesCssHref = lang === "en" ? "../guides.css?v=7" : "./guides.css?v=7";
+  const guidesJsHref = lang === "en" ? "../guides.js?v=4" : "./guides.js?v=4";
   const homeHref = rootPrefix;
   const guidesIndexHref = "./";
 
@@ -424,7 +424,7 @@ function generateIndexPage(lang) {
         <div class="guides-hero-copy">
           <span class="eyebrow" lang="en">${esc(t.heroEyebrow)}</span>
           <h1>${esc(t.heroTitle)}</h1>
-          <p>${esc(t.heroLead)}</p>
+          <p>${formatInline(t.heroLead)}</p>
         </div>
         <div class="guides-hero-meta">
           <span class="guides-stat-chip"><b>${GUIDES.length}</b> ${esc(t.stat1)}</span>
@@ -473,6 +473,56 @@ function generateIndexPage(lang) {
     altSwitchHref,
     mainHtml,
   });
+}
+
+function renderVolumePlanner(lang) {
+  const en = lang === "en";
+  const rows = [[1, 0], [1, 2], [2, 2]].map(([a1, amd]) => {
+    const count = a1 + amd;
+    const used = count * 50;
+    const spec = `${2 / a1} OCPU / ${12 / a1} GB`;
+    return `<tr data-count="${count}">
+      <th scope="row">${a1} × A1${amd ? ` <span>+ ${amd} × AMD Micro</span>` : ""}
+        <small>${spec}</small>
+      </th>
+      <td>${used} GB</td><td>${200 - used} GB</td>
+    </tr>`;
+  });
+  return `<div class="volume-planner" lang="${UI[lang].htmlLang}">
+    <div class="volume-fields" hidden>
+      <label>${en ? "Boot volume per new VM (GB)" : "每台新机引导卷（GB）"}
+        <input type="number" inputmode="numeric" min="1" step="1" required value="50">
+      </label>
+      <label>${en ? "Existing volumes in total (GB)" : "已有卷合计（GB）"}
+        <input type="number" inputmode="numeric" min="0" step="1" required value="0">
+      </label>
+      <span role="alert" hidden>${en ? "Enter whole GB. Use at least 1 for each boot volume and 0 or more for existing volumes." : "请填整数。每台引导卷大于 0，已有卷可填 0。"}</span>
+    </div>
+    <table>
+      <caption>${en ? "Home region · 200 GB. Capacity only, no cost estimate." : "主区域 200 GB。只算容量，不估费用。"}
+        <span>${en ? "Each new VM uses a 50 GB boot volume. Existing volumes total 0 GB." : "每台新机引导卷 50 GB，已有卷合计 0 GB。"}</span>
+      </caption>
+      <thead><tr>
+        <th scope="col">${en ? "New VMs" : "新机组合"}<small>${en ? "Specs per A1" : "A1 单机规格"}</small></th>
+        <th scope="col">${en ? "Total" : "合计"}</th>
+        <th scope="col">${en ? "Left" : "剩余"}</th>
+      </tr></thead>
+      <tbody aria-live="polite" aria-atomic="true">${rows.join("")}</tbody>
+    </table>
+  </div>`;
+}
+
+function renderComparison({ caption, headings, rows }) {
+  const header = headings.map((label) => `<th scope="col">${esc(label)}</th>`).join("");
+  const body = rows.map(([label, ...values]) => {
+    const cells = values.map((value) => `<td>${esc(value)}</td>`).join("");
+    return `<tr><th scope="row">${esc(label)}</th>${cells}</tr>`;
+  });
+  return `<table class="guide-comparison">
+    <caption>${esc(caption)}</caption>
+    <thead><tr>${header}</tr></thead>
+    <tbody>${body.join("")}</tbody>
+  </table>`;
 }
 
 function generateArticlePage(guide, idx, lang) {
@@ -524,6 +574,8 @@ function generateArticlePage(guide, idx, lang) {
           `</div>`
         );
       }
+      if (sec.volumePlanner) parts.push(renderVolumePlanner(lang));
+      if (sec.comparison) parts.push(renderComparison(sec.comparison));
       if (sec.callout) {
         parts.push(
           `<aside class="guide-callout" data-type="${esc(sec.callout.type || "tip")}">` +
@@ -722,7 +774,7 @@ function bilingual(zh, en) {
   return `<span lang="en">${esc(en)}</span><span lang="zh-CN">${esc(zh)}</span>`;
 }
 
-const featured = [API_GUIDE, "create-linux-instance", "cost-analysis"].map((id) => {
+const featured = [API_GUIDE, "first-day-account", "create-linux-instance"].map((id) => {
   const g = GUIDES.find((guide) => guide.id === id);
   return `<article class="guide-preview-card">
             <div class="guide-preview-media">

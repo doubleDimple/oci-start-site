@@ -36,7 +36,7 @@
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
   <link rel="stylesheet" href="../../styles.css?v=13">
   <link rel="stylesheet" href="../../sections.css?v=18">
-  <link rel="stylesheet" href="../guides.css?v=6">
+  <link rel="stylesheet" href="../guides.css?v=7">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -109,6 +109,7 @@
             <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
             <li><a class="sidebar-link" href="./concepts-free-tier.html" aria-current="page"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
             <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">21</span><span>Your first VM and its costs</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -161,7 +162,7 @@
         </aside>
         <article class="reader-article">
           <details class="mobile-chapters">
-            <summary><span>Switch guide (2 / 20)</span><span aria-hidden="true">▾</span></summary>
+            <summary><span>Switch guide (2 / 21)</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
               <a class="sidebar-back" href="./">← All guides</a>
               <div class="sidebar-group">
@@ -170,6 +171,7 @@
             <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
             <li><a class="sidebar-link" href="./concepts-free-tier.html" aria-current="page"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
             <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">21</span><span>Your first VM and its costs</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -223,7 +225,7 @@
           </details>
           <div class="article-meta-bar">
             <span class="article-stage-pill">Basics</span>
-            <span>02 / 20</span>
+            <span>02 / 21</span>
             <span>4 min read</span>
             <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
           </div>
@@ -263,13 +265,13 @@
           </section>
           <section class="article-section" id="remaining-capacity" tabindex="-1">
           <h2>Size the second A1</h2>
-          <p>A1 includes 1,500 OCPU-hours and 9,000 GB-hours of memory per month. For VMs that run all month, plan for <strong>2 OCPUs and 12 GB of memory</strong> in total across the tenancy. Up to two AMD E2.1.Micro VMs qualify separately.</p>
+          <p>On the free plan, A1 includes 1,500 OCPU-hours and 9,000 GB-hours of memory per month. For VMs that run all month, plan for <strong>2 OCPUs and 12 GB of memory</strong> in total across the tenancy. Up to two AMD E2.1.Micro VMs qualify separately.</p>
           <ul class="article-bullets"><li>If your first A1 uses 1 OCPU and 6 GB of memory, the second can use another <strong>1 OCPU and 6 GB</strong>.</li><li>A 100 GB boot volume and a 50 GB data volume leave <code>200 − 100 − 50 = 50 GB</code>.</li><li>Check the image, shape and boot volume size before launching the VM. A new 50 GB system disk uses the remaining allowance exactly. An 80 GB disk would put the tenancy 30 GB over.</li></ul>
           </section>
           <section class="article-section" id="account-types" tabindex="-1">
           <h2>Check again before the trial ends</h2>
           <p>Trial credits can cover additional resources. If you plan to stay on the free tier, back up your data and check your combined A1 allocation before the trial expires. Exceeding the limit at expiry without upgrading can disable all A1 instances in the tenancy and lead to deletion after 30 days.</p>
-          <p>Pay As You Go accounts retain eligible free allowances and can incur charges for excess usage. An <code>Out of host capacity</code> error means suitable hosts are unavailable. Try another supported availability domain in the same region or retry later.</p>
+          <p>After upgrading, check the <a href="./first-day-account.html">paid A1 allowance and regional charges</a> for your subscription. An <code>Out of host capacity</code> error means suitable hosts are unavailable. Try another supported availability domain in the same region or retry later.</p>
           </section>
           <section class="article-section" id="oci-start" tabindex="-1">
           <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
@@ -318,6 +320,6 @@
     </div>
   </footer>
 
-  <script src="../guides.js?v=3" defer></script>
+  <script src="../guides.js?v=4" defer></script>
 </body>
 </html>

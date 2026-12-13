@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>甲骨文云新手怎么免费开机？升级和扩区后怎么收费？ | OCI-Start</title>
+  <meta name="description" content="从首次登录 OCI 到读懂账单，查清什么时候会扣钱。试算一台 A1 加两台 AMD 的磁盘余量，比较只用主区域和增开一到两个副区域的月费。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://oci.objboy.com/guides/first-day-account.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/first-day-account.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/first-day-account.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/first-day-account.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="甲骨文云新手怎么免费开机？升级和扩区后怎么收费？ | OCI-Start">
+  <meta property="og:description" content="从首次登录 OCI 到读懂账单，查清什么时候会扣钱。试算一台 A1 加两台 AMD 的磁盘余量，比较只用主区域和增开一到两个副区域的月费。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/first-day-account.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/first-day-home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="甲骨文云新手怎么免费开机？升级和扩区后怎么收费？ | OCI-Start">
+  <meta name="twitter:description" content="从首次登录 OCI 到读懂账单，查清什么时候会扣钱。试算一台 A1 加两台 AMD 的磁盘余量，比较只用主区域和增开一到两个副区域的月费。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/first-day-home.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"甲骨文云新手怎么免费开机？升级和扩区后怎么收费？","description":"从首次登录 OCI 到读懂账单，查清什么时候会扣钱。试算一台 A1 加两台 AMD 的磁盘余量，比较只用主区域和增开一到两个副区域的月费。","url":"https://oci.objboy.com/guides/first-day-account.html","articleSection":"入门基础","image":["https://oci.objboy.com/assets/guides/first-day-home.png","https://oci.objboy.com/assets/guides/first-day-account.png","https://oci.objboy.com/assets/guides/first-day-profile.png","https://oci.objboy.com/assets/guides/first-day-tenancy.png","https://oci.objboy.com/assets/guides/region-speed-test-regions.png","https://oci.objboy.com/assets/guides/cost-analysis-filters.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingup_topic-Sign_Up_for_Free_Oracle_Cloud_Promotion.htm","https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingin_topic-Signing_In_for_the_First_Time.htm","https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm","https://www.oracle.com/cloud/free/faq/","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/changingpaymentmethod.htm","https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm","https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm","https://docs.oracle.com/en-us/iaas/Content/General/service-limits/view-tenancy.htm","https://www.oracle.com/cloud/price-list/","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm","https://www.oracle.com/contracts/docs/paas_iaas_universal_credits_3940775.pdf#page=264","https://www.oracle.com/cloud/networking/virtual-cloud-network/pricing/","https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumeperformance.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/References/microsoftlicensing.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resource-billing-stopped-instances.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/terminatinginstance.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm","https://docs.oracle.com/get-started/subscriptions-cloud/ocpib/understanding-your-invoice.html"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/first-day-account.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"新账号开机与收费规则","item":"https://oci.objboy.com/guides/first-day-account.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=13">
+  <link rel="stylesheet" href="../sections.css?v=18">
+  <link rel="stylesheet" href="./guides.css?v=7">
+</head>
+<body class="reader-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/first-day-account.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+            <li><a class="sidebar-link" href="./first-day-account.html" aria-current="page"><span class="s-num">21</span><span>新账号开机与收费规则</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>切换章节（21 / 21）</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← 返回教程目录</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+            <li><a class="sidebar-link" href="./first-day-account.html" aria-current="page"><span class="s-num">21</span><span>新账号开机与收费规则</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">入门基础</span>
+            <span>21 / 21</span>
+            <span>约 12 分钟阅读</span>
+            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+          </div>
+          <h1>甲骨文云新手怎么免费开机？升级和扩区后怎么收费？</h1>
+          <p class="article-summary">从首次登录 OCI 到读懂账单，查清什么时候会扣钱。试算一台 A1 加两台 AMD 的磁盘余量，比较只用主区域和增开一到两个副区域的月费。</p>
+          <div class="author-note">
+            <div class="author-note-label">开始前</div>
+            <p>只想免费用一台 Linux 服务器？保留 Free Tier，在主区域选符合条件的规格和镜像。标准试用到期不会自动转成按量付费。可以先看<a href="#billing-plan">什么时候会扣钱</a>、<a href="#storage">免费磁盘能开几台</a>，或直接对照<a href="#lowest-cost">扩区后的省钱方案</a>。</p>
+          </div>
+          <section class="article-section" id="sign-in" tabindex="-1">
+          <h2>用欢迎邮件里的云账号名登录</h2>
+          <ol class="article-steps"><li>还没注册的话，从 <a href="https://signup.oraclecloud.com/" target="_blank" rel="noopener noreferrer">Oracle 注册页</a>验证邮箱，设置密码，记下 Cloud Account Name。选 Home Region 前可以<a href="./region-speed-test.html">测一下所在网络的延迟</a>。账号建好后主区域就固定了。按页面提示验证联系信息和付款方式，再提交试用申请。</li><li>找到 Oracle 发来的欢迎或激活邮件。需要激活时先按提示完成，再打开 <a href="https://cloud.oracle.com/" target="_blank" rel="noopener noreferrer">OCI 控制台</a>。首屏填云账号名，点 Next。到身份域登录页再填用户名或邮箱和密码。</li><li>按提示绑定多因素验证（MFA）。保留当前登录会话，用另一个浏览器窗口试一次登录，确认能收到验证请求。再<a href="./mfa-bypass-code.html">生成并离线保存一个绕过码</a>，换手机时用得上。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/first-day-account.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/first-day-account.png" width="1280" height="552" loading="lazy" decoding="async" alt="左侧第一格要填 Cloud Account Name。忘记名字时，点 Next 下方的 Get help，或回邮箱搜索 Oracle 的欢迎信。">
+            </a>
+            <figcaption><span>左侧第一格要填 Cloud Account Name。忘记名字时，点 Next 下方的 Get help，或回邮箱搜索 Oracle 的欢迎信。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/cloud-oracle.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/first-day-account.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="billing-plan" tabindex="-1">
+          <h2>绑了卡，什么时候才会真的扣钱？</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">账单和成本管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">升级和管理付款</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">订阅信息</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Plan Type</span></div>
+          <p>卡里突然出现一笔待处理金额，先看银行记录是预授权还是已入账。注册验卡和升级都可能触发临时预授权。Oracle 会撤销验证授权，银行恢复可用额度的时间各有不同。</p>
+          <p>在控制台找 Upgrade and Manage Payment，已升级的账号可能显示 Manage Payment。看 Subscription Information 下的 <strong>Plan Type</strong>，查状态时无需点升级确认。回首页的 Cost analysis 卡片核对试用余额和到期日。</p>
+          <ul class="article-bullets"><li><strong>Free Tier，试用中</strong>。标准试用提供 300 美元赠金，最长 30 天，用完或到期就结束。比如你试了一台付费规格，产生 8 美元符合抵扣条件的费用，没有其他用量时，赠金余额会从 300 变成 292 美元。</li><li><strong>试用结束，未升级</strong>。仍可使用符合条件的 Always Free 资源。付费资源会被回收，超出免费限制的新建请求可能被拒绝。别等到登录不上机器才备份。</li><li><strong>按量付费（Pay As You Go，简称 PAYG）</strong>。在试用期间主动升级，仍可用剩余赠金。赠金耗尽或试用到期后，超出免费范围的用量按订阅费率结算，通常按月后付。即使没登录控制台，运行中的机器也可能产生账单。</li></ul>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">升级前先看资源清单</p><p>想保留试用时开的机器，先核对它的规格、镜像、磁盘和所在区域。升级后仍在运行的付费资源，可能从消耗赠金转为产生应付费用。</p></aside>
+          </section>
+          <section class="article-section" id="profile" tabindex="-1">
+          <h2>点头像，找到登录身份和租户</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">右上角头像</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Profile</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Tenancy</span></div>
+          <p>Oracle 把这个云账号管理的资源归在一个租户（Tenancy）下。点右上角头像，记下身份域，再点 Tenancy 后面的租户名称。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/first-day-profile.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/first-day-profile.png" width="201" height="333" loading="lazy" decoding="async" alt="图里的 Default 是登录身份域。往下一行才是租户名称，点它进入租户详情。">
+            </a>
+            <figcaption><span>图里的 Default 是登录身份域。往下一行才是租户名称，点它进入租户详情。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/profile.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/first-day-profile.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="home-region" tabindex="-1">
+          <h2>确认开机地点，别只看右上角的城市</h2>
+          <p>在租户详情里找到 <strong>Home region</strong>。再打开顶部区域菜单，点 Manage regions，在带 Home Region 标记的行里核对名称，切回这里开第一台机器。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/first-day-tenancy.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/first-day-tenancy.png" width="1280" height="832" loading="lazy" decoding="async" alt="示例租户的 Home region 是 IAD，对应美国东部阿什本。绿色 Active 说明租户可用，账户是否升级要看 Plan Type。">
+            </a>
+            <figcaption><span>示例租户的 Home region 是 IAD，对应美国东部阿什本。绿色 Active 说明租户可用，账户是否升级要看 Plan Type。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/tenancy-details.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/first-day-tenancy.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="instances" tabindex="-1">
+          <h2>免费账号能开几台？先选 A1 还是 AMD</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">创建实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">镜像和配置</span></div>
+          <p>只想搭个小网站，可以先开一台。看一下软件提供的安装包，支持 <code>arm64</code> 就可以考虑 A1，只有 <code>x86_64</code> 版本时再看 AMD。</p>
+          <ul class="article-bullets"><li><strong>Arm A1</strong> 选 <code>VM.Standard.A1.Flex</code>。免费账号每月有 1,500 OCPU 小时和 9,000 GB 内存小时。连续运行一整月，合计按 <strong>2 OCPU、12 GB</strong> 规划。可以开一台 2+12，也可拆成两台 1+6。按 31 天算，两种方案都用 1,488 OCPU 小时和 8,928 GB 内存小时。</li><li><strong>AMD Micro</strong> 认准 <code>VM.Standard.E2.1.Micro</code>，另有最多两台。常说的「1+1」容易让人以为每台有一整个 OCPU。实际每台有 1 GB 内存，CPU 基线为 1/8 OCPU，可突发使用更多算力。其他 AMD 规格要单独查价。</li><li><strong>三台组合</strong>可以是一台 2+12 的 A1 加两台 AMD Micro。还要看实际库存、服务限额和磁盘余量。遇到 <code>Out of host capacity</code>，可稍后重试或换主区域里支持该规格的可用性域。直接换成另一种 Flex 规格可能就要付费了。</li></ul>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">试用结束前检查所有 A1</p><p>不打算升级时，先备份，再把租户内所有 A1 的合计配置降到免费范围。若到期仍超额，Oracle 会停用该租户下全部 A1，30 天后删除。闲置的免费实例也可能被回收，重要数据要另存。</p></aside>
+          </section>
+          <section class="article-section" id="storage" tabindex="-1">
+          <h2>三台机器还能加一块数据盘吗？</h2>
+          <p>主区域的引导卷（系统盘）和块存储卷（数据盘）共用 <strong>200 GB</strong>。按分配容量算，空盘也占额度。下表假设所有新机的系统盘一样大，已有卷包括保留的旧系统盘和独立数据盘。请按创建页允许的大小填写，试算表不校验镜像的最小磁盘要求。</p>
+          <div class="volume-planner" lang="zh-CN">
+    <div class="volume-fields" hidden>
+      <label>每台新机引导卷（GB）
+        <input type="number" inputmode="numeric" min="1" step="1" required value="50">
+      </label>
+      <label>已有卷合计（GB）
+        <input type="number" inputmode="numeric" min="0" step="1" required value="0">
+      </label>
+      <span role="alert" hidden>请填整数。每台引导卷大于 0，已有卷可填 0。</span>
+    </div>
+    <table>
+      <caption>主区域 200 GB。只算容量，不估费用。
+        <span>每台新机引导卷 50 GB，已有卷合计 0 GB。</span>
+      </caption>
+      <thead><tr>
+        <th scope="col">新机组合<small>A1 单机规格</small></th>
+        <th scope="col">合计</th>
+        <th scope="col">剩余</th>
+      </tr></thead>
+      <tbody aria-live="polite" aria-atomic="true"><tr data-count="1">
+      <th scope="row">1 × A1
+        <small>2 OCPU / 12 GB</small>
+      </th>
+      <td>50 GB</td><td>150 GB</td>
+    </tr><tr data-count="3">
+      <th scope="row">1 × A1 <span>+ 2 × AMD Micro</span>
+        <small>2 OCPU / 12 GB</small>
+      </th>
+      <td>150 GB</td><td>50 GB</td>
+    </tr><tr data-count="4">
+      <th scope="row">2 × A1 <span>+ 2 × AMD Micro</span>
+        <small>1 OCPU / 6 GB</small>
+      </th>
+      <td>200 GB</td><td>0 GB</td>
+    </tr></tbody>
+    </table>
+  </div>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">三台机器，每台从 50 GB 改成 80 GB</p><p>三块 50 GB 系统盘用掉 150 GB，刚好还能加一块 50 GB 数据盘。三块都改成 80 GB，就算没有数据盘也达到 240 GB。多出的 40 GB 表示容量缺口，具体收费要看哪些卷获得免费标记。到<a href="./concepts-free-tier.html">实例和磁盘清单</a>逐块核对。</p></aside>
+          </section>
+          <section class="article-section" id="launch" tabindex="-1">
+          <h2>点「创建」前，再查一次收费项</h2>
+          <ol class="article-steps"><li>回到主区域，打开 Create a VM instance。优先选兼容的 Oracle Linux 或 Ubuntu 官方镜像。复查规格全名、OCPU、内存、引导卷大小和性能。保存好 SSH 私钥，公网 SSH 来源只放行自己的出口 IP。</li><li>打开费用估算，逐项核对。看到预估月费先查明对应的资源和免费条件。金额暂时为零也要检查流量、软件许可等按实际用量计费的项目。拿不准就先退出创建页。</li><li>确认后按<a href="./create-linux-instance.html">创建 Linux 实例的完整步骤</a>提交。记下区域、区间、实例 OCID 和创建时间，之后可以直接按这些信息查账。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/first-day-home.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/first-day-home.png" width="1280" height="632" loading="lazy" decoding="async" alt="右侧 Build 里的 Create a VM instance 是创建入口。左边空白的是最近浏览记录，不能用它判断账号里有多少资源。">
+            </a>
+            <figcaption><span>右侧 Build 里的 Create a VM instance 是创建入口。左边空白的是最近浏览记录，不能用它判断账号里有多少资源。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/home-page.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/first-day-home.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="charge-list" tabindex="-1">
+          <h2>常见资源分别怎么收费？</h2>
+          <p>下面这些项目在试用时可能消耗赠金，转为 PAYG 后就要看实际应付金额。建一台普通 Linux 虚拟机，无需顺手把它们都开通。</p>
+          <ul class="article-bullets"><li><strong>计算和软件授权</strong>。付费规格看 OCPU、内存和运行时间。选择 Oracle 提供许可的 Windows Server 或 Marketplace 的 Paid 镜像，还可能单收授权费。数据库服务也要核对版本、许可和容量。</li><li><strong>磁盘性能和备份</strong>。付费卷要看容量和性能单位（VPU），默认 Balanced 为每 GB 10 VPU。调高性能前重看估算。引导卷和数据盘的免费备份合计最多 5 份，Oracle 服务条款还列出合计 500 GB 上限。检查定时备份会保留几份。</li><li><strong>对象存储</strong>。上传到存储桶的文件另算。纯免费账号试用结束后，三种存储层合计 20 GB。付费账号按标准、低频、归档各 10 GB 核对。每月前 50,000 次对象存储 API 请求在免费范围内。试用到期不升级时，如果所有桶合计超过 20 GB，Oracle 会删除全部对象，请提前导出。</li><li><strong>公网和跨区流量</strong>。从电脑上传到云端属于入站，普通公网入站免费。访客下载你网站上的文件属于出站，租户每月前 10 TB 公网出站免费，多台机器共用。超额看流量发出地的费率。跨区域复制还要核对传输和目标端存储。</li><li><strong>负载均衡</strong>。新账号的一个免费灵活负载均衡器要求最小、最大带宽都设为 10 Mbps。再建一个同类负载均衡器或提高带宽，可能产生费用。另有一个网络负载均衡器的免费名额。</li></ul>
+          </section>
+          <section class="article-section" id="regions" tabindex="-1">
+          <h2>升级后能多开两个区域吗？副区域怎么算？</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">治理和管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">限制、配额和使用情况</span></div>
+          <ol class="article-steps"><li>在 Limits, Quotas and Usage 里，服务选 Regions，范围选 Tenancy，资源找 <code>Subscribed region count</code>。对照区域列表数一数，若上限是 3、已订阅 1 个主区域，才还有 2 个名额。</li><li>Oracle 的区域文档列出的试用、免费和 PAYG 默认上限都是 1。付费租户需要更多区域，可以从帮助菜单申请提高服务限额，选 Regions 并填写希望达到的总数。等批准后再决定是否订阅，区域订阅无法撤销。</li><li>确有需要且限额足够时，从顶部区域菜单进「管理区域」，找到目标区域，选 Subscribe 并确认。等状态变成 Subscribed，再从顶部切过去。订阅新区域不会再给一份 A1 或 200 GB 磁盘额度。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/region-speed-test-regions.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/region-speed-test-regions.png" width="1280" height="740" loading="lazy" decoding="async" alt="示例中阿什本是主区域，东京是另一个已订阅区域。Subscribed 表示可以使用该区域，具体资源仍需查价。">
+            </a>
+            <figcaption><span>示例中阿什本是主区域，东京是另一个已订阅区域。Subscribed 表示可以使用该区域，具体资源仍需查价。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/manage-regions.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/region-speed-test-regions.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">主区的 CPU 和内存没用完，能带去副区吗？</p><p>Oracle 价目表按付费租户列出每月 3,000 OCPU 小时和 18,000 GB 内存小时的 A1 免费用量，由符合条件的 A1 裸金属、虚拟机和容器实例共享。不要再加上免费账号的那一份。Always Free 文档要求免费计算实例建在主区域，价目表也没有承诺每个副区域都能抵扣。先按可能收费做预算，核对自己的订阅费率和分区账单。</p></aside>
+          </section>
+          <section class="article-section" id="volume-bill" tabindex="-1">
+          <h2>副区域只开一台，系统盘一个月要多少钱？</h2>
+          <p><strong>副区域的引导卷和数据盘按正常块存储费率计费</strong>，主区域剩余空间抵不了。即使 A1 的计算费显示为零，系统盘仍可能单独出账。</p>
+          <p>以一块保留整月的 50 GB Balanced 付费卷为例。按 2026 年 12 月 13 日核对的美元公开单价，容量每 GB 每月 0.0255 美元，性能每 VPU 每 GB 每月 0.0017 美元。合计 <code>50 × (0.0255 + 10 × 0.0017) = 2.125</code>，约 <strong>2.13 美元/月</strong>。这里只算一块盘，未含计算、备份、流量和税费。下单前以自己订阅的币种和费率重算。</p>
+          </section>
+          <section class="article-section" id="lowest-cost" tabindex="-1">
+          <h2>扩区后怎么开机最省？</h2>
+          <p>假设主区域已有一台 2 OCPU、12 GB 的 A1，网站也能正常用。新区域刚获批，最省钱的做法是<strong>先不建新机</strong>。先<a href="./region-speed-test.html">测网络延迟</a>，只有访问速度或业务确实需要时才增加实例。只是需要更多算力时，先查主区还剩多少 A1 用量和免费磁盘空间。主区能容纳就地扩容时，通常可以省下副区的系统盘费。</p>
+          <p>下面只比较新增的 A1 和系统盘。每台用一块 50 GB Balanced 卷，整月运行 31 天（744 小时），用免费 Linux 镜像。两列分别假设副区域的计算用量全部免计费、或全部按公开单价收费，都计入磁盘。部分抵扣时，按实际未抵扣用量算。</p>
+          <table class="guide-comparison">
+    <caption>副区域每月比原来多花多少（美元，未含流量、备份和税费）</caption>
+    <thead><tr><th scope="col">新增方案</th><th scope="col">计算全抵扣</th><th scope="col">计算全自费</th></tr></thead>
+    <tbody><tr><th scope="row">只用主区域</th><td>$0.00</td><td>$0.00</td></tr><tr><th scope="row">一个副区，1 台 1+6</th><td>$2.13</td><td>$16.26</td></tr><tr><th scope="row">一个副区，1 台 2+12</th><td>$2.13</td><td>$30.40</td></tr><tr><th scope="row">两个副区，各 1 台 1+6</th><td>$4.25</td><td>$32.52</td></tr></tbody>
+  </table>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">1+6 的 16.26 美元怎么算？</p><p>1 OCPU 每小时 0.01 美元，内存每 GB 每小时 0.0015 美元。<code>744 × (0.01 + 6 × 0.0015) + 2.125 = 16.261</code> 美元。表里先合计再四舍五入，两个副区的磁盘费按 <code>2 × 2.125</code> 计算。</p></aside>
+          </section>
+          <section class="article-section" id="pick-a-plan" tabindex="-1">
+          <h2>按用途选一套开法</h2>
+          <ul class="article-bullets"><li><strong>只想跑一个小服务</strong>。先在主区域用一台符合免费条件的机器。没有额外需求，两个 AMD 名额留空也没损失，还能把磁盘空间留给数据。</li><li><strong>只需要一个副区域</strong>。在顶部切到目标区。程序支持 Arm 的话，选 A1.Flex，按负载分配 CPU 和内存，系统盘选镜像允许且够用的大小，核对默认性能。主区的两个 AMD Micro 免费名额也不能直接搬过来。两项服务能安全合用一台时，单台 2+12 和两台 1+6 算力合计相同，前者每月少一块盘，按本例约省 2.13 美元。</li><li><strong>两个副区域都要用</strong>。主区 2+12，加两个副区各 1+6，合计 4 OCPU、24 GB。31 天是 2,976 OCPU 小时和 17,856 GB 内存小时。若三台都适用同一付费租户的 A1 免费档且没有别的 A1 用量，合计在价目表的月度范围内。两个副区的盘仍要付钱。创建前逐区确认，别把 4.25 美元当作账单上限。</li><li><strong>偶尔测试</strong>。假设副区一台 1+6 只跑了 40 小时。全额计费时算力花 <code>40 × 0.019 = 0.76</code> 美元。若停机后把系统盘留了整月，磁盘还要约 2.13 美元。能重建的测试环境，先导出要保留的数据，确认后再终止实例并清理测试盘。</li></ul>
+          </section>
+          <section class="article-section" id="check-costs" tabindex="-1">
+          <h2>怎么查是哪项在花钱，怎样避免继续扣费？</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">账单和成本管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">成本管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">成本分析</span></div>
+          <ol class="article-steps"><li>准备升级或试用付费资源时，先<a href="./budget-alerts.html">设置预算邮件预警</a>。可以给根区间设每月 5 美元预算，实际支出达到 20% 就提醒。规则一般每 24 小时评估，超过 1 美元不会自动停机。</li><li>在 Cost Analysis 里把时间选到创建日前后，按天看 Cost，先按 Service 分组。查副区域时添加 Region 筛选，再按 SKU 分组，分别找 A1 处理器（<code>B93297</code>）、内存（<code>B93298</code>）和块存储的容量、性能两项。成本数据最多可能延迟 48 小时，最终应付金额看 Invoices。</li><li>暂时不用标准虚拟机时，在控制台点 Stop，等状态变成 Stopped，标准机型会暂停计算计费，已分配的卷仍然保留。只在 Linux 里执行关机命令可能继续计费。Dense I/O、HPC 和部分 GPU 等规格即便停止也可能收费。</li><li>确定不用时，先备份并验证能恢复。终止实例默认会保留引导卷。逐个区域检查引导卷、数据盘、备份、负载均衡器和存储桶，只清理确认不再需要的资源，再<a href="./cost-analysis.html">按资源 OCID 复查费用</a>。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/cost-analysis-filters.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/cost-analysis-filters.png" width="1103" height="289" loading="lazy" decoding="async" alt="先看 1 的 UTC 日期、2 的 Daily 和 3 的 Cost。点 5 可以选区域，6 可以从服务切换到 SKU。">
+            </a>
+            <figcaption><span>先看 1 的 UTC 日期、2 的 Daily 和 3 的 Cost。点 5 可以选区域，6 可以从服务切换到 SKU。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/costanalysis_3.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/cost-analysis-filters.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>在 OCI-Start 里复查区域、配额和费用</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">目标租户的操作菜单</span></div>
+          <p>用第 01 篇的方法导入租户后，先核对已有资源。官网已经开好的机器无需再提交一次开机任务。</p>
+          <ol class="article-steps"><li>打开「区域订阅 → 已订阅」，认准主区域。打开「查看配额」，选对应区域，分别查询计算和块存储。这里的「可用」代表还允许申请多少资源，免费余量要另外算。选择开机模板时也要核对数字。看到 4 OCPU、24 GB 的 ARM 模板，先确认是否为付费租户及当月余量，免费账号不要按这个配置规划整月运行。</li><li>使用 Redwood 界面时，在「块存储与快照」核对当前区域的引导卷和数据盘。切到副区域即使看到 <code>X / 200 GB</code>，也不能据此判断有 200 GB 免费空间。</li><li>回租户操作菜单，点「费用查询」，选同一时间段，点「查询费用」。在「费用明细」对照 SKU 和资源 ID。若结果为空或需要按区域拆分，回官方成本分析核对。</li></ol>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingup_topic-Sign_Up_for_Free_Oracle_Cloud_Promotion.htm" target="_blank" rel="noopener noreferrer">注册免费账号 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingin_topic-Signing_In_for_the_First_Time.htm" target="_blank" rel="noopener noreferrer">首次登录 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm" target="_blank" rel="noopener noreferrer">免费试用与到期处理 ↗</a></li><li><a href="https://www.oracle.com/cloud/free/faq/" target="_blank" rel="noopener noreferrer">免费套餐常见问题 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/changingpaymentmethod.htm" target="_blank" rel="noopener noreferrer">升级和信用卡预授权 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm" target="_blank" rel="noopener noreferrer">永久免费资源清单 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm" target="_blank" rel="noopener noreferrer">订阅区域上限与提额 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/General/service-limits/view-tenancy.htm" target="_blank" rel="noopener noreferrer">查看租户服务限额 ↗</a></li><li><a href="https://www.oracle.com/cloud/price-list/" target="_blank" rel="noopener noreferrer">云服务价目表 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm" target="_blank" rel="noopener noreferrer">估算每月费用 ↗</a></li><li><a href="https://www.oracle.com/contracts/docs/paas_iaas_universal_credits_3940775.pdf#page=264" target="_blank" rel="noopener noreferrer">服务条款及备份上限（PDF） ↗</a></li><li><a href="https://www.oracle.com/cloud/networking/virtual-cloud-network/pricing/" target="_blank" rel="noopener noreferrer">公网流量计费 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumeperformance.htm" target="_blank" rel="noopener noreferrer">块存储性能 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/References/microsoftlicensing.htm" target="_blank" rel="noopener noreferrer">Windows 授权 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resource-billing-stopped-instances.htm" target="_blank" rel="noopener noreferrer">关机后的计费规则 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/terminatinginstance.htm" target="_blank" rel="noopener noreferrer">终止实例与保留引导卷 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm" target="_blank" rel="noopener noreferrer">成本分析 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm" target="_blank" rel="noopener noreferrer">预算邮件 ↗</a></li><li><a href="https://docs.oracle.com/get-started/subscriptions-cloud/ocpib/understanding-your-invoice.html" target="_blank" rel="noopener noreferrer">账单和付款周期 ↗</a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./budget-alerts.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">20 · 月度预算与邮件预警</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title">本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#sign-in">用欢迎邮件里的云账号名登录</a>
+            <a href="#billing-plan">绑了卡，什么时候才会真的扣钱？</a>
+            <a href="#profile">点头像，找到登录身份和租户</a>
+            <a href="#home-region">确认开机地点，别只看右上角的城市</a>
+            <a href="#instances">免费账号能开几台？先选 A1 还是 AMD</a>
+            <a href="#storage">三台机器还能加一块数据盘吗？</a>
+            <a href="#launch">点「创建」前，再查一次收费项</a>
+            <a href="#charge-list">常见资源分别怎么收费？</a>
+            <a href="#regions">升级后能多开两个区域吗？副区域怎么算？</a>
+            <a href="#volume-bill">副区域只开一台，系统盘一个月要多少钱？</a>
+            <a href="#lowest-cost">扩区后怎么开机最省？</a>
+            <a href="#pick-a-plan">按用途选一套开法</a>
+            <a href="#check-costs">怎么查是哪项在花钱，怎样避免继续扣费？</a>
+            <a href="#oci-start">在 OCI-Start 里复查区域、配额和费用</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=4" defer></script>
+</body>
+</html>

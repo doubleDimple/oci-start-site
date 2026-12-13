@@ -266,5 +266,25 @@
     "width": 1280,
     "height": 457,
     "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/budget/images/alert-rules.png"
+  },
+  "first-day-account.png": {
+    "width": 1280,
+    "height": 552,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/cloud-oracle.png"
+  },
+  "first-day-home.png": {
+    "width": 1280,
+    "height": 632,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/home-page.png"
+  },
+  "first-day-profile.png": {
+    "width": 201,
+    "height": 333,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/profile.png"
+  },
+  "first-day-tenancy.png": {
+    "width": 1280,
+    "height": 832,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/tenancy-details.png"
   }
 }

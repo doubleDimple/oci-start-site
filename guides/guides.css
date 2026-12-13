@@ -31,6 +31,12 @@
   line-height: 1.75;
   text-wrap: pretty;
 }
+.guides-hero-copy a {
+  color: var(--brand);
+  font-weight: 560;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .guides-hero-meta {
   display: flex;
   flex-wrap: wrap;
@@ -566,6 +572,51 @@
   inset-inline-start: 14px;
   color: var(--brand);
   font: 700 .76rem/1.4 var(--mono);
+}
+
+/* Home region volume planner */
+.volume-planner, .guide-comparison {
+  margin-block: 16px;
+  font-size: .9rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.volume-fields:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 10px 16px;
+  align-items: end;
+}
+.volume-fields input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-1);
+  background: var(--bg-elv);
+  font: 550 1rem var(--sans);
+}
+.volume-fields input[aria-invalid="true"] { border-color: var(--brand); }
+.volume-fields [role="alert"] { grid-column: 1 / -1; color: var(--brand); }
+.volume-planner table, .guide-comparison { width: 100%; table-layout: fixed; border-collapse: collapse; }
+:is(.volume-planner, .guide-comparison) caption { text-align: start; color: var(--text-2); padding-block: 10px; text-wrap: balance; }
+:is(.volume-planner, .guide-comparison) :is(th, td) { padding: 10px clamp(4px, 1vw, 14px); text-align: end; border-bottom: 1px solid var(--divider); }
+:is(.volume-planner, .guide-comparison) th { font-weight: 600; }
+:is(.volume-planner, .guide-comparison) thead { background: var(--bg-soft); }
+:is(.volume-planner, .guide-comparison) th:first-child { text-align: start; width: 46%; }
+.volume-planner th span { display: inline-block; }
+.volume-planner small { display: block; font-size: .82rem; font-weight: 400; color: var(--text-2); }
+:is(.volume-planner, .guide-comparison) td:last-child { font-weight: 650; text-wrap: balance; }
+.volume-planner .is-over td:last-child { color: var(--brand); }
+.guide-comparison thead th { vertical-align: bottom; text-wrap: balance; }
+.guide-comparison td { font-family: var(--mono); }
+@media (max-width: 480px) {
+  .guide-comparison { font-size: .81rem; }
+  .guide-comparison th:first-child { width: 40%; }
 }
 
 /* Code snippet inside guide */

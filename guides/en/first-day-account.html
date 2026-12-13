@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>Oracle Cloud Free Tier guide to launching VMs and regional costs | OCI-Start</title>
+  <meta name="description" content="Check when OCI charges your card, plan free A1 and AMD instances, and compare the monthly cost of deploying in one or two additional regions.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://oci.objboy.com/guides/en/first-day-account.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/first-day-account.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/first-day-account.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/first-day-account.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Oracle Cloud Free Tier guide to launching VMs and regional costs | OCI-Start">
+  <meta property="og:description" content="Check when OCI charges your card, plan free A1 and AMD instances, and compare the monthly cost of deploying in one or two additional regions.">
+  <meta property="og:url" content="https://oci.objboy.com/guides/en/first-day-account.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/first-day-home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Oracle Cloud Free Tier guide to launching VMs and regional costs | OCI-Start">
+  <meta name="twitter:description" content="Check when OCI charges your card, plan free A1 and AMD instances, and compare the monthly cost of deploying in one or two additional regions.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/first-day-home.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Oracle Cloud Free Tier guide to launching VMs and regional costs","description":"Check when OCI charges your card, plan free A1 and AMD instances, and compare the monthly cost of deploying in one or two additional regions.","url":"https://oci.objboy.com/guides/en/first-day-account.html","articleSection":"Basics","image":["https://oci.objboy.com/assets/guides/first-day-home.png","https://oci.objboy.com/assets/guides/first-day-account.png","https://oci.objboy.com/assets/guides/first-day-profile.png","https://oci.objboy.com/assets/guides/first-day-tenancy.png","https://oci.objboy.com/assets/guides/region-speed-test-regions.png","https://oci.objboy.com/assets/guides/cost-analysis-filters.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingup_topic-Sign_Up_for_Free_Oracle_Cloud_Promotion.htm","https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingin_topic-Signing_In_for_the_First_Time.htm","https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm","https://www.oracle.com/cloud/free/faq/","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/changingpaymentmethod.htm","https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm","https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm","https://docs.oracle.com/en-us/iaas/Content/General/service-limits/view-tenancy.htm","https://www.oracle.com/cloud/price-list/","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm","https://www.oracle.com/contracts/docs/paas_iaas_universal_credits_3940775.pdf#page=264","https://www.oracle.com/cloud/networking/virtual-cloud-network/pricing/","https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumeperformance.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/References/microsoftlicensing.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resource-billing-stopped-instances.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/terminatinginstance.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm","https://docs.oracle.com/get-started/subscriptions-cloud/ocpib/understanding-your-invoice.html"],"inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/first-day-account.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Your first VM and its costs","item":"https://oci.objboy.com/guides/en/first-day-account.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+  <link rel="stylesheet" href="../../styles.css?v=13">
+  <link rel="stylesheet" href="../../sections.css?v=18">
+  <link rel="stylesheet" href="../guides.css?v=7">
+</head>
+<body class="reader-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../../" aria-label="OCI-Start home">
+        <img src="../../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../#features">Features</a>
+        <a href="../../#screenshots">Platforms</a>
+        <a href="../../#quick-start">Get Started</a>
+        <a href="../../#all-features">All Features</a>
+        <a href="./" aria-current="page">Guides</a>
+        <a href="../../#faq">FAQ</a>
+        <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer"><span>Docs</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="../first-day-account.html" data-target-lang="zh" lang="zh-CN" aria-label="切换为中文">中文</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">Switch to dark theme</span>
+          <span class="sr-only label-to-light">Switch to light theme</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="Navigation menu">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="Close navigation menu" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../../#features">Features</a></li>
+          <li><a href="../../#screenshots">Platforms</a></li>
+          <li><a href="../../#quick-start">Get Started</a></li>
+          <li><a href="../../#all-features">All Features</a></li>
+          <li><a href="./">Guides</a></li>
+          <li><a href="../../#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="Guides">
+          <a class="sidebar-back" href="./">← All guides</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
+            <li><a class="sidebar-link" href="./first-day-account.html" aria-current="page"><span class="s-num">21</span><span>Your first VM and its costs</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Account security</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Troubleshooting</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>Create a Linux VM</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>Adjust CPU and memory</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>Expand a boot volume</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Storage</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>Boot volume recovery</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>Attach a data volume</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>Private bucket transfers</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Networking</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN wizard and subnet routes</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>Moving a reserved public IP</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Costs</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>Trace costs to a resource</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>Monthly budgets and email alerts</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>Switch guide (21 / 21)</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← All guides</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
+            <li><a class="sidebar-link" href="./first-day-account.html" aria-current="page"><span class="s-num">21</span><span>Your first VM and its costs</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Account security</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Troubleshooting</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>Create a Linux VM</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>Adjust CPU and memory</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>Expand a boot volume</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Storage</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>Boot volume recovery</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>Attach a data volume</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>Private bucket transfers</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Networking</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN wizard and subnet routes</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>Moving a reserved public IP</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Costs</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>Trace costs to a resource</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>Monthly budgets and email alerts</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">Basics</span>
+            <span>21 / 21</span>
+            <span>12 min read</span>
+            <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
+          </div>
+          <h1>Oracle Cloud Free Tier guide to launching VMs and regional costs</h1>
+          <p class="article-summary">Check when OCI charges your card, plan free A1 and AMD instances, and compare the monthly cost of deploying in one or two additional regions.</p>
+          <div class="author-note">
+            <div class="author-note-label">Before you begin</div>
+            <p>For one free Linux VM, stay on Free Tier and choose an eligible shape and image in your home region. The standard trial won’t switch you to Pay As You Go automatically. Check <a href="#billing-plan">when billing starts</a>, <a href="#storage">how many disks fit</a> or <a href="#lowest-cost">the cheapest regional setup</a>.</p>
+          </div>
+          <section class="article-section" id="sign-in" tabindex="-1">
+          <h2>Sign in with the cloud account name in your welcome email</h2>
+          <ol class="article-steps"><li>New to OCI? <a href="https://signup.oraclecloud.com/" target="_blank" rel="noopener noreferrer">Sign up with Oracle</a>, verify your email, set a password and save your Cloud Account Name. You can <a href="./region-speed-test.html">test latency from your network</a> before choosing a Home Region. You can’t change it later. Verify your contact and payment details, then submit the trial request.</li><li>Find Oracle’s welcome or activation email. Complete any activation steps, then open the <a href="https://cloud.oracle.com/" target="_blank" rel="noopener noreferrer">OCI Console</a>. Enter the cloud account name and select Next. On the identity domain sign-in page, enter your username or email and password.</li><li>Set up multifactor authentication (MFA) when prompted. Keep this session open and try signing in from a separate browser window to confirm you receive the verification request. <a href="./mfa-bypass-code.html">Generate a bypass code and store it offline</a> in case you change phones.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/first-day-account.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/first-day-account.png" width="1280" height="552" loading="lazy" decoding="async" alt="Enter your Cloud Account Name in the first field on the left. If you’ve forgotten it, select Get help below Next or search your inbox for Oracle’s welcome email.">
+            </a>
+            <figcaption><span>Enter your Cloud Account Name in the first field on the left. If you’ve forgotten it, select Get help below Next or search your inbox for Oracle’s welcome email. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/cloud-oracle.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/first-day-account.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="billing-plan" tabindex="-1">
+          <h2>When will Oracle charge my card?</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Billing &amp; Cost Management</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Upgrade and Manage Payment</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Subscription Information</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Plan Type</span></div>
+          <p>If you see a pending amount on your card, check whether your bank lists it as an authorization hold or a posted charge. Oracle may place a temporary hold when you sign up or upgrade. Oracle reverses the authorization, and your bank determines when the funds become available again.</p>
+          <p>Open Upgrade and Manage Payment in the Console. Upgraded accounts may show Manage Payment. Check <strong>Plan Type</strong> under Subscription Information. You can check your plan without confirming an upgrade. On the home page, look for your remaining trial credits and expiration date in the Cost analysis card.</p>
+          <ul class="article-bullets"><li><strong>Free Tier during the trial.</strong> The standard trial includes $300 in credits for up to 30 days. It ends when you use up the credits or reach the expiration date, whichever comes first. If your only usage is $8 in eligible charges for a paid VM, your balance drops from $300 to $292.</li><li><strong>After the trial without an upgrade.</strong> You can keep eligible Always Free resources. Oracle reclaims paid resources and may reject requests that exceed free limits. Back up your data while you still have access.</li><li><strong>Pay As You Go (PAYG).</strong> If you upgrade during the trial, you can use remaining credits until the original expiration date. After the trial, Oracle bills usage beyond your free allowances at your subscription rates, usually at the end of each month. A running VM can incur charges even if you never sign in.</li></ul>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">Review your resources before upgrading</p><p>For each trial VM you want to keep, check its shape, image, volumes and region. Once your credits run out, you may have to pay for resources you leave running.</p></aside>
+          </section>
+          <section class="article-section" id="profile" tabindex="-1">
+          <h2>Find your sign-in domain and tenancy</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Profile icon at the top right</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Profile</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Tenancy</span></div>
+          <p>Oracle groups the resources in your cloud account under a tenancy. Open your profile at the top right, note the identity domain and select the name next to Tenancy.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/first-day-profile.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/first-day-profile.png" width="201" height="333" loading="lazy" decoding="async" alt="Default is the identity domain used to sign in. Select the tenancy name on the next line to open its details.">
+            </a>
+            <figcaption><span>Default is the identity domain used to sign in. Select the tenancy name on the next line to open its details. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/profile.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/first-day-profile.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="home-region" tabindex="-1">
+          <h2>Confirm your home region before you launch</h2>
+          <p>Find <strong>Home region</strong> on the tenancy details page. Open the region menu at the top of the Console and select Manage regions. Check which region carries the Home Region label and switch to it for your first VM.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/first-day-tenancy.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/first-day-tenancy.png" width="1280" height="832" loading="lazy" decoding="async" alt="IAD is US East (Ashburn), the home region in this example. The green Active label means the tenancy is available. Check Plan Type to see whether the account has been upgraded.">
+            </a>
+            <figcaption><span>IAD is US East (Ashburn), the home region in this example. The green Active label means the tenancy is available. Check Plan Type to see whether the account has been upgraded. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/tenancy-details.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/first-day-tenancy.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="instances" tabindex="-1">
+          <h2>How many A1 and AMD VMs can I run for free?</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Compute</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instances</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Create instance</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Image and shape</span></div>
+          <p>One VM is a good starting point for a small website. Check which builds your software offers. If it supports <code>arm64</code>, consider A1. If it only supports <code>x86_64</code>, look at AMD.</p>
+          <ul class="article-bullets"><li><strong>Arm A1.</strong> Choose <code>VM.Standard.A1.Flex</code>. Free accounts include 1,500 OCPU-hours and 9,000 GB-hours of memory per month. To run all month, plan for <strong>2 OCPUs and 12 GB of memory</strong> in total. Use one VM with 2 OCPUs and 12 GB or two with 1 OCPU and 6 GB each. Either setup uses 1,488 OCPU-hours and 8,928 GB-hours of memory in 31 days.</li><li><strong>AMD Micro.</strong> You can also run up to two <code>VM.Standard.E2.1.Micro</code> instances. The shorthand “1 + 1” can be misleading. Each VM has 1 GB of memory and a baseline of 1/8 OCPU, with the ability to burst above that baseline. Check prices separately for other AMD shapes.</li><li><strong>A three-VM setup.</strong> Try one A1 with 2 OCPUs and 12 GB of memory plus two AMD Micro VMs. Check host capacity, service limits and available storage. If you see <code>Out of host capacity</code>, try again later or choose another supported availability domain in your home region. Switching to another Flex shape may cost extra.</li></ul>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Check all A1 instances before the trial ends</p><p>If you plan to stay on Free Tier, back up your data and bring the combined A1 allocation within the free limits before the trial expires. If you’re still over the limit at expiry, Oracle disables all A1 instances in the tenancy and deletes them after 30 days. Oracle may also reclaim idle free instances. Keep a separate copy of important data.</p></aside>
+          </section>
+          <section class="article-section" id="storage" tabindex="-1">
+          <h2>Will a data disk fit alongside three VMs?</h2>
+          <p>In your home region, boot volumes (system disks) and block volumes (data disks) share <strong>200 GB</strong>. The full size of each volume counts, even when it’s empty. The table assumes all new VMs have the same boot volume size. Include any old boot volumes you kept and any separate data disks in the existing volume total. Use a size allowed by your image. The calculator only checks capacity.</p>
+          <div class="volume-planner" lang="en">
+    <div class="volume-fields" hidden>
+      <label>Boot volume per new VM (GB)
+        <input type="number" inputmode="numeric" min="1" step="1" required value="50">
+      </label>
+      <label>Existing volumes in total (GB)
+        <input type="number" inputmode="numeric" min="0" step="1" required value="0">
+      </label>
+      <span role="alert" hidden>Enter whole GB. Use at least 1 for each boot volume and 0 or more for existing volumes.</span>
+    </div>
+    <table>
+      <caption>Home region · 200 GB. Capacity only, no cost estimate.
+        <span>Each new VM uses a 50 GB boot volume. Existing volumes total 0 GB.</span>
+      </caption>
+      <thead><tr>
+        <th scope="col">New VMs<small>Specs per A1</small></th>
+        <th scope="col">Total</th>
+        <th scope="col">Left</th>
+      </tr></thead>
+      <tbody aria-live="polite" aria-atomic="true"><tr data-count="1">
+      <th scope="row">1 × A1
+        <small>2 OCPU / 12 GB</small>
+      </th>
+      <td>50 GB</td><td>150 GB</td>
+    </tr><tr data-count="3">
+      <th scope="row">1 × A1 <span>+ 2 × AMD Micro</span>
+        <small>2 OCPU / 12 GB</small>
+      </th>
+      <td>150 GB</td><td>50 GB</td>
+    </tr><tr data-count="4">
+      <th scope="row">2 × A1 <span>+ 2 × AMD Micro</span>
+        <small>1 OCPU / 6 GB</small>
+      </th>
+      <td>200 GB</td><td>0 GB</td>
+    </tr></tbody>
+    </table>
+  </div>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">What if you change all three boot volumes from 50 GB to 80 GB?</p><p>Three 50 GB boot volumes use 150 GB, leaving exactly enough for a 50 GB data disk. Three 80 GB boot volumes use 240 GB before you add a data disk. That puts you 40 GB over the allowance. What you pay depends on which volumes carry the Always Free label. <a href="./concepts-free-tier.html">Check each instance and volume</a>.</p></aside>
+          </section>
+          <section class="article-section" id="launch" tabindex="-1">
+          <h2>Check the cost estimate before you select Create</h2>
+          <ol class="article-steps"><li>In your home region, select Create a VM instance. Start with a compatible Oracle Linux or Ubuntu platform image. Check the full shape name, OCPUs, memory, boot volume size and performance. Save your SSH private key securely and allow public SSH access only from your own public IP address.</li><li>Open the estimate and review each item. If you see a monthly cost, identify the resource and check whether it qualifies for a free allowance. Even if the estimate shows $0, check usage charges such as data transfer and software licensing. If you’re unsure, leave the page before creating the VM.</li><li>When you’re ready, follow the <a href="./create-linux-instance.html">Linux instance walkthrough</a>. Save the region, compartment, instance OCID and creation time so you can trace any charges later.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/first-day-home.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/first-day-home.png" width="1280" height="632" loading="lazy" decoding="async" alt="Select Create a VM instance under Build on the right. The empty area on the left shows recently viewed items. Your account may still contain resources.">
+            </a>
+            <figcaption><span>Select Create a VM instance under Build on the right. The empty area on the left shows recently viewed items. Your account may still contain resources. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/home-page.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/first-day-home.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="charge-list" tabindex="-1">
+          <h2>Which resources can add to my bill?</h2>
+          <p>These services can use up trial credits or add charges to a PAYG account. You can launch a basic Linux VM without enabling every service below.</p>
+          <ul class="article-bullets"><li><strong>Compute and software licenses.</strong> For paid shapes, check OCPUs, memory and running time. Windows Server with an Oracle-provided license and Marketplace images marked Paid may add separate license charges. For databases, also check the edition, licensing and capacity.</li><li><strong>Volume performance and backups.</strong> Paid volumes have separate charges for capacity and performance units (VPUs). The default Balanced setting uses 10 VPUs per GB. Check the estimate before increasing performance. You can keep up to 5 free boot and block volume backups combined. Oracle’s service terms also set a 500 GB total limit. Check how many copies your backup schedule retains.</li><li><strong>Object Storage.</strong> Files in buckets have their own allowance. After the trial, free accounts get 20 GB across all three storage tiers combined. On paid accounts, check each tier separately. Standard, Infrequent Access and Archive each include 10 GB. The first 50,000 Object Storage API requests per month are free. If you end the trial without upgrading and have more than 20 GB in buckets, Oracle will delete all your objects. Export them first.</li><li><strong>Internet and cross-region transfers.</strong> Uploads from your computer to OCI are inbound. Ordinary inbound internet traffic is free. Visitors downloading files from your site generate outbound traffic. The first 10 TB of outbound internet traffic each month is free across the tenancy. Rates for additional traffic depend on the source region. For cross-region copies, check both transfer costs and storage at the destination.</li><li><strong>Load balancing.</strong> New accounts qualify for one free Flexible Load Balancer with both minimum and maximum bandwidth set to 10 Mbps. Adding a second one or increasing bandwidth may cost extra. One Network Load Balancer qualifies separately.</li></ul>
+          </section>
+          <section class="article-section" id="regions" tabindex="-1">
+          <h2>Can I add two regions after upgrading? What will they cost?</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Governance &amp; Administration</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Tenancy Management</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Limits, Quotas and Usage</span></div>
+          <ol class="article-steps"><li>In Limits, Quotas and Usage, set Service to Regions and Scope to Tenancy. Find <code>Subscribed region count</code> and compare the limit with your region list. For example, a limit of 3 with 1 region already subscribed (your home region) leaves room for 2 more.</li><li>Oracle lists a default limit of 1 region for trial, free and PAYG accounts. On a paid tenancy, use the Help menu to request a service limit increase. Choose Regions and enter the total number you want. Once approved, decide which regions to add. You can’t undo a region subscription.</li><li>If you need the region and have room for it, open Manage regions from the region menu. Select Subscribe for that region and confirm. Wait for Subscribed, then switch regions. You gain no extra A1 allowance or free 200 GB storage pool.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/region-speed-test-regions.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/region-speed-test-regions.png" width="1280" height="740" loading="lazy" decoding="async" alt="Ashburn is the home region here. The tenancy also subscribes to Tokyo. Subscribed means you can use the region. Check prices for the resources you plan to create there.">
+            </a>
+            <figcaption><span>Ashburn is the home region here. The tenancy also subscribes to Tokyo. Subscribed means you can use the region. Check prices for the resources you plan to create there. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/manage-regions.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/region-speed-test-regions.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Can I use spare CPU and memory allowances in another region?</p><p>Oracle’s price list gives paid tenancies 3,000 A1 OCPU-hours and 18,000 GB-hours of memory free each month, shared across eligible A1 bare metal, VM and container instances. Don’t add the free account allowance to those figures. The Always Free documentation requires free compute instances to be in your home region. The price list doesn’t guarantee that the allowance applies in every other region. Budget for possible charges and check your subscription rates and costs by region.</p></aside>
+          </section>
+          <section class="article-section" id="volume-bill" tabindex="-1">
+          <h2>What does one boot volume cost outside my home region?</h2>
+          <p><strong>Boot and data volumes outside your home region use standard Block Volume rates.</strong> Unused storage in your home region won’t cover them. Even if A1 compute shows $0, the boot volume can appear as a separate charge.</p>
+          <p>Take a paid 50 GB Balanced volume kept for a full month. At the USD list rates checked on December 13, 2026, capacity costs $0.0255 per GB per month and performance costs $0.0017 per VPU per GB per month. That gives <code>50 × (0.0255 + 10 × 0.0017) = 2.125</code>, or about <strong>$2.13 per month</strong> for one volume. Compute, backups, data transfer and taxes are extra. Recalculate using your subscription currency and rates before you launch.</p>
+          </section>
+          <section class="article-section" id="lowest-cost" tabindex="-1">
+          <h2>What is the cheapest way to use another region?</h2>
+          <p>Suppose a 2 OCPU, 12 GB A1 in your home region already runs the site. <strong>Leave the new region empty</strong> until you have a reason to use it. <a href="./region-speed-test.html">Compare latency</a> from your own connection before launching a second VM. If all you need is more capacity, check your home-region A1 and disk allowances. Resizing there may save the cost of an extra boot volume.</p>
+          <p>The table shows only the additional A1 VMs and their disks. Each VM runs a Linux image with no license fee for 31 days (744 hours) with one 50 GB Balanced boot volume. Both columns include the disks. Compute is either fully covered by the allowance or billed at full list price. For partial coverage, count only the uncovered hours.</p>
+          <table class="guide-comparison">
+    <caption>Extra monthly cost in USD, excluding traffic, backups and taxes</caption>
+    <thead><tr><th scope="col">New deployment</th><th scope="col">Compute covered</th><th scope="col">Full compute rate</th></tr></thead>
+    <tbody><tr><th scope="row">Home region only</th><td>$0.00</td><td>$0.00</td></tr><tr><th scope="row">One VM with 1 OCPU and 6 GB</th><td>$2.13</td><td>$16.26</td></tr><tr><th scope="row">One VM with 2 OCPUs and 12 GB</th><td>$2.13</td><td>$30.40</td></tr><tr><th scope="row">Two extra regions, each with 1 OCPU and 6 GB</th><td>$4.25</td><td>$32.52</td></tr></tbody>
+  </table>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">Where does $16.26 come from?</p><p>At $0.01 per OCPU-hour and $0.0015 per GB-hour of memory, the total is <code>744 × (0.01 + 6 × 0.0015) + 2.125 = 16.261</code> dollars. Round after adding all charges. Two disks cost <code>2 × 2.125</code> dollars.</p></aside>
+          </section>
+          <section class="article-section" id="pick-a-plan" tabindex="-1">
+          <h2>Match the deployment to the workload</h2>
+          <ul class="article-bullets"><li><strong>One small service.</strong> Start with a qualifying home-region VM. Leave the AMD slots unused if you have no workload for them. This saves disk space for your data.</li><li><strong>One additional location.</strong> Select the target region and A1.Flex, check Arm compatibility, and choose enough RAM for the application. Use the smallest practical boot volume allowed by the image and check its performance level. Your two free AMD Micro slots stay in your home region. If two services can safely share a host, one 2 OCPU, 12 GB VM provides the same total CPU and memory as two 1 OCPU, 6 GB VMs. You save one disk, about $2.13 per month here.</li><li><strong>Two additional locations.</strong> With a 2 OCPU, 12 GB home VM and a 1 OCPU, 6 GB VM in each extra region, the total is 4 OCPUs and 24 GB. A 31-day month uses 2,976 OCPU-hours and 17,856 GB-hours. This fits the published paid A1 tiers if all three VMs qualify under the same tenancy and nothing else consumes those tiers. Check coverage for each region first. The $4.25 for the two extra disks is no cap on the bill.</li><li><strong>Occasional tests.</strong> Running a 1 OCPU, 6 GB VM in another region for 40 hours at full price costs <code>40 × 0.019 = $0.76</code> in compute. Keep the boot volume all month and the disk still adds about $2.13. If you can rebuild the environment, export the data you need and verify it before terminating the VM and removing the test disk.</li></ul>
+          </section>
+          <section class="article-section" id="check-costs" tabindex="-1">
+          <h2>Find the source of a charge and stop further spending</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Billing &amp; Cost Management</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Cost Management</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Cost Analysis</span></div>
+          <ol class="article-steps"><li>Before upgrading or trying paid resources, <a href="./budget-alerts.html">set up budget alerts by email</a>. For example, set a $5 monthly budget on the root compartment and trigger an alert when actual spending reaches 20%. Oracle generally checks the rule every 24 hours. Your VM will keep running if you spend more than $1.</li><li>In Cost Analysis, choose a date range around the launch date. Set Granularity to Daily, show Cost and group by Service. To check another region, add a Region filter and group by SKU. Look for separate entries for A1 processors, memory and Block Storage. Cost data can take up to 48 hours to appear. Check Invoices for the final amount due. A1 CPU and memory have separate SKUs, <code>B93297</code> and <code>B93298</code> respectively.</li><li>To pause a Standard VM, select Stop in the Console and wait for Stopped. This pauses Standard compute charges, while provisioned storage remains. Shutting down Linux alone can leave billing active. Dense I/O, HPC and some GPU shapes can incur charges even while stopped.</li><li>Before terminating a VM, back up your data and verify that you can restore it. OCI keeps the boot volume by default. Check each region for boot volumes, data volumes, backups, load balancers and buckets. Remove only resources you’re sure you no longer need, then <a href="./cost-analysis.html">check costs by resource OCID</a>.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/cost-analysis-filters.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/cost-analysis-filters.png" width="1103" height="289" loading="lazy" decoding="async" alt="Check the UTC dates in 1, Daily in 2 and Cost in 3. Use 5 to filter by region and 6 to switch the grouping from Service to SKU.">
+            </a>
+            <figcaption><span>Check the UTC dates in 1, Daily in 2 and Cost in 3. Use 5 to filter by region and 6 to switch the grouping from Service to SKU. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/costanalysis_3.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/cost-analysis-filters.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
+          <h2>Review regions, quotas and costs in OCI-Start</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI Tenants</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Tenant actions menu</span></div>
+          <p>Once you’ve imported your tenant as shown in guide 01, check your existing resources. VMs you launched in the OCI Console are already there. You can skip creating a launch task.</p>
+          <ol class="article-steps"><li>Open Region subscriptions → Subscribed and identify the home region. Open View quotas, select the region and check Compute and Block Storage separately. Available shows how much more you can request under the service limit. Calculate your remaining free allowance separately. If you see an Arm template with 4 OCPUs and 24 GB, check your plan and remaining monthly allowance. That template exceeds the full-month allowance on a free account.</li><li>In the Redwood interface, open Block Storage &amp; Snapshots to check boot and data volumes in the current region. If you switch to another region, a reading of <code>X / 200 GB</code> doesn’t guarantee 200 GB of free storage there.</li><li>Return to the tenant’s actions menu and open Cost explorer. Select the same date range and choose Query costs. Match the SKU and resource ID in Cost details. If there are no results or you need a regional breakdown, check Cost Analysis in the OCI Console.</li></ol>
+          <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingup_topic-Sign_Up_for_Free_Oracle_Cloud_Promotion.htm" target="_blank" rel="noopener noreferrer">Sign up for Free Tier ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingin_topic-Signing_In_for_the_First_Time.htm" target="_blank" rel="noopener noreferrer">First sign-in ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm" target="_blank" rel="noopener noreferrer">Free Trial and expiry ↗</a></li><li><a href="https://www.oracle.com/cloud/free/faq/" target="_blank" rel="noopener noreferrer">Free Tier FAQ ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/changingpaymentmethod.htm" target="_blank" rel="noopener noreferrer">Upgrades and card authorizations ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm" target="_blank" rel="noopener noreferrer">Always Free resources ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm" target="_blank" rel="noopener noreferrer">Subscribed region limits ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/General/service-limits/view-tenancy.htm" target="_blank" rel="noopener noreferrer">Check tenancy limits ↗</a></li><li><a href="https://www.oracle.com/cloud/price-list/" target="_blank" rel="noopener noreferrer">Cloud price list ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm" target="_blank" rel="noopener noreferrer">Estimate monthly costs ↗</a></li><li><a href="https://www.oracle.com/contracts/docs/paas_iaas_universal_credits_3940775.pdf#page=264" target="_blank" rel="noopener noreferrer">Service terms and backup limits (PDF) ↗</a></li><li><a href="https://www.oracle.com/cloud/networking/virtual-cloud-network/pricing/" target="_blank" rel="noopener noreferrer">Network pricing ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Concepts/blockvolumeperformance.htm" target="_blank" rel="noopener noreferrer">Volume performance ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/References/microsoftlicensing.htm" target="_blank" rel="noopener noreferrer">Windows licensing ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resource-billing-stopped-instances.htm" target="_blank" rel="noopener noreferrer">Billing for stopped instances ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/terminatinginstance.htm" target="_blank" rel="noopener noreferrer">Termination and boot volumes ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm" target="_blank" rel="noopener noreferrer">Cost Analysis ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm" target="_blank" rel="noopener noreferrer">Budget alerts ↗</a></li><li><a href="https://docs.oracle.com/get-started/subscriptions-cloud/ocpib/understanding-your-invoice.html" target="_blank" rel="noopener noreferrer">Invoice and payment cycle ↗</a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./budget-alerts.html"><span class="pager-dir">← Previous</span><span class="pager-title">20 · Monthly budgets and email alerts</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="On this page">
+          <p class="reader-toc-title">On this page</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#sign-in">Sign in with the cloud account name in your welcome email</a>
+            <a href="#billing-plan">When will Oracle charge my card?</a>
+            <a href="#profile">Find your sign-in domain and tenancy</a>
+            <a href="#home-region">Confirm your home region before you launch</a>
+            <a href="#instances">How many A1 and AMD VMs can I run for free?</a>
+            <a href="#storage">Will a data disk fit alongside three VMs?</a>
+            <a href="#launch">Check the cost estimate before you select Create</a>
+            <a href="#charge-list">Which resources can add to my bill?</a>
+            <a href="#regions">Can I add two regions after upgrading? What will they cost?</a>
+            <a href="#volume-bill">What does one boot volume cost outside my home region?</a>
+            <a href="#lowest-cost">What is the cheapest way to use another region?</a>
+            <a href="#pick-a-plan">Match the deployment to the workload</a>
+            <a href="#check-costs">Find the source of a charge and stop further spending</a>
+            <a href="#oci-start">Review regions, quotas and costs in OCI-Start</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../../">Home</a>
+          <a href="../../assets/guides/NOTICE.txt">Console screenshots and licenses</a>
+          <a href="./">Guides</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>Released under the Apache-2.0 License · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="../guides.js?v=4" defer></script>
+</body>
+</html>

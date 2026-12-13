@@ -100,6 +100,37 @@
     });
   }
 
+  /* Home region volume planner */
+  document.querySelectorAll(".volume-planner").forEach(function (planner) {
+    var fields = planner.querySelector(".volume-fields");
+    var inputs = fields.querySelectorAll("input");
+    var rows = planner.querySelectorAll("tbody tr");
+
+    function calculate() {
+      var valid = true;
+      inputs.forEach(function (input) {
+        // Keep the sum of up to four boot volumes and one existing total exact.
+        var ok = input.validity.valid && /^\d+$/.test(input.value) && Number.isSafeInteger(input.valueAsNumber * 5);
+        input.setAttribute("aria-invalid", String(!ok));
+        if (!ok) valid = false;
+      });
+      fields.querySelector('[role="alert"]').hidden = valid;
+      rows.forEach(function (row) {
+        var total = Number(row.dataset.count) * inputs[0].valueAsNumber + inputs[1].valueAsNumber;
+        var over = valid && total > 200;
+        row.classList.toggle("is-over", over);
+        row.cells[1].textContent = valid ? total + " GB" : "—";
+        row.cells[2].textContent = !valid ? "—" : !over ? (200 - total) + " GB"
+          : planner.lang === "en" ? (total - 200) + " GB over" : "超出 " + (total - 200) + " GB";
+      });
+    }
+
+    fields.addEventListener("input", calculate);
+    calculate();
+    planner.querySelector("caption span").hidden = true;
+    fields.hidden = false;
+  });
+
   /* ---------- Code copy buttons ---------- */
   document.addEventListener("click", function (event) {
     var copyBtn = event.target.closest("button[data-copy-target]");

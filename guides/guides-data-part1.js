@@ -298,7 +298,7 @@ window.OCI_GUIDES.push(
           id: "remaining-capacity",
           heading: "算一遍第二台 A1 能分到多少",
           paragraphs: [
-            "A1 每月有 1,500 OCPU 小时和 9,000 GB 内存小时的免费用量。按整月连续运行来规划，一个租户的 A1 合计可按 **2 OCPU、12 GB 内存** 计算。AMD 的 E2.1.Micro 另有最多两台的免费额度。"
+            "免费账号的 A1 每月有 1,500 OCPU 小时和 9,000 GB 内存小时的免费用量。按整月连续运行来规划，一个租户的 A1 合计可按 **2 OCPU、12 GB 内存** 计算。AMD 的 E2.1.Micro 另有最多两台的免费额度。"
           ],
           list: [
             "现有一台 A1 用了 1 OCPU、6 GB 内存，第二台还可以分 **1 OCPU、6 GB 内存**。",
@@ -311,7 +311,7 @@ window.OCI_GUIDES.push(
           heading: "试用到期前再查一次",
           paragraphs: [
             "试用赠金可以支付额外资源。准备继续用免费账户时，先备份数据，再核对所有 A1 的合计配置。若试用结束时仍超额且没有升级，OCI 会停用该租户下的全部 A1 实例，30 天后删除。",
-            "按量付费（PAYG）账户也能使用符合条件的免费额度，超额用量可能产生费用。遇到 `Out of host capacity` 表示当前没有合适的主机容量，可换同区域内支持该规格的可用性域或稍后重试。"
+            "已升级的账号可对照[付费租户的 A1 额度和跨区费用](./first-day-account.html)，按自己的订阅核算。遇到 `Out of host capacity` 表示当前没有合适的主机容量，可换同区域内支持该规格的可用性域或稍后重试。"
           ]
         },
         {
@@ -376,7 +376,7 @@ window.OCI_GUIDES.push(
           id: "remaining-capacity",
           heading: "Size the second A1",
           paragraphs: [
-            "A1 includes 1,500 OCPU-hours and 9,000 GB-hours of memory per month. For VMs that run all month, plan for **2 OCPUs and 12 GB of memory** in total across the tenancy. Up to two AMD E2.1.Micro VMs qualify separately."
+            "On the free plan, A1 includes 1,500 OCPU-hours and 9,000 GB-hours of memory per month. For VMs that run all month, plan for **2 OCPUs and 12 GB of memory** in total across the tenancy. Up to two AMD E2.1.Micro VMs qualify separately."
           ],
           list: [
             "If your first A1 uses 1 OCPU and 6 GB of memory, the second can use another **1 OCPU and 6 GB**.",
@@ -389,7 +389,7 @@ window.OCI_GUIDES.push(
           heading: "Check again before the trial ends",
           paragraphs: [
             "Trial credits can cover additional resources. If you plan to stay on the free tier, back up your data and check your combined A1 allocation before the trial expires. Exceeding the limit at expiry without upgrading can disable all A1 instances in the tenancy and lead to deletion after 30 days.",
-            "Pay As You Go accounts retain eligible free allowances and can incur charges for excess usage. An `Out of host capacity` error means suitable hosts are unavailable. Try another supported availability domain in the same region or retry later."
+            "After upgrading, check the [paid A1 allowance and regional charges](./first-day-account.html) for your subscription. An `Out of host capacity` error means suitable hosts are unavailable. Try another supported availability domain in the same region or retry later."
           ]
         },
         {

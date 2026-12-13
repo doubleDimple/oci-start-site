@@ -36,7 +36,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
   <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=6">
+  <link rel="stylesheet" href="./guides.css?v=7">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -109,6 +109,7 @@
             <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
             <li><a class="sidebar-link" href="./concepts-free-tier.html" aria-current="page"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
             <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">21</span><span>新账号开机与收费规则</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -161,7 +162,7 @@
         </aside>
         <article class="reader-article">
           <details class="mobile-chapters">
-            <summary><span>切换章节（2 / 20）</span><span aria-hidden="true">▾</span></summary>
+            <summary><span>切换章节（2 / 21）</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
               <a class="sidebar-back" href="./">← 返回教程目录</a>
               <div class="sidebar-group">
@@ -170,6 +171,7 @@
             <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
             <li><a class="sidebar-link" href="./concepts-free-tier.html" aria-current="page"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
             <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">21</span><span>新账号开机与收费规则</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -223,7 +225,7 @@
           </details>
           <div class="article-meta-bar">
             <span class="article-stage-pill">入门基础</span>
-            <span>02 / 20</span>
+            <span>02 / 21</span>
             <span>约 4 分钟阅读</span>
             <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
           </div>
@@ -263,13 +265,13 @@
           </section>
           <section class="article-section" id="remaining-capacity" tabindex="-1">
           <h2>算一遍第二台 A1 能分到多少</h2>
-          <p>A1 每月有 1,500 OCPU 小时和 9,000 GB 内存小时的免费用量。按整月连续运行来规划，一个租户的 A1 合计可按 <strong>2 OCPU、12 GB 内存</strong> 计算。AMD 的 E2.1.Micro 另有最多两台的免费额度。</p>
+          <p>免费账号的 A1 每月有 1,500 OCPU 小时和 9,000 GB 内存小时的免费用量。按整月连续运行来规划，一个租户的 A1 合计可按 <strong>2 OCPU、12 GB 内存</strong> 计算。AMD 的 E2.1.Micro 另有最多两台的免费额度。</p>
           <ul class="article-bullets"><li>现有一台 A1 用了 1 OCPU、6 GB 内存，第二台还可以分 <strong>1 OCPU、6 GB 内存</strong>。</li><li>如果现有系统盘 100 GB、数据盘 50 GB，剩余容量就是 <code>200 − 100 − 50 = 50 GB</code>。</li><li>提交前，在创建页核对镜像、规格和引导卷大小。新系统盘若是 50 GB，刚好用完免费存储。如果改成 80 GB，总量就会超出 30 GB。</li></ul>
           </section>
           <section class="article-section" id="account-types" tabindex="-1">
           <h2>试用到期前再查一次</h2>
           <p>试用赠金可以支付额外资源。准备继续用免费账户时，先备份数据，再核对所有 A1 的合计配置。若试用结束时仍超额且没有升级，OCI 会停用该租户下的全部 A1 实例，30 天后删除。</p>
-          <p>按量付费（PAYG）账户也能使用符合条件的免费额度，超额用量可能产生费用。遇到 <code>Out of host capacity</code> 表示当前没有合适的主机容量，可换同区域内支持该规格的可用性域或稍后重试。</p>
+          <p>已升级的账号可对照<a href="./first-day-account.html">付费租户的 A1 额度和跨区费用</a>，按自己的订阅核算。遇到 <code>Out of host capacity</code> 表示当前没有合适的主机容量，可换同区域内支持该规格的可用性域或稍后重试。</p>
           </section>
           <section class="article-section" id="oci-start" tabindex="-1">
           <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
@@ -318,6 +320,6 @@
     </div>
   </footer>
 
-  <script src="./guides.js?v=3" defer></script>
+  <script src="./guides.js?v=4" defer></script>
 </body>
 </html>

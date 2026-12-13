@@ -15,7 +15,7 @@
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
   <title>甲骨文云控制台实战指南 | OCI-Start</title>
-  <meta name="description" content="甲骨文云 OCI 控制台图文教程，从生成 API 密钥、导入 OCI-Start 到创建 Linux 实例、扩容引导卷、配置 VCN、迁移公网 IP 和设置费用预警。">
+  <meta name="description" content="甲骨文云 OCI 控制台图文教程，介绍新账号登录、免费开机与跨区域收费、API 密钥、Linux 实例、磁盘、网络和预算预警，再用 OCI-Start 管理租户。">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta property="og:site_name" content="OCI-Start">
   <meta property="og:locale" content="zh_CN">
@@ -25,18 +25,18 @@
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="甲骨文云控制台实战指南 | OCI-Start">
-  <meta property="og:description" content="甲骨文云 OCI 控制台图文教程，从生成 API 密钥、导入 OCI-Start 到创建 Linux 实例、扩容引导卷、配置 VCN、迁移公网 IP 和设置费用预警。">
+  <meta property="og:description" content="甲骨文云 OCI 控制台图文教程，介绍新账号登录、免费开机与跨区域收费、API 密钥、Linux 实例、磁盘、网络和预算预警，再用 OCI-Start 管理租户。">
   <meta property="og:url" content="https://oci.objboy.com/guides/">
   <meta property="og:image" content="https://oci.objboy.com/assets/guides/api-config-file-preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="甲骨文云控制台实战指南 | OCI-Start">
-  <meta name="twitter:description" content="甲骨文云 OCI 控制台图文教程，从生成 API 密钥、导入 OCI-Start 到创建 Linux 实例、扩容引导卷、配置 VCN、迁移公网 IP 和设置费用预警。">
+  <meta name="twitter:description" content="甲骨文云 OCI 控制台图文教程，介绍新账号登录、免费开机与跨区域收费、API 密钥、Linux 实例、磁盘、网络和预算预警，再用 OCI-Start 管理租户。">
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/api-config-file-preview.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"甲骨文云控制台实战指南","description":"甲骨文云 OCI 控制台图文教程，从生成 API 密钥、导入 OCI-Start 到创建 Linux 实例、扩容引导卷、配置 VCN、迁移公网 IP 和设置费用预警。","url":"https://oci.objboy.com/guides/","inLanguage":"zh-CN","hasPart":[{"@type":"Article","headline":"从甲骨文云控制台获取 API 配置和私钥","url":"https://oci.objboy.com/guides/api-key-least-privilege.html"},{"@type":"Article","headline":"再开一台免费实例，A1 和磁盘额度还够吗？","url":"https://oci.objboy.com/guides/concepts-free-tier.html"},{"@type":"Article","headline":"在哪看 OCI 主区域？怎么测不同区域的延迟？","url":"https://oci.objboy.com/guides/region-speed-test.html"},{"@type":"Article","headline":"OCI 密码为什么 120 天就到期？查清账号用的是哪条策略","url":"https://oci.objboy.com/guides/iam-password-policy.html"},{"@type":"Article","headline":"换手机前，给 OCI 登录留一个 MFA 绕过码","url":"https://oci.objboy.com/guides/mfa-bypass-code.html"},{"@type":"Article","headline":"OCI 改了密码却没收到邮件？检查身份域通知","url":"https://oci.objboy.com/guides/domain-security-alerts.html"},{"@type":"Article","headline":"新建 Linux 实例后，第一次 SSH 怎么连？","url":"https://oci.objboy.com/guides/instance-init-checklist.html"},{"@type":"Article","headline":"网站在实例里能打开，公网却超时，怎么查？","url":"https://oci.objboy.com/guides/vcn-firewall-ports.html"},{"@type":"Article","headline":"给实例换临时公网 IPv4，或保留原地址加 IPv6","url":"https://oci.objboy.com/guides/public-ip-ipv6.html"},{"@type":"Article","headline":"SSH 失联后，怎样看启动画面、从引导卷找回文件？","url":"https://oci.objboy.com/guides/vnc-rescue-recovery.html"},{"@type":"Article","headline":"在 OCI 创建 Linux 实例并核对预估费用","url":"https://oci.objboy.com/guides/create-linux-instance.html"},{"@type":"Article","headline":"如何调整 OCI 实例的 CPU 和内存？","url":"https://oci.objboy.com/guides/resize-instance-shape.html"},{"@type":"Article","headline":"引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？","url":"https://oci.objboy.com/guides/expand-boot-volume.html"},{"@type":"Article","headline":"升级前备份 OCI 引导卷，如何还原到新盘？","url":"https://oci.objboy.com/guides/boot-volume-backup.html"},{"@type":"Article","headline":"给 Linux 实例附加一块 50 GB 数据盘","url":"https://oci.objboy.com/guides/attach-data-volume.html"},{"@type":"Article","headline":"用 OCI 对象存储创建私有桶，上传并验证文件","url":"https://oci.objboy.com/guides/private-bucket.html"},{"@type":"Article","headline":"用 OCI VCN 向导创建公共和私有子网，核对出站路由","url":"https://oci.objboy.com/guides/vcn-wizard.html"},{"@type":"Article","headline":"换实例也能保留原地址？申请和迁移 OCI 保留公网 IP","url":"https://oci.objboy.com/guides/reserved-public-ip.html"},{"@type":"Article","headline":"OCI 实例已删除，怎么查哪些资源还在计费？","url":"https://oci.objboy.com/guides/cost-analysis.html"},{"@type":"Article","headline":"如何设置 OCI 月度预算和邮件预警？","url":"https://oci.objboy.com/guides/budget-alerts.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"甲骨文云控制台实战指南","description":"甲骨文云 OCI 控制台图文教程，介绍新账号登录、免费开机与跨区域收费、API 密钥、Linux 实例、磁盘、网络和预算预警，再用 OCI-Start 管理租户。","url":"https://oci.objboy.com/guides/","inLanguage":"zh-CN","hasPart":[{"@type":"Article","headline":"从甲骨文云控制台获取 API 配置和私钥","url":"https://oci.objboy.com/guides/api-key-least-privilege.html"},{"@type":"Article","headline":"再开一台免费实例，A1 和磁盘额度还够吗？","url":"https://oci.objboy.com/guides/concepts-free-tier.html"},{"@type":"Article","headline":"在哪看 OCI 主区域？怎么测不同区域的延迟？","url":"https://oci.objboy.com/guides/region-speed-test.html"},{"@type":"Article","headline":"OCI 密码为什么 120 天就到期？查清账号用的是哪条策略","url":"https://oci.objboy.com/guides/iam-password-policy.html"},{"@type":"Article","headline":"换手机前，给 OCI 登录留一个 MFA 绕过码","url":"https://oci.objboy.com/guides/mfa-bypass-code.html"},{"@type":"Article","headline":"OCI 改了密码却没收到邮件？检查身份域通知","url":"https://oci.objboy.com/guides/domain-security-alerts.html"},{"@type":"Article","headline":"新建 Linux 实例后，第一次 SSH 怎么连？","url":"https://oci.objboy.com/guides/instance-init-checklist.html"},{"@type":"Article","headline":"网站在实例里能打开，公网却超时，怎么查？","url":"https://oci.objboy.com/guides/vcn-firewall-ports.html"},{"@type":"Article","headline":"给实例换临时公网 IPv4，或保留原地址加 IPv6","url":"https://oci.objboy.com/guides/public-ip-ipv6.html"},{"@type":"Article","headline":"SSH 失联后，怎样看启动画面、从引导卷找回文件？","url":"https://oci.objboy.com/guides/vnc-rescue-recovery.html"},{"@type":"Article","headline":"在 OCI 创建 Linux 实例并核对预估费用","url":"https://oci.objboy.com/guides/create-linux-instance.html"},{"@type":"Article","headline":"如何调整 OCI 实例的 CPU 和内存？","url":"https://oci.objboy.com/guides/resize-instance-shape.html"},{"@type":"Article","headline":"引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？","url":"https://oci.objboy.com/guides/expand-boot-volume.html"},{"@type":"Article","headline":"升级前备份 OCI 引导卷，如何还原到新盘？","url":"https://oci.objboy.com/guides/boot-volume-backup.html"},{"@type":"Article","headline":"给 Linux 实例附加一块 50 GB 数据盘","url":"https://oci.objboy.com/guides/attach-data-volume.html"},{"@type":"Article","headline":"用 OCI 对象存储创建私有桶，上传并验证文件","url":"https://oci.objboy.com/guides/private-bucket.html"},{"@type":"Article","headline":"用 OCI VCN 向导创建公共和私有子网，核对出站路由","url":"https://oci.objboy.com/guides/vcn-wizard.html"},{"@type":"Article","headline":"换实例也能保留原地址？申请和迁移 OCI 保留公网 IP","url":"https://oci.objboy.com/guides/reserved-public-ip.html"},{"@type":"Article","headline":"OCI 实例已删除，怎么查哪些资源还在计费？","url":"https://oci.objboy.com/guides/cost-analysis.html"},{"@type":"Article","headline":"如何设置 OCI 月度预算和邮件预警？","url":"https://oci.objboy.com/guides/budget-alerts.html"},{"@type":"Article","headline":"甲骨文云新手怎么免费开机？升级和扩区后怎么收费？","url":"https://oci.objboy.com/guides/first-day-account.html"}]}</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
   <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=6">
+  <link rel="stylesheet" href="./guides.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -104,18 +104,18 @@
         <div class="guides-hero-copy">
           <span class="eyebrow" lang="en">OCI FIELD GUIDES</span>
           <h1>甲骨文云控制台实战指南</h1>
-          <p>先在控制台完成操作，再用 OCI-Start 管理租户。第一次接入请从第 01 篇开始。</p>
+          <p>刚注册账号？先看<a href="./first-day-account.html">免费开机与跨区域收费</a>。已有实例？从<a href="./api-key-least-privilege.html">第 01 篇获取 API 配置</a>，再接入 OCI-Start。</p>
         </div>
         <div class="guides-hero-meta">
-          <span class="guides-stat-chip"><b>20</b> 篇图文教程</span>
+          <span class="guides-stat-chip"><b>21</b> 篇图文教程</span>
           <span class="guides-stat-chip">7 个主题</span>
           <span class="guides-stat-chip">中英双语</span>
         </div>
       </header>
       <div class="guides-toolbar">
         <div class="guides-filters" id="stageFilters" role="group" aria-label="按主题筛选教程">
-          <button type="button" class="guides-filter-btn" data-stage="all" aria-pressed="true"><span>全部篇章</span><span class="filter-badge">20</span></button>
-          <button type="button" class="guides-filter-btn" data-stage="basics" aria-pressed="false"><span>入门基础</span><span class="filter-badge">3</span></button>
+          <button type="button" class="guides-filter-btn" data-stage="all" aria-pressed="true"><span>全部篇章</span><span class="filter-badge">21</span></button>
+          <button type="button" class="guides-filter-btn" data-stage="basics" aria-pressed="false"><span>入门基础</span><span class="filter-badge">4</span></button>
           <button type="button" class="guides-filter-btn" data-stage="security" aria-pressed="false"><span>账号安全</span><span class="filter-badge">3</span></button>
           <button type="button" class="guides-filter-btn" data-stage="ops" aria-pressed="false"><span>连接与排错</span><span class="filter-badge">4</span></button>
           <button type="button" class="guides-filter-btn" data-stage="compute" aria-pressed="false"><span>创建与扩容</span><span class="filter-badge">3</span></button>
@@ -123,7 +123,7 @@
           <button type="button" class="guides-filter-btn" data-stage="network" aria-pressed="false"><span>云网络</span><span class="filter-badge">2</span></button>
           <button type="button" class="guides-filter-btn" data-stage="billing" aria-pressed="false"><span>费用与预算</span><span class="filter-badge">2</span></button>
         </div>
-        <p class="guides-count" id="guidesCount" data-tpl="共 {n} / {total} 篇" aria-live="polite">共 20 / 20 篇</p>
+        <p class="guides-count" id="guidesCount" data-tpl="共 {n} / {total} 篇" aria-live="polite">共 21 / 21 篇</p>
       </div>
       <div class="guides-grid" id="guidesGrid">
         <article class="guide-card" data-stage="basics">
@@ -466,6 +466,23 @@
             <span class="guide-read-cta">开始阅读 →</span>
           </footer>
         </article>
+        <article class="guide-card" data-stage="basics">
+          <div class="guide-card-media">
+            <img src="../assets/guides/first-day-home.png" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">21</span>
+              <span class="guide-card-stage">入门基础</span>
+            </div>
+            <h2><a class="guide-card-link" href="./first-day-account.html">甲骨文云新手怎么免费开机？升级和扩区后怎么收费？</a></h2>
+            <p>从首次登录 OCI 到读懂账单，查清什么时候会扣钱。试算一台 A1 加两台 AMD 的磁盘余量，比较只用主区域和增开一到两个副区域的月费。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>新手入门</span><span>免费套餐</span><span>计费</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
       </div>
     </div>
   </main>
@@ -486,6 +503,6 @@
     </div>
   </footer>
 
-  <script src="./guides.js?v=3" defer></script>
+  <script src="./guides.js?v=4" defer></script>
 </body>
 </html>
