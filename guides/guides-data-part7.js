@@ -79,8 +79,8 @@ window.OCI_GUIDES.push(
             "Oracle 把这个云账号管理的资源归在一个租户（Tenancy）下。点右上角头像，记下身份域，再点 Tenancy 后面的租户名称。"
           ],
           shot: {
-            file: "first-day-profile.png",
-            caption: "图里的 Default 是登录身份域。往下一行才是租户名称，点它进入租户详情。"
+            file: "first-day-profile-tenancy.png",
+            caption: "点顶部导航最右侧的头像，在展开的 Profile 菜单里找 Tenancy。图中 Oracle-SSO 是身份域，红框里的 mytenancy 才是要点的租户名。"
           }
         },
         {
@@ -226,8 +226,8 @@ window.OCI_GUIDES.push(
             "确定不用时，先备份并验证能恢复。终止实例默认会保留引导卷。逐个区域检查引导卷、数据盘、备份、负载均衡器和存储桶，只清理确认不再需要的资源，再[按资源 OCID 复查费用](./cost-analysis.html)。"
           ],
           shot: {
-            file: "cost-analysis-filters.png",
-            caption: "先看 1 的 UTC 日期、2 的 Daily 和 3 的 Cost。点 5 可以选区域，6 可以从服务切换到 SKU。"
+            file: "cost-analysis-report-settings.png",
+            caption: "在 Cost analysis 页按 UTC 选起止日期，Granularity 设为 Daily，Show 选 Cost。下方的 Add filter 用来缩小范围，Grouping dimensions 决定按哪一项汇总。"
           }
         },
         {
@@ -292,8 +292,8 @@ window.OCI_GUIDES.push(
             "Oracle groups the resources in your cloud account under a tenancy. Open your profile at the top right, note the identity domain and select the name next to Tenancy."
           ],
           shot: {
-            file: "first-day-profile.png",
-            caption: "Default is the identity domain used to sign in. Select the tenancy name on the next line to open its details."
+            file: "first-day-profile-tenancy.png",
+            caption: "Select the avatar at the far right of the top bar. In the Profile menu, Oracle-SSO is the identity domain. Select the highlighted tenancy name, mytenancy."
           }
         },
         {
@@ -439,8 +439,8 @@ window.OCI_GUIDES.push(
             "Before terminating a VM, back up your data and verify that you can restore it. OCI keeps the boot volume by default. Check each region for boot volumes, data volumes, backups, load balancers and buckets. Remove only resources you’re sure you no longer need, then [check costs by resource OCID](./cost-analysis.html)."
           ],
           shot: {
-            file: "cost-analysis-filters.png",
-            caption: "Check the UTC dates in 1, Daily in 2 and Cost in 3. Use 5 to filter by region and 6 to switch the grouping from Service to SKU."
+            file: "cost-analysis-report-settings.png",
+            caption: "On the Cost analysis page, choose the UTC date range, set Granularity to Daily and Show to Cost. Use Add filter to narrow the results and Grouping dimensions to choose how to total them."
           }
         },
         {

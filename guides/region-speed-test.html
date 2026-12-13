@@ -32,11 +32,11 @@
   <meta name="twitter:title" content="在哪看 OCI 主区域？怎么测不同区域的延迟？ | OCI-Start">
   <meta name="twitter:description" content="查出主区域和区域标识符，再用同一条网络线路比较东京、首尔两个区域的响应时间。">
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/region-speed-test-regions.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"在哪看 OCI 主区域？怎么测不同区域的延迟？","description":"查出主区域和区域标识符，再用同一条网络线路比较东京、首尔两个区域的响应时间。","url":"https://oci.objboy.com/guides/region-speed-test.html","articleSection":"入门基础","image":["https://oci.objboy.com/assets/guides/region-speed-test-regions.png","https://oci.objboy.com/assets/guides/region-speed-test-menu.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Identity/regions/managingregions.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/regions/To_subscribe_to_an_infrastructure_region.htm","https://docs.oracle.com/en-us/iaas/api/"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/region-speed-test.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"主区域与延迟测试","item":"https://oci.objboy.com/guides/region-speed-test.html"}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"在哪看 OCI 主区域？怎么测不同区域的延迟？","description":"查出主区域和区域标识符，再用同一条网络线路比较东京、首尔两个区域的响应时间。","url":"https://oci.objboy.com/guides/region-speed-test.html","articleSection":"入门基础","image":["https://oci.objboy.com/assets/guides/region-speed-test-regions.png","https://oci.objboy.com/assets/guides/region-speed-test-home-menu.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Identity/regions/managingregions.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/regions/To_subscribe_to_an_infrastructure_region.htm","https://docs.oracle.com/en-us/iaas/api/"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/region-speed-test.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"主区域与延迟测试","item":"https://oci.objboy.com/guides/region-speed-test.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
   <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=7">
+  <link rel="stylesheet" href="./guides.css?v=8">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -241,7 +241,7 @@
           <ol class="article-steps"><li>点控制台顶部的区域名称，选择「管理区域」。在列表中找到带 <strong>Home Region</strong> 标记的区域。</li><li>记下同一行的区域标识符（Region identifier）。填写 API 配置里的 <code>region</code> 时，用目标资源所在区域的这串代码。</li><li>检查订阅状态。<code>Subscribed</code> 表示租户已订阅该区域。查看列表和测试延迟都不需要新增订阅。</li></ol>
           <figure class="guide-shot">
             <a href="../assets/guides/region-speed-test-regions.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/region-speed-test-regions.png" width="1280" height="740" loading="lazy" decoding="async" alt="示例租户的主区域是美国东部的阿什本，标识符为 us-ashburn-1。东京也已订阅，但没有 Home Region 标记。">
+              <img src="../assets/guides/region-speed-test-regions.png" width="1280" height="740" loading="lazy" decoding="async" alt="示例租户的主区域是美国东部的阿什本，标识符为 us-ashburn-1。东京也已订阅，但没有 Home Region 标记。"><svg class="guide-shot-marks" viewBox="0 0 1280 740" aria-hidden="true" focusable="false"><rect x="13" y="263" width="892" height="43" rx="3"/></svg>
             </a>
             <figcaption><span>示例租户的主区域是美国东部的阿什本，标识符为 us-ashburn-1。东京也已订阅，但没有 Home Region 标记。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/manage-regions.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
               <a class="guide-shot-link" href="../assets/guides/region-speed-test-regions.png" target="_blank" rel="noopener">查看原图 ↗</a>
@@ -253,11 +253,11 @@
           <h2>切换后实例列表空了怎么办</h2>
           <p>回到顶部区域菜单，选回创建实例时使用的区域。再打开「计算 → 实例」，核对区间筛选。切换区域只改变控制台展示的资源范围，已有实例仍在原区域运行。</p>
           <figure class="guide-shot">
-            <a href="../assets/guides/region-speed-test-menu.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/region-speed-test-menu.png" width="219" height="409" loading="lazy" decoding="async" alt="点城市名可以切换视图。菜单底部的 Manage regions 打开订阅列表。">
+            <a href="../assets/guides/region-speed-test-home-menu.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/region-speed-test-home-menu.png" width="1280" height="504" loading="lazy" decoding="async" alt="点顶部的区域名称展开菜单。这张图来自另一个租户，主区域是凤凰城。点其他城市可切换区域，点底部的 Manage regions 查看订阅列表。">
             </a>
-            <figcaption><span>点城市名可以切换视图。菜单底部的 Manage regions 打开订阅列表。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/regions.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
-              <a class="guide-shot-link" href="../assets/guides/region-speed-test-menu.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            <figcaption><span>点顶部的区域名称展开菜单。这张图来自另一个租户，主区域是凤凰城。点其他城市可切换区域，点底部的 Manage regions 查看订阅列表。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/changeregion.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/region-speed-test-home-menu.png" target="_blank" rel="noopener">查看原图 ↗</a>
             </figcaption>
           </figure>
           </section>

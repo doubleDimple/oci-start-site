@@ -29,8 +29,8 @@ window.OCI_GUIDES.push(
             "如果你管理着几个租户，这一步值得停一下。同一个邮箱切到另一个租户后，接下来拿到的用户 ID 和租户 ID 也会跟着变。"
           ],
           shot: {
-            file: "api-click-my-profile-redwood.png",
-            caption: "头像菜单里有两个设置入口。点上面的 User settings 进入个人资料。"
+            file: "api-home-user-settings.png",
+            caption: "点控制台右上角的头像，在 Profile 菜单中选择红框标出的 User settings。"
           }
         },
         {
@@ -142,8 +142,8 @@ window.OCI_GUIDES.push(
             "If you use the same email in several tenancies, take a moment to check the tenancy name. Each account has its own user and tenancy IDs."
           ],
           shot: {
-            file: "api-click-my-profile-redwood.png",
-            caption: "Choose User settings, just above Console settings, to open your profile."
+            file: "api-home-user-settings.png",
+            caption: "Select the avatar at the top right of the Console, then choose the highlighted User settings entry under Profile."
           }
         },
         {
@@ -269,8 +269,8 @@ window.OCI_GUIDES.push(
             "按「配置（Shape）」区分机型。把 `VM.Standard.A1.Flex` 各行的 OCPU 数量、内存分别相加。另数一下 `VM.Standard.E2.1.Micro` 有几台。"
           ],
           shot: {
-            file: "concepts-free-tier-instances.png",
-            caption: "先看红框里的区间，再读右侧的 Shape、OCPU count 和 Memory。图中这台 E2.1.Micro 单独计数，不占 A1 额度。"
+            file: "concepts-free-tier-instance-list.png",
+            caption: "先看红框内的 Compartment，再读右侧的 Shape、OCPU count 和 Memory。图中这台 E2.1.Micro 单独计数，不占 A1 额度。"
           }
         },
         {
@@ -347,8 +347,8 @@ window.OCI_GUIDES.push(
             "Check the Shape column. Add up the OCPUs and memory for all `VM.Standard.A1.Flex` rows. Count `VM.Standard.E2.1.Micro` instances separately."
           ],
           shot: {
-            file: "concepts-free-tier-instances.png",
-            caption: "Check the highlighted compartment, then read Shape, OCPU count and Memory. The E2.1.Micro shown here has its own allowance."
+            file: "concepts-free-tier-instance-list.png",
+            caption: "Check the highlighted compartment, then read the Shape, OCPU count and Memory columns on the right. This E2.1.Micro counts separately from A1 usage."
           }
         },
         {
@@ -453,8 +453,8 @@ window.OCI_GUIDES.push(
             "回到顶部区域菜单，选回创建实例时使用的区域。再打开「计算 → 实例」，核对区间筛选。切换区域只改变控制台展示的资源范围，已有实例仍在原区域运行。"
           ],
           shot: {
-            file: "region-speed-test-menu.png",
-            caption: "点城市名可以切换视图。菜单底部的 Manage regions 打开订阅列表。"
+            file: "region-speed-test-home-menu.png",
+            caption: "点顶部的区域名称展开菜单。这张图来自另一个租户，主区域是凤凰城。点其他城市可切换区域，点底部的 Manage regions 查看订阅列表。"
           }
         },
         {
@@ -523,8 +523,8 @@ window.OCI_GUIDES.push(
             "Open the region menu and select the region where you created the VM. Go to Compute → Instances and check the compartment filter. Switching regions changes the Console view while existing instances stay in their original region."
           ],
           shot: {
-            file: "region-speed-test-menu.png",
-            caption: "Select a city to change the current region. Manage regions at the bottom opens the subscription list."
+            file: "region-speed-test-home-menu.png",
+            caption: "Open the region menu in the top bar. This screenshot shows a different tenancy, with Phoenix as its home region. Select another city to switch regions or Manage regions at the bottom to review subscriptions."
           }
         },
         {
@@ -586,11 +586,11 @@ window.OCI_GUIDES.push(
           steps: [
             "进入身份域，打开「用户管理」里的「用户」，点自己的用户名，记下所属的组。回到同一个域，打开「域策略」（Domain policies）。如果页面用的是左侧菜单，找「设置 → 密码策略」。",
             "打开策略名称，核对关联的组。如果多个组分别命中不同的策略，优先级数字越小越优先。例如两条规则分别是 1 和 3，就看 1。",
-            "没有匹配的组策略时，看默认策略。图里的默认项叫 defaultPasswordPolicy。"
+            "没有匹配的组策略时，看默认策略。本例中的默认项叫 defaultPasswordPolicy。"
           ],
           shot: {
-            file: "iam-password-policy-list.png",
-            caption: "在 Domain policies 里查看 Password policy 列表。点蓝色名称进入详情，右侧 Priority 一列显示优先级。"
+            file: "iam-password-policy-domain-users.png",
+            caption: "先看左侧的 Domains 和页面上方的域名。图中打开的是 Default 域的 User management，在 Users 列表中点自己的用户名，核对所属组。"
           }
         },
         {
@@ -605,8 +605,8 @@ window.OCI_GUIDES.push(
             "重新打开这条策略，核对天数和分组。要检查长度、字符等要求，可以用「测试密码策略」输入虚构的样例。"
           ],
           shot: {
-            file: "iam-password-policy-expiry.png",
-            caption: "图中是新建策略时的自定义表单。有效期在 120 这一栏，紧挨着的 Account lock threshold 控制连续登录失败多少次后锁定账号。"
+            file: "iam-password-policy-domain-policies.png",
+            caption: "在 Domain policies 的 Password policy 列表中，按 Priority 和所属组确定策略。图中框出的是默认策略。点适用的策略名称，再查看 Expires after (days)。"
           }
         },
         {
@@ -649,8 +649,8 @@ window.OCI_GUIDES.push(
             "If none of your groups has a policy, use the default. In this example it’s called defaultPasswordPolicy."
           ],
           shot: {
-            file: "iam-password-policy-list.png",
-            caption: "Under Domain policies, compare the Priority column and open the blue policy name for details."
+            file: "iam-password-policy-domain-users.png",
+            caption: "Check the domain name above the tabs. This example shows User management in the Default domain. Select your username under Users to check your groups."
           }
         },
         {
@@ -665,8 +665,8 @@ window.OCI_GUIDES.push(
             "Reopen the policy and verify the interval and groups. To check length and character requirements, use a fictional sample in Test password policy."
           ],
           shot: {
-            file: "iam-password-policy-expiry.png",
-            caption: "The new-policy form shows 120 in the expiry field. The next field, Account lock threshold, counts consecutive failed sign-ins."
+            file: "iam-password-policy-domain-policies.png",
+            caption: "Under Domain policies, use your groups and the Priority column to identify the applicable policy. The box marks the default policy. Open the policy that applies to you to check Expires after (days)."
           }
         },
         {
@@ -746,7 +746,7 @@ window.OCI_GUIDES.push(
           ],
           shot: {
             file: "mfa-bypass-code-alternative.png",
-            caption: "推送一直没到时，点等待页面最下方的蓝色链接即可切换验证方法。"
+            caption: "等待推送时，点页面下方的 Show alternative login methods，查看账号可用的其他验证方式。"
           }
         },
         {
@@ -754,11 +754,11 @@ window.OCI_GUIDES.push(
           heading: "个人页面没有绕过码或邮箱选项",
           paragraphs: [
             "先确认已经完成两步验证注册。仍找不到选项时，请管理员核对该身份域允许的验证因素和控制台登录规则。账号有恢复邮箱，也可能无法用邮件验证码登录。",
-            "下图供管理员对照。这里勾选 Bypass code 只表示在域内允许这种方式。个人仍需回到自己的「安全性」页面生成代码。"
+            "请管理员在目标域打开 Authentication → Enable or Disable factors，核对 Bypass code 和 Email 是否启用。个人仍需回到自己的「安全性」页面生成代码。"
           ],
           shot: {
-            file: "mfa-bypass-code-factors.png",
-            caption: "身份域的 MFA 设置示例。Bypass code 已启用，Email 未启用。"
+            file: "mfa-bypass-code-current-domain.png",
+            caption: "图中的 Default 旁标有 Current domain。请管理员选择你登录时用的域，再打开 Authentication。找不到目标域时，先检查上方的 Compartment 筛选条件。"
           }
         },
         {
@@ -814,7 +814,7 @@ window.OCI_GUIDES.push(
           ],
           shot: {
             file: "mfa-bypass-code-alternative.png",
-            caption: "The blue link at the bottom of the waiting screen lets you switch verification methods."
+            caption: "While waiting for a push notification, select Show alternative login methods at the bottom to see your other verification options."
           }
         },
         {
@@ -822,11 +822,11 @@ window.OCI_GUIDES.push(
           heading: "If bypass codes or email are missing",
           paragraphs: [
             "Confirm that you’ve enrolled in two-step verification. Ask your administrator to check the factors allowed in your domain and the Console sign-on rule. A recovery email address alone doesn’t enable email verification at sign-in.",
-            "The administrator view below shows which factors the domain allows. Each user still needs to generate a code on their own Security page."
+            "An administrator can check Bypass code and Email under Authentication → Enable or Disable factors in the relevant domain. Each user still needs to generate a code on their own Security page."
           ],
           shot: {
-            file: "mfa-bypass-code-factors.png",
-            caption: "In this domain’s MFA settings, Bypass code is enabled and Email is off."
+            file: "mfa-bypass-code-current-domain.png",
+            caption: "Default is marked Current domain here. Ask the administrator to open the domain you use to sign in, then select Authentication. Check the Compartment filter if the domain is missing."
           }
         },
         {

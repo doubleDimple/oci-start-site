@@ -233,8 +233,8 @@ window.OCI_GUIDES.push(
             "如果只想暂时停用公网入口，在 A 上编辑私有 IP，选 No public IP 并更新。保留地址会回到租户池中，供以后重新绑定。"
           ],
           shot: {
-            file: "reserved-public-ip-unassign.png",
-            caption: "这是单独解绑时的提示。直接迁移到 B 时可以跳过此窗口。注意提示中写的是 unassign reserved public IP。"
+            file: "reserved-public-ip-target-vnic.png",
+            caption: "先在目标网卡的 IP administration 页核对 Public IP address。图中显示 (Not Assigned)，可以点这一行的 Edit，选择要迁入的保留地址。"
           }
         },
         {
@@ -327,8 +327,8 @@ window.OCI_GUIDES.push(
             "To pause public access without moving the address, edit the private IP on A, select No public IP and update. The reservation goes back to your tenancy’s pool for later use."
           ],
           shot: {
-            file: "reserved-public-ip-unassign.png",
-            caption: "This warning appears during a separate unassignment. You can skip this dialog when moving directly to B. Look for the words “unassign reserved public IP”."
+            file: "reserved-public-ip-target-vnic.png",
+            caption: "In IP administration on the destination VNIC, check Public IP address. This row shows (Not Assigned). Choose Edit to select the reserved address you want to move."
           }
         },
         {

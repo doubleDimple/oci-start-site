@@ -36,7 +36,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
   <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=7">
+  <link rel="stylesheet" href="./guides.css?v=8">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -249,7 +249,7 @@ curl -I --connect-timeout 5 http://127.0.0.1/</code></pre></div>
           <p>安全列表的规则会影响关联子网里的所有网卡。如果只想给一台机器开端口，可将规则加到只绑定这张网卡的网络安全组（NSG）。两处的允许规则合并生效，已有的宽泛规则仍然有效。</p>
           <figure class="guide-shot">
             <a href="../assets/guides/vcn-firewall-ports-subnet.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/vcn-firewall-ports-subnet.png" width="1280" height="737" loading="lazy" decoding="async" alt="在子网的 Security 页点击已有安全列表的蓝色名称。Add Security List 是给子网再关联一张表。">
+              <img src="../assets/guides/vcn-firewall-ports-subnet.png" width="1280" height="737" loading="lazy" decoding="async" alt="在子网的 Security 页点击已有安全列表的蓝色名称。Add Security List 是给子网再关联一张表。"><svg class="guide-shot-marks" viewBox="0 0 1280 737" aria-hidden="true" focusable="false"><rect x="32" y="589" width="348" height="59" rx="3"/></svg>
             </a>
             <figcaption><span>在子网的 Security 页点击已有安全列表的蓝色名称。Add Security List 是给子网再关联一张表。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/subnet-security-list.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
               <a class="guide-shot-link" href="../assets/guides/vcn-firewall-ports-subnet.png" target="_blank" rel="noopener">查看原图 ↗</a>
@@ -262,7 +262,7 @@ curl -I --connect-timeout 5 http://127.0.0.1/</code></pre></div>
           <ol class="article-steps"><li>保持 Stateless 关闭，使用有状态规则。源类型选 CIDR。</li><li>仅供自己测试，Source CIDR 填自己的公网出口地址加 <code>/32</code>。确实要公开 HTTP 网站时，才使用图里的 <code>0.0.0.0/0</code>。</li><li>协议选 TCP，Source Port Range 留空，Destination Port Range 填 <code>80</code>，点 Add Ingress Rules 保存。HTTPS 用 <code>443</code>，需要有对应的 TLS 服务监听。</li></ol>
           <figure class="guide-shot">
             <a href="../assets/guides/vcn-firewall-ports-ingress.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/vcn-firewall-ports-ingress.png" width="1280" height="838" loading="lazy" decoding="async" alt="公开 HTTP 站点的示例。浏览器会临时选择源端口，右侧的目标端口才是服务器的 80。">
+              <img src="../assets/guides/vcn-firewall-ports-ingress.png" width="1280" height="838" loading="lazy" decoding="async" alt="公开 HTTP 站点的示例。浏览器会临时选择源端口，右侧的目标端口才是服务器的 80。"><svg class="guide-shot-marks" viewBox="0 0 1280 838" aria-hidden="true" focusable="false"><rect x="601" y="437" width="614" height="77" rx="3"/></svg>
             </a>
             <figcaption><span>公开 HTTP 站点的示例。浏览器会临时选择源端口，右侧的目标端口才是服务器的 80。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/ingress-rule.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
               <a class="guide-shot-link" href="../assets/guides/vcn-firewall-ports-ingress.png" target="_blank" rel="noopener">查看原图 ↗</a>

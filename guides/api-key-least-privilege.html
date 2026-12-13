@@ -32,11 +32,11 @@
   <meta name="twitter:title" content="从甲骨文云控制台获取 API 配置和私钥 | OCI-Start">
   <meta name="twitter:description" content="常说的「提取 API」，要拿到一份配置和一个私钥文件。私钥在点「添加」前下载，配置在点完之后复制。">
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/api-config-file-preview.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"从甲骨文云控制台获取 API 配置和私钥","description":"常说的「提取 API」，要拿到一份配置和一个私钥文件。私钥在点「添加」前下载，配置在点完之后复制。","url":"https://oci.objboy.com/guides/api-key-least-privilege.html","articleSection":"入门基础","image":["https://oci.objboy.com/assets/guides/api-config-file-preview.png","https://oci.objboy.com/assets/guides/api-click-my-profile-redwood.png","https://oci.objboy.com/assets/guides/api-add-api-key-redwood.png","https://oci.objboy.com/assets/guides/api-add-api-key-panel-redwood.png","https://oci.objboy.com/assets/guides/api-tokens-keys-page.png","https://oci.objboy.com/assets/guides/oci-start-import-zh.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/API/Concepts/apisigningkey.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcredentials.htm","https://docs.oracle.com/en-us/iaas/Content/API/References/apierrors.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/api-key-least-privilege.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"获取 API 配置和私钥","item":"https://oci.objboy.com/guides/api-key-least-privilege.html"}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"从甲骨文云控制台获取 API 配置和私钥","description":"常说的「提取 API」，要拿到一份配置和一个私钥文件。私钥在点「添加」前下载，配置在点完之后复制。","url":"https://oci.objboy.com/guides/api-key-least-privilege.html","articleSection":"入门基础","image":["https://oci.objboy.com/assets/guides/api-config-file-preview.png","https://oci.objboy.com/assets/guides/api-home-user-settings.png","https://oci.objboy.com/assets/guides/api-add-api-key-redwood.png","https://oci.objboy.com/assets/guides/api-add-api-key-panel-redwood.png","https://oci.objboy.com/assets/guides/api-tokens-keys-page.png","https://oci.objboy.com/assets/guides/oci-start-import-zh.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/API/Concepts/apisigningkey.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcredentials.htm","https://docs.oracle.com/en-us/iaas/Content/API/References/apierrors.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/api-key-least-privilege.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"获取 API 配置和私钥","item":"https://oci.objboy.com/guides/api-key-least-privilege.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
   <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=7">
+  <link rel="stylesheet" href="./guides.css?v=8">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -240,11 +240,11 @@
           <p>登录 <a href="https://cloud.oracle.com/" target="_blank" rel="noopener noreferrer">OCI 控制台</a>，点右上角的头像。菜单里先对一下邮箱、身份域和租户名，再点「用户设置」（User settings）。</p>
           <p>如果你管理着几个租户，这一步值得停一下。同一个邮箱切到另一个租户后，接下来拿到的用户 ID 和租户 ID 也会跟着变。</p>
           <figure class="guide-shot">
-            <a href="../assets/guides/api-click-my-profile-redwood.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/api-click-my-profile-redwood.png" width="1280" height="500" loading="lazy" decoding="async" alt="头像菜单里有两个设置入口。点上面的 User settings 进入个人资料。">
+            <a href="../assets/guides/api-home-user-settings.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/api-home-user-settings.png" width="1280" height="589" loading="lazy" decoding="async" alt="点控制台右上角的头像，在 Profile 菜单中选择红框标出的 User settings。">
             </a>
-            <figcaption><span>头像菜单里有两个设置入口。点上面的 User settings 进入个人资料。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/click-my-profile-redwood.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
-              <a class="guide-shot-link" href="../assets/guides/api-click-my-profile-redwood.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            <figcaption><span>点控制台右上角的头像，在 Profile 菜单中选择红框标出的 User settings。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/user-settings.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/api-home-user-settings.png" target="_blank" rel="noopener">查看原图 ↗</a>
             </figcaption>
           </figure>
           </section>

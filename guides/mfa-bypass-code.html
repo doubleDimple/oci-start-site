@@ -32,11 +32,11 @@
   <meta name="twitter:title" content="换手机前，给 OCI 登录留一个 MFA 绕过码 | OCI-Start">
   <meta name="twitter:description" content="趁旧手机还能验证，生成一次性绕过码。换机时先验证新设备，再移除旧设备。">
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/mfa-bypass-code-enroll.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"换手机前，给 OCI 登录留一个 MFA 绕过码","description":"趁旧手机还能验证，生成一次性绕过码。换机时先验证新设备，再移除旧设备。","url":"https://oci.objboy.com/guides/mfa-bypass-code.html","articleSection":"账号安全","image":["https://oci.objboy.com/assets/guides/mfa-bypass-code-enroll.png","https://oci.objboy.com/assets/guides/mfa-bypass-code-alternative.png","https://oci.objboy.com/assets/guides/mfa-bypass-code-factors.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Identity/usersettings/generate-bypass-code.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/mfa/manage-2-step-verification.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/usersettings/sign-in-identity-domain-alternative-login-method.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/mfa-bypass-code.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"MFA 与绕过码","item":"https://oci.objboy.com/guides/mfa-bypass-code.html"}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"换手机前，给 OCI 登录留一个 MFA 绕过码","description":"趁旧手机还能验证，生成一次性绕过码。换机时先验证新设备，再移除旧设备。","url":"https://oci.objboy.com/guides/mfa-bypass-code.html","articleSection":"账号安全","image":["https://oci.objboy.com/assets/guides/mfa-bypass-code-enroll.png","https://oci.objboy.com/assets/guides/mfa-bypass-code-alternative.png","https://oci.objboy.com/assets/guides/mfa-bypass-code-current-domain.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Identity/usersettings/generate-bypass-code.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/mfa/manage-2-step-verification.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/usersettings/sign-in-identity-domain-alternative-login-method.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/mfa-bypass-code.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"MFA 与绕过码","item":"https://oci.objboy.com/guides/mfa-bypass-code.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
   <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=7">
+  <link rel="stylesheet" href="./guides.css?v=8">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -258,9 +258,9 @@
           <ol class="article-steps"><li>输入用户名和密码后，在等待手机确认的页面底部点「显示其他登录方法」（Show alternative login methods）。</li><li>选择已登记的备用方式，或者点「使用绕过码」，输入预存的代码并验证。若两者都没有，联系身份域管理员核验身份后申请临时绕过码。唯一管理员无法登录时，可联系 Oracle 支持。</li><li>进入控制台后，回到「安全性 → 两步验证」，添加新设备。保留原窗口，另开隐私窗口用新设备登录一次。验证通过后移除旧设备。</li></ol>
           <figure class="guide-shot">
             <a href="../assets/guides/mfa-bypass-code-alternative.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/mfa-bypass-code-alternative.png" width="1280" height="615" loading="lazy" decoding="async" alt="推送一直没到时，点等待页面最下方的蓝色链接即可切换验证方法。">
+              <img src="../assets/guides/mfa-bypass-code-alternative.png" width="1280" height="615" loading="lazy" decoding="async" alt="等待推送时，点页面下方的 Show alternative login methods，查看账号可用的其他验证方式。"><svg class="guide-shot-marks" viewBox="0 0 1280 615" aria-hidden="true" focusable="false"><rect x="521" y="485" width="233" height="38" rx="3"/></svg>
             </a>
-            <figcaption><span>推送一直没到时，点等待页面最下方的蓝色链接即可切换验证方法。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/sso-multi-factor-authentication.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+            <figcaption><span>等待推送时，点页面下方的 Show alternative login methods，查看账号可用的其他验证方式。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/sso-multi-factor-authentication.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
               <a class="guide-shot-link" href="../assets/guides/mfa-bypass-code-alternative.png" target="_blank" rel="noopener">查看原图 ↗</a>
             </figcaption>
           </figure>
@@ -268,13 +268,13 @@
           <section class="article-section" id="email-mfa" tabindex="-1">
           <h2>个人页面没有绕过码或邮箱选项</h2>
           <p>先确认已经完成两步验证注册。仍找不到选项时，请管理员核对该身份域允许的验证因素和控制台登录规则。账号有恢复邮箱，也可能无法用邮件验证码登录。</p>
-          <p>下图供管理员对照。这里勾选 Bypass code 只表示在域内允许这种方式。个人仍需回到自己的「安全性」页面生成代码。</p>
+          <p>请管理员在目标域打开 Authentication → Enable or Disable factors，核对 Bypass code 和 Email 是否启用。个人仍需回到自己的「安全性」页面生成代码。</p>
           <figure class="guide-shot">
-            <a href="../assets/guides/mfa-bypass-code-factors.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/mfa-bypass-code-factors.png" width="652" height="589" loading="lazy" decoding="async" alt="身份域的 MFA 设置示例。Bypass code 已启用，Email 未启用。">
+            <a href="../assets/guides/mfa-bypass-code-current-domain.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/mfa-bypass-code-current-domain.png" width="1280" height="584" loading="lazy" decoding="async" alt="图中的 Default 旁标有 Current domain。请管理员选择你登录时用的域，再打开 Authentication。找不到目标域时，先检查上方的 Compartment 筛选条件。">
             </a>
-            <figcaption><span>身份域的 MFA 设置示例。Bypass code 已启用，Email 未启用。 <span class="guide-credit"><a href="https://docs.oracle.com/en-us/iaas/Content/Security/Reference/iam_security_topic-iam_mfa_with_identity_domains.htm" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
-              <a class="guide-shot-link" href="../assets/guides/mfa-bypass-code-factors.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            <figcaption><span>图中的 Default 旁标有 Current domain。请管理员选择你登录时用的域，再打开 Authentication。找不到目标域时，先检查上方的 Compartment 筛选条件。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/id-default-domain.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/mfa-bypass-code-current-domain.png" target="_blank" rel="noopener">查看原图 ↗</a>
             </figcaption>
           </figure>
           </section>

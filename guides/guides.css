@@ -380,17 +380,34 @@
   font: 550 .79rem/1.5 var(--sans);
   white-space: nowrap;
 }
+.guide-shot > a {
+  display: block;
+  position: relative;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+  margin-block-end: 8px;
+  cursor: zoom-in;
+}
 .guide-shot img {
   display: block;
   max-inline-size: 100%;
   block-size: auto;
-  margin-inline: auto;
-  margin-block-end: 8px;
   background: white;
   outline: 1px solid var(--border);
 }
 .guide-shot a:hover img { outline-color: var(--brand); }
-.guide-shot > a { display: block; cursor: zoom-in; }
+.guide-shot-marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: #ed321f;
+  stroke-width: clamp(1.5px, .2vw, 3px);
+}
+.guide-shot-marks rect { vector-effect: non-scaling-stroke; }
 .guide-shot figcaption {
   display: flex;
   gap: 8px 20px;

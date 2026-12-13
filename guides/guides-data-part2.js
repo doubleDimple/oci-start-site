@@ -32,8 +32,8 @@ window.OCI_GUIDES.push(
             "「收件人」里的 Limited recipients list 用于测试。若它仍处于开启状态，邮件会受测试名单限制。确认测试结束后再取消限制并保存。"
           ],
           shot: {
-            file: "domain-security-alerts-settings.jpg",
-            caption: "图中全域通知已打开，发件地址已验证，测试名单限制为 No。点 Edit notifications 查看各项开关。"
+            file: "domain-security-alerts-domains.png",
+            caption: "在左栏选 Identity & Security，再点 Identity 下的 Domains。打开目标用户所在的身份域，进入 Notifications。"
           }
         },
         {
@@ -52,8 +52,8 @@ window.OCI_GUIDES.push(
             "让一个测试用户正常修改自己的密码，记下时间。用该用户的邮箱查收一次改密通知。"
           ],
           shot: {
-            file: "domain-security-alerts-events.png",
-            caption: "展开 End user notifications 后向下找密码相关选项。图中只显示列表开头，保存按钮在右下角。"
+            file: "domain-security-alerts-edit.jpg",
+            caption: "图中 Notifications 页的全域开关为 Enabled，Limited recipients list 为 No。点左侧的 Edit notifications，再展开 End user notifications 查找具体事件。"
           }
         },
         {
@@ -104,8 +104,8 @@ window.OCI_GUIDES.push(
             "Under Recipients, check Limited recipients list. When enabled, it restricts delivery to test recipients. Once testing is complete, clear the option and save."
           ],
           shot: {
-            file: "domain-security-alerts-settings.jpg",
-            caption: "This domain has notifications enabled, a verified sender and no recipient restriction. Select Edit notifications to inspect individual events."
+            file: "domain-security-alerts-domains.png",
+            caption: "Choose Identity & Security in the left menu, then Domains under Identity. Open the domain that contains the user and select Notifications."
           }
         },
         {
@@ -124,8 +124,8 @@ window.OCI_GUIDES.push(
             "Have a test user change their password normally. Note the time and check that user’s inbox for the confirmation."
           ],
           shot: {
-            file: "domain-security-alerts-events.png",
-            caption: "The screenshot shows the start of End user notifications. Scroll to the password entries and save at the lower right."
+            file: "domain-security-alerts-edit.jpg",
+            caption: "The Notifications tab shows Enabled for all users and No for Limited recipients list. Select Edit notifications on the left, then expand End user notifications to find the event."
           }
         },
         {
@@ -187,8 +187,8 @@ window.OCI_GUIDES.push(
             "**已经有 SSH 密钥**就选上传或粘贴公钥。比如本机有一对 `id_ed25519` 和 `id_ed25519.pub`，只把带 `.pub` 的那份交给控制台。"
           ],
           shot: {
-            file: "instance-init-checklist-keys.png",
-            caption: "选中 Generate a key pair for me 后，左下角的 Download private key 用来保存私钥。"
+            file: "instance-init-checklist-networking-keys.png",
+            caption: "在 Networking 页下方找到 Add SSH keys。选中箭头所指的 Generate a key pair for me，再点红框里的 Download private key 保存私钥。"
           }
         },
         {
@@ -268,8 +268,8 @@ df -h /`
             "**Existing key pair** — Upload or paste the public key. If you have `id_ed25519` and `id_ed25519.pub`, only the file ending in `.pub` goes to OCI."
           ],
           shot: {
-            file: "instance-init-checklist-keys.png",
-            caption: "With Generate a key pair for me selected, use Download private key at the bottom left."
+            file: "instance-init-checklist-networking-keys.png",
+            caption: "Under Networking, find Add SSH keys. Choose Generate a key pair for me at the arrow, then select the highlighted Download private key button."
           }
         },
         {
@@ -712,8 +712,8 @@ curl -6 -I --connect-timeout 5 https://www.cloudflare.com/`
             "等克隆卷状态变为 Available，记录它的 OCID。在救援机上先执行一次 `lsblk -f`，记下现有设备。"
           ],
           shot: {
-            file: "vnc-rescue-recovery-clone.png",
-            caption: "在 Boot volumes 列表中打开源卷的操作菜单，选择 Create clone。后续读取的是副本。"
+            file: "vnc-rescue-recovery-clone-form.png",
+            caption: "选中源引导卷并点 Create clone 后，给副本取一个容易识别的名字。图中副本叫 Web-Server-2，确认区间后再点右下角的 Create clone。"
           }
         },
         {
@@ -802,8 +802,8 @@ findmnt /mnt/rescue`
             "Wait for Available and record the clone’s OCID. Run `lsblk -f` on the rescue VM before attachment to identify existing devices."
           ],
           shot: {
-            file: "vnc-rescue-recovery-clone.png",
-            caption: "In Boot volumes, open the source volume’s menu and select Create clone. Use the copy for recovery."
+            file: "vnc-rescue-recovery-clone-form.png",
+            caption: "After selecting Create clone on the source boot volume, give the copy a distinct name. The example uses Web-Server-2. Check the compartment before choosing Create clone at the bottom right."
           }
         },
         {

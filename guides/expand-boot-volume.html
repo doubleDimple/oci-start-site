@@ -27,16 +27,16 @@
   <meta property="og:title" content="引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？ | 甲骨文云 OCI | OCI-Start">
   <meta property="og:description" content="确认占满的是哪块盘，备份后在控制台扩大引导卷，最后在 Oracle Linux 中核对磁盘、分区和文件系统。">
   <meta property="og:url" content="https://oci.objboy.com/guides/expand-boot-volume.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/guides/expand-boot-volume-instance.png">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/expand-boot-volume-instance-list.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？ | 甲骨文云 OCI | OCI-Start">
   <meta name="twitter:description" content="确认占满的是哪块盘，备份后在控制台扩大引导卷，最后在 Oracle Linux 中核对磁盘、分区和文件系统。">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/expand-boot-volume-instance.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？","description":"确认占满的是哪块盘，备份后在控制台扩大引导卷，最后在 Oracle Linux 中核对磁盘、分区和文件系统。","url":"https://oci.objboy.com/guides/expand-boot-volume.html","articleSection":"创建与扩容","image":["https://oci.objboy.com/assets/guides/expand-boot-volume-instance.png","https://oci.objboy.com/assets/guides/expand-boot-volume-menu.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-bv-boot-volume-backup.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm","https://docs.oracle.com/en-us/iaas/oracle-linux/oci/oci-utilities-reference.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/expand-boot-volume.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"扩容引导卷","item":"https://oci.objboy.com/guides/expand-boot-volume.html"}]}]</script>
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/expand-boot-volume-instance-list.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？","description":"确认占满的是哪块盘，备份后在控制台扩大引导卷，最后在 Oracle Linux 中核对磁盘、分区和文件系统。","url":"https://oci.objboy.com/guides/expand-boot-volume.html","articleSection":"创建与扩容","image":["https://oci.objboy.com/assets/guides/expand-boot-volume-instance-list.png","https://oci.objboy.com/assets/guides/expand-boot-volume-edit-size.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-bv-boot-volume-backup.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm","https://docs.oracle.com/en-us/iaas/oracle-linux/oci/oci-utilities-reference.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/expand-boot-volume.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"扩容引导卷","item":"https://oci.objboy.com/guides/expand-boot-volume.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
   <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=7">
+  <link rel="stylesheet" href="./guides.css?v=8">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -240,11 +240,11 @@
           <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例名称</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">引导卷</span></div>
           <p>从实例列表点进目标机器，在存储页记下引导卷的名称、OCID 和可用性域。登录 Linux，先查根目录和实际报错的目录。这里用 <code>/var/log</code> 举例。</p>
           <figure class="guide-shot">
-            <a href="../assets/guides/expand-boot-volume-instance.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/expand-boot-volume-instance.png" width="1138" height="504" loading="lazy" decoding="async" alt="先点目标实例的蓝色名称，进入它的存储页。多台同名机器要再核对区域、区间和 OCID。">
+            <a href="../assets/guides/expand-boot-volume-instance-list.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/expand-boot-volume-instance-list.png" width="1280" height="688" loading="lazy" decoding="async" alt="先看顶部区域和左侧 Compartment。红框内是实例名称和状态，点目标实例的蓝色名称，进入详情后再核对 OCID。">
             </a>
-            <figcaption><span>先点目标实例的蓝色名称，进入它的存储页。多台同名机器要再核对区域、区间和 OCID。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-fast-track/create-block-volume/images/block-volume-compute-5.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
-              <a class="guide-shot-link" href="../assets/guides/expand-boot-volume-instance.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            <figcaption><span>先看顶部区域和左侧 Compartment。红框内是实例名称和状态，点目标实例的蓝色名称，进入详情后再核对 OCID。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/cloud-partners/check-point/common/images/running-web-db-instances.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/expand-boot-volume-instance-list.png" target="_blank" rel="noopener">查看原图 ↗</a>
             </figcaption>
           </figure>
           <div class="guide-code"><div class="guide-code-head"><span>只读检查，记录扩容前的输出</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-13-0" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-13-0">df -hT / /var/log
@@ -262,11 +262,11 @@ lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT</code></pre></div>
           <p>回到 Boot volumes 列表，核对目标卷的 Size。在行尾「⋯」菜单选 <strong>Edit</strong>。例如要从 50 GB 扩到 80 GB，Volume size (in GB) 填 <code>80</code>，其余性能设置保持原样。</p>
           <ol class="article-steps"><li>点 Save changes。如果弹出 Linux 磁盘重扫提示，先复制下来。等卷更新完成，确认控制台显示新容量。</li><li>重新执行 <code>lsblk</code>。若 TYPE 为 disk 的整盘仍是旧大小，先核对设备路径，再按本次控制台提示重扫对应磁盘。等整盘识别到新容量后再继续。</li></ol>
           <figure class="guide-shot">
-            <a href="../assets/guides/expand-boot-volume-menu.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/expand-boot-volume-menu.png" width="1218" height="255" loading="lazy" decoding="async" alt="选菜单第二项 Edit。图中鼠标停在下一项 Create instance，那会另建实例。示例卷当前容量是 47 GB。">
+            <a href="../assets/guides/expand-boot-volume-edit-size.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/expand-boot-volume-edit-size.png" width="1037" height="757" loading="lazy" decoding="async" alt="Oracle 用数据卷演示 Edit volume 的容量输入框。实际操作请从 Boot volumes 打开目标引导卷，核对名称。示例从 50 GB 扩到 80 GB 时，在 Volume Size (in GB) 中填 80，保留原有性能设置。"><svg class="guide-shot-marks" viewBox="0 0 1037 757" aria-hidden="true" focusable="false"><rect x="40" y="204" width="759" height="64" rx="3"/></svg>
             </a>
-            <figcaption><span>选菜单第二项 Edit。图中鼠标停在下一项 Create instance，那会另建实例。示例卷当前容量是 47 GB。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/ha-using-lb/images/create-instance-from-boot-volume.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
-              <a class="guide-shot-link" href="../assets/guides/expand-boot-volume-menu.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            <figcaption><span>Oracle 用数据卷演示 Edit volume 的容量输入框。实际操作请从 Boot volumes 打开目标引导卷，核对名称。示例从 50 GB 扩到 80 GB 时，在 Volume Size (in GB) 中填 80，保留原有性能设置。 <span class="guide-credit"><a href="https://docs.oracle.com/en/programs/research/resize-block-volume/images/image6.png" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/expand-boot-volume-edit-size.png" target="_blank" rel="noopener">查看原图 ↗</a>
             </figcaption>
           </figure>
           </section>

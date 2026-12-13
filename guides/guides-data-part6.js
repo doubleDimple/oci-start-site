@@ -28,7 +28,7 @@ window.OCI_GUIDES.push(
             "打开控制台左上角菜单，选「账单和成本管理」（Billing & Cost Management）。在右侧点 **Cost Analysis**，报表选 **Costs by Service**。",
             "如果看不到费用数据，先核对当前租户和查看成本的权限。能操作实例的账号未必能读取整个租户的账单。"
           ],
-          shot: { file: "cost-analysis-menu.png", caption: "点红框内的 Cost Analysis。下一行 Cost and Usage Reports 提供可下载的明细文件。" }
+          shot: { file: "cost-analysis-navigation.png", caption: "从左侧的 Billing & Cost Management 进入，右侧 Cost Management 栏里点 Cost Analysis。下一行是下载明细报表的入口。" }
         },
         {
           id: "daily-cost",
@@ -37,7 +37,7 @@ window.OCI_GUIDES.push(
             "日期选到能覆盖终止实例前后几天的范围。先把粒度（Granularity）设为 Daily，显示内容（Show）选 Cost。",
             "取消 Show Forecast，清除上次留下的筛选条件。分组维度（Grouping dimensions）选 Service，点 Apply。"
           ],
-          shot: { file: "cost-analysis-filters.png", caption: "图中 1 是 UTC 日期，2 和 3 决定按天看金额。先保留 6 的 Service，等找到服务再用 5 缩小范围。" }
+          shot: { file: "cost-analysis-report-settings.png", caption: "在 Cost analysis 页按 UTC 选起止日期，Granularity 设为 Daily，Show 选 Cost。下方的 Add filter 用来缩小范围，Grouping dimensions 决定按哪一项汇总。" }
         },
         {
           id: "daily-chart",
@@ -46,7 +46,7 @@ window.OCI_GUIDES.push(
             "图表选 Bars，关闭 Cumulative（累计）。把鼠标移到操作前后两个完整日期的柱子上，再看下方明细表里每项服务的日费用。",
             "举个例子，删除前一天计算费用 0.60 美元、存储 0.12 美元。两天后计算已经归零，存储仍是 0.12 美元。下一步就查这笔存储费用。"
           ],
-          shot: { file: "cost-analysis-chart.png", caption: "右侧图例把每天的一根柱子拆成多项服务。最后一天的柱子较短，先检查当天数据是否已经齐全。" },
+          shot: { file: "cost-analysis-daily-details.png", caption: "右侧图例中，蓝色代表 Block Storage。在下方 Details 表里找同名列，按 UTC 日期对比每天的磁盘费用。" },
           callout: { type: "tip", title: "刚删完，图上还有费用", text: "成本分析里的数据最多可能延迟 48 小时。按用量发生的日期核对，等相应日期的数据到齐再判断。" }
         },
         {
@@ -57,7 +57,7 @@ window.OCI_GUIDES.push(
             "把分组切到 **Resource OCID**，点 Apply。在明细表里找出删除之后仍有用量费用的那一行，记下资源 ID。",
             "到对应区域的「存储 → 块存储」，分别打开引导卷、块存储卷和备份，按 OCID 核对。检查卷的挂载状态和备份用途，再决定是否保留。"
           ],
-          shot: { file: "cost-analysis-group.png", caption: "同一菜单里可以按 Compartment 查区间。要定位单个资源，选择 Region 下面的 Resource OCID。" },
+          shot: { file: "cost-analysis-report-grouping.png", caption: "这是旧版 Cost Analysis 页面。红框中的 Grouping Dimensions 当前按 Service 汇总。要逐个核对资源，打开这个下拉框，改选 Resource OCID 后点 Apply。" },
           list: [
             "遇到 no value，说明这部分记录缺少该分组字段。改按 SKU 或区间分组，再下载成本报告核对用量时间和产品描述。",
             "有些卷是终止实例时特意留下的唯一数据副本。先确认恢复需要，并[验证引导卷备份](./boot-volume-backup.html)是否可用。"
@@ -89,7 +89,7 @@ window.OCI_GUIDES.push(
             "Open the navigation menu and choose **Cost Analysis** under Billing & Cost Management. Select **Costs by Service** from Reports.",
             "If you cannot see cost data, verify the tenancy and your billing permissions. Access to a VM alone may not let you read tenancy costs."
           ],
-          shot: { file: "cost-analysis-menu.png", caption: "Select Cost Analysis. The next entry, Cost and Usage Reports, provides downloadable files." }
+          shot: { file: "cost-analysis-navigation.png", caption: "Select Billing & Cost Management on the left, then Cost Analysis under Cost Management. The next entry opens downloadable cost and usage reports." }
         },
         {
           id: "daily-cost",
@@ -98,7 +98,7 @@ window.OCI_GUIDES.push(
             "Choose a date range covering several days before and after termination. Set Granularity to Daily and Show to Cost.",
             "Clear Show Forecast and remove any old filters. Set Grouping dimensions to Service and select Apply."
           ],
-          shot: { file: "cost-analysis-filters.png", caption: "Control 1 sets the UTC dates. Use 2 and 3 for daily costs, keep Service in 6 and return to 5 once you have identified the service." }
+          shot: { file: "cost-analysis-report-settings.png", caption: "On the Cost analysis page, choose the UTC date range, set Granularity to Daily and Show to Cost. Use Add filter to narrow the results and Grouping dimensions to choose how to total them." }
         },
         {
           id: "daily-chart",
@@ -107,7 +107,7 @@ window.OCI_GUIDES.push(
             "Choose Bars and clear Cumulative. Hover over a day before termination and a full day afterwards. Compare the services in the table beneath the chart.",
             "For example, suppose compute cost $0.60 and storage cost $0.12 the day before termination. Two days later compute drops to zero while storage still costs $0.12. Follow the storage charge."
           ],
-          shot: { file: "cost-analysis-chart.png", caption: "The legend identifies services within each bar. Check whether the last day is complete before interpreting that shorter bar." },
+          shot: { file: "cost-analysis-daily-details.png", caption: "The legend marks Block Storage in blue. In the Details table below the chart, compare that column across UTC dates to see how daily storage costs changed." },
           callout: { type: "tip", title: "Allow for reporting delays", text: "Data can take up to 48 hours to appear in Cost Analysis. Compare usage dates after the relevant days have been processed." }
         },
         {
@@ -118,7 +118,7 @@ window.OCI_GUIDES.push(
             "Change the grouping to **Resource OCID** and select Apply. Find a row that still has charges after termination and record its resource ID.",
             "In the relevant region, open Storage and check boot volumes, block volumes and backups. Match the OCID and check attachments and recovery needs before deciding what to keep."
           ],
-          shot: { file: "cost-analysis-group.png", caption: "Compartment groups costs by scope. For individual resources choose Resource OCID just below Region." },
+          shot: { file: "cost-analysis-report-grouping.png", caption: "In this earlier version of Cost Analysis, Grouping Dimensions is set to Service. Open the highlighted list, choose Resource OCID and select Apply to see costs by resource." },
           list: [
             "A no value entry means the grouping field is missing for those records. Try SKU or compartment and download the cost report to inspect usage dates and product descriptions.",
             "A retained volume may be the only copy of the original data. Before removing it, make sure you can [restore a boot volume from backup](./boot-volume-backup.html)."
@@ -163,7 +163,7 @@ window.OCI_GUIDES.push(
             "在控制台打开 **Budgets**，先看 Target（目标）列。一个区间只能有一份预算。如果你的区间已经在列表里，点预算名称，直接去[添加预警规则](#alert)。",
             "列表中没有目标区间，点 Create Budget。即使只给一个子区间设预算，也需要根区间的预算管理权限。"
           ],
-          shot: { file: "budget-alerts-budgets.png", caption: "看 Budget Scope 和 Target 两列。示例的第二行已经覆盖根区间，想再加一位收件人时可以直接打开它。" }
+          shot: { file: "budget-alerts-create-entry.png", caption: "在 Budgets 页先查列表中的 Budget Scope 和 Target。要管理的区间还没有预算时，点左上方的 Create Budget。" }
         },
         {
           id: "target",
@@ -172,7 +172,7 @@ window.OCI_GUIDES.push(
             "在 Budget Scope 选 **Compartment**。如果想看当前租户的总体开销，Target Compartment 就选带 `(root)` 的根区间。只管一个项目时，选项目所在的区间。",
             "名称可以填 `lab-monthly`。需要把不同区间的项目分开看时，名称里带上项目名，收到邮件时容易分辨。"
           ],
-          shot: { file: "budget-alerts-target.png", caption: "当前选的是一个具体区间。只改预算名称不会改变统计范围，还得核对下面的 Target Compartment。" }
+          shot: { file: "budget-alerts-create-scope.png", caption: "在 Create Budget 中，Budget Scope 选了 Compartment，下面的 Target Compartment 指向 Sandbox。要跟踪整个租户的支出，在这里改选带 (root) 的根区间。" }
         },
         {
           id: "schedule",
@@ -181,7 +181,7 @@ window.OCI_GUIDES.push(
             "在 Schedule 里选 Monthly。先看 Budget Amount 标注的币种。本例假设是美元，希望当月花到 15 美元时收到提醒，预算填 `20`。",
             "把每月开始处理预算的日期设为 `1`。检查下方预览里的起止时间是否覆盖你想统计的月份，时间按 UTC 显示。"
           ],
-          shot: { file: "budget-alerts-schedule.png", caption: "图里 1000 是演示租户的金额。下面的 1 表示每月 1 日开始统计，和金额无关。" }
+          shot: { file: "budget-alerts-create-monthly.png", caption: "图中选了 Monthly，100 美元是演示金额。按本文示例填 20 美元，起始日保留 1，再核对下方的 UTC 日期范围。" }
         },
         {
           id: "alert",
@@ -224,7 +224,7 @@ window.OCI_GUIDES.push(
             "Open **Budgets** and check the Target column. Each compartment can have one budget. If yours is already listed, select its name and [add an alert rule](#alert).",
             "Otherwise, choose Create Budget. You need permission to manage budgets at the root compartment even when the budget targets a child compartment."
           ],
-          shot: { file: "budget-alerts-budgets.png", caption: "Compare Budget Scope with Target. The second row already covers the root compartment. Open that budget to add a recipient." }
+          shot: { file: "budget-alerts-create-entry.png", caption: "On the Budgets page, check Budget Scope and Target in the list. If the compartment has no budget, select Create Budget above the table." }
         },
         {
           id: "target",
@@ -233,7 +233,7 @@ window.OCI_GUIDES.push(
             "Set Budget Scope to **Compartment**. To track the whole tenancy, choose the entry marked `(root)` under Target Compartment. For a single project, choose its compartment instead.",
             "Give the budget a recognizable name such as `lab-monthly`. A project name helps identify the right budget in an email."
           ],
-          shot: { file: "budget-alerts-target.png", caption: "Target Compartment determines the scope. Changing the budget name alone leaves that scope unchanged." }
+          shot: { file: "budget-alerts-create-scope.png", caption: "In Create Budget, the scope is Compartment and the target is Sandbox. To track the whole tenancy, select the compartment marked (root) under Target Compartment." }
         },
         {
           id: "schedule",
@@ -242,7 +242,7 @@ window.OCI_GUIDES.push(
             "Choose Monthly under Schedule. Check the currency next to Budget Amount. In this example we want a warning at $15, so enter `20` for a budget in USD.",
             "Set the processing start day to `1`. Check the preview of the current processing period, which uses UTC."
           ],
-          shot: { file: "budget-alerts-schedule.png", caption: "The training tenancy uses 1000 as its budget. The 1 in the second field starts processing on the first day of each month." }
+          shot: { file: "budget-alerts-create-monthly.png", caption: "Monthly is selected and the screenshot shows a sample budget of $100. For this exercise, enter $20, keep the start day at 1 and check the UTC period below." }
         },
         {
           id: "alert",

@@ -36,7 +36,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
   <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=7">
+  <link rel="stylesheet" href="./guides.css?v=8">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -242,7 +242,7 @@
           <p>如果显示 Ephemeral，先列出需要更新的 DNS 记录、第三方白名单和 SSH 配置。确认能从控制台重新分配公网地址后，点行尾的三个点，选 Edit。</p>
           <figure class="guide-shot">
             <a href="../assets/guides/public-ip-ipv6-edit.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/public-ip-ipv6-edit.png" width="1280" height="512" loading="lazy" decoding="async" alt="图中公网地址后标有 Ephemeral。打开主私网地址那一行的菜单，点 Edit。">
+              <img src="../assets/guides/public-ip-ipv6-edit.png" width="1280" height="512" loading="lazy" decoding="async" alt="图中公网地址后标有 Ephemeral。打开主私网地址那一行的菜单，点 Edit。"><svg class="guide-shot-marks" viewBox="0 0 1280 512" aria-hidden="true" focusable="false"><rect x="980" y="315" width="267" height="53" rx="3"/></svg>
             </a>
             <figcaption><span>图中公网地址后标有 Ephemeral。打开主私网地址那一行的菜单，点 Edit。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/edit-ip-address.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
               <a class="guide-shot-link" href="../assets/guides/public-ip-ipv6-edit.png" target="_blank" rel="noopener">查看原图 ↗</a>
@@ -254,7 +254,7 @@
           <ol class="article-steps"><li>在 Public IP type 下选 No public IP。核对黄色提示框中的旧地址，确认可以断开后再点 Update。</li><li>等公网地址显示为未分配，再次编辑同一行。选 Ephemeral public IP 并保存。原本就没有公网地址的公共子网实例，可以从这一步开始。</li><li>回列表复制实际分到的地址。先用它直接登录，再更新 DNS 的 A 记录、白名单和客户端配置。</li></ol>
           <figure class="guide-shot">
             <a href="../assets/guides/public-ip-ipv6-release.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/public-ip-ipv6-release.png" width="1280" height="1162" loading="lazy" decoding="async" alt="No public IP 会释放旧的临时地址。再次编辑时选下一项 Ephemeral public IP。">
+              <img src="../assets/guides/public-ip-ipv6-release.png" width="1280" height="1162" loading="lazy" decoding="async" alt="No public IP 会释放旧的临时地址。再次编辑时选下一项 Ephemeral public IP。"><svg class="guide-shot-marks" viewBox="0 0 1280 1162" aria-hidden="true" focusable="false"><rect x="16" y="556" width="248" height="52" rx="3"/></svg>
             </a>
             <figcaption><span>No public IP 会释放旧的临时地址。再次编辑时选下一项 Ephemeral public IP。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/unassign-ephemeral-public-ip.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
               <a class="guide-shot-link" href="../assets/guides/public-ip-ipv6-release.png" target="_blank" rel="noopener">查看原图 ↗</a>

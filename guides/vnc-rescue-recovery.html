@@ -27,16 +27,16 @@
   <meta property="og:title" content="SSH 失联后，怎样看启动画面、从引导卷找回文件？ | 甲骨文云 OCI | OCI-Start">
   <meta property="og:description" content="从串口或 VNC 观察启动过程。系统无法启动时，克隆引导卷，挂到另一台 Linux 实例上读取文件。">
   <meta property="og:url" content="https://oci.objboy.com/guides/vnc-rescue-recovery.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/guides/vnc-rescue-recovery-clone.png">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/vnc-rescue-recovery-clone-form.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SSH 失联后，怎样看启动画面、从引导卷找回文件？ | 甲骨文云 OCI | OCI-Start">
   <meta name="twitter:description" content="从串口或 VNC 观察启动过程。系统无法启动时，克隆引导卷，挂到另一台 Linux 实例上读取文件。">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/vnc-rescue-recovery-clone.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"SSH 失联后，怎样看启动画面、从引导卷找回文件？","description":"从串口或 VNC 观察启动过程。系统无法启动时，克隆引导卷，挂到另一台 Linux 实例上读取文件。","url":"https://oci.objboy.com/guides/vnc-rescue-recovery.html","articleSection":"连接与排错","image":["https://oci.objboy.com/assets/guides/vnc-rescue-recovery-clone.png","https://oci.objboy.com/assets/guides/vnc-rescue-recovery-attach.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Compute/References/serialconsole.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-clone-bv-boot-volume.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/attach-compute-volume-attachment.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/vnc-rescue-recovery.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"串口、VNC 与引导卷恢复","item":"https://oci.objboy.com/guides/vnc-rescue-recovery.html"}]}]</script>
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/vnc-rescue-recovery-clone-form.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"SSH 失联后，怎样看启动画面、从引导卷找回文件？","description":"从串口或 VNC 观察启动过程。系统无法启动时，克隆引导卷，挂到另一台 Linux 实例上读取文件。","url":"https://oci.objboy.com/guides/vnc-rescue-recovery.html","articleSection":"连接与排错","image":["https://oci.objboy.com/assets/guides/vnc-rescue-recovery-clone-form.png","https://oci.objboy.com/assets/guides/vnc-rescue-recovery-attach.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Compute/References/serialconsole.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-clone-bv-boot-volume.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/attach-compute-volume-attachment.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/vnc-rescue-recovery.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"串口、VNC 与引导卷恢复","item":"https://oci.objboy.com/guides/vnc-rescue-recovery.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
   <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=7">
+  <link rel="stylesheet" href="./guides.css?v=8">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -251,11 +251,11 @@
           <p>选好同一区域、同一可用性域内可正常登录的 Linux 救援机。克隆卷会占用额外的块存储，先核对容量和费用。允许停机时，在故障实例上执行正常停止，等状态变成 Stopped。保留实例和原引导卷。</p>
           <ol class="article-steps"><li>从故障实例的存储页核对引导卷名称、OCID 和可用性域。到引导卷列表找到对应行，点 Create clone。给副本起个能和原卷区分的名字。</li><li>等克隆卷状态变为 Available，记录它的 OCID。在救援机上先执行一次 <code>lsblk -f</code>，记下现有设备。</li></ol>
           <figure class="guide-shot">
-            <a href="../assets/guides/vnc-rescue-recovery-clone.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/vnc-rescue-recovery-clone.png" width="664" height="295" loading="lazy" decoding="async" alt="在 Boot volumes 列表中打开源卷的操作菜单，选择 Create clone。后续读取的是副本。">
+            <a href="../assets/guides/vnc-rescue-recovery-clone-form.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/vnc-rescue-recovery-clone-form.png" width="694" height="409" loading="lazy" decoding="async" alt="选中源引导卷并点 Create clone 后，给副本取一个容易识别的名字。图中副本叫 Web-Server-2，确认区间后再点右下角的 Create clone。"><svg class="guide-shot-marks" viewBox="0 0 694 409" aria-hidden="true" focusable="false"><rect x="9" y="66" width="565" height="84" rx="3"/></svg>
             </a>
-            <figcaption><span>在 Boot volumes 列表中打开源卷的操作菜单，选择 Create clone。后续读取的是副本。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/ha-using-lb/images/boot-volume-create-clone.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
-              <a class="guide-shot-link" href="../assets/guides/vnc-rescue-recovery-clone.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            <figcaption><span>选中源引导卷并点 Create clone 后，给副本取一个容易识别的名字。图中副本叫 Web-Server-2，确认区间后再点右下角的 Create clone。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/ha-using-lb/images/boot-volume-create-clone-details.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/vnc-rescue-recovery-clone-form.png" target="_blank" rel="noopener">查看原图 ↗</a>
             </figcaption>
           </figure>
           </section>
@@ -265,7 +265,7 @@
           <p>在卷选择器中找到引导卷副本，核对 OCID。救援虚拟机支持时，选 Paravirtualized（半虚拟化）和只读访问。等状态变为 Attached，再运行一次 <code>lsblk -f</code>，找出新增的磁盘和文件系统。</p>
           <figure class="guide-shot">
             <a href="../assets/guides/vnc-rescue-recovery-attach.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/vnc-rescue-recovery-attach.png" width="1280" height="557" loading="lazy" decoding="async" alt="图里选中的是默认的读写模式。只读恢复时，在上排选 Paravirtualized，下排选右侧的 Read-only - shareable。">
+              <img src="../assets/guides/vnc-rescue-recovery-attach.png" width="1280" height="557" loading="lazy" decoding="async" alt="图里选中的是默认的读写模式。只读恢复时，在上排选 Paravirtualized，下排选右侧的 Read-only - shareable。"><svg class="guide-shot-marks" viewBox="0 0 1280 557" aria-hidden="true" focusable="false"><rect x="640" y="135" width="625" height="116" rx="3"/><rect x="850" y="307" width="416" height="233" rx="3"/></svg>
             </a>
             <figcaption><span>图里选中的是默认的读写模式。只读恢复时，在上排选 Paravirtualized，下排选右侧的 Read-only - shareable。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/block-volume/images/attach-bv-1.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
               <a class="guide-shot-link" href="../assets/guides/vnc-rescue-recovery-attach.png" target="_blank" rel="noopener">查看原图 ↗</a>

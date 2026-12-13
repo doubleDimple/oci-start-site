@@ -1,7 +1,7 @@
 OCI-Start 实战教程截图来源及许可
 Screenshot credits for the OCI-Start guides
 
-控制台截图来自 Oracle LiveLabs 和 Oracle 官方文档，图下注明出处。
+控制台截图来自 Oracle LiveLabs 和 Oracle 官方文档，图下注明出处。部分红框由本站在页面上叠加，原图保持不变。
 教程和图注由 OCI-Start 项目提供。Oracle 未赞助或背书本项目。
 OCI-Start 的导入界面使用示例数据，未使用真实租户密钥。
 
@@ -13,10 +13,15 @@ https://github.com/oracle-livelabs/oci-core
 https://github.com/oracle-livelabs/common
 https://github.com/oracle-livelabs/oci
 https://github.com/oracle-livelabs/multicloud
+https://github.com/oracle-livelabs/adb
+https://github.com/oracle-livelabs/analytics-ai
+https://github.com/oracle-livelabs/database
+https://github.com/oracle-livelabs/oci-migration
 
 Oracle documentation
 Oracle screenshots are copyright Oracle and/or its affiliates.
 See "Use of Oracle Screenshots" at https://www.oracle.com/legal/copyright/
+Some highlights are overlaid by the site. The original screenshots are unchanged.
 The guides and captions are by OCI-Start. Oracle does not sponsor or
 endorse this project. Links to the original sources accompany each image.
 

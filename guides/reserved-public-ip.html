@@ -32,11 +32,11 @@
   <meta name="twitter:title" content="换实例也能保留原地址？申请和迁移 OCI 保留公网 IP | OCI-Start">
   <meta name="twitter:description" content="给网站申请固定的公网 IPv4，绑定到网卡上的私有 IP。迁移时在新实例上接过同一地址，再核对服务是否切换成功。">
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/reserved-public-ip-create.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"换实例也能保留原地址？申请和迁移 OCI 保留公网 IP","description":"给网站申请固定的公网 IPv4，绑定到网卡上的私有 IP。迁移时在新实例上接过同一地址，再核对服务是否切换成功。","url":"https://oci.objboy.com/guides/reserved-public-ip.html","articleSection":"云网络","image":["https://oci.objboy.com/assets/guides/reserved-public-ip-create.png","https://oci.objboy.com/assets/guides/reserved-public-ip-assign.png","https://oci.objboy.com/assets/guides/reserved-public-ip-unassign.png","https://oci.objboy.com/assets/guides/reserved-public-ip-check.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingpublicIPs.htm","https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/reserved-public-ip-create.htm","https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/reserved-public-ip-reassign.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/reserved-public-ip.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"保留公网 IP 与迁移","item":"https://oci.objboy.com/guides/reserved-public-ip.html"}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"换实例也能保留原地址？申请和迁移 OCI 保留公网 IP","description":"给网站申请固定的公网 IPv4，绑定到网卡上的私有 IP。迁移时在新实例上接过同一地址，再核对服务是否切换成功。","url":"https://oci.objboy.com/guides/reserved-public-ip.html","articleSection":"云网络","image":["https://oci.objboy.com/assets/guides/reserved-public-ip-create.png","https://oci.objboy.com/assets/guides/reserved-public-ip-assign.png","https://oci.objboy.com/assets/guides/reserved-public-ip-target-vnic.png","https://oci.objboy.com/assets/guides/reserved-public-ip-check.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingpublicIPs.htm","https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/reserved-public-ip-create.htm","https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/reserved-public-ip-reassign.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/reserved-public-ip.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"保留公网 IP 与迁移","item":"https://oci.objboy.com/guides/reserved-public-ip.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
   <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=7">
+  <link rel="stylesheet" href="./guides.css?v=8">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -241,7 +241,7 @@
           <ol class="article-steps"><li>切到网站实例所在的区域，打开 Reserved public IPs，点 Reserve public IP address。</li><li>填一个能认出用途的名称，例如 <code>reserved-ip-for-web</code>，选好区间。没有自带的地址池时，IP address source 保持 Oracle。</li><li>确认申请后回到列表，记下分配到的 IPv4 和所在区间。此时地址已经归入租户的保留池，还没有指向任何实例。</li></ol>
           <figure class="guide-shot">
             <a href="../assets/guides/reserved-public-ip-create.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/reserved-public-ip-create.png" width="1280" height="694" loading="lazy" decoding="async" alt="示例中地址来自 Oracle 的地址池，保留在 oci-hol-xx 区间。下一步选择已有地址时会用到这个区间。">
+              <img src="../assets/guides/reserved-public-ip-create.png" width="1280" height="694" loading="lazy" decoding="async" alt="示例中地址来自 Oracle 的地址池，保留在 oci-hol-xx 区间。下一步选择已有地址时会用到这个区间。"><svg class="guide-shot-marks" viewBox="0 0 1280 694" aria-hidden="true" focusable="false"><rect x="16" y="423" width="1246" height="105" rx="3"/></svg>
             </a>
             <figcaption><span>示例中地址来自 Oracle 的地址池，保留在 oci-hol-xx 区间。下一步选择已有地址时会用到这个区间。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/reserve-public-ip.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
               <a class="guide-shot-link" href="../assets/guides/reserved-public-ip-create.png" target="_blank" rel="noopener">查看原图 ↗</a>
@@ -255,7 +255,7 @@
           <ol class="article-steps"><li>点行尾「… → 编辑」。如果已绑定其他公网地址，先确认有可用的备用管理通道，再选 No public IP，点 Update，重新打开编辑窗口。</li><li>选 Reserved public IP，再选 Select Existing Reserved IP Address。切到刚才的区间，核对地址和名称，点 Update。</li></ol>
           <figure class="guide-shot">
             <a href="../assets/guides/reserved-public-ip-assign.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/reserved-public-ip-assign.png" width="1280" height="1118" loading="lazy" decoding="async" alt="图中把已有保留地址绑定到 10.0.0.107。下方两个下拉框分别选择地址所在的区间和具体的保留地址。">
+              <img src="../assets/guides/reserved-public-ip-assign.png" width="1280" height="1118" loading="lazy" decoding="async" alt="图中把已有保留地址绑定到 10.0.0.107。下方两个下拉框分别选择地址所在的区间和具体的保留地址。"><svg class="guide-shot-marks" viewBox="0 0 1280 1118" aria-hidden="true" focusable="false"><rect x="15" y="717" width="1250" height="238" rx="3"/></svg>
             </a>
             <figcaption><span>图中把已有保留地址绑定到 10.0.0.107。下方两个下拉框分别选择地址所在的区间和具体的保留地址。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/assign-reserved-public-ip.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
               <a class="guide-shot-link" href="../assets/guides/reserved-public-ip-assign.png" target="_blank" rel="noopener">查看原图 ↗</a>
@@ -268,11 +268,11 @@
           <p>这一步适用于已经绑定保留地址的旧实例 A。新实例 B 必须在同一租户、同一区域，允许使用公网 IPv4。先把应用和数据迁好，通过私网检查 B 的服务，再安排切换时间。</p>
           <ol class="article-steps"><li>在 B 的网卡上找到没有公网地址的私有 IP，按上一节选择已有保留地址。这次选 A 正在使用的那一个。</li><li>确认更新后，OCI 会自动解除 A 上的绑定并把地址移给 B。原有连接可能断开。只要域名原先指向的就是这个保留地址，A 记录可以保持原值。</li><li>如果只想暂时停用公网入口，在 A 上编辑私有 IP，选 No public IP 并更新。保留地址会回到租户池中，供以后重新绑定。</li></ol>
           <figure class="guide-shot">
-            <a href="../assets/guides/reserved-public-ip-unassign.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/reserved-public-ip-unassign.png" width="628" height="489" loading="lazy" decoding="async" alt="这是单独解绑时的提示。直接迁移到 B 时可以跳过此窗口。注意提示中写的是 unassign reserved public IP。">
+            <a href="../assets/guides/reserved-public-ip-target-vnic.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/reserved-public-ip-target-vnic.png" width="1280" height="509" loading="lazy" decoding="async" alt="先在目标网卡的 IP administration 页核对 Public IP address。图中显示 (Not Assigned)，可以点这一行的 Edit，选择要迁入的保留地址。"><svg class="guide-shot-marks" viewBox="0 0 1280 509" aria-hidden="true" focusable="false"><rect x="209" y="404" width="128" height="96" rx="3"/><rect x="977" y="310" width="273" height="55" rx="3"/></svg>
             </a>
-            <figcaption><span>这是单独解绑时的提示。直接迁移到 B 时可以跳过此窗口。注意提示中写的是 unassign reserved public IP。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/unassign-reserved-public-ip.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
-              <a class="guide-shot-link" href="../assets/guides/reserved-public-ip-unassign.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            <figcaption><span>先在目标网卡的 IP administration 页核对 Public IP address。图中显示 (Not Assigned)，可以点这一行的 Edit，选择要迁入的保留地址。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/edit-ip-address-for-assign.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/reserved-public-ip-target-vnic.png" target="_blank" rel="noopener">查看原图 ↗</a>
             </figcaption>
           </figure>
           </section>
@@ -281,7 +281,7 @@
           <ol class="article-steps"><li>刷新 B 的 IP 管理页，核对 Public IP address 一栏里的数字和 Reserved 标记。回到 A，确认它已不再使用这个公网地址。</li><li>从外部网络访问网站，同时查看 B 的访问日志，确认新请求确实到了 B。只有首次换用新地址时，才需要把旧的 DNS A 记录改成新值。</li><li>如需回退，保留 A 的服务，在 A 原来的私有 IP 上重新选中同一保留地址。涉及数据库写入时，先核对两端数据状态。</li></ol>
           <figure class="guide-shot">
             <a href="../assets/guides/reserved-public-ip-check.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/reserved-public-ip-check.png" width="1280" height="633" loading="lazy" decoding="async" alt="看 Public IP address 后面的 Reserved。右边 IP lifetime 显示的是私有 IP 的生命周期，这两个字段可以不同。">
+              <img src="../assets/guides/reserved-public-ip-check.png" width="1280" height="633" loading="lazy" decoding="async" alt="看 Public IP address 后面的 Reserved。右边 IP lifetime 显示的是私有 IP 的生命周期，这两个字段可以不同。"><svg class="guide-shot-marks" viewBox="0 0 1280 633" aria-hidden="true" focusable="false"><rect x="262" y="507" width="286" height="117" rx="3"/></svg>
             </a>
             <figcaption><span>看 Public IP address 后面的 Reserved。右边 IP lifetime 显示的是私有 IP 的生命周期，这两个字段可以不同。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/reserved-public-ip-assigned.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
               <a class="guide-shot-link" href="../assets/guides/reserved-public-ip-check.png" target="_blank" rel="noopener">查看原图 ↗</a>

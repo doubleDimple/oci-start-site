@@ -27,16 +27,16 @@
   <meta property="og:title" content="OCI 改了密码却没收到邮件？检查身份域通知 | OCI-Start">
   <meta property="og:description" content="核对密码变更、账号锁定和陌生设备登录提醒。用投递报告查邮件发给了谁、有没有送达。">
   <meta property="og:url" content="https://oci.objboy.com/guides/domain-security-alerts.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/guides/domain-security-alerts-settings.jpg">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/domain-security-alerts-domains.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="OCI 改了密码却没收到邮件？检查身份域通知 | OCI-Start">
   <meta name="twitter:description" content="核对密码变更、账号锁定和陌生设备登录提醒。用投递报告查邮件发给了谁、有没有送达。">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/domain-security-alerts-settings.jpg">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"OCI 改了密码却没收到邮件？检查身份域通知","description":"核对密码变更、账号锁定和陌生设备登录提醒。用投递报告查邮件发给了谁、有没有送达。","url":"https://oci.objboy.com/guides/domain-security-alerts.html","articleSection":"账号安全","image":["https://oci.objboy.com/assets/guides/domain-security-alerts-settings.jpg","https://oci.objboy.com/assets/guides/domain-security-alerts-events.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/about-notifications-concepts.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/select-notifications.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/reports/notifications.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/domain-security-alerts.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"身份域邮件通知","item":"https://oci.objboy.com/guides/domain-security-alerts.html"}]}]</script>
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/domain-security-alerts-domains.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"OCI 改了密码却没收到邮件？检查身份域通知","description":"核对密码变更、账号锁定和陌生设备登录提醒。用投递报告查邮件发给了谁、有没有送达。","url":"https://oci.objboy.com/guides/domain-security-alerts.html","articleSection":"账号安全","image":["https://oci.objboy.com/assets/guides/domain-security-alerts-domains.png","https://oci.objboy.com/assets/guides/domain-security-alerts-edit.jpg"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/about-notifications-concepts.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/select-notifications.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/reports/notifications.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/domain-security-alerts.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"身份域邮件通知","item":"https://oci.objboy.com/guides/domain-security-alerts.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
   <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=7">
+  <link rel="stylesheet" href="./guides.css?v=8">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -240,11 +240,11 @@
           <div class="console-path" aria-label="Console path"><span class="console-path-step">身份与安全</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">目标身份域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">通知</span></div>
           <p>请身份域管理员或安全管理员打开对应的域。在顶部标签里找「通知」（Notifications），窄屏下可能需要向右滚动。这里有两处值得先看。</p>
           <figure class="guide-shot">
-            <a href="../assets/guides/domain-security-alerts-settings.jpg" target="_blank" rel="noopener">
-              <img src="../assets/guides/domain-security-alerts-settings.jpg" width="1123" height="463" loading="lazy" decoding="async" alt="图中全域通知已打开，发件地址已验证，测试名单限制为 No。点 Edit notifications 查看各项开关。">
+            <a href="../assets/guides/domain-security-alerts-domains.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/domain-security-alerts-domains.png" width="1280" height="590" loading="lazy" decoding="async" alt="在左栏选 Identity &amp; Security，再点 Identity 下的 Domains。打开目标用户所在的身份域，进入 Notifications。">
             </a>
-            <figcaption><span>图中全域通知已打开，发件地址已验证，测试名单限制为 No。点 Edit notifications 查看各项开关。 <span class="guide-credit"><a href="https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/4_managing_epm_cloud_users_roles_manage_notification_emails.html" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
-              <a class="guide-shot-link" href="../assets/guides/domain-security-alerts-settings.jpg" target="_blank" rel="noopener">查看原图 ↗</a>
+            <figcaption><span>在左栏选 Identity &amp; Security，再点 Identity 下的 Domains。打开目标用户所在的身份域，进入 Notifications。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/id-domains.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/domain-security-alerts-domains.png" target="_blank" rel="noopener">查看原图 ↗</a>
             </figcaption>
           </figure>
           <ul class="article-bullets"><li>「常规通知」里的全域通知开关应为 Enabled。核对发件地址和验证状态。沿用已验证的默认地址即可。</li><li>「收件人」里的 Limited recipients list 用于测试。若它仍处于开启状态，邮件会受测试名单限制。确认测试结束后再取消限制并保存。</li></ul>
@@ -255,11 +255,11 @@
           <ul class="article-bullets"><li>用户知道旧密码，主动改密，检查 Password change。用户走找回流程，检查发送重置链接的 Password recovery 和重置成功后的 Password reset。</li><li>想在主邮箱被更改时收到提醒，检查 Primary email update。这类通知会发到原来的主邮箱。</li><li>需要关注陌生设备或登录失败导致的锁定时，查找 New device sign in 和 User account locked。</li></ul>
           <ol class="article-steps"><li>保留其他业务需要的选项，打开所需事件，点「保存更改」并确认。</li><li>让一个测试用户正常修改自己的密码，记下时间。用该用户的邮箱查收一次改密通知。</li></ol>
           <figure class="guide-shot">
-            <a href="../assets/guides/domain-security-alerts-events.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/domain-security-alerts-events.png" width="447" height="454" loading="lazy" decoding="async" alt="展开 End user notifications 后向下找密码相关选项。图中只显示列表开头，保存按钮在右下角。">
+            <a href="../assets/guides/domain-security-alerts-edit.jpg" target="_blank" rel="noopener">
+              <img src="../assets/guides/domain-security-alerts-edit.jpg" width="1123" height="463" loading="lazy" decoding="async" alt="图中 Notifications 页的全域开关为 Enabled，Limited recipients list 为 No。点左侧的 Edit notifications，再展开 End user notifications 查找具体事件。">
             </a>
-            <figcaption><span>展开 End user notifications 后向下找密码相关选项。图中只显示列表开头，保存按钮在右下角。 <span class="guide-credit"><a href="https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/4_managing_epm_cloud_users_roles_manage_notification_emails.html" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
-              <a class="guide-shot-link" href="../assets/guides/domain-security-alerts-events.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            <figcaption><span>图中 Notifications 页的全域开关为 Enabled，Limited recipients list 为 No。点左侧的 Edit notifications，再展开 End user notifications 查找具体事件。 <span class="guide-credit"><a href="https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/4_managing_epm_cloud_users_roles_manage_notification_emails.html" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/domain-security-alerts-edit.jpg" target="_blank" rel="noopener">查看原图 ↗</a>
             </figcaption>
           </figure>
           </section>

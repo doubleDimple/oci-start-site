@@ -431,7 +431,7 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
         <div class="section-head">
           <div class="chapter-heading"><span class="eyebrow" lang="en">FEATURE INDEX</span>
           <h2 id="all-title" data-i18n="all.title">Everything it can do</h2></div>
-          <p data-i18n="all.lead">Every shipped module across Oracle Cloud operations, cloud governance, multi-cloud monitoring, and security hardening.</p>
+          <p data-i18n="all.lead">Explore OCI operations, resource management, monitoring, alerts and panel security.</p>
         </div>
 
         <div class="feature-toolbar">
@@ -439,7 +439,7 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
             <button type="button" class="feature-filter" data-filter="all" aria-pressed="true"><span data-i18n="all.fAll">All modules</span> <span class="filter-badge">8</span></button>
             <button type="button" class="feature-filter" data-filter="core" aria-pressed="false"><span data-i18n="all.fCore">OCI core</span> <span class="filter-badge">3</span></button>
             <button type="button" class="feature-filter" data-filter="cloud" aria-pressed="false"><span data-i18n="all.fCloud">Governance &amp; cloud</span> <span class="filter-badge">3</span></button>
-            <button type="button" class="feature-filter" data-filter="platform" aria-pressed="false"><span data-i18n="all.fPlatform">Multi-cloud &amp; security</span> <span class="filter-badge">2</span></button>
+            <button type="button" class="feature-filter" data-filter="platform" aria-pressed="false"><span data-i18n="all.fPlatform">Monitoring &amp; security</span> <span class="filter-badge">2</span></button>
           </div>
           <p class="feature-count" id="featureCount" aria-live="polite">8 / 8 modules</p>
         </div>
@@ -599,24 +599,24 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
             <header>
               <div class="feature-meta">
                 <span class="feature-num">07</span>
-                <span class="feature-kicker" lang="en">MULTI-CLOUD &amp; MONITORING</span>
+                <span class="feature-kicker" lang="en">NGINX &amp; MONITORING</span>
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
               </div>
-              <h3 data-i18n="all.m7Title">Multi-cloud, Nginx and probes</h3>
-              <p data-i18n="all.m7Lead">Manage DNS, reverse proxies, GCP instances and third-party VPS telemetry from one panel.</p>
+              <h3 data-i18n="all.m7Title">Nginx and OCI monitoring</h3>
+              <p data-i18n="all.m7Lead">Configure reverse proxies and track resource usage and network health on OCI instances.</p>
             </header>
             <ul>
-              <li data-i18n="all.m7i1">Cloudflare DNS record sync and Tencent EdgeOne domains &amp; acceleration</li>
-              <li data-i18n="all.m7i2">Built-in Nginx management: sites, SSL certificates, TCP/UDP streams and config</li>
-              <li data-i18n="all.m7i3">GCP service account import with instance listing and provisioning</li>
-              <li data-i18n="all.m7i4">Unified inventory for VPS from any provider with one-click metric probes</li>
+              <li data-i18n="all.m7i1">Manage Nginx sites, reverse proxies and configuration files</li>
+              <li data-i18n="all.m7i2">Manage SSL certificates for your sites</li>
+              <li data-i18n="all.m7i3">Set up TCP and UDP port forwarding</li>
+              <li data-i18n="all.m7i4">Install lightweight monitoring probes on OCI instances</li>
               <li data-i18n="all.m7i5">Real-time CPU, memory, disk, traffic and China 3-carrier latency &amp; loss tracking</li>
               <li data-i18n="all.m7i6">Native OCI Cloud Monitoring metrics, alarms and dashboard overview</li>
             </ul>
             <footer>
-              <span data-i18n="all.m7t1">CF / EdgeOne</span>
+              <span data-i18n="all.m7t1">Port forwarding</span>
               <span data-i18n="all.m7t2">Nginx &amp; SSL</span>
-              <span data-i18n="all.m7t3">VPS &amp; GCP</span>
+              <span data-i18n="all.m7t3">OCI Monitoring</span>
             </footer>
           </article>
 
@@ -693,7 +693,7 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
           </article>
           <article class="guide-preview-card">
             <div class="guide-preview-media">
-              <img src="./assets/guides/concepts-free-tier-instances.png" alt="" loading="lazy" decoding="async">
+              <img src="./assets/guides/concepts-free-tier-instance-list.png" alt="" loading="lazy" decoding="async">
             </div>
             <div class="guide-preview-body">
               <h3><a class="guide-preview-link" href="./guides/en/concepts-free-tier.html" data-href-en="./guides/en/concepts-free-tier.html" data-href-zh="./guides/concepts-free-tier.html"><span lang="en">Will another A1 instance fit within Always Free?</span><span lang="zh-CN">再开一台免费实例，A1 和磁盘额度还够吗？</span></a></h3>
@@ -837,8 +837,8 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
             <p data-i18n="faq.a5">There is no fixed default port when deploying with the scripts: omitting -p picks a random unused port in the 3001–9855 range. Pass -p &lt;port&gt; (for example -p 18423; avoid well-known ports like 8080, 8888, or 3000 to reduce port scans) on start, install, restart, or update to set or change it, and subsequent restarts or upgrades will keep the last port. Behind Nginx or BT Panel you need to configure trusted proxies; see the configuration section of the README.</p>
           </details>
           <details>
-            <summary data-i18n="faq.q6">Does it support clouds other than Oracle?</summary>
-            <p data-i18n="faq.a6">The core features target Oracle Cloud. You can also import GCP service accounts to manage instances, and add VPS from any provider for monitoring.</p>
+            <summary data-i18n="faq.q6">Does OCI-Start support other cloud providers?</summary>
+            <p data-i18n="faq.a6">OCI-Start currently supports only Oracle Cloud Infrastructure (OCI).</p>
           </details>
           <details>
             <summary data-i18n="faq.q7">Why does it keep saying no permission after importing an API config?</summary>
@@ -894,6 +894,6 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
     </div>
   </footer>
 
-  <script src="./app.js?v=20" defer></script>
+  <script src="./app.js?v=21" defer></script>
 </body>
 </html>

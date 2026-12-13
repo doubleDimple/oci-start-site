@@ -27,16 +27,16 @@
   <meta property="og:title" content="Track down OCI charges after terminating an instance | OCI-Start">
   <meta property="og:description" content="Compare daily charges by service, then group the remaining charges by resource OCID to find a retained boot volume, data disk or backup.">
   <meta property="og:url" content="https://oci.objboy.com/guides/en/cost-analysis.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/guides/cost-analysis-chart.png">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/cost-analysis-daily-details.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Track down OCI charges after terminating an instance | OCI-Start">
   <meta name="twitter:description" content="Compare daily charges by service, then group the remaining charges by resource OCID to find a retained boot volume, data disk or backup.">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/cost-analysis-chart.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Track down OCI charges after terminating an instance","description":"Compare daily charges by service, then group the remaining charges by resource OCID to find a retained boot volume, data disk or backup.","url":"https://oci.objboy.com/guides/en/cost-analysis.html","articleSection":"Costs","image":["https://oci.objboy.com/assets/guides/cost-analysis-chart.png","https://oci.objboy.com/assets/guides/cost-analysis-menu.png","https://oci.objboy.com/assets/guides/cost-analysis-filters.png","https://oci.objboy.com/assets/guides/cost-analysis-group.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/download-cost-usage-report.htm"],"inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/cost-analysis.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Trace costs to a resource","item":"https://oci.objboy.com/guides/en/cost-analysis.html"}]}]</script>
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/cost-analysis-daily-details.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Track down OCI charges after terminating an instance","description":"Compare daily charges by service, then group the remaining charges by resource OCID to find a retained boot volume, data disk or backup.","url":"https://oci.objboy.com/guides/en/cost-analysis.html","articleSection":"Costs","image":["https://oci.objboy.com/assets/guides/cost-analysis-daily-details.png","https://oci.objboy.com/assets/guides/cost-analysis-navigation.png","https://oci.objboy.com/assets/guides/cost-analysis-report-settings.png","https://oci.objboy.com/assets/guides/cost-analysis-report-grouping.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/download-cost-usage-report.htm"],"inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/cost-analysis.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Trace costs to a resource","item":"https://oci.objboy.com/guides/en/cost-analysis.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
   <link rel="stylesheet" href="../../styles.css?v=13">
   <link rel="stylesheet" href="../../sections.css?v=18">
-  <link rel="stylesheet" href="../guides.css?v=7">
+  <link rel="stylesheet" href="../guides.css?v=8">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -241,11 +241,11 @@
           <p>Open the navigation menu and choose <strong>Cost Analysis</strong> under Billing &amp; Cost Management. Select <strong>Costs by Service</strong> from Reports.</p>
           <p>If you cannot see cost data, verify the tenancy and your billing permissions. Access to a VM alone may not let you read tenancy costs.</p>
           <figure class="guide-shot">
-            <a href="../../assets/guides/cost-analysis-menu.png" target="_blank" rel="noopener">
-              <img src="../../assets/guides/cost-analysis-menu.png" width="1280" height="515" loading="lazy" decoding="async" alt="Select Cost Analysis. The next entry, Cost and Usage Reports, provides downloadable files.">
+            <a href="../../assets/guides/cost-analysis-navigation.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/cost-analysis-navigation.png" width="1280" height="699" loading="lazy" decoding="async" alt="Select Billing &amp; Cost Management on the left, then Cost Analysis under Cost Management. The next entry opens downloadable cost and usage reports.">
             </a>
-            <figcaption><span>Select Cost Analysis. The next entry, Cost and Usage Reports, provides downloadable files. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/costanalysis_1.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
-              <a class="guide-shot-link" href="../../assets/guides/cost-analysis-menu.png" target="_blank" rel="noopener">Full size ↗</a>
+            <figcaption><span>Select Billing &amp; Cost Management on the left, then Cost Analysis under Cost Management. The next entry opens downloadable cost and usage reports. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-tagging-masterclass/3-cost-management/images/navigate-to-cost-analysis.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/cost-analysis-navigation.png" target="_blank" rel="noopener">Full size ↗</a>
             </figcaption>
           </figure>
           </section>
@@ -253,11 +253,11 @@
           <h2>Include days on both sides of the change</h2>
           <ol class="article-steps"><li>Choose a date range covering several days before and after termination. Set Granularity to Daily and Show to Cost.</li><li>Clear Show Forecast and remove any old filters. Set Grouping dimensions to Service and select Apply.</li></ol>
           <figure class="guide-shot">
-            <a href="../../assets/guides/cost-analysis-filters.png" target="_blank" rel="noopener">
-              <img src="../../assets/guides/cost-analysis-filters.png" width="1103" height="289" loading="lazy" decoding="async" alt="Control 1 sets the UTC dates. Use 2 and 3 for daily costs, keep Service in 6 and return to 5 once you have identified the service.">
+            <a href="../../assets/guides/cost-analysis-report-settings.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/cost-analysis-report-settings.png" width="1280" height="291" loading="lazy" decoding="async" alt="On the Cost analysis page, choose the UTC date range, set Granularity to Daily and Show to Cost. Use Add filter to narrow the results and Grouping dimensions to choose how to total them.">
             </a>
-            <figcaption><span>Control 1 sets the UTC dates. Use 2 and 3 for daily costs, keep Service in 6 and return to 5 once you have identified the service. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/costanalysis_3.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
-              <a class="guide-shot-link" href="../../assets/guides/cost-analysis-filters.png" target="_blank" rel="noopener">Full size ↗</a>
+            <figcaption><span>On the Cost analysis page, choose the UTC date range, set Granularity to Daily and Show to Cost. Use Add filter to narrow the results and Grouping dimensions to choose how to total them. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/budget-cost-analyse/images/cost_analyse_1.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/cost-analysis-report-settings.png" target="_blank" rel="noopener">Full size ↗</a>
             </figcaption>
           </figure>
           </section>
@@ -266,11 +266,11 @@
           <p>Choose Bars and clear Cumulative. Hover over a day before termination and a full day afterwards. Compare the services in the table beneath the chart.</p>
           <p>For example, suppose compute cost $0.60 and storage cost $0.12 the day before termination. Two days later compute drops to zero while storage still costs $0.12. Follow the storage charge.</p>
           <figure class="guide-shot">
-            <a href="../../assets/guides/cost-analysis-chart.png" target="_blank" rel="noopener">
-              <img src="../../assets/guides/cost-analysis-chart.png" width="1280" height="627" loading="lazy" decoding="async" alt="The legend identifies services within each bar. Check whether the last day is complete before interpreting that shorter bar.">
+            <a href="../../assets/guides/cost-analysis-daily-details.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/cost-analysis-daily-details.png" width="1280" height="680" loading="lazy" decoding="async" alt="The legend marks Block Storage in blue. In the Details table below the chart, compare that column across UTC dates to see how daily storage costs changed."><svg class="guide-shot-marks" viewBox="0 0 1280 680" aria-hidden="true" focusable="false"><rect x="180" y="510" width="319" height="40" rx="3"/></svg>
             </a>
-            <figcaption><span>The legend identifies services within each bar. Check whether the last day is complete before interpreting that shorter bar. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/cost-chart.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
-              <a class="guide-shot-link" href="../../assets/guides/cost-analysis-chart.png" target="_blank" rel="noopener">Full size ↗</a>
+            <figcaption><span>The legend marks Block Storage in blue. In the Details table below the chart, compare that column across UTC dates to see how daily storage costs changed. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/budget-cost-analyse/images/cost_analyse_2.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/cost-analysis-daily-details.png" target="_blank" rel="noopener">Full size ↗</a>
             </figcaption>
           </figure>
           <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">Allow for reporting delays</p><p>Data can take up to 48 hours to appear in Cost Analysis. Compare usage dates after the relevant days have been processed.</p></aside>
@@ -280,11 +280,11 @@
           <ul class="article-bullets"><li>A no value entry means the grouping field is missing for those records. Try SKU or compartment and download the cost report to inspect usage dates and product descriptions.</li><li>A retained volume may be the only copy of the original data. Before removing it, make sure you can <a href="./boot-volume-backup.html">restore a boot volume from backup</a>.</li></ul>
           <ol class="article-steps"><li>Choose Add filter, select Service and pick the service you just identified. Keep the dates unchanged.</li><li>Change the grouping to <strong>Resource OCID</strong> and select Apply. Find a row that still has charges after termination and record its resource ID.</li><li>In the relevant region, open Storage and check boot volumes, block volumes and backups. Match the OCID and check attachments and recovery needs before deciding what to keep.</li></ol>
           <figure class="guide-shot">
-            <a href="../../assets/guides/cost-analysis-group.png" target="_blank" rel="noopener">
-              <img src="../../assets/guides/cost-analysis-group.png" width="251" height="427" loading="lazy" decoding="async" alt="Compartment groups costs by scope. For individual resources choose Resource OCID just below Region.">
+            <a href="../../assets/guides/cost-analysis-report-grouping.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/cost-analysis-report-grouping.png" width="1038" height="394" loading="lazy" decoding="async" alt="In this earlier version of Cost Analysis, Grouping Dimensions is set to Service. Open the highlighted list, choose Resource OCID and select Apply to see costs by resource.">
             </a>
-            <figcaption><span>Compartment groups costs by scope. For individual resources choose Resource OCID just below Region. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/Step4.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
-              <a class="guide-shot-link" href="../../assets/guides/cost-analysis-group.png" target="_blank" rel="noopener">Full size ↗</a>
+            <figcaption><span>In this earlier version of Cost Analysis, Grouping Dimensions is set to Service. Open the highlighted list, choose Resource OCID and select Apply to see costs by resource. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/Step3.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/cost-analysis-report-grouping.png" target="_blank" rel="noopener">Full size ↗</a>
             </figcaption>
           </figure>
           </section>

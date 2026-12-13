@@ -27,16 +27,16 @@
   <meta property="og:title" content="如何调整 OCI 实例的 CPU 和内存？ | OCI-Start">
   <meta property="og:description" content="看懂 Flex 规格的可调范围，安排一次重启，在原实例上改配置，再对照 Linux 和控制台的读数。">
   <meta property="og:url" content="https://oci.objboy.com/guides/resize-instance-shape.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/guides/resize-instance-shape-summary.png">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/resize-instance-shape-edit-panel.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="如何调整 OCI 实例的 CPU 和内存？ | OCI-Start">
   <meta name="twitter:description" content="看懂 Flex 规格的可调范围，安排一次重启，在原实例上改配置，再对照 Linux 和控制台的读数。">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/resize-instance-shape-summary.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"如何调整 OCI 实例的 CPU 和内存？","description":"看懂 Flex 规格的可调范围，安排一次重启，在原实例上改配置，再对照 Linux 和控制台的读数。","url":"https://oci.objboy.com/guides/resize-instance-shape.html","articleSection":"创建与扩容","image":["https://oci.objboy.com/assets/guides/resize-instance-shape-summary.png","https://oci.objboy.com/assets/guides/resize-instance-shape-flex.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resizinginstances.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/resize-instance-shape.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"调整 CPU 与内存","item":"https://oci.objboy.com/guides/resize-instance-shape.html"}]}]</script>
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/resize-instance-shape-edit-panel.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"如何调整 OCI 实例的 CPU 和内存？","description":"看懂 Flex 规格的可调范围，安排一次重启，在原实例上改配置，再对照 Linux 和控制台的读数。","url":"https://oci.objboy.com/guides/resize-instance-shape.html","articleSection":"创建与扩容","image":["https://oci.objboy.com/assets/guides/resize-instance-shape-edit-panel.png","https://oci.objboy.com/assets/guides/resize-instance-shape-flex.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resizinginstances.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/resize-instance-shape.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"调整 CPU 与内存","item":"https://oci.objboy.com/guides/resize-instance-shape.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
   <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=7">
+  <link rel="stylesheet" href="./guides.css?v=8">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -248,11 +248,11 @@ free -h</code></pre></div>
           <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例名称</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">更多操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">编辑</span></div>
           <p>有些界面直接显示 More actions。进入 Edit instance，找到 Shape summary，点 Edit shape。若需要保持平台不变，先在当前 Flex 系列内调整。固定规格没有独立的 CPU 和内存输入框，只能在兼容列表里另选规格。</p>
           <figure class="guide-shot">
-            <a href="../assets/guides/resize-instance-shape-summary.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/resize-instance-shape-summary.png" width="1280" height="448" loading="lazy" decoding="async" alt="示例机器的当前配置是 E4.Flex、1 OCPU、16 GB。编辑入口在 Shape summary 右上角。">
+            <a href="../assets/guides/resize-instance-shape-edit-panel.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/resize-instance-shape-edit-panel.png" width="1280" height="592" loading="lazy" decoding="async" alt="Edit instance 面板中，Shape summary 列出当前的 2 OCPU 和 16 GB 内存。点右上角的 Edit shape 修改配置。"><svg class="guide-shot-marks" viewBox="0 0 1280 592" aria-hidden="true" focusable="false"><rect x="1166" y="209" width="82" height="32" rx="3"/></svg>
             </a>
-            <figcaption><span>示例机器的当前配置是 E4.Flex、1 OCPU、16 GB。编辑入口在 Shape summary 右上角。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/multicloud/blob/9262b8cde8c0f60b3647d83c6759a613f64a8dfe/weblogic-to-oci/scale-wls/images/scale-compute-edit-shape.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
-              <a class="guide-shot-link" href="../assets/guides/resize-instance-shape-summary.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            <figcaption><span>Edit instance 面板中，Shape summary 列出当前的 2 OCPU 和 16 GB 内存。点右上角的 Edit shape 修改配置。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-migration/blob/c58ceaa8a9e6faa224c2232b4fe22646c3f7a75e/ecc-hol/query/images/editshape2.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/resize-instance-shape-edit-panel.png" target="_blank" rel="noopener">查看原图 ↗</a>
             </figcaption>
           </figure>
           </section>

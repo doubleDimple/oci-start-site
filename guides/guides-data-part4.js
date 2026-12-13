@@ -68,8 +68,8 @@ window.OCI_GUIDES.push(
             "在新卷那一行打开「… → 创建实例」。先确认规格与原系统架构兼容，使用隔离的测试网络，避免旧服务连接生产环境。核对计算费用再提交。登录后检查系统版本和关键服务。"
           ],
           shot: {
-            file: "boot-volume-backup-volumes.png",
-            caption: "图中演示的是克隆卷的操作菜单。还原出的新引导卷也从 Create instance 进入启动验证。只取文件可以跳过这一步。"
+            file: "boot-volume-backup-launch.png",
+            caption: "旧版控制台在引导卷详情页显示 Create Instance。确认新卷为 Available，再用这个入口测试启动。新版可在卷列表行尾菜单中找到同一操作。"
           }
         },
         {
@@ -138,8 +138,8 @@ window.OCI_GUIDES.push(
             "Open the new volume’s row menu and select Create instance. Choose a shape compatible with the original system architecture and an isolated test network so the old services cannot reach production systems. Check compute charges before submitting. Sign in to verify the OS version and key services."
           ],
           shot: {
-            file: "boot-volume-backup-volumes.png",
-            caption: "This example shows the menu for a cloned volume. A restored boot volume offers the same Create instance action. Skip this step if you only need files."
+            file: "boot-volume-backup-launch.png",
+            caption: "In this older Console, Create Instance appears on the boot volume details page. Wait for Available before testing the restored volume. In the newer list view, open the volume’s row menu for the same action."
           }
         },
         {

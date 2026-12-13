@@ -30,8 +30,8 @@ window.OCI_GUIDES.push(
             "在 Image 下点 Change image，选 Oracle Linux 或 Ubuntu 的官方平台镜像，检查发行版本和架构。已有部署脚本时，先看脚本支持哪个系统版本。"
           ],
           shot: {
-            file: "create-linux-instance-image.png",
-            caption: "图中选中了 Oracle Linux，右边是 Ubuntu。选定系统后，还要在镜像列表中确认具体版本。"
+            file: "create-linux-instance-basic-image.png",
+            caption: "在 Basic information 里找到 Image。示例当前是 Oracle Linux 8，点 Change image 可以切换系统和版本。"
           }
         },
         {
@@ -45,8 +45,8 @@ window.OCI_GUIDES.push(
             "希望用免费资源时，先[核对主区域和剩余额度](./concepts-free-tier.html)，再查目标规格是否符合条件。图里的 AMD 是处理器分类，同一分类下也有收费规格。"
           ],
           shot: {
-            file: "create-linux-instance-shape.png",
-            caption: "上排选虚拟机，下排选处理器系列。继续向下才能看到各个规格的完整名称和配置。"
+            file: "create-linux-instance-shape-picker.png",
+            caption: "先在上排选 Virtual machine。图中下排框出的是旧款和特殊规格入口。要开 Arm A1，请选它左边的 Ampere，再核对具体机型。"
           }
         },
         {
@@ -63,8 +63,8 @@ window.OCI_GUIDES.push(
             "在「添加 SSH 密钥」上传自己的公钥，或生成密钥对并当场下载私钥。提交前确认文件已保存在本机。"
           ],
           shot: {
-            file: "create-linux-instance-network.png",
-            caption: "上半页选已有 VCN 和公共子网。私网地址和公网地址分开设置，公网分配开关在图的最下方。"
+            file: "create-linux-instance-networking-page.png",
+            caption: "在 Networking 页先核对 VCN 和公共子网。下方框出的是自动分配私网 IPv4，公网 IPv4 需要继续向下单独设置。"
           }
         },
         {
@@ -107,8 +107,8 @@ window.OCI_GUIDES.push(
             "Under Image, choose Change image and select an Oracle Linux or Ubuntu platform image. Match the release and architecture to your deployment scripts."
           ],
           shot: {
-            file: "create-linux-instance-image.png",
-            caption: "Oracle Linux is selected here, with Ubuntu next to it. Check the release in the image list after choosing the OS."
+            file: "create-linux-instance-basic-image.png",
+            caption: "Find Image under Basic information. This example shows Oracle Linux 8. Select Change image to choose the operating system and release."
           }
         },
         {
@@ -122,8 +122,8 @@ window.OCI_GUIDES.push(
             "For free resources, [check your home region and remaining allowance](./concepts-free-tier.html), then verify the exact shape’s eligibility. AMD is a processor category that also includes paid shapes."
           ],
           shot: {
-            file: "create-linux-instance-shape.png",
-            caption: "Choose the instance type at the top and processor family below. Scroll down to the individual shapes and configurations."
+            file: "create-linux-instance-shape-picker.png",
+            caption: "Choose Virtual machine at the top. The lower box marks specialty and previous-generation shapes. For Arm A1, select Ampere directly to its left and check the exact shape."
           }
         },
         {
@@ -140,8 +140,8 @@ window.OCI_GUIDES.push(
             "Under Add SSH keys, upload your public key or generate a pair and download the private key. Verify the local file before submitting."
           ],
           shot: {
-            file: "create-linux-instance-network.png",
-            caption: "Choose a VCN and public subnet at the top. The public IPv4 switch is at the bottom, separate from the private address settings."
+            file: "create-linux-instance-networking-page.png",
+            caption: "Check the VCN and public subnet under Networking. The lower box selects automatic private IPv4 assignment. Scroll down to configure public IPv4 separately."
           }
         },
         {
@@ -211,8 +211,8 @@ free -h`
             "有些界面直接显示 More actions。进入 Edit instance，找到 Shape summary，点 Edit shape。若需要保持平台不变，先在当前 Flex 系列内调整。固定规格没有独立的 CPU 和内存输入框，只能在兼容列表里另选规格。"
           ],
           shot: {
-            file: "resize-instance-shape-summary.png",
-            caption: "示例机器的当前配置是 E4.Flex、1 OCPU、16 GB。编辑入口在 Shape summary 右上角。"
+            file: "resize-instance-shape-edit-panel.png",
+            caption: "Edit instance 面板中，Shape summary 列出当前的 2 OCPU 和 16 GB 内存。点右上角的 Edit shape 修改配置。"
           }
         },
         {
@@ -281,8 +281,8 @@ free -h`
             "Some layouts show More actions directly. In Edit instance, find Shape summary and select Edit shape. Stay in the current Flex family to keep the same platform. Fixed shapes require selecting a compatible alternative to change CPU or memory."
           ],
           shot: {
-            file: "resize-instance-shape-summary.png",
-            caption: "This VM has E4.Flex, 1 OCPU and 16 GB. Edit shape is in the top right of the summary."
+            file: "resize-instance-shape-edit-panel.png",
+            caption: "In the Edit instance panel, Shape summary shows 2 OCPUs and 16 GB of memory. Select Edit shape at the top right of the summary."
           }
         },
         {
@@ -345,8 +345,8 @@ free -h`
             "从实例列表点进目标机器，在存储页记下引导卷的名称、OCID 和可用性域。登录 Linux，先查根目录和实际报错的目录。这里用 `/var/log` 举例。"
           ],
           shot: {
-            file: "expand-boot-volume-instance.png",
-            caption: "先点目标实例的蓝色名称，进入它的存储页。多台同名机器要再核对区域、区间和 OCID。"
+            file: "expand-boot-volume-instance-list.png",
+            caption: "先看顶部区域和左侧 Compartment。红框内是实例名称和状态，点目标实例的蓝色名称，进入详情后再核对 OCID。"
           },
           code: {
             label: "只读检查，记录扩容前的输出",
@@ -377,8 +377,8 @@ lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT`
             "回到 Boot volumes 列表，核对目标卷的 Size。在行尾「⋯」菜单选 **Edit**。例如要从 50 GB 扩到 80 GB，Volume size (in GB) 填 `80`，其余性能设置保持原样。"
           ],
           shot: {
-            file: "expand-boot-volume-menu.png",
-            caption: "选菜单第二项 Edit。图中鼠标停在下一项 Create instance，那会另建实例。示例卷当前容量是 47 GB。"
+            file: "expand-boot-volume-edit-size.png",
+            caption: "Oracle 用数据卷演示 Edit volume 的容量输入框。实际操作请从 Boot volumes 打开目标引导卷，核对名称。示例从 50 GB 扩到 80 GB 时，在 Volume Size (in GB) 中填 80，保留原有性能设置。"
           },
           steps: [
             "点 Save changes。如果弹出 Linux 磁盘重扫提示，先复制下来。等卷更新完成，确认控制台显示新容量。",
@@ -428,8 +428,8 @@ lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT`
             "Open the instance and record its boot volume name, OCID and availability domain under Storage. Sign in to Linux and inspect both the root filesystem and the affected directory. This example uses `/var/log`."
           ],
           shot: {
-            file: "expand-boot-volume-instance.png",
-            caption: "Select the instance name to open its Storage tab. For duplicate names, verify the region, compartment and OCID."
+            file: "expand-boot-volume-instance-list.png",
+            caption: "Check the region at the top and the Compartment filter on the left. The box marks instance names and states. Select the target VM’s name and verify its OCID on the details page."
           },
           code: {
             label: "Record this read-only baseline",
@@ -460,8 +460,8 @@ lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT`
             "Return to Boot volumes and check the Size column. Open the row menu and select **Edit**. To grow from 50 GB to 80 GB, enter `80` under Volume size (in GB). Leave performance settings unchanged."
           ],
           shot: {
-            file: "expand-boot-volume-menu.png",
-            caption: "Select the second item, Edit. The pointer is over Create instance below it, which would start a separate launch. This sample volume is 47 GB."
+            file: "expand-boot-volume-edit-size.png",
+            caption: "Oracle illustrates the Edit volume form with a data volume. For this task, open your boot volume from Boot volumes and verify its name. To grow from 50 GB to 80 GB, enter 80 under Volume Size (in GB) and keep the current performance settings."
           },
           steps: [
             "Select Save changes. Copy any Linux disk rescan instructions shown in the dialog. Wait for the update to finish and confirm the new size in OCI.",

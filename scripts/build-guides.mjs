@@ -27,6 +27,17 @@ const latestUpdate = GUIDES.map((guide) => guide.updated || guide.published).sor
 const SHOTS = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/guide-shots.json"), "utf8"));
 const API_GUIDE = "api-key-least-privilege";
 
+// Highlight rectangles use the original image's coordinate system.
+for (const [file, { width, height, highlights = [] }] of Object.entries(SHOTS)) {
+  for (const rect of highlights) {
+    const [x, y, w, h] = rect;
+    if (rect.length !== 4 || !rect.every(Number.isInteger) || x < 0 || y < 0 ||
+        w <= 0 || h <= 0 || x + w > width || y + h > height) {
+      throw new Error(`Invalid highlight on ${file}: ${rect}`);
+    }
+  }
+}
+
 function validDate(value) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))
     && new Date(value).toISOString().slice(0, 10) === value;
@@ -198,7 +209,7 @@ function formatInline(str) {
 function renderShell({ lang, title, description, canonicalUrl, altZhUrl, altEnUrl, ogType, ogImage, jsonLd, altSwitchHref, mainHtml }) {
   const t = UI[lang];
   const rootPrefix = lang === "en" ? "../../" : "../";
-  const guidesCssHref = lang === "en" ? "../guides.css?v=7" : "./guides.css?v=7";
+  const guidesCssHref = lang === "en" ? "../guides.css?v=8" : "./guides.css?v=8";
   const guidesJsHref = lang === "en" ? "../guides.js?v=4" : "./guides.js?v=4";
   const homeHref = rootPrefix;
   const guidesIndexHref = "./";
@@ -340,12 +351,17 @@ function coverFile(guide, lang) {
 
 function renderScreenshot({ file, caption }, lang) {
   const t = UI[lang];
-  const { width, height, source } = SHOTS[file];
+  const { width, height, source, highlights = [] } = SHOTS[file];
+  const marks = highlights.map(([x, y, w, h]) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>`).join("");
+  const overlay = marks
+    ? `<svg class="guide-shot-marks" viewBox="0 0 ${width} ${height}" aria-hidden="true" focusable="false">${marks}</svg>`
+    : "";
   const href = (lang === "en" ? "../../" : "../") + "assets/guides/" + file;
   const credit = source ? (source.includes("oracle-livelabs") ? "Oracle LiveLabs" : "Oracle") : "OCI-Start";
   return `<figure class="guide-shot">
             <a href="${esc(href)}" target="_blank" rel="noopener">
-              <img src="${esc(href)}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${esc(caption)}">
+              <img src="${esc(href)}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${esc(caption)}">${overlay}
             </a>
             <figcaption><span>${formatInline(caption)} <span class="guide-credit">${source ? `<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${credit}</a>` : credit}</span></span>
               <a class="guide-shot-link" href="${esc(href)}" target="_blank" rel="noopener">${t.fullSize} ↗</a>

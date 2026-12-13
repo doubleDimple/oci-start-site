@@ -27,16 +27,16 @@
   <meta property="og:title" content="新建 Linux 实例后，第一次 SSH 怎么连？ | 甲骨文云 OCI | OCI-Start">
   <meta property="og:description" content="在创建页保存 SSH 私钥，从主网卡找到公网地址。用一条命令登录，分清连接超时和密钥被拒。">
   <meta property="og:url" content="https://oci.objboy.com/guides/instance-init-checklist.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/guides/instance-init-checklist-keys.png">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/instance-init-checklist-networking-keys.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="新建 Linux 实例后，第一次 SSH 怎么连？ | 甲骨文云 OCI | OCI-Start">
   <meta name="twitter:description" content="在创建页保存 SSH 私钥，从主网卡找到公网地址。用一条命令登录，分清连接超时和密钥被拒。">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/instance-init-checklist-keys.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"新建 Linux 实例后，第一次 SSH 怎么连？","description":"在创建页保存 SSH 私钥，从主网卡找到公网地址。用一条命令登录，分清连接超时和密钥被拒。","url":"https://oci.objboy.com/guides/instance-init-checklist.html","articleSection":"连接与排错","image":["https://oci.objboy.com/assets/guides/instance-init-checklist-keys.png","https://oci.objboy.com/assets/guides/instance-init-checklist-ip.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/managingkeypairs.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/connect-to-linux-instance.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/instance-init-checklist.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"第一次 SSH 登录","item":"https://oci.objboy.com/guides/instance-init-checklist.html"}]}]</script>
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/instance-init-checklist-networking-keys.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"新建 Linux 实例后，第一次 SSH 怎么连？","description":"在创建页保存 SSH 私钥，从主网卡找到公网地址。用一条命令登录，分清连接超时和密钥被拒。","url":"https://oci.objboy.com/guides/instance-init-checklist.html","articleSection":"连接与排错","image":["https://oci.objboy.com/assets/guides/instance-init-checklist-networking-keys.png","https://oci.objboy.com/assets/guides/instance-init-checklist-ip.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/managingkeypairs.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/connect-to-linux-instance.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/instance-init-checklist.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"第一次 SSH 登录","item":"https://oci.objboy.com/guides/instance-init-checklist.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
   <link rel="stylesheet" href="../sections.css?v=18">
-  <link rel="stylesheet" href="./guides.css?v=7">
+  <link rel="stylesheet" href="./guides.css?v=8">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -240,11 +240,11 @@
           <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">创建实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">添加 SSH 密钥</span></div>
           <p>选好镜像和规格后，记下镜像名称。想直接从家里连，实例要在公共子网里，主网卡要有公网 IP。私有子网里的机器可以走堡垒机或 VPN。</p>
           <figure class="guide-shot">
-            <a href="../assets/guides/instance-init-checklist-keys.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/instance-init-checklist-keys.png" width="1280" height="561" loading="lazy" decoding="async" alt="选中 Generate a key pair for me 后，左下角的 Download private key 用来保存私钥。">
+            <a href="../assets/guides/instance-init-checklist-networking-keys.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/instance-init-checklist-networking-keys.png" width="1280" height="573" loading="lazy" decoding="async" alt="在 Networking 页下方找到 Add SSH keys。选中箭头所指的 Generate a key pair for me，再点红框里的 Download private key 保存私钥。"><svg class="guide-shot-marks" viewBox="0 0 1280 573" aria-hidden="true" focusable="false"><rect x="35" y="400" width="115" height="34" rx="3"/></svg>
             </a>
-            <figcaption><span>选中 Generate a key pair for me 后，左下角的 Download private key 用来保存私钥。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-add-ssh-keys.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
-              <a class="guide-shot-link" href="../assets/guides/instance-init-checklist-keys.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            <figcaption><span>在 Networking 页下方找到 Add SSH keys。选中箭头所指的 Generate a key pair for me，再点红框里的 Download private key 保存私钥。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/analytics-ai/blob/4b7e162f83fb833b275aa7af39a1fd88d48753ff/mysql/mysql-heatwave-intro/create-compute/images/ssh-keys.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/instance-init-checklist-networking-keys.png" target="_blank" rel="noopener">查看原图 ↗</a>
             </figcaption>
           </figure>
           <ul class="article-bullets"><li><strong>第一次配密钥</strong>就选「为我生成密钥对」，点 Download private key。确认文件已下载，再提交创建。OCI 不保留这把私钥，关掉页面后无法补下。</li><li><strong>已经有 SSH 密钥</strong>就选上传或粘贴公钥。比如本机有一对 <code>id_ed25519</code> 和 <code>id_ed25519.pub</code>，只把带 <code>.pub</code> 的那份交给控制台。</li></ul>
@@ -256,7 +256,7 @@
           <p>检查该子网的互联网网关路由，再确认安全列表或网络安全组允许你的公网出口 IP 访问 TCP 22。若只给自己用，来源可限定为这个地址加 <code>/32</code>。</p>
           <figure class="guide-shot">
             <a href="../assets/guides/instance-init-checklist-ip.png" target="_blank" rel="noopener">
-              <img src="../assets/guides/instance-init-checklist-ip.png" width="1280" height="462" loading="lazy" decoding="async" alt="主网卡同时列出了公网和私网地址。图中的 10.0.0.107 是私网地址。">
+              <img src="../assets/guides/instance-init-checklist-ip.png" width="1280" height="462" loading="lazy" decoding="async" alt="主网卡同时列出了公网和私网地址。图中的 10.0.0.107 是私网地址。"><svg class="guide-shot-marks" viewBox="0 0 1280 462" aria-hidden="true" focusable="false"><rect x="244" y="213" width="385" height="45" rx="3"/></svg>
             </a>
             <figcaption><span>主网卡同时列出了公网和私网地址。图中的 10.0.0.107 是私网地址。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-public-ip.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
               <a class="guide-shot-link" href="../assets/guides/instance-init-checklist-ip.png" target="_blank" rel="noopener">查看原图 ↗</a>

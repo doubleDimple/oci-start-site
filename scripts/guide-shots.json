@@ -1,8 +1,8 @@
 {
-  "api-click-my-profile-redwood.png": {
+  "api-home-user-settings.png": {
     "width": 1280,
-    "height": 500,
-    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/click-my-profile-redwood.png"
+    "height": 589,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/user-settings.png"
   },
   "api-add-api-key-redwood.png": {
     "width": 1167,
@@ -32,10 +32,10 @@
     "width": 1110,
     "height": 894
   },
-  "concepts-free-tier-instances.png": {
-    "width": 1006,
-    "height": 575,
-    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/compute-instance-compartment.png"
+  "concepts-free-tier-instance-list.png": {
+    "width": 1280,
+    "height": 585,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/compute-instance-compartment.png"
   },
   "concepts-free-tier-volume.png": {
     "width": 1280,
@@ -45,22 +45,38 @@
   "region-speed-test-regions.png": {
     "width": 1280,
     "height": 740,
-    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/manage-regions.png"
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/manage-regions.png",
+    "highlights": [
+      [
+        13,
+        263,
+        892,
+        43
+      ]
+    ]
   },
-  "region-speed-test-menu.png": {
-    "width": 219,
-    "height": 409,
-    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/regions.png"
+  "region-speed-test-home-menu.png": {
+    "width": 1280,
+    "height": 504,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/changeregion.png"
   },
-  "iam-password-policy-list.png": {
+  "iam-password-policy-domain-users.png": {
+    "width": 1280,
+    "height": 586,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/id-user-management.png"
+  },
+  "iam-password-policy-domain-policies.png": {
     "width": 1129,
     "height": 277,
-    "source": "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/setting_password_policies.html"
-  },
-  "iam-password-policy-expiry.png": {
-    "width": 620,
-    "height": 454,
-    "source": "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/setting_password_policies.html"
+    "source": "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/setting_password_policies.html",
+    "highlights": [
+      [
+        275,
+        201,
+        134,
+        31
+      ]
+    ]
   },
   "mfa-bypass-code-enroll.png": {
     "width": 1280,
@@ -70,107 +86,201 @@
   "mfa-bypass-code-alternative.png": {
     "width": 1280,
     "height": 615,
-    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/sso-multi-factor-authentication.png"
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/sso-multi-factor-authentication.png",
+    "highlights": [
+      [
+        521,
+        485,
+        233,
+        38
+      ]
+    ]
   },
-  "mfa-bypass-code-factors.png": {
-    "width": 652,
-    "height": 589,
-    "source": "https://docs.oracle.com/en-us/iaas/Content/Security/Reference/iam_security_topic-iam_mfa_with_identity_domains.htm"
+  "mfa-bypass-code-current-domain.png": {
+    "width": 1280,
+    "height": 584,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/id-default-domain.png"
   },
-  "domain-security-alerts-settings.jpg": {
+  "domain-security-alerts-domains.png": {
+    "width": 1280,
+    "height": 590,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/id-domains.png"
+  },
+  "domain-security-alerts-edit.jpg": {
     "width": 1123,
     "height": 463,
     "source": "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/4_managing_epm_cloud_users_roles_manage_notification_emails.html"
   },
-  "domain-security-alerts-events.png": {
-    "width": 447,
-    "height": 454,
-    "source": "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/4_managing_epm_cloud_users_roles_manage_notification_emails.html"
-  },
-  "instance-init-checklist-keys.png": {
+  "instance-init-checklist-networking-keys.png": {
     "width": 1280,
-    "height": 561,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-add-ssh-keys.png"
+    "height": 573,
+    "source": "https://github.com/oracle-livelabs/analytics-ai/blob/4b7e162f83fb833b275aa7af39a1fd88d48753ff/mysql/mysql-heatwave-intro/create-compute/images/ssh-keys.png",
+    "highlights": [
+      [
+        35,
+        400,
+        115,
+        34
+      ]
+    ]
   },
   "instance-init-checklist-ip.png": {
     "width": 1280,
     "height": 462,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-public-ip.png"
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-public-ip.png",
+    "highlights": [
+      [
+        244,
+        213,
+        385,
+        45
+      ]
+    ]
   },
   "vcn-firewall-ports-subnet.png": {
     "width": 1280,
     "height": 737,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/subnet-security-list.png"
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/subnet-security-list.png",
+    "highlights": [
+      [
+        32,
+        589,
+        348,
+        59
+      ]
+    ]
   },
   "vcn-firewall-ports-ingress.png": {
     "width": 1280,
     "height": 838,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/ingress-rule.png"
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/ingress-rule.png",
+    "highlights": [
+      [
+        601,
+        437,
+        614,
+        77
+      ]
+    ]
   },
   "public-ip-ipv6-edit.png": {
     "width": 1280,
     "height": 512,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/edit-ip-address.png"
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/edit-ip-address.png",
+    "highlights": [
+      [
+        980,
+        315,
+        267,
+        53
+      ]
+    ]
   },
   "public-ip-ipv6-release.png": {
     "width": 1280,
     "height": 1162,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/unassign-ephemeral-public-ip.png"
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/unassign-ephemeral-public-ip.png",
+    "highlights": [
+      [
+        16,
+        556,
+        248,
+        52
+      ]
+    ]
   },
-  "vnc-rescue-recovery-clone.png": {
-    "width": 664,
-    "height": 295,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/ha-using-lb/images/boot-volume-create-clone.png"
+  "vnc-rescue-recovery-clone-form.png": {
+    "width": 694,
+    "height": 409,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/ha-using-lb/images/boot-volume-create-clone-details.png",
+    "highlights": [
+      [
+        9,
+        66,
+        565,
+        84
+      ]
+    ]
   },
   "vnc-rescue-recovery-attach.png": {
     "width": 1280,
     "height": 557,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/block-volume/images/attach-bv-1.png"
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/block-volume/images/attach-bv-1.png",
+    "highlights": [
+      [
+        640,
+        135,
+        625,
+        116
+      ],
+      [
+        850,
+        307,
+        416,
+        233
+      ]
+    ]
   },
-  "create-linux-instance-image.png": {
+  "create-linux-instance-basic-image.png": {
     "width": 1280,
-    "height": 620,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-image-os.png"
+    "height": 710,
+    "source": "https://github.com/oracle-livelabs/database/blob/6e41c87fb1e9c69cebd9554757950c1274c2e75a/heatwave-migration/create-dbs/images/compute-image-new.png"
   },
-  "create-linux-instance-shape.png": {
+  "create-linux-instance-shape-picker.png": {
     "width": 1280,
-    "height": 565,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-shape.png"
+    "height": 710,
+    "source": "https://github.com/oracle-livelabs/database/blob/6e41c87fb1e9c69cebd9554757950c1274c2e75a/heatwave-machine-learning/connect-dbs/images/compute-create-select-shape.png"
   },
-  "create-linux-instance-network.png": {
-    "width": 997,
-    "height": 1280,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-networking.png"
-  },
-  "resize-instance-shape-summary.png": {
+  "create-linux-instance-networking-page.png": {
     "width": 1280,
-    "height": 448,
-    "source": "https://github.com/oracle-livelabs/multicloud/blob/9262b8cde8c0f60b3647d83c6759a613f64a8dfe/weblogic-to-oci/scale-wls/images/scale-compute-edit-shape.png"
+    "height": 710,
+    "source": "https://github.com/oracle-livelabs/database/blob/6e41c87fb1e9c69cebd9554757950c1274c2e75a/heatwave-machine-learning/connect-dbs/images/compute-create-networking-select.png"
+  },
+  "resize-instance-shape-edit-panel.png": {
+    "width": 1280,
+    "height": 592,
+    "source": "https://github.com/oracle-livelabs/oci-migration/blob/c58ceaa8a9e6faa224c2232b4fe22646c3f7a75e/ecc-hol/query/images/editshape2.png",
+    "highlights": [
+      [
+        1166,
+        209,
+        82,
+        32
+      ]
+    ]
   },
   "resize-instance-shape-flex.png": {
     "width": 1280,
     "height": 936,
     "source": "https://github.com/oracle-livelabs/multicloud/blob/9262b8cde8c0f60b3647d83c6759a613f64a8dfe/weblogic-to-oci/scale-wls/images/scale-compute-edit-shape2.png"
   },
-  "expand-boot-volume-instance.png": {
-    "width": 1138,
-    "height": 504,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-fast-track/create-block-volume/images/block-volume-compute-5.png"
+  "expand-boot-volume-instance-list.png": {
+    "width": 1280,
+    "height": 688,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/cloud-partners/check-point/common/images/running-web-db-instances.png"
   },
-  "expand-boot-volume-menu.png": {
-    "width": 1218,
-    "height": 255,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/ha-using-lb/images/create-instance-from-boot-volume.png"
+  "expand-boot-volume-edit-size.png": {
+    "width": 1037,
+    "height": 757,
+    "source": "https://docs.oracle.com/en/programs/research/resize-block-volume/images/image6.png",
+    "highlights": [
+      [
+        40,
+        204,
+        759,
+        64
+      ]
+    ]
   },
   "boot-volume-backup-storage.png": {
     "width": 1280,
     "height": 1056,
     "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/create-bv/bv/images/storage-block-storage.png"
   },
-  "boot-volume-backup-volumes.png": {
-    "width": 940,
-    "height": 259,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/ha-using-lb/images/create-instance-from-cloned-boot-volume.png"
+  "boot-volume-backup-launch.png": {
+    "width": 993,
+    "height": 409,
+    "source": "https://docs.oracle.com/en/learn/oci-basics-tutorial/img/063.png"
   },
   "attach-data-volume-create.png": {
     "width": 1066,
@@ -200,7 +310,27 @@
   "vcn-wizard-cidr.png": {
     "width": 1280,
     "height": 948,
-    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/virtual-cloud-networks/vcn/images/vcn-configuration.png"
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/virtual-cloud-networks/vcn/images/vcn-configuration.png",
+    "highlights": [
+      [
+        49,
+        371,
+        800,
+        62
+      ],
+      [
+        636,
+        687,
+        596,
+        63
+      ],
+      [
+        636,
+        864,
+        596,
+        64
+      ]
+    ]
   },
   "vcn-wizard-route.png": {
     "width": 1280,
@@ -210,81 +340,159 @@
   "reserved-public-ip-create.png": {
     "width": 1280,
     "height": 694,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/reserve-public-ip.png"
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/reserve-public-ip.png",
+    "highlights": [
+      [
+        16,
+        423,
+        1246,
+        105
+      ]
+    ]
   },
   "reserved-public-ip-assign.png": {
     "width": 1280,
     "height": 1118,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/assign-reserved-public-ip.png"
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/assign-reserved-public-ip.png",
+    "highlights": [
+      [
+        15,
+        717,
+        1250,
+        238
+      ]
+    ]
   },
   "reserved-public-ip-check.png": {
     "width": 1280,
     "height": 633,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/reserved-public-ip-assigned.png"
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/reserved-public-ip-assigned.png",
+    "highlights": [
+      [
+        262,
+        507,
+        286,
+        117
+      ]
+    ]
   },
-  "reserved-public-ip-unassign.png": {
-    "width": 628,
-    "height": 489,
-    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/unassign-reserved-public-ip.png"
-  },
-  "cost-analysis-menu.png": {
+  "reserved-public-ip-target-vnic.png": {
     "width": 1280,
-    "height": 515,
-    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/costanalysis_1.png"
+    "height": 509,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/edit-ip-address-for-assign.png",
+    "highlights": [
+      [
+        209,
+        404,
+        128,
+        96
+      ],
+      [
+        977,
+        310,
+        273,
+        55
+      ]
+    ]
   },
-  "cost-analysis-filters.png": {
-    "width": 1103,
-    "height": 289,
-    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/costanalysis_3.png"
-  },
-  "cost-analysis-chart.png": {
+  "cost-analysis-navigation.png": {
     "width": 1280,
-    "height": 627,
-    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/cost-chart.png"
+    "height": 699,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-tagging-masterclass/3-cost-management/images/navigate-to-cost-analysis.png"
   },
-  "cost-analysis-group.png": {
-    "width": 251,
-    "height": 427,
-    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/Step4.png"
-  },
-  "budget-alerts-budgets.png": {
+  "cost-analysis-report-settings.png": {
     "width": 1280,
-    "height": 340,
-    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/budget/images/budget_2.png"
+    "height": 291,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/budget-cost-analyse/images/cost_analyse_1.png"
   },
-  "budget-alerts-target.png": {
-    "width": 857,
-    "height": 239,
-    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/budget/images/budget_4.png"
-  },
-  "budget-alerts-schedule.png": {
+  "cost-analysis-daily-details.png": {
     "width": 1280,
-    "height": 573,
-    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/budget/images/budget_5.png"
+    "height": 680,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/budget-cost-analyse/images/cost_analyse_2.png",
+    "highlights": [
+      [
+        180,
+        510,
+        319,
+        40
+      ]
+    ]
+  },
+  "cost-analysis-report-grouping.png": {
+    "width": 1038,
+    "height": 394,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/Step3.png"
+  },
+  "budget-alerts-create-entry.png": {
+    "width": 1280,
+    "height": 444,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/budget-cost-analyse/images/budgets_create.png"
+  },
+  "budget-alerts-create-scope.png": {
+    "width": 1280,
+    "height": 566,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/budget-cost-analyse/images/budgets_creation.png"
+  },
+  "budget-alerts-create-monthly.png": {
+    "width": 1280,
+    "height": 562,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/budget-cost-analyse/images/budgets_creation_amount.png"
   },
   "budget-alerts-rules.png": {
     "width": 1280,
     "height": 457,
-    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/budget/images/alert-rules.png"
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/budget/images/alert-rules.png",
+    "highlights": [
+      [
+        23,
+        367,
+        583,
+        82
+      ]
+    ]
   },
   "first-day-account.png": {
     "width": 1280,
     "height": 552,
-    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/cloud-oracle.png"
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/cloud-oracle.png",
+    "highlights": [
+      [
+        75,
+        185,
+        425,
+        75
+      ]
+    ]
   },
   "first-day-home.png": {
     "width": 1280,
     "height": 632,
-    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/home-page.png"
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/home-page.png",
+    "highlights": [
+      [
+        838,
+        166,
+        171,
+        44
+      ]
+    ]
   },
-  "first-day-profile.png": {
-    "width": 201,
-    "height": 333,
-    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/profile.png"
+  "first-day-profile-tenancy.png": {
+    "width": 1280,
+    "height": 387,
+    "source": "https://github.com/oracle-livelabs/adb/blob/f5068c216f05c4c93849038f98e6f8a8396fdd70/shared/adb-mcp-server/enable-manage-mcp-server/images/click-tenancy.png"
   },
   "first-day-tenancy.png": {
     "width": 1280,
     "height": 832,
-    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/tenancy-details.png"
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/tenancy-details.png",
+    "highlights": [
+      [
+        23,
+        368,
+        348,
+        48
+      ]
+    ]
   }
 }
