@@ -209,7 +209,7 @@
             <div class="browser">
               <div class="browser-bar">
                 <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="browser-url" aria-hidden="true">http://your-ip:9856</span>
+                <span class="browser-url" aria-hidden="true">http://your-ip:8080</span>
                 <button type="button" class="browser-zoom-btn" id="shotZoomBtn" aria-label="Zoom current screenshot" data-i18n-aria="shots.zoom">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
                   <span data-i18n="shots.zoomShort">Zoom</span>
@@ -332,11 +332,11 @@
             </li>
             <li>
               <h3 data-i18n="start.s2t">Run the installer</h3>
-              <p data-i18n="start.s2d">Run the commands for your chosen method. Without -p, the script picks a random unused port (3001–9855) and prints the URL; pass -p &lt;port&gt; to pin a port. Global commands oci-start / oci-start-docker are created automatically.</p>
+              <p data-i18n="start.s2d">Run the commands for your chosen method. If you omit -p, the script generates a random unused port between 3001 and 9855 and prints the URL; pass -p &lt;port&gt; (for example -p 8080) to set a specific port. Global commands oci-start / oci-start-docker are created automatically.</p>
             </li>
             <li>
               <h3 data-i18n="start.s3t">Open the panel</h3>
-              <p data-i18n="start.s3d">Open the http://&lt;public-ip&gt;:&lt;port&gt; URL printed by the script on your computer or phone and sign in (use 9856 if you passed -p 9856). Enter the same server address in the macOS app.</p>
+              <p data-i18n="start.s3d">Open the http://&lt;public-ip&gt;:&lt;port&gt; URL printed by the script on your computer or phone and sign in (or use your chosen port if you passed -p, such as 8080). Enter the same server address in the macOS app.</p>
               <div class="code-sm-box">
                 <pre class="code-sm"><code id="codeUrl">http://your-ip:&lt;port&gt;</code></pre>
                 <span class="copy">
@@ -372,7 +372,7 @@
 wget -O oci-start.sh https://raw.githubusercontent.com/doubleDimple/shell-tools/master/oci-start.sh
 chmod +x oci-start.sh
 ./oci-start.sh start
-# ./oci-start.sh start -p 9856</code></pre>
+# ./oci-start.sh start -p 8080</code></pre>
                 </div>
                 <div class="code-block code-muted">
                   <div class="code-head"><span data-i18n="start.common">Common commands</span></div>
@@ -399,7 +399,7 @@ oci-start uninstall        <span class="c">#</span> <span class="c" data-i18n="c
 wget -O docker.sh https://raw.githubusercontent.com/doubleDimple/shell-tools/master/docker.sh
 chmod +x docker.sh
 ./docker.sh install
-# ./docker.sh install -p 9856</code></pre>
+# ./docker.sh install -p 8080</code></pre>
                 </div>
                 <div class="code-block code-muted">
                   <div class="code-head"><span data-i18n="start.common">Common commands</span></div>
@@ -569,8 +569,8 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
             <p data-i18n="faq.a4">Run oci-start update for script installs (auto-backs up and rolls back on failure), or oci-start-docker update for Docker (preserves data and port). The panel's About page also notifies you of new releases.</p>
           </details>
           <details>
-            <summary data-i18n="faq.q5">How do I change the port or set up a reverse proxy?</summary>
-            <p data-i18n="faq.a5">Both scripts pick a random unused port in 3001–9855 unless you pass -p &lt;port&gt; on start, install, restart, or update, and restarts or upgrades keep the last port (direct JAR runs default to 9856 via server.port). Behind Nginx or BT Panel you need to configure trusted proxies; see the configuration section of the README.</p>
+            <summary data-i18n="faq.q5">How do I set a port or configure a reverse proxy?</summary>
+            <p data-i18n="faq.a5">There is no fixed default port when deploying with the scripts: omitting -p picks a random unused port in the 3001–9855 range. Pass -p &lt;port&gt; (for example -p 8080) on start, install, restart, or update to set or change it, and subsequent restarts or upgrades will keep the last port. Behind Nginx or BT Panel you need to configure trusted proxies; see the configuration section of the README.</p>
           </details>
           <details>
             <summary data-i18n="faq.q6">Does it support clouds other than Oracle?</summary>
