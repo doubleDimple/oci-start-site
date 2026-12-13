@@ -14,27 +14,26 @@
   </script>
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
-  <title>实例刚开出来先做什么？这份初始化避坑清单直接照着走 | OCI-Start</title>
-  <meta name="description" content="从开机前的规格/硬盘规划，到连上 SSH 后的校时、系统更新、SSH 加固和月流量防超额，一次把基础打牢。">
+  <title>新建 Linux 实例后，第一次 SSH 怎么连？ | OCI-Start</title>
+  <meta name="description" content="在创建页保存 SSH 私钥，从主网卡找到公网地址。用一条命令登录，分清连接超时和密钥被拒。">
   <link rel="canonical" href="https://oci.objboy.com/guides/instance-init-checklist.html">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/instance-init-checklist.html">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/instance-init-checklist.html">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/instance-init-checklist.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="实例刚开出来先做什么？这份初始化避坑清单直接照着走 | OCI-Start">
-  <meta property="og:description" content="从开机前的规格/硬盘规划，到连上 SSH 后的校时、系统更新、SSH 加固和月流量防超额，一次把基础打牢。">
+  <meta property="og:title" content="新建 Linux 实例后，第一次 SSH 怎么连？ | OCI-Start">
+  <meta property="og:description" content="在创建页保存 SSH 私钥，从主网卡找到公网地址。用一条命令登录，分清连接超时和密钥被拒。">
   <meta property="og:url" content="https://oci.objboy.com/guides/instance-init-checklist.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/instance-init-checklist-keys.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="实例刚开出来先做什么？这份初始化避坑清单直接照着走 | OCI-Start">
-  <meta name="twitter:description" content="从开机前的规格/硬盘规划，到连上 SSH 后的校时、系统更新、SSH 加固和月流量防超额，一次把基础打牢。">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"实例刚开出来先做什么？这份初始化避坑清单直接照着走","description":"从开机前的规格/硬盘规划，到连上 SSH 后的校时、系统更新、SSH 加固和月流量防超额，一次把基础打牢。","image":"https://oci.objboy.com/assets/shots/dashboard-zh-small.png","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/instance-init-checklist.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"开机规划与初始化清单","item":"https://oci.objboy.com/guides/instance-init-checklist.html"}]}]</script>
+  <meta name="twitter:title" content="新建 Linux 实例后，第一次 SSH 怎么连？ | OCI-Start">
+  <meta name="twitter:description" content="在创建页保存 SSH 私钥，从主网卡找到公网地址。用一条命令登录，分清连接超时和密钥被拒。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/instance-init-checklist-keys.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"新建 Linux 实例后，第一次 SSH 怎么连？","description":"在创建页保存 SSH 私钥，从主网卡找到公网地址。用一条命令登录，分清连接超时和密钥被拒。","image":"https://oci.objboy.com/assets/guides/instance-init-checklist-keys.png","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/instance-init-checklist.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"第一次 SSH 登录","item":"https://oci.objboy.com/guides/instance-init-checklist.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="./guides.css?v=3">
+  <link rel="stylesheet" href="../sections.css?v=17">
+  <link rel="stylesheet" href="./guides.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -100,30 +99,30 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+          <a class="sidebar-back" href="./">← 返回教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">安全与 API</p>
+          <p class="sidebar-group-title">账号安全</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">实例与网络</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html" aria-current="page"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html" aria-current="page"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
           </ul>
         </div>
         </aside>
@@ -131,30 +130,30 @@
           <details class="mobile-chapters">
             <summary><span>切换章节（7 / 10）</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+              <a class="sidebar-back" href="./">← 返回教程目录</a>
               <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">安全与 API</p>
+          <p class="sidebar-group-title">账号安全</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">实例与网络</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html" aria-current="page"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html" aria-current="page"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
           </ul>
         </div>
             </div>
@@ -162,98 +161,82 @@
           <div class="article-meta-bar">
             <span class="article-stage-pill">实例与网络</span>
             <span>07 / 10</span>
-            <span>约 6 分钟阅读</span>
+            <span>约 4 分钟阅读</span>
           </div>
-          <h1>实例刚开出来先做什么？这份初始化避坑清单直接照着走</h1>
-          <p class="article-summary">从开机前的规格/硬盘规划，到连上 SSH 后的校时、系统更新、SSH 加固和月流量防超额，一次把基础打牢。</p>
-          <figure class="article-cover">
-            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI 实例创建与初始化 5 分钟避坑流程">
-  <defs>
-    <pattern id="dg-grid-instance-init-checklist-zh" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
-    </pattern>
-    <marker id="dg-arrow-instance-init-checklist-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
-    </marker>
-    <marker id="dg-arrow-m-instance-init-checklist-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
-    </marker>
-  </defs>
-  <rect width="960" height="540" fill="var(--bg)"/>
-  <rect width="960" height="540" fill="url(#dg-grid-instance-init-checklist-zh)"/>
-  
-        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
-  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">实例上线 5 分钟清单</text>
-        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">ARM A1.FLEX / AMD E2.1.MICRO</text>
-
-        <!-- 4 sequential cards in 2x2 grid with arrows -->
-        <rect x="44" y="92" width="412" height="182" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="45" y="93" width="410" height="5" rx="2" fill="var(--accent)"/><text x="62" y="122" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">01 · CREATE INSTANCE</text><text x="62" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">开机页 3 项关键核对</text><text x="62" y="172" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">镜像架构 + SSH 公钥 + 引导卷配额</text>
-        <text x="64" y="206" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• ARM 必须选 aarch64（推荐 Debian 12 / Ubuntu）</text>
-        <text x="64" y="232" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 务必保存 SSH 私钥或粘贴 id_ed25519.pub</text>
-        <text x="64" y="258" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 按 200GB 总额度规划（单台留 50GB）</text>
-
-        <line x1="458" y1="183" x2="498" y2="183" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-instance-init-checklist-zh)"/>
-
-        <rect x="504" y="92" width="412" height="182" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="505" y="93" width="410" height="5" rx="2" fill="#2e7d52"/><text x="522" y="122" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">02 · NTP CLOCK SYNC</text><text x="522" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">首连 SSH 立刻校时 + 打补丁</text><text x="522" y="172" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">timedatectl set-ntp true</text>
-        <text x="524" y="206" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 避免系统时间偏差导致 TLS / OCI API 401</text>
-        <text x="524" y="232" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• apt update && apt upgrade 补齐安全更新</text>
-        <text x="524" y="258" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 保持密钥登录，改端口前先开第二会话实测</text>
-
-        <rect x="44" y="308" width="412" height="186" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="45" y="309" width="410" height="5" rx="2" fill="#d97706"/><text x="62" y="338" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03 · 1GB AMD ANTI-OOM</text><text x="62" y="364" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">1GB 小机必加 2GB Swap</text><text x="62" y="388" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">fallocate -l 2G /swapfile</text>
-        <text x="64" y="422" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• AMD 免费机仅 1GB 内存，升级软件易卡死</text>
-        <text x="64" y="448" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 写入 /etc/fstab 保证重启自动挂载</text>
-        <text x="64" y="474" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="600">chmod 600 /swapfile && swapon /swapfile</text>
-
-        <line x1="458" y1="401" x2="498" y2="401" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-instance-init-checklist-zh)"/>
-
-        <rect x="504" y="308" width="412" height="186" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="505" y="309" width="410" height="5" rx="2" fill="var(--accent)"/><text x="522" y="338" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">04 · 10TB EGRESS GUARD</text><text x="522" y="364" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">出站流量盯防与 OCI-Start 纳管</text><text x="522" y="388" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">每月 10TB 免费出站，防异常刷流量</text>
-        <text x="524" y="422" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• OCI-Start 可设月流量阈值自动关机</text>
-        <text x="524" y="448" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 一键开启 Cloud Agent 监控 + Web SSH</text>
-        <text x="524" y="474" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="600">✓ 从开机到日常监控一步到位</text>
-      
-</svg>
-          </figure>
+          <h1>新建 Linux 实例后，第一次 SSH 怎么连？</h1>
+          <p class="article-summary">在创建页保存 SSH 私钥，从主网卡找到公网地址。用一条命令登录，分清连接超时和密钥被拒。</p>
           <div class="author-note">
-            <div class="author-note-label">写在前面</div>
-            <p>好不容易抢到一台 ARM，千万别连上去就开始狂装业务。花 5 分钟把下面几步初始化做完，后面机器稳如老狗，也不会因为系统时间不准、SSH 被爆破或流量跑飞翻车。</p>
+            <div class="author-note-label">开始前</div>
+            <p>开机页上有两个下载按钮。以后每次从电脑登录，要用的是「下载私钥」保存的文件。只有公钥，或只有调用 OCI API 的 PEM 文件，都没法完成这次登录。</p>
           </div>
           <section class="article-section" id="before-create" tabindex="-1">
-          <h2>开机页面上最容易漏看的 3 个选项</h2>
-          <p>在控制台点「计算 → 实例 → 创建实例」时，别一路默认点到底，重点核对这三项：</p>
-          <ul class="article-bullets"><li>系统镜像：推荐 Debian 12 或 Ubuntu 22.04 / 24.04 Minimal，内存占用低、社区脚本兼容性最好；注意 ARM（A1.Flex）必须选标注 <code>aarch64</code> 的镜像。</li><li>SSH 密钥：务必下载控制台生成的 <code>.key</code> 私钥，或者直接粘贴你自己的 <code>~/.ssh/id_ed25519.pub</code> 公钥——OCI 默认镜像不允许直接用密码登录。</li><li>引导卷大小：按第 01 篇的 200GB 总额度提前规划好（比如每台留 50GB），别把第一台直接拉满。</li></ul>
+          <h2>创建实例时，把私钥留在自己电脑上</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">创建实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">添加 SSH 密钥</span></div>
+          <p>选好镜像和规格后，记下镜像名称。想直接从家里连，实例要在公共子网里，主网卡要有公网 IP。私有子网里的机器可以走堡垒机或 VPN。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/instance-init-checklist-keys.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/instance-init-checklist-keys.png" width="1280" height="561" loading="lazy" decoding="async" alt="选中 Generate a key pair for me 后，左下角的 Download private key 用来保存私钥。">
+            </a>
+            <figcaption><span>选中 Generate a key pair for me 后，左下角的 Download private key 用来保存私钥。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-add-ssh-keys.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/instance-init-checklist-keys.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <ul class="article-bullets"><li><strong>第一次配密钥</strong>就选「为我生成密钥对」，点 Download private key。确认文件已下载，再提交创建。OCI 不保留这把私钥，关掉页面后无法补下。</li><li><strong>已经有 SSH 密钥</strong>就选上传或粘贴公钥。比如本机有一对 <code>id_ed25519</code> 和 <code>id_ed25519.pub</code>，只把带 <code>.pub</code> 的那份交给控制台。</li></ul>
+          </section>
+          <section class="article-section" id="public-address" tabindex="-1">
+          <h2>确认你要连的是哪个地址</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例名称</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">主 VNIC</span></div>
+          <p>等状态变为 Running，在 Networking 页复制 <strong>Public IPv4 address</strong>。下面一行的 10 开头地址只在有私网路由时才用得上。公网一栏为空时，先确认子网允许分配公网 IP。</p>
+          <p>检查该子网的互联网网关路由，再确认安全列表或网络安全组允许你的公网出口 IP 访问 TCP 22。若只给自己用，来源可限定为这个地址加 <code>/32</code>。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/instance-init-checklist-ip.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/instance-init-checklist-ip.png" width="1280" height="462" loading="lazy" decoding="async" alt="主网卡同时列出了公网和私网地址。图中的 10.0.0.107 是私网地址。">
+            </a>
+            <figcaption><span>主网卡同时列出了公网和私网地址。图中的 10.0.0.107 是私网地址。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-public-ip.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/instance-init-checklist-ip.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
           </section>
           <section class="article-section" id="first-ssh" tabindex="-1">
-          <h2>连上 SSH 后优先执行的 4 件基础事</h2>
-          <p>Ubuntu 镜像默认用户名是 <code>ubuntu</code>，Debian / Oracle Linux 常见是 <code>opc</code> 或 <code>debian</code>。登录进去后按顺序走一遍：</p>
-          <ol class="article-steps"><li>校准系统时间与时区：系统时间漂移会导致证书校验和 OCI API 签名直接报错 401，先确认 NTP 开启。</li><li>更新系统安全补丁，并顺手安装常用基础工具（<code>curl</code>、<code>htop</code>、<code>vim</code>）。</li><li>如果你打算用自己的高强度 SSH 密钥并顺手把 22 端口换成冷门端口，先测试新端口能连上再关闭旧会话，千万别直接断网把自己关在外面。</li><li>AMD 1GB 内存机器强烈建议加一个 1~2GB 的 Swap 交换文件，不然跑个 <code>apt upgrade</code> 或编译任务很容易 OOM 卡死。</li></ol>
-          <div class="guide-code"><div class="guide-code-head"><span>初始化基础检查与校时命令（Debian / Ubuntu）</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-6-1" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-6-1"># 1. 检查并开启 NTP 自动校时
-sudo timedatectl set-ntp true
+          <h2>在本机终端发起连接</h2>
+          <p>以下命令适用于 macOS 和 Linux。把文件路径和示例地址换成自己的。Oracle Linux 用 <code>opc</code>，Ubuntu 用 <code>ubuntu</code>。首次连接时，通过可信渠道核对主机指纹，确认后再接受。</p>
+          <ul class="article-bullets"><li><strong>Connection timed out</strong> 通常说明连接还没到登录这一步。检查 IP、路由、22 端口规则和系统防火墙。</li><li><strong>Permission denied (publickey)</strong> 说明 SSH 服务已经回应。先对照镜像检查用户名，再确认 <code>-i</code> 指向配套私钥。</li></ul>
+          <div class="guide-code"><div class="guide-code-head"><span>在自己的电脑上执行，以 Oracle Linux 为例</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-6-2" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-6-2">chmod 400 ~/Downloads/my-vm.key
+ssh -o IdentitiesOnly=yes -i ~/Downloads/my-vm.key opc@192.0.2.10</code></pre></div>
+          </section>
+          <section class="article-section" id="system-checks" tabindex="-1">
+          <h2>登录后先认一下机器，再做更新</h2>
+          <p>执行下面几条只读命令。核对登录用户和系统版本，确认时间已同步，再看根分区还剩多少空间。</p>
+          <div class="guide-code"><div class="guide-code-head"><span>在实例里执行</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-6-3" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-6-3">whoami
+cat /etc/os-release
 timedatectl status
-
-# 2. 更新软件源与安全补丁
-sudo apt update &amp;&amp; sudo apt upgrade -y
-
-# 3. 1GB 内存小机可选：创建 2GB Swap 防止 OOM
-sudo fallocate -l 2G /swapfile &amp;&amp; sudo chmod 600 /swapfile
-sudo mkswap /swapfile &amp;&amp; sudo swapon /swapfile
-echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab</code></pre></div>
+df -h /</code></pre></div>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">先保留这条连接</p><p>Ubuntu 可用 <code>sudo apt update &amp;&amp; sudo apt upgrade</code>，Oracle Linux 8 及以上可用 <code>sudo dnf upgrade</code>。更新前看清软件包清单。如果还改了 SSH 或防火墙设置，另开一个终端验证能登录，再退出原会话。</p></aside>
           </section>
-          <section class="article-section" id="bandwidth-and-idle" tabindex="-1">
-          <h2>顺手做好流量监控与合理使用</h2>
-          <p>OCI 免费账号每月提供 10TB 出站流量，日常建站、自托管面板、备份完全绰绰有余。但也别忘了开启流量盯防，防止服务被刷流量导致意外账单（尤其是 PAYG 账号）。</p>
-          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">用 OCI-Start 一键管齐开机、终端和流量保护</p><p>在 OCI-Start 里可以直接配好 ARM/AMD 开机任务和费用估算；开机后自带 Web SSH / SFTP，还能给每个实例设置月度流量预警阈值，超线自动关机，也支持一键开启 Cloud Agent 监控。</p></aside>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>在 OCI-Start 里查地址、开终端</h2>
+          <p>租户接入后，在「OCI 实例列表」按租户和区域查找这台机器，点公网 IPv4 就能复制地址。实例只允许密钥登录时，继续在本机用上面的 SSH 命令。</p>
+          <p>已有密码登录权限的账号，可以在实例操作里选「SSH 连接」，核对主机、用户名和端口，输入系统登录密码。连接成功后，打开「文件传输」即可上传、下载文件。私钥内容不能填进密码框。</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
           </section>
+          <aside class="guide-docs">
+            <h2>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/managingkeypairs.htm" target="_blank" rel="noopener noreferrer">管理 Linux 实例密钥对 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/connect-to-linux-instance.htm" target="_blank" rel="noopener noreferrer">连接 Linux 实例 ↗</a></li></ul>
+          </aside>
           <nav class="article-pager" aria-label="Guide pagination">
-          <a class="pager-card pager-prev" href="./domain-security-alerts.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">06 · 身份域安全通知设置</span></a>
-          <a class="pager-card pager-next" href="./vcn-firewall-ports.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">08 · VCN 安全列表与端口放行</span></a>
+          <a class="pager-card pager-prev" href="./domain-security-alerts.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">06 · 身份域邮件通知</span></a>
+          <a class="pager-card pager-next" href="./vcn-firewall-ports.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">08 · 安全列表与端口放行</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
           <p class="reader-toc-title">本篇目录</p>
           <nav class="toc-nav" id="articleToc">
-            <a href="#before-create">开机页面上最容易漏看的 3 个选项</a>
-            <a href="#first-ssh">连上 SSH 后优先执行的 4 件基础事</a>
-            <a href="#bandwidth-and-idle">顺手做好流量监控与合理使用</a>
+            <a href="#before-create">创建实例时，把私钥留在自己电脑上</a>
+            <a href="#public-address">确认你要连的是哪个地址</a>
+            <a href="#first-ssh">在本机终端发起连接</a>
+            <a href="#system-checks">登录后先认一下机器，再做更新</a>
+            <a href="#oci-start">在 OCI-Start 里查地址、开终端</a>
           </nav>
         </aside>
       </div>
@@ -266,6 +249,7 @@ echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab</code></pre></div>
         <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
         <p class="footer-links">
           <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
           <a href="./">实战教程</a>
           <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>

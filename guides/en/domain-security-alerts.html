@@ -14,27 +14,26 @@
   </script>
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
-  <title>Setting Up Identity Domain Security Alerts (Know Instantly When Anything Changes) | OCI-Start</title>
-  <meta name="description" content="Spend three minutes wiring up Identity Domain notifications so password changes, new admins, or MFA edits hit your inbox immediately.">
+  <title>Missing a password change email from OCI? | OCI-Start</title>
+  <meta name="description" content="Check alerts for password changes, account locks and unfamiliar devices. Use the delivery report to trace a missing message.">
   <link rel="canonical" href="https://oci.objboy.com/guides/en/domain-security-alerts.html">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/domain-security-alerts.html">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/domain-security-alerts.html">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/domain-security-alerts.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Setting Up Identity Domain Security Alerts (Know Instantly When Anything Changes) | OCI-Start">
-  <meta property="og:description" content="Spend three minutes wiring up Identity Domain notifications so password changes, new admins, or MFA edits hit your inbox immediately.">
+  <meta property="og:title" content="Missing a password change email from OCI? | OCI-Start">
+  <meta property="og:description" content="Check alerts for password changes, account locks and unfamiliar devices. Use the delivery report to trace a missing message.">
   <meta property="og:url" content="https://oci.objboy.com/guides/en/domain-security-alerts.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/domain-security-alerts-settings.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Setting Up Identity Domain Security Alerts (Know Instantly When Anything Changes) | OCI-Start">
-  <meta name="twitter:description" content="Spend three minutes wiring up Identity Domain notifications so password changes, new admins, or MFA edits hit your inbox immediately.">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Setting Up Identity Domain Security Alerts (Know Instantly When Anything Changes)","description":"Spend three minutes wiring up Identity Domain notifications so password changes, new admins, or MFA edits hit your inbox immediately.","image":"https://oci.objboy.com/assets/shots/dashboard-en-small.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/domain-security-alerts.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Domain Security Notifications","item":"https://oci.objboy.com/guides/en/domain-security-alerts.html"}]}]</script>
+  <meta name="twitter:title" content="Missing a password change email from OCI? | OCI-Start">
+  <meta name="twitter:description" content="Check alerts for password changes, account locks and unfamiliar devices. Use the delivery report to trace a missing message.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/domain-security-alerts-settings.jpg">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Missing a password change email from OCI?","description":"Check alerts for password changes, account locks and unfamiliar devices. Use the delivery report to trace a missing message.","image":"https://oci.objboy.com/assets/guides/domain-security-alerts-settings.jpg","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/domain-security-alerts.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Identity domain email","item":"https://oci.objboy.com/guides/en/domain-security-alerts.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
   <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../guides.css?v=3">
+  <link rel="stylesheet" href="../../sections.css?v=17">
+  <link rel="stylesheet" href="../guides.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -100,30 +99,30 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+          <a class="sidebar-back" href="./">← All guides</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html" aria-current="page"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html" aria-current="page"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
         </aside>
@@ -131,140 +130,104 @@
           <details class="mobile-chapters">
             <summary><span>Switch guide (6 / 10)</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+              <a class="sidebar-back" href="./">← All guides</a>
               <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html" aria-current="page"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html" aria-current="page"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
             </div>
           </details>
           <div class="article-meta-bar">
-            <span class="article-stage-pill">Security &amp; API</span>
+            <span class="article-stage-pill">Account security</span>
             <span>06 / 10</span>
-            <span>4 min read</span>
+            <span>3 min read</span>
           </div>
-          <h1>Setting Up Identity Domain Security Alerts (Know Instantly When Anything Changes)</h1>
-          <p class="article-summary">Spend three minutes wiring up Identity Domain notifications so password changes, new admins, or MFA edits hit your inbox immediately.</p>
-          <figure class="article-cover">
-            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Identity Domain Security Alerts Pipeline">
-  <defs>
-    <pattern id="dg-grid-domain-security-alerts-en" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
-    </pattern>
-    <marker id="dg-arrow-domain-security-alerts-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
-    </marker>
-    <marker id="dg-arrow-m-domain-security-alerts-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
-    </marker>
-  </defs>
-  <rect width="960" height="540" fill="var(--bg)"/>
-  <rect width="960" height="540" fill="url(#dg-grid-domain-security-alerts-en)"/>
-  
-        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
-  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">DOMAIN ALERT PIPELINE</text>
-        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">IDENTITY DOMAIN → AUDIT → NOTIFY</text>
-
-        <!-- Column 1: Triggers -->
-        <rect x="44" y="96" width="262" height="390" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="66" y="130" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">01 · SENSITIVE EVENTS</text>
-        
-          <rect x="64" y="152" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
-          <circle cx="84" cy="181" r="5" fill="var(--accent)"/>
-          <text x="98" y="186" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">Password reset / change</text>
-        
-          <rect x="64" y="230" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
-          <circle cx="84" cy="259" r="5" fill="var(--accent)"/>
-          <text x="98" y="264" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">New Administrators user</text>
-        
-          <rect x="64" y="308" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
-          <circle cx="84" cy="337" r="5" fill="var(--accent)"/>
-          <text x="98" y="342" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">MFA edit / Bypass code</text>
-        
-          <rect x="64" y="386" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
-          <circle cx="84" cy="415" r="5" fill="var(--accent)"/>
-          <text x="98" y="420" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">Account lockout trigger</text>
-        
-
-        <line x1="308" y1="290" x2="354" y2="290" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-domain-security-alerts-en)"/>
-
-        <!-- Column 2: Default Domain Notifications -->
-        <rect x="358" y="144" width="244" height="292" rx="12" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.8"/>
-        <rect x="359" y="145" width="242" height="6" rx="2" fill="var(--accent)"/>
-        <text x="380" y="182" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">02 · DEFAULT DOMAIN</text>
-        <text x="380" y="212" fill="var(--text-1)" font-family="var(--sans)" font-size="18" font-weight="700">Domain Notifications</text>
-        <text x="380" y="244" fill="var(--text-2)" font-family="var(--mono)" font-size="12">Domains → Default</text>
-        <text x="380" y="266" fill="var(--text-2)" font-family="var(--mono)" font-size="12">→ Settings → Notifications</text>
-        <rect x="380" y="294" width="200" height="52" rx="7" fill="var(--brand-soft)"/>
-        <text x="394" y="325" fill="var(--brand)" font-family="var(--sans)" font-size="13.5" font-weight="700">✓ Instant security email</text>
-        <rect x="380" y="360" width="200" height="52" rx="7" fill="var(--bg-soft)"/>
-        <text x="394" y="391" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">✓ Recorded in Audit Log</text>
-
-        <line x1="604" y1="240" x2="650" y2="200" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-domain-security-alerts-en)"/>
-        <line x1="604" y1="340" x2="650" y2="380" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-domain-security-alerts-en)"/>
-
-        <!-- Column 3: Outputs -->
-        <rect x="654" y="114" width="262" height="166" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="655" y="115" width="260" height="5" rx="2" fill="#2e7d52"/><text x="672" y="144" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03A · IMMEDIATE ALERT</text><text x="672" y="170" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Admin Recovery Inbox</text><text x="672" y="194" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Immediate credential change alert</text>
-        <text x="672" y="246" fill="var(--text-2)" font-family="var(--mono)" font-size="12">→ Trace caller IP in Audit</text>
-
-        <rect x="654" y="306" width="262" height="180" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="655" y="307" width="260" height="5" rx="2" fill="var(--accent)"/><text x="672" y="336" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03B · OCI-START</text><text x="672" y="362" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Multi-Tenant Guard</text><text x="672" y="386" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Cloud Guard + ONS + Events</text>
-        <text x="672" y="424" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• Telegram / Bark / DingTalk</text>
-        <text x="672" y="452" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• Centralized Audit Log view</text>
-      
-</svg>
-          </figure>
+          <h1>Missing a password change email from OCI?</h1>
+          <p class="article-summary">Check alerts for password changes, account locks and unfamiliar devices. Use the delivery report to trace a missing message.</p>
           <div class="author-note">
-            <div class="author-note-label">Before we start</div>
-            <p>Nobody checks OCI audit logs every morning. Turning on built-in Identity Domain notifications takes three minutes and gives you an instant heads-up the moment someone touches a password, MFA factor, or admin user.</p>
+            <div class="author-note-label">Before you begin</div>
+            <p>When a user changes a password, the email goes to that user. Administrators don’t automatically get a copy. Record the time, the user’s email address and the identity domain they used to sign in.</p>
           </div>
           <section class="article-section" id="where-to-enable" tabindex="-1">
-          <h2>Where the Setting Lives in the Console</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">Identity &amp; Security</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Domains</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Default</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Settings</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Notifications</span></div>
-          <p>This screen is tucked inside the Default Identity Domain rather than top-level tenancy settings:</p>
-          <ol class="article-steps"><li>Open Navigation Menu → Identity &amp; Security → Domains → Default.</li><li>Scroll to Settings in the left sidebar → Notifications.</li><li>Check that notifications are enabled and verify that your admin primary/recovery inbox receives test messages cleanly.</li></ol>
+          <h2>Check whether the domain can send email</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Identity &amp; Security</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Domains</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Your domain</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Notifications</span></div>
+          <p>Ask an identity domain administrator or security administrator to open the domain. Find the Notifications tab, scrolling right on narrow screens, and check two settings.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/domain-security-alerts-settings.jpg" target="_blank" rel="noopener">
+              <img src="../../assets/guides/domain-security-alerts-settings.jpg" width="1123" height="463" loading="lazy" decoding="async" alt="This domain has notifications enabled, a verified sender and no recipient restriction. Select Edit notifications to inspect individual events.">
+            </a>
+            <figcaption><span>This domain has notifications enabled, a verified sender and no recipient restriction. Select Edit notifications to inspect individual events. <span class="guide-credit"><a href="https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/4_managing_epm_cloud_users_roles_manage_notification_emails.html" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/domain-security-alerts-settings.jpg" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <ul class="article-bullets"><li>Under General notifications, look for Enabled on the domain-wide switch. Check the sender address and verification status. You can keep the verified default sender.</li><li>Under Recipients, check Limited recipients list. When enabled, it restricts delivery to test recipients. Once testing is complete, clear the option and save.</li></ul>
           </section>
           <section class="article-section" id="key-events" tabindex="-1">
-          <h2>The Events Worth Enabling</h2>
-          <p>Skip the noisy notifications and focus on events tied to account takeover:</p>
-          <ul class="article-bullets"><li>Password resets and changes.</li><li>New user creation and Administrators group membership edits.</li><li>MFA factor enrollment/removal and bypass code generation.</li><li>Account lockout alerts indicating repeated sign-in attempts.</li></ul>
+          <h2>Choose the matching end-user event</h2>
+          <p>Select Edit notifications and expand End user notifications. In the older layout, expand the same group on the Configure tab.</p>
+          <ul class="article-bullets"><li>For a user who knows their password and changes it, check Password change. For a forgotten password, Password recovery sends the reset link and Password reset confirms completion.</li><li>To alert a user when their primary address changes, check Primary email update. The message goes to the previous primary address.</li><li>For unfamiliar sign-ins and lockouts after failed attempts, look for New device sign in and User account locked.</li></ul>
+          <ol class="article-steps"><li>Enable the events you need, leaving unrelated settings intact. Select Save changes and confirm.</li><li>Have a test user change their password normally. Note the time and check that user’s inbox for the confirmation.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/domain-security-alerts-events.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/domain-security-alerts-events.png" width="447" height="454" loading="lazy" decoding="async" alt="The screenshot shows the start of End user notifications. Scroll to the password entries and save at the lower right.">
+            </a>
+            <figcaption><span>The screenshot shows the start of End user notifications. Scroll to the password entries and save at the lower right. <span class="guide-credit"><a href="https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/4_managing_epm_cloud_users_roles_manage_notification_emails.html" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/domain-security-alerts-events.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
           </section>
           <section class="article-section" id="audit-and-panel" tabindex="-1">
-          <h2>Tracing What Happened With Audit Logs</h2>
-          <p>Whenever an unexpected alert arrives, head to Identity &amp; Security → Audit and filter the last 24 hours to see the exact caller, source IP, and API action.</p>
-          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">Centralized security visibility in OCI-Start</p><p>OCI-Start pulls tenant Audit Logs, Cloud Guard problems, and ONS/Events rules into one workspace—and forwards panel login protection alerts straight to Telegram, Bark, DingTalk, or Feishu.</p></aside>
+          <h2>Trace the email in the delivery report</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Your domain</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Reporting</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Notification Delivery Status</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">View report</span></div>
+          <p>Ask an administrator with reporting access to open Notification Delivery Status under Reporting. Filter the last 14 days by recipient address, then match the time and description.</p>
+          <ul class="article-bullets"><li>If the event is missing, check the domain, event type and intended recipient. For a password changed through corporate single sign-on, check with your identity provider.</li><li>If the status is Delivered, verify the destination address, then check spam, archived mail and any corporate quarantine.</li><li>If you receive a password change alert you didn’t initiate, open the Console through your usual sign-in page. Contact your administrator to check the Audit Log around that time and secure the account.</li></ul>
           </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
+          <h2>Cross-check audit events and test recipients in OCI-Start</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI Tenants</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Audit logs</span></div>
+          <p>Select Audit logs from the tenant’s … menu and search by UTC date. Match the time of the message to the username, source IP and event type. Use the Console delivery report to verify email delivery.</p>
+          <p>If you suspect a restricted test list, an administrator with domain security permissions can open User management → Recipients from the same tenant menu to review the addresses.</p>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Changing recipients enables test mode</p><p>Saving changes to this list enables test mode in the identity domain and may interrupt delivery to other users. For diagnosis, just inspect the list. After testing, clear Limited recipients list in the OCI Console and save.</p></aside>
+          <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/about-notifications-concepts.htm" target="_blank" rel="noopener noreferrer">About Email Notifications ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/select-notifications.htm" target="_blank" rel="noopener noreferrer">Selecting Notifications ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/reports/notifications.htm" target="_blank" rel="noopener noreferrer">Notification Delivery Status Report ↗</a></li></ul>
+          </aside>
           <nav class="article-pager" aria-label="Guide pagination">
-          <a class="pager-card pager-prev" href="./api-key-least-privilege.html"><span class="pager-dir">← Previous</span><span class="pager-title">05 · API Keys &amp; Least Privilege</span></a>
-          <a class="pager-card pager-next" href="./instance-init-checklist.html"><span class="pager-dir">Next →</span><span class="pager-title">07 · Instance Init Checklist</span></a>
+          <a class="pager-card pager-prev" href="./mfa-bypass-code.html"><span class="pager-dir">← Previous</span><span class="pager-title">05 · MFA and bypass codes</span></a>
+          <a class="pager-card pager-next" href="./instance-init-checklist.html"><span class="pager-dir">Next →</span><span class="pager-title">07 · First SSH login</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
           <p class="reader-toc-title">On this page</p>
           <nav class="toc-nav" id="articleToc">
-            <a href="#where-to-enable">Where the Setting Lives in the Console</a>
-            <a href="#key-events">The Events Worth Enabling</a>
-            <a href="#audit-and-panel">Tracing What Happened With Audit Logs</a>
+            <a href="#where-to-enable">Check whether the domain can send email</a>
+            <a href="#key-events">Choose the matching end-user event</a>
+            <a href="#audit-and-panel">Trace the email in the delivery report</a>
+            <a href="#oci-start">Cross-check audit events and test recipients in OCI-Start</a>
           </nav>
         </aside>
       </div>
@@ -277,6 +240,7 @@
         <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
         <p class="footer-links">
           <a href="../../">Home</a>
+          <a href="../../assets/guides/NOTICE.txt">Console screenshots and licenses</a>
           <a href="./">Guides</a>
           <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>

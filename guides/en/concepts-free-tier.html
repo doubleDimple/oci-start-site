@@ -14,27 +14,26 @@
   </script>
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
-  <title>Before Clicking Around in OCI: Core Terms, Account Tiers, and Free Tier Math | OCI-Start</title>
-  <meta name="description" content="Get Tenancy, Compartments, ADs, OCIDs, and Always Free limits straight in 5 minutes—and avoid burning your entire 200GB disk budget on one VM.">
+  <title>Will another A1 instance fit within Always Free? | OCI-Start</title>
+  <meta name="description" content="Check the shapes in your tenancy, add up boot and block volumes, and see whether a second A1 with 1 OCPU and 6 GB of memory will fit.">
   <link rel="canonical" href="https://oci.objboy.com/guides/en/concepts-free-tier.html">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/concepts-free-tier.html">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/concepts-free-tier.html">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/concepts-free-tier.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Before Clicking Around in OCI: Core Terms, Account Tiers, and Free Tier Math | OCI-Start">
-  <meta property="og:description" content="Get Tenancy, Compartments, ADs, OCIDs, and Always Free limits straight in 5 minutes—and avoid burning your entire 200GB disk budget on one VM.">
+  <meta property="og:title" content="Will another A1 instance fit within Always Free? | OCI-Start">
+  <meta property="og:description" content="Check the shapes in your tenancy, add up boot and block volumes, and see whether a second A1 with 1 OCPU and 6 GB of memory will fit.">
   <meta property="og:url" content="https://oci.objboy.com/guides/en/concepts-free-tier.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/concepts-free-tier-instances.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Before Clicking Around in OCI: Core Terms, Account Tiers, and Free Tier Math | OCI-Start">
-  <meta name="twitter:description" content="Get Tenancy, Compartments, ADs, OCIDs, and Always Free limits straight in 5 minutes—and avoid burning your entire 200GB disk budget on one VM.">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Before Clicking Around in OCI: Core Terms, Account Tiers, and Free Tier Math","description":"Get Tenancy, Compartments, ADs, OCIDs, and Always Free limits straight in 5 minutes—and avoid burning your entire 200GB disk budget on one VM.","image":"https://oci.objboy.com/assets/shots/dashboard-en-small.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/concepts-free-tier.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Core Concepts & Free Tier","item":"https://oci.objboy.com/guides/en/concepts-free-tier.html"}]}]</script>
+  <meta name="twitter:title" content="Will another A1 instance fit within Always Free? | OCI-Start">
+  <meta name="twitter:description" content="Check the shapes in your tenancy, add up boot and block volumes, and see whether a second A1 with 1 OCPU and 6 GB of memory will fit.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/concepts-free-tier-instances.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Will another A1 instance fit within Always Free?","description":"Check the shapes in your tenancy, add up boot and block volumes, and see whether a second A1 with 1 OCPU and 6 GB of memory will fit.","image":"https://oci.objboy.com/assets/guides/concepts-free-tier-instances.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/concepts-free-tier.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Free compute and storage","item":"https://oci.objboy.com/guides/en/concepts-free-tier.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
   <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../guides.css?v=3">
+  <link rel="stylesheet" href="../../sections.css?v=17">
+  <link rel="stylesheet" href="../guides.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -100,186 +99,139 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+          <a class="sidebar-back" href="./">← All guides</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html" aria-current="page"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html" aria-current="page"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
         </aside>
         <article class="reader-article">
           <details class="mobile-chapters">
-            <summary><span>Switch guide (1 / 10)</span><span aria-hidden="true">▾</span></summary>
+            <summary><span>Switch guide (2 / 10)</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+              <a class="sidebar-back" href="./">← All guides</a>
               <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html" aria-current="page"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html" aria-current="page"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
             </div>
           </details>
           <div class="article-meta-bar">
             <span class="article-stage-pill">Basics</span>
-            <span>01 / 10</span>
-            <span>5 min read</span>
+            <span>02 / 10</span>
+            <span>4 min read</span>
           </div>
-          <h1>Before Clicking Around in OCI: Core Terms, Account Tiers, and Free Tier Math</h1>
-          <p class="article-summary">Get Tenancy, Compartments, ADs, OCIDs, and Always Free limits straight in 5 minutes—and avoid burning your entire 200GB disk budget on one VM.</p>
-          <figure class="article-cover">
-            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Tenancy Hierarchy &amp; 200GB Always Free Quota Split">
-  <defs>
-    <pattern id="dg-grid-concepts-free-tier-en" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
-    </pattern>
-    <marker id="dg-arrow-concepts-free-tier-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
-    </marker>
-    <marker id="dg-arrow-m-concepts-free-tier-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
-    </marker>
-  </defs>
-  <rect width="960" height="540" fill="var(--bg)"/>
-  <rect width="960" height="540" fill="url(#dg-grid-concepts-free-tier-en)"/>
-  
-        <rect x="44" y="34" width="210" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
-  <text x="149" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">OCI STRUCTURE &amp; QUOTA</text>
-        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">ALWAYS FREE · 200 GB TOTAL</text>
-
-        <!-- Top Tenancy Hierarchy -->
-        <rect x="44" y="84" width="872" height="148" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="68" y="114" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">TENANCY · ROOT ACCOUNT</text>
-        <rect x="68" y="130" width="252" height="82" rx="8" fill="var(--bg-soft)" stroke="var(--border)"/>
-        <text x="86" y="158" fill="var(--text-1)" font-family="var(--sans)" font-size="15" font-weight="700">Compartment</text>
-        <text x="86" y="182" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Group VMs, VCN & disks</text>
-        <text x="86" y="201" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ocid1.compartment.oc1..</text>
-
-        <line x1="320" y1="171" x2="352" y2="171" stroke="var(--brand)" stroke-width="2" marker-end="url(#dg-arrow-concepts-free-tier-en)"/>
-
-        <rect x="356" y="130" width="252" height="82" rx="8" fill="var(--bg-soft)" stroke="var(--border)"/>
-        <text x="374" y="158" fill="var(--text-1)" font-family="var(--sans)" font-size="15" font-weight="700">Home Region</text>
-        <text x="374" y="182" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Anchors IAM & Free Tier</text>
-        <text x="374" y="201" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">AD-1 / AD-2 / AD-3</text>
-
-        <line x1="608" y1="171" x2="640" y2="171" stroke="var(--brand)" stroke-width="2" marker-end="url(#dg-arrow-concepts-free-tier-en)"/>
-
-        <rect x="644" y="130" width="248" height="82" rx="8" fill="var(--brand-soft)" stroke="var(--brand)"/>
-        <text x="662" y="158" fill="var(--brand)" font-family="var(--sans)" font-size="15" font-weight="700">Account Tiers</text>
-        <text x="662" y="182" fill="var(--text-1)" font-family="var(--sans)" font-size="13">Free Trial / Always Free</text>
-        <text x="662" y="201" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">PAYG ($0 inside free caps)</text>
-
-        <!-- Bottom: 200GB Boot Volume Split Comparison -->
-        <rect x="44" y="258" width="872" height="244" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="68" y="290" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">200GB Always Free Boot Volume Pool: Two Clean Allocations (~47GB min each)</text>
-
-        <!-- Plan A: 4 VMs -->
-        <text x="68" y="324" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">PLAN A · 4 BALANCED VMS (200GB EXACT)</text>
-        <rect x="68" y="336" width="196" height="54" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
-        <text x="84" y="360" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #1 · 50GB</text>
-        <text x="84" y="379" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">E2.1.Micro · 1GB</text>
-
-        <rect x="276" y="336" width="196" height="54" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
-        <text x="292" y="360" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #2 · 50GB</text>
-        <text x="292" y="379" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">E2.1.Micro · 1GB</text>
-
-        <rect x="484" y="336" width="198" height="54" rx="7" fill="var(--brand-soft)" stroke="var(--brand)"/>
-        <text x="500" y="360" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">ARM #1 · 50GB</text>
-        <text x="500" y="379" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5">A1.Flex · 2C 12GB</text>
-
-        <rect x="694" y="336" width="198" height="54" rx="7" fill="var(--brand-soft)" stroke="var(--brand)"/>
-        <text x="710" y="360" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">ARM #2 · 50GB</text>
-        <text x="710" y="379" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5">A1.Flex · 2C 12GB</text>
-
-        <!-- Plan B: 3 VMs -->
-        <text x="68" y="422" fill="var(--text-2)" font-family="var(--mono)" font-size="12.5" font-weight="700">PLAN B · 3 VMS WITH FULL ARM (200GB EXACT)</text>
-        <rect x="68" y="434" width="196" height="50" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
-        <text x="84" y="464" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #1 · 50GB</text>
-
-        <rect x="276" y="434" width="196" height="50" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
-        <text x="292" y="464" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #2 · 50GB</text>
-
-        <rect x="484" y="434" width="408" height="50" rx="7" fill="var(--brand-soft)" stroke="var(--brand)"/>
-        <text x="504" y="464" fill="var(--brand)" font-family="var(--mono)" font-size="13.5" font-weight="700">ARM FULL · 4 OCPU · 24GB RAM · 100GB BOOT VOLUME</text>
-      
-</svg>
-          </figure>
+          <h1>Will another A1 instance fit within Always Free?</h1>
+          <p class="article-summary">Check the shapes in your tenancy, add up boot and block volumes, and see whether a second A1 with 1 OCPU and 6 GB of memory will fit.</p>
           <div class="author-note">
-            <div class="author-note-label">Before we start</div>
-            <p>When I first opened the Oracle Cloud console, terms like Tenancy, Compartment, and OCID felt unnecessarily cryptic. In practice, you only need five or six concepts for day-to-day work. Nail these down once and everything else clicks.</p>
+            <div class="author-note-label">Before you begin</div>
+            <p>Suppose you have one A1 VM and want a second for testing. The first VM might hold just 3 GB of files, but its entire boot volume counts toward your storage allowance. Start with two inventories.</p>
           </div>
           <section class="article-section" id="core-terms" tabindex="-1">
-          <h2>The 5 Console Terms You Actually Need</h2>
-          <p>Oracle Cloud uses slightly different vocabulary from AWS or GCP. Here is the plain-English cheat sheet:</p>
-          <ul class="article-bullets"><li>Tenancy: The root account container—the Cloud Account Name you type on the first sign-in screen.</li><li>Compartment: Think of it as a folder inside your tenancy for grouping VMs, networks, and disks. For personal setups, keeping everything in the default root compartment is totally fine.</li><li>Region &amp; Availability Domain (AD): A Region is a geographic location (Tokyo, Singapore, San Jose, etc.); AD-1/AD-2/AD-3 are isolated data centers inside it. When ARM stock is tight, trying another AD often works.</li><li>Shape: The CPU/RAM profile. The Always Free staples are AMD (VM.Standard.E2.1.Micro) and flexible ARM (VM.Standard.A1.Flex).</li><li>OCID: Every OCI object's unique ID (looks like ocid1.tenancy.oc1..xxxx). You will copy Tenancy and User OCIDs when wiring up API keys.</li></ul>
-          </section>
-          <section class="article-section" id="account-types" tabindex="-1">
-          <h2>Free Trial vs. Always Free vs. PAYG</h2>
-          <p>People often see trial credits during the first 30 days and worry their servers will vanish afterward. Here is what each state really means:</p>
-          <ul class="article-bullets"><li>30-Day Free Trial: Comes with $300 in trial credits to test paid services alongside Always Free shapes. Just clean up any paid volumes or load balancers before day 30 so nothing stalls.</li><li>Always Free: Once trial credits expire, your account settles here. Anything inside Always Free limits runs indefinitely at $0, though popular regions frequently report Out of capacity for ARM.</li><li>Pay-As-You-Go (PAYG): Upgrading removes Free Tier throttling and makes ARM provisioning dramatically easier. As long as your usage stays inside Always Free caps, your monthly bill is still $0.</li></ul>
-          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Watch out after upgrading to PAYG</p><p>PAYG lifts safety rails too. Extra boot volume GBs, paid shapes, or egress above 10 TB/month are billed for real. Set a $1 budget alert immediately after upgrading so there are no surprises.</p></aside>
+          <h2>List the instances in your home region</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Compute</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instances</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Compartment</span></div>
+          <ol class="article-steps"><li>Open the region menu at the top of the Console and select the region marked <strong>Home region</strong>. Always Free compute instances must be created there.</li><li>Open Instances and check the Compartment filter. Repeat for each compartment because the allowance applies across the tenancy.</li><li>Check the Shape column. Add up the OCPUs and memory for all <code>VM.Standard.A1.Flex</code> rows. Count <code>VM.Standard.E2.1.Micro</code> instances separately.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/concepts-free-tier-instances.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/concepts-free-tier-instances.png" width="1006" height="575" loading="lazy" decoding="async" alt="Check the highlighted compartment, then read Shape, OCPU count and Memory. The E2.1.Micro shown here has its own allowance.">
+            </a>
+            <figcaption><span>Check the highlighted compartment, then read Shape, OCPU count and Memory. The E2.1.Micro shown here has its own allowance. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/compute-instance-compartment.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/concepts-free-tier-instances.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
           </section>
           <section class="article-section" id="quota-math" tabindex="-1">
-          <h2>Splitting Always Free Quotas Without Painting Yourself Into a Corner</h2>
-          <p>Always Free gives you 2 AMD micro VMs (1/8 OCPU, 1GB RAM each), a shared pool of 4 OCPU + 24GB RAM for ARM (split across 1–4 VMs), and 200GB total block/boot volume storage.</p>
-          <p>Here is the trap: every VM's boot volume starts at ~47GB (usually rounded to 50GB). Do the math before clicking Create:</p>
-          <ul class="article-bullets"><li>Balanced 4-VM split (200GB exact): 2× AMD (50GB each) + 2× ARM (2C/12G, 50GB each) = 4 machines using all 200GB cleanly.</li><li>Heavy-duty 3-VM split: 2× AMD (50GB each) + 1× full ARM (4C/24G, 100GB) = great for Docker stacks or memory-hungry workloads.</li><li>What not to do: Giving your first ARM instance all 200GB—you will hit the free storage ceiling the moment you try to launch a second VM.</li></ul>
+          <h2>Add up boot and block volumes</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Storage</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Block Storage</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Block Volumes</span></div>
+          <p>Boot volumes and block volumes share a <strong>200 GB</strong> Always Free allowance in the home region. Stopping a VM leaves its volumes in place.</p>
+          <ol class="article-steps"><li>Open Block Volumes and record the Size of each existing volume. Select Boot Volumes in the sidebar and add the system disks to your total.</li><li>Repeat for each compartment. Include detached data volumes and any boot volumes kept after terminating older instances.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/concepts-free-tier-volume.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/concepts-free-tier-volume.png" width="1280" height="479" loading="lazy" decoding="async" alt="This block volume is 50 GB. Available describes its state. The adjacent Always Free label identifies its billing tier. Boot Volumes is in the sidebar.">
+            </a>
+            <figcaption><span>This block volume is 50 GB. Available describes its state. The adjacent Always Free label identifies its billing tier. Boot Volumes is in the sidebar. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/block-volume/bv/images/available.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/concepts-free-tier-volume.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Check what a detached volume contains</p><p>Review its attachments, purpose and backups before removing it. An old boot volume may hold the only remaining copy of a server’s data.</p></aside>
           </section>
-          <section class="article-section" id="oci-start-tip" tabindex="-1">
-          <h2>Checking Account Status Across Tenancies</h2>
-          <p>Logging in and out of the web console just to check tiers and quotas gets old fast.</p>
-          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">Faster in OCI-Start</p><p>Import your tenancies into OCI-Start and run batch health checks to spot Free Tier, Trial, and PAYG accounts at a glance—and turn on budget alerts plus automatic traffic-cap shutdowns from one screen.</p></aside>
+          <section class="article-section" id="remaining-capacity" tabindex="-1">
+          <h2>Size the second A1</h2>
+          <p>A1 includes 1,500 OCPU-hours and 9,000 GB-hours of memory per month. For VMs that run all month, plan for <strong>2 OCPUs and 12 GB of memory</strong> in total across the tenancy. Up to two AMD E2.1.Micro VMs qualify separately.</p>
+          <ul class="article-bullets"><li>If your first A1 uses 1 OCPU and 6 GB of memory, the second can use another <strong>1 OCPU and 6 GB</strong>.</li><li>A 100 GB boot volume and a 50 GB data volume leave <code>200 − 100 − 50 = 50 GB</code>.</li><li>Check the image, shape and boot volume size before launching the VM. A new 50 GB system disk uses the remaining allowance exactly. An 80 GB disk would put the tenancy 30 GB over.</li></ul>
           </section>
+          <section class="article-section" id="account-types" tabindex="-1">
+          <h2>Check again before the trial ends</h2>
+          <p>Trial credits can cover additional resources. If you plan to stay on the free tier, back up your data and check your combined A1 allocation before the trial expires. Exceeding the limit at expiry without upgrading can disable all A1 instances in the tenancy and lead to deletion after 30 days.</p>
+          <p>Pay As You Go accounts retain eligible free allowances and can incur charges for excess usage. An <code>Out of host capacity</code> error means suitable hosts are unavailable. Try another supported availability domain in the same region or retry later.</p>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
+          <h2>Check service limits and storage in OCI-Start</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI Tenants</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">View quotas</span></div>
+          <ol class="article-steps"><li>Open View quotas from the tenant’s actions menu. Select the home region and run View limits for Compute, then Block Storage. Compare the Total, Used and Available columns.</li><li>In the Redwood interface, select the tenant and home region in the top bar and open Block Storage &amp; Snapshots. Under Regional Storage (Boot + Block), check the boot and data volume subtotals. The example above would show 150 GB combined.</li></ol>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">How to read the Available column</p><p>Available shows how much of the service limit remains. A paid account’s limit can exceed its free allowance, so check the Always Free calculation separately. If your restricted account hides View quotas, use the Console inventories above.</p></aside>
+          <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm" target="_blank" rel="noopener noreferrer">Always Free Resources ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm" target="_blank" rel="noopener noreferrer">Oracle Cloud Infrastructure Free Tier ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/list-bv-boot-volume.htm" target="_blank" rel="noopener noreferrer">Listing Boot Volumes ↗</a></li></ul>
+          </aside>
           <nav class="article-pager" aria-label="Guide pagination">
-          <a class="pager-card pager-next" href="./region-speed-test.html"><span class="pager-dir">Next →</span><span class="pager-title">02 · Regions &amp; Latency Testing</span></a>
+          <a class="pager-card pager-prev" href="./api-key-least-privilege.html"><span class="pager-dir">← Previous</span><span class="pager-title">01 · API configuration and private key</span></a>
+          <a class="pager-card pager-next" href="./region-speed-test.html"><span class="pager-dir">Next →</span><span class="pager-title">03 · Home region and latency</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
           <p class="reader-toc-title">On this page</p>
           <nav class="toc-nav" id="articleToc">
-            <a href="#core-terms">The 5 Console Terms You Actually Need</a>
-            <a href="#account-types">Free Trial vs. Always Free vs. PAYG</a>
-            <a href="#quota-math">Splitting Always Free Quotas Without Painting Yourself Into a Corner</a>
-            <a href="#oci-start-tip">Checking Account Status Across Tenancies</a>
+            <a href="#core-terms">List the instances in your home region</a>
+            <a href="#quota-math">Add up boot and block volumes</a>
+            <a href="#remaining-capacity">Size the second A1</a>
+            <a href="#account-types">Check again before the trial ends</a>
+            <a href="#oci-start">Check service limits and storage in OCI-Start</a>
           </nav>
         </aside>
       </div>
@@ -292,6 +244,7 @@
         <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
         <p class="footer-links">
           <a href="../../">Home</a>
+          <a href="../../assets/guides/NOTICE.txt">Console screenshots and licenses</a>
           <a href="./">Guides</a>
           <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>

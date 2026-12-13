@@ -14,27 +14,26 @@
   </script>
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
-  <title>Service Running But Unreachable? Mastering OCI's Two-Layer Firewall | OCI-Start</title>
-  <meta name="description" content="Opened port 80/443 in the OCI console and still getting timeouts? Here is how VCN Security Lists and the guest OS iptables rules interact.">
+  <title>Why does my site work on the VM but time out in a browser? | OCI-Start</title>
+  <meta name="description" content="Trace HTTP on port 80 from the listening process through the subnet’s security list and the host firewall.">
   <link rel="canonical" href="https://oci.objboy.com/guides/en/vcn-firewall-ports.html">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/vcn-firewall-ports.html">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/vcn-firewall-ports.html">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/vcn-firewall-ports.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Service Running But Unreachable? Mastering OCI's Two-Layer Firewall | OCI-Start">
-  <meta property="og:description" content="Opened port 80/443 in the OCI console and still getting timeouts? Here is how VCN Security Lists and the guest OS iptables rules interact.">
+  <meta property="og:title" content="Why does my site work on the VM but time out in a browser? | OCI-Start">
+  <meta property="og:description" content="Trace HTTP on port 80 from the listening process through the subnet’s security list and the host firewall.">
   <meta property="og:url" content="https://oci.objboy.com/guides/en/vcn-firewall-ports.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/vcn-firewall-ports-subnet.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Service Running But Unreachable? Mastering OCI's Two-Layer Firewall | OCI-Start">
-  <meta name="twitter:description" content="Opened port 80/443 in the OCI console and still getting timeouts? Here is how VCN Security Lists and the guest OS iptables rules interact.">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Service Running But Unreachable? Mastering OCI's Two-Layer Firewall","description":"Opened port 80/443 in the OCI console and still getting timeouts? Here is how VCN Security Lists and the guest OS iptables rules interact.","image":"https://oci.objboy.com/assets/shots/dashboard-en-small.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/vcn-firewall-ports.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"VCN Security Lists & Ports","item":"https://oci.objboy.com/guides/en/vcn-firewall-ports.html"}]}]</script>
+  <meta name="twitter:title" content="Why does my site work on the VM but time out in a browser? | OCI-Start">
+  <meta name="twitter:description" content="Trace HTTP on port 80 from the listening process through the subnet’s security list and the host firewall.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/vcn-firewall-ports-subnet.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Why does my site work on the VM but time out in a browser?","description":"Trace HTTP on port 80 from the listening process through the subnet’s security list and the host firewall.","image":"https://oci.objboy.com/assets/guides/vcn-firewall-ports-subnet.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/vcn-firewall-ports.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Security lists and web ports","item":"https://oci.objboy.com/guides/en/vcn-firewall-ports.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
   <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../guides.css?v=3">
+  <link rel="stylesheet" href="../../sections.css?v=17">
+  <link rel="stylesheet" href="../guides.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -100,30 +99,30 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+          <a class="sidebar-back" href="./">← All guides</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html" aria-current="page"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html" aria-current="page"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
         </aside>
@@ -131,30 +130,30 @@
           <details class="mobile-chapters">
             <summary><span>Switch guide (8 / 10)</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+              <a class="sidebar-back" href="./">← All guides</a>
               <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html" aria-current="page"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html" aria-current="page"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
             </div>
@@ -164,128 +163,77 @@
             <span>08 / 10</span>
             <span>5 min read</span>
           </div>
-          <h1>Service Running But Unreachable? Mastering OCI's Two-Layer Firewall</h1>
-          <p class="article-summary">Opened port 80/443 in the OCI console and still getting timeouts? Here is how VCN Security Lists and the guest OS iptables rules interact.</p>
-          <figure class="article-cover">
-            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Two-Layer Firewall: VCN Security List + Guest OS iptables">
-  <defs>
-    <pattern id="dg-grid-vcn-firewall-ports-en" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
-    </pattern>
-    <marker id="dg-arrow-vcn-firewall-ports-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
-    </marker>
-    <marker id="dg-arrow-m-vcn-firewall-ports-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
-    </marker>
-  </defs>
-  <rect width="960" height="540" fill="var(--bg)"/>
-  <rect width="960" height="540" fill="url(#dg-grid-vcn-firewall-ports-en)"/>
-  
-        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
-  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">OCI TWO-LAYER FIREWALL</text>
-        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">CLOUD VCN + GUEST OS</text>
-
-        <!-- Client -->
-        <rect x="44" y="160" width="136" height="190" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="112" y="218" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">PUBLIC</text>
-        <text x="112" y="248" text-anchor="middle" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">Client</text>
-        <text x="112" y="276" text-anchor="middle" fill="var(--text-2)" font-family="var(--mono)" font-size="12">TCP 80 / 443</text>
-        <text x="112" y="298" text-anchor="middle" fill="var(--text-2)" font-family="var(--mono)" font-size="12">or 18423</text>
-
-        <line x1="180" y1="255" x2="226" y2="255" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-vcn-firewall-ports-en)"/>
-
-        <!-- Gate 1: Cloud VCN Security List -->
-        <rect x="232" y="106" width="224" height="298" rx="12" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.8"/>
-        <rect x="233" y="107" width="222" height="6" rx="2" fill="var(--accent)"/>
-        <text x="252" y="140" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">GATE 01 · CLOUD</text>
-        <text x="252" y="168" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">VCN Security List</text>
-        <text x="252" y="196" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Defaults to TCP 22 & ICMP only</text>
-
-        <rect x="252" y="220" width="184" height="66" rx="7" fill="var(--brand-soft)"/>
-        <text x="264" y="246" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">Ingress Rule</text>
-        <text x="264" y="268" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5">0.0.0.0/0 → TCP 80,443</text>
-
-        <text x="252" y="320" fill="var(--text-3)" font-family="var(--sans)" font-size="12.5">If missing:</text>
-        <text x="252" y="342" fill="#c2410c" font-family="var(--mono)" font-size="12.5" font-weight="700">✕ Connection timed out</text>
-        <text x="252" y="378" fill="var(--brand)" font-family="var(--sans)" font-size="12.5" font-weight="600">→ Editable in OCI-Start VCN</text>
-
-        <line x1="456" y1="255" x2="502" y2="255" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-vcn-firewall-ports-en)"/>
-
-        <!-- Gate 2: OS Firewall -->
-        <rect x="508" y="106" width="224" height="298" rx="12" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.8"/>
-        <rect x="509" y="107" width="222" height="6" rx="2" fill="#d97706"/>
-        <text x="528" y="140" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700">GATE 02 · GUEST OS</text>
-        <text x="528" y="168" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">iptables / firewalld</text>
-        <text x="528" y="196" fill="var(--text-2)" font-family="var(--sans)" font-size="13">OCI images ship default REJECT</text>
-
-        <rect x="528" y="220" width="184" height="66" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
-        <text x="540" y="246" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5" font-weight="700">iptables -I INPUT 6</text>
-        <text x="540" y="268" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">--dports 80,443 ACCEPT</text>
-
-        <text x="528" y="320" fill="var(--text-3)" font-family="var(--sans)" font-size="12.5">If missed:</text>
-        <text x="528" y="342" fill="#d97706" font-family="var(--mono)" font-size="12.5" font-weight="700">✕ Port still unreachable</text>
-        <text x="528" y="378" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">netfilter-persistent save</text>
-
-        <line x1="732" y1="255" x2="778" y2="255" stroke="#2e7d52" stroke-width="2.5" marker-end="url(#dg-arrow-vcn-firewall-ports-en)"/>
-
-        <!-- Service -->
-        <rect x="784" y="160" width="132" height="190" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.8"/>
-        <text x="850" y="218" text-anchor="middle" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700">REACHABLE</text>
-        <text x="850" y="248" text-anchor="middle" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">Your App</text>
-        <text x="850" y="278" text-anchor="middle" fill="var(--text-2)" font-family="var(--mono)" font-size="12">Nginx / Web</text>
-        <text x="850" y="300" text-anchor="middle" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700">✓ 200 OK</text>
-
-        <!-- Bottom tip bar -->
-        <rect x="44" y="432" width="872" height="62" rx="10" fill="var(--bg-soft)" stroke="var(--divider)"/>
-        <text x="68" y="468" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">Security rule: open only required ports on both layers — never expose 3306 / 5432 / 6379 to 0.0.0.0/0</text>
-      
-</svg>
-          </figure>
+          <h1>Why does my site work on the VM but time out in a browser?</h1>
+          <p class="article-summary">Trace HTTP on port 80 from the listening process through the subnet’s security list and the host firewall.</p>
           <div class="author-note">
-            <div class="author-note-label">Before we start</div>
-            <p>This is easily the #1 question from new OCI users: 'My web server is listening, why does every external request time out?' The answer is almost always OCI's two-layer firewall: you have to check both the cloud VCN and the OS inside the VM.</p>
+            <div class="author-note-label">Before you begin</div>
+            <p>An SSH login proves that you can reach port 22. For a website, test the same HTTP port twice, once from the instance and once from your computer. The difference helps narrow the search.</p>
           </div>
           <section class="article-section" id="two-layers" tabindex="-1">
-          <h2>Two Gates Every Packet Must Pass</h2>
-          <p>Traffic to your VM has to clear two separate firewalls—if either blocks it, connections hang or fail:</p>
-          <ul class="article-bullets"><li>Layer 1 (Cloud): The VCN Subnet's Security List (or Network Security Group). By default, OCI only opens TCP 22 and ICMP.</li><li>Layer 2 (Inside the OS): Official OCI Ubuntu, Debian, and Oracle Linux images ship with strict default <code>iptables</code> (or <code>firewalld</code>) rules that still reject non-SSH ports even after you open the VCN.</li></ul>
+          <h2>Check what is listening on port 80</h2>
+          <p>This example uses a Linux VM serving HTTP directly, without a load balancer. Start in an SSH session.</p>
+          <ul class="article-bullets"><li>No listener? Check that the web server is running and configured for this port.</li><li>Only <code>127.0.0.1:80</code>? The process accepts local traffic only. For a public site, bind to the private interface address or <code>0.0.0.0:80</code>. If bound only to the private IP, use that IP in the local test too.</li><li>Any HTTP status confirms a response on that address. Even a 404 helps separate connectivity from content problems.</li></ul>
+          <div class="guide-code"><div class="guide-code-head"><span>Check the listener and local HTTP response</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-7-0" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-7-0">sudo ss -lntp 'sport = :80'
+curl -I --connect-timeout 5 http://127.0.0.1/</code></pre></div>
+          </section>
+          <section class="article-section" id="find-list" tabindex="-1">
+          <h2>Follow the subnet link to the active security list</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Compute</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instances</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Your instance</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Networking</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Primary VNIC</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Subnet</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Security</span></div>
+          <p>Check the public IPv4 address and route to an internet gateway, then select the subnet name. On the Security tab, open an attached list. A subnet can have several lists and their names may vary.</p>
+          <p>A security list applies to every VNIC in the associated subnets. To target just this VNIC, use a dedicated network security group (NSG). Allow rules from both sources apply together, so check for broader rules already in place.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/vcn-firewall-ports-subnet.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/vcn-firewall-ports-subnet.png" width="1280" height="737" loading="lazy" decoding="async" alt="Select the linked list name under Security. Add Security List associates another list with this subnet.">
+            </a>
+            <figcaption><span>Select the linked list name under Security. Add Security List associates another list with this subnet. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/subnet-security-list.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/vcn-firewall-ports-subnet.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
           </section>
           <section class="article-section" id="cloud-security-list" tabindex="-1">
-          <h2>Step 1: Add Ingress Rules to Your VCN Security List</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">Compute</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instances</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Subnet</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Default Security List</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Add Ingress Rules</span></div>
-          <p>The fastest route is directly from your instance details page:</p>
-          <ol class="article-steps"><li>Go to Compute → Instances → click your instance → click the linked Subnet name.</li><li>Open the attached Security List → click Add Ingress Rules.</li><li>Set Source CIDR (<code>0.0.0.0/0</code> or your own static IP <code>/32</code>), pick TCP or UDP, enter only the destination ports you need (for example <code>80,443</code> or a non-standard port like <code>18423</code>), and save.</li></ol>
-          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Open only what you need</p><p>Avoid opening all ports to <code>0.0.0.0/0</code>. Expose only required web or app ports, and never open database ports (3306, 5432, 6379) directly to the public internet.</p></aside>
+          <h2>Add an ingress rule with destination port 80</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Security list</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Ingress rules</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Add ingress rules</span></div>
+          <ol class="article-steps"><li>Leave Stateless off to track responses. Choose CIDR as the source type.</li><li>For a personal test use your public IP followed by <code>/32</code> in Source CIDR. Use the pictured <code>0.0.0.0/0</code> only for a publicly accessible HTTP site.</li><li>Choose TCP. Leave Source Port Range empty, enter <code>80</code> in Destination Port Range and select Add Ingress Rules. HTTPS requires a TLS listener and port <code>443</code>.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/vcn-firewall-ports-ingress.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/vcn-firewall-ports-ingress.png" width="1280" height="838" loading="lazy" decoding="async" alt="A public HTTP example. The browser picks a temporary source port. The destination field on the right holds the server’s port 80.">
+            </a>
+            <figcaption><span>A public HTTP example. The browser picks a temporary source port. The destination field on the right holds the server’s port 80. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/ingress-rule.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/vcn-firewall-ports-ingress.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
           </section>
           <section class="article-section" id="os-firewall" tabindex="-1">
-          <h2>Step 2: Allow the Port Inside the Guest OS</h2>
-          <p>If cloud rules are open but traffic still fails, inspect the VM's built-in <code>iptables</code> (note the default <code>REJECT</code> rule) or <code>firewalld</code>:</p>
-          <div class="guide-code"><div class="guide-code-head"><span>Allow specific TCP ports cleanly (Ubuntu/Debian &amp; Oracle Linux)</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-7-2" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-7-2"># Inspect INPUT chain line numbers (watch for an early REJECT rule)
-sudo iptables -L INPUT -n --line-numbers
-
-# Insert an allow rule above REJECT (replace 80,443 with your ports)
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp -m multiport --dports 80,443 -j ACCEPT
-
-# Persist across reboots
-sudo netfilter-persistent save
-
-# On Oracle Linux / RHEL (firewalld):
-# sudo firewall-cmd --permanent --add-port=80/tcp --add-port=443/tcp
-# sudo firewall-cmd --reload</code></pre></div>
-          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">Visual VCN rules &amp; path diagnostics in OCI-Start</p><p>Edit VCN security list rules across tenancies from OCI-Start's Virtual Cloud Network view—and run OCI Network Path Analyzer when you want to verify reachability hop by hop.</p></aside>
+          <h2>Check the host firewall and test from outside</h2>
+          <p>On Oracle Linux, run <code>sudo firewall-cmd --get-active-zones</code> to identify the interface zone. The example assumes firewalld is running, the zone is <code>public</code> and HTTP should be public. This test rule expires after ten minutes.</p>
+          <ul class="article-bullets"><li>On your computer run <code>curl -I --connect-timeout 5 http://192.0.2.10/</code> with your VM’s public IPv4. Once it responds, test the domain separately to check DNS and virtual host settings.</li><li>To persist public HTTP, run <code>sudo firewall-cmd --permanent --zone=public --add-service=http</code>. It takes effect at the next reload or restart. Verify permanent SSH access before reloading.</li><li>On Ubuntu, inspect <code>sudo iptables -S INPUT</code> or <code>sudo nft list ruleset</code>. Check the actual rule order and preserve existing management and storage access.</li></ul>
+          <div class="guide-code"><div class="guide-code-head"><span>Temporarily allow HTTP on the VM</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-7-3" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-7-3">sudo firewall-cmd --zone=public --list-all
+sudo firewall-cmd --zone=public --add-service=http --timeout=10m</code></pre></div>
           </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
+          <h2>Check the cloud path in OCI-Start</h2>
+          <p>Open OCI Ops Tools → Network Path Analyzer. Select the tenant and region, enter the source IP and destination VNIC OCID, and test TCP destination port 80. Review the hops for missing routes or denied ingress. Even after a reachable result, test the service with a browser or curl.</p>
+          <p>To adjust rules, open Security rules → Ingress rules for the relevant row under Tenant regions. Confirm the target subnet before adding rules. Enter 80 and 443 separately. A blank port field allows all ports. Manage the host firewall inside the VM.</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securitylists.htm" target="_blank" rel="noopener noreferrer">Security Lists ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm" target="_blank" rel="noopener noreferrer">Security Rules ↗</a></li></ul>
+          </aside>
           <nav class="article-pager" aria-label="Guide pagination">
-          <a class="pager-card pager-prev" href="./instance-init-checklist.html"><span class="pager-dir">← Previous</span><span class="pager-title">07 · Instance Init Checklist</span></a>
-          <a class="pager-card pager-next" href="./public-ip-ipv6.html"><span class="pager-dir">Next →</span><span class="pager-title">09 · Public IPv4 &amp; Native IPv6</span></a>
+          <a class="pager-card pager-prev" href="./instance-init-checklist.html"><span class="pager-dir">← Previous</span><span class="pager-title">07 · First SSH login</span></a>
+          <a class="pager-card pager-next" href="./public-ip-ipv6.html"><span class="pager-dir">Next →</span><span class="pager-title">09 · Public IPv4 and IPv6</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
           <p class="reader-toc-title">On this page</p>
           <nav class="toc-nav" id="articleToc">
-            <a href="#two-layers">Two Gates Every Packet Must Pass</a>
-            <a href="#cloud-security-list">Step 1: Add Ingress Rules to Your VCN Security List</a>
-            <a href="#os-firewall">Step 2: Allow the Port Inside the Guest OS</a>
+            <a href="#two-layers">Check what is listening on port 80</a>
+            <a href="#find-list">Follow the subnet link to the active security list</a>
+            <a href="#cloud-security-list">Add an ingress rule with destination port 80</a>
+            <a href="#os-firewall">Check the host firewall and test from outside</a>
+            <a href="#oci-start">Check the cloud path in OCI-Start</a>
           </nav>
         </aside>
       </div>
@@ -298,6 +246,7 @@ sudo netfilter-persistent save
         <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
         <p class="footer-links">
           <a href="../../">Home</a>
+          <a href="../../assets/guides/NOTICE.txt">Console screenshots and licenses</a>
           <a href="./">Guides</a>
           <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>

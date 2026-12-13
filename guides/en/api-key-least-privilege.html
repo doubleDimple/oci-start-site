@@ -14,27 +14,26 @@
   </script>
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
-  <title>Creating OCI API Keys &amp; Least-Privilege Policies (Stop Handing Out Root Keys) | OCI-Start</title>
-  <meta name="description" content="Generate an OCI API key pair, grab the exact config block, lock API access down to compute/networking with an IAM policy, and fix the two most common 401 errors.">
+  <title>Get your API configuration and private key from OCI | OCI-Start</title>
+  <meta name="description" content="Download the private key before selecting Add. Copy the configuration immediately afterwards. If you close the window early, only the configuration can be recovered.">
   <link rel="canonical" href="https://oci.objboy.com/guides/en/api-key-least-privilege.html">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/api-key-least-privilege.html">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/api-key-least-privilege.html">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/api-key-least-privilege.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Creating OCI API Keys &amp; Least-Privilege Policies (Stop Handing Out Root Keys) | OCI-Start">
-  <meta property="og:description" content="Generate an OCI API key pair, grab the exact config block, lock API access down to compute/networking with an IAM policy, and fix the two most common 401 errors.">
+  <meta property="og:title" content="Get your API configuration and private key from OCI | OCI-Start">
+  <meta property="og:description" content="Download the private key before selecting Add. Copy the configuration immediately afterwards. If you close the window early, only the configuration can be recovered.">
   <meta property="og:url" content="https://oci.objboy.com/guides/en/api-key-least-privilege.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/api-config-file-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Creating OCI API Keys &amp; Least-Privilege Policies (Stop Handing Out Root Keys) | OCI-Start">
-  <meta name="twitter:description" content="Generate an OCI API key pair, grab the exact config block, lock API access down to compute/networking with an IAM policy, and fix the two most common 401 errors.">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Creating OCI API Keys & Least-Privilege Policies (Stop Handing Out Root Keys)","description":"Generate an OCI API key pair, grab the exact config block, lock API access down to compute/networking with an IAM policy, and fix the two most common 401 errors.","image":"https://oci.objboy.com/assets/shots/dashboard-en-small.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/api-key-least-privilege.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"API Keys & Least Privilege","item":"https://oci.objboy.com/guides/en/api-key-least-privilege.html"}]}]</script>
+  <meta name="twitter:title" content="Get your API configuration and private key from OCI | OCI-Start">
+  <meta name="twitter:description" content="Download the private key before selecting Add. Copy the configuration immediately afterwards. If you close the window early, only the configuration can be recovered.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/api-config-file-preview.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Get your API configuration and private key from OCI","description":"Download the private key before selecting Add. Copy the configuration immediately afterwards. If you close the window early, only the configuration can be recovered.","image":"https://oci.objboy.com/assets/guides/api-config-file-preview.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/api-key-least-privilege.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"API configuration and private key","item":"https://oci.objboy.com/guides/en/api-key-least-privilege.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
   <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../guides.css?v=3">
+  <link rel="stylesheet" href="../../sections.css?v=17">
+  <link rel="stylesheet" href="../guides.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -100,172 +99,182 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+          <a class="sidebar-back" href="./">← All guides</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html" aria-current="page"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html" aria-current="page"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
         </aside>
         <article class="reader-article">
           <details class="mobile-chapters">
-            <summary><span>Switch guide (5 / 10)</span><span aria-hidden="true">▾</span></summary>
+            <summary><span>Switch guide (1 / 10)</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+              <a class="sidebar-back" href="./">← All guides</a>
               <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html" aria-current="page"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html" aria-current="page"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
             </div>
           </details>
           <div class="article-meta-bar">
-            <span class="article-stage-pill">Security &amp; API</span>
-            <span>05 / 10</span>
-            <span>7 min read</span>
+            <span class="article-stage-pill">Basics</span>
+            <span>01 / 10</span>
+            <span>5 min read</span>
           </div>
-          <h1>Creating OCI API Keys &amp; Least-Privilege Policies (Stop Handing Out Root Keys)</h1>
-          <p class="article-summary">Generate an OCI API key pair, grab the exact config block, lock API access down to compute/networking with an IAM policy, and fix the two most common 401 errors.</p>
-          <figure class="article-cover">
-            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Admin API Key vs. Least-Privilege Scoped API User">
-  <defs>
-    <pattern id="dg-grid-api-key-least-privilege-en" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
-    </pattern>
-    <marker id="dg-arrow-api-key-least-privilege-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
-    </marker>
-    <marker id="dg-arrow-m-api-key-least-privilege-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
-    </marker>
-  </defs>
-  <rect width="960" height="540" fill="var(--bg)"/>
-  <rect width="960" height="540" fill="url(#dg-grid-api-key-least-privilege-en)"/>
-  
-        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
-  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">LEAST-PRIVILEGE API KEY</text>
-        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">IAM POLICY + 401 CHECK</text>
-
-        <!-- Left: Dangerous Admin Key -->
-        <rect x="44" y="88" width="404" height="270" rx="12" fill="var(--bg-elv)" stroke="#c2410c" stroke-width="1.6"/>
-        <rect x="45" y="89" width="402" height="6" rx="2" fill="#c2410c"/>
-        <text x="68" y="122" fill="#c2410c" font-family="var(--mono)" font-size="12.5" font-weight="700">✕ AVOID · EXPORTING ADMIN API KEY</text>
-        <text x="68" y="152" fill="var(--text-1)" font-family="var(--sans)" font-size="18" font-weight="700">Administrators API Key</text>
-        <text x="68" y="188" fill="var(--text-2)" font-family="var(--sans)" font-size="14">• Full tenancy control including IAM</text>
-        <text x="68" y="218" fill="var(--text-2)" font-family="var(--sans)" font-size="14">• Leaked .pem allows full account takeover</text>
-        <text x="68" y="248" fill="var(--text-2)" font-family="var(--sans)" font-size="14">• Compute & network ops never need IAM write</text>
-        <rect x="68" y="278" width="356" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
-        <text x="84" y="303" fill="#c2410c" font-family="var(--mono)" font-size="12" font-weight="700">manage all-resources in tenancy</text>
-        <text x="84" y="324" fill="var(--text-3)" font-family="var(--sans)" font-size="12.5">Huge blast radius — revoke after setup</text>
-
-        <!-- Arrow -->
-        <line x1="456" y1="223" x2="504" y2="223" stroke="var(--brand)" stroke-width="3" marker-end="url(#dg-arrow-api-key-least-privilege-en)"/>
-
-        <!-- Right: Recommended Scoped User -->
-        <rect x="512" y="88" width="404" height="270" rx="12" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.8"/>
-        <rect x="513" y="89" width="402" height="6" rx="2" fill="#2e7d52"/>
-        <text x="536" y="122" fill="#2e7d52" font-family="var(--mono)" font-size="12.5" font-weight="700">✓ RECOMMENDED · SCOPED API USER</text>
-        <text x="536" y="152" fill="var(--text-1)" font-family="var(--sans)" font-size="18" font-weight="700">oci-ops-api → oci-ops-group</text>
-        <text x="536" y="188" fill="var(--text-2)" font-family="var(--mono)" font-size="12.5">+ manage instance-family</text>
-        <text x="536" y="214" fill="var(--text-2)" font-family="var(--mono)" font-size="12.5">+ manage virtual-network-family / volume</text>
-        <text x="536" y="240" fill="var(--text-2)" font-family="var(--mono)" font-size="12.5">+ read metrics / usage-reports</text>
-        <text x="536" y="266" fill="#c2410c" font-family="var(--mono)" font-size="12.5" font-weight="700">- NO manage users / groups / policies</text>
-        <rect x="536" y="284" width="356" height="52" rx="8" fill="var(--brand-soft)" stroke="var(--brand)"/>
-        <text x="552" y="315" fill="var(--brand)" font-family="var(--sans)" font-size="13.5" font-weight="700">OCI-Start auto-creates this scoped user in 1 click</text>
-
-        <!-- Bottom: 401 Troubleshooting Strip -->
-        <rect x="44" y="384" width="872" height="114" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="68" y="416" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">401 NOT AUTHENTICATED · STUCK ON 401? CHECK THESE TWO FIRST</text>
-        <rect x="68" y="432" width="402" height="48" rx="7" fill="var(--bg-soft)"/>
-        <text x="84" y="461" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">1. Verify full .pem key + matching fingerprint</text>
-        <rect x="490" y="432" width="402" height="48" rx="7" fill="var(--bg-soft)"/>
-        <text x="506" y="461" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">2. Sync host clock (timedatectl set-ntp true)</text>
-      
-</svg>
-          </figure>
+          <h1>Get your API configuration and private key from OCI</h1>
+          <p class="article-summary">Download the private key before selecting Add. Copy the configuration immediately afterwards. If you close the window early, only the configuration can be recovered.</p>
           <div class="author-note">
-            <div class="author-note-label">Before we start</div>
-            <p>Any automation tool needs an OCI API key—but exporting an Administrator API key means anyone who steals that file owns your whole tenancy. Scoping a dedicated least-privilege API user takes five minutes and eliminates that blast radius.</p>
+            <div class="author-note-label">Before you begin</div>
+            <p>An API key carries the permissions of its OCI user. Start with a dedicated user who has just the access you need. Set aside a folder that only you can read for the key and configuration.</p>
           </div>
-          <section class="article-section" id="generate-key" tabindex="-1">
-          <h2>Step 1: Generate an API Key Pair in the Console</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">Profile Avatar</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">User settings</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">API keys</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Add API key</span></div>
-          <p>Follow the path above (or go through Identity &amp; Security → Domains → Users → select your user → API keys):</p>
-          <ol class="article-steps"><li>Choose Generate API key pair and click Download private key to save the <code>.pem</code> file (you cannot download it again later).</li><li>Click Add. Copy the entire Configuration file preview shown in the dialog.</li><li>Double-check that you have all five essentials: <code>user</code>, <code>fingerprint</code>, <code>tenancy</code>, <code>region</code>, and the full private key text.</li></ol>
-          <div class="guide-code"><div class="guide-code-head"><span>Sample OCI API Config Block</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-4-0" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-4-0">[DEFAULT]
-user=ocid1.user.oc1..aaaaaaaa...
-fingerprint=aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99
-tenancy=ocid1.tenancy.oc1..aaaaaaaa...
-region=ap-tokyo-1
-key_file=~/.oci/oci_api_key.pem</code></pre></div>
+          <section class="article-section" id="user-settings" tabindex="-1">
+          <h2>Check which user is signed in</h2>
+          <p>Sign in to the <a href="https://cloud.oracle.com/" target="_blank" rel="noopener noreferrer">OCI Console</a> and open the profile menu in the upper right. Check the email, identity domain and tenancy, then choose <strong>User settings</strong>.</p>
+          <p>If you use the same email in several tenancies, take a moment to check the tenancy name. Each account has its own user and tenancy IDs.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/api-click-my-profile-redwood.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/api-click-my-profile-redwood.png" width="1280" height="500" loading="lazy" decoding="async" alt="Choose User settings, just above Console settings, to open your profile.">
+            </a>
+            <figcaption><span>Choose User settings, just above Console settings, to open your profile. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/click-my-profile-redwood.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/api-click-my-profile-redwood.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
           </section>
-          <section class="article-section" id="least-privilege" tabindex="-1">
-          <h2>Step 2: Scope a Dedicated Least-Privilege API User</h2>
-          <p>An admin API key can reset passwords and create new admins; everyday instance management, IP swaps, and metrics never need IAM write access. Lock it down in three steps:</p>
-          <ol class="article-steps"><li>Create a standard user in the Default domain (for example <code>oci-ops-api</code>) and keep it OUT of the Administrators group.</li><li>Create a group (such as <code>oci-ops-group</code>) and add that user to it.</li><li>Under Identity &amp; Security → Policies (in the root compartment), attach statements only for compute, networking, volumes, and read-only telemetry—never <code>manage users</code> or <code>manage groups</code>.</li></ol>
-          <div class="guide-code"><div class="guide-code-head"><span>Sample Scoped IAM Policy</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-4-1" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-4-1">Allow group oci-ops-group to manage instance-family in tenancy
-Allow group oci-ops-group to manage virtual-network-family in tenancy
-Allow group oci-ops-group to manage volume-family in tenancy
-Allow group oci-ops-group to read metrics in tenancy
-Allow group oci-ops-group to read usage-reports in tenancy</code></pre></div>
-          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">One-click scoped API user in OCI-Start</p><p>OCI-Start can create a dedicated least-privilege API user, group, and IAM policy for you automatically during or after tenant import—then you can safely delete the administrator's API key in the OCI console.</p></aside>
+          <section class="article-section" id="api-keys" tabindex="-1">
+          <h2>Find the API keys section</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">User settings</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Tokens and keys</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">API keys</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Add API key</span></div>
+          <p>Open <strong>Tokens and keys</strong> and find the <strong>API keys</strong> section. On pages with a Resources sidebar, choose API keys there.</p>
+          <p>For a new key, select <strong>Add API key</strong>. If you still have the private key and only need the configuration, <a href="#check-key">reopen the preview</a>.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/api-add-api-key-redwood.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/api-add-api-key-redwood.png" width="1167" height="1280" loading="lazy" decoding="async" alt="The fingerprint list is empty for a new user. The Auth tokens section below it is for a different type of credential.">
+            </a>
+            <figcaption><span>The fingerprint list is empty for a new user. The Auth tokens section below it is for a different type of credential. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/add-api-key-redwood.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/api-add-api-key-redwood.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="generate-key" tabindex="-1">
+          <h2>Download the private key before selecting Add</h2>
+          <ol class="article-steps"><li>Select <strong>Generate API key pair</strong>, then <strong>Download private key</strong>. Find the new <code>.pem</code> file in your downloads and move it to a location only you can read.</li><li>If you want a copy of the public key, choose Download public key as well. Its name usually ends in <code>_public.pem</code>. Keep it separate from the private key.</li><li>Once you have the private key, select <strong>Add</strong>. OCI registers the public key with the current user.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/api-add-api-key-panel-redwood.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/api-add-api-key-panel-redwood.png" width="1154" height="898" loading="lazy" decoding="async" alt="The private key is on the left. Add is disabled here because the download has yet to start.">
+            </a>
+            <figcaption><span>The private key is on the left. Add is disabled here because the download has yet to start. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/add-api-key-panel-redwood.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/api-add-api-key-panel-redwood.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">The private key download is only available once</p><p>Keep this file out of chats and support tickets. An SSH key for signing in to a VM can also have a .pem extension, but it serves a different purpose.</p></aside>
+          </section>
+          <section class="article-section" id="config-preview" tabindex="-1">
+          <h2>Copy the whole [DEFAULT] profile</h2>
+          <p>After you select Add, OCI opens <strong>Configuration file preview</strong>. Select <strong>Copy</strong> and save the text in a local plain text file named <code>config</code>.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/api-config-file-preview.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/api-config-file-preview.png" width="1253" height="744" loading="lazy" decoding="async" alt="Copy everything from [DEFAULT] through key_file. Use the region in your own preview. The sample identifiers here are obscured.">
+            </a>
+            <figcaption><span>Copy everything from [DEFAULT] through key_file. Use the region in your own preview. The sample identifiers here are obscured. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/config-file-preview.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/api-config-file-preview.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <ul class="article-bullets"><li><strong>User and tenancy.</strong> The <code>user</code> value starts with <code>ocid1.user.</code> and <code>tenancy</code> starts with <code>ocid1.tenancy.</code>.</li><li><strong>Fingerprint and region.</strong> The <code>fingerprint</code> identifies one of this user’s keys. The <code>region</code> value is a code such as <code>us-ashburn-1</code>.</li><li><strong>Private key path.</strong> The <code>key_file</code> value is a placeholder. For the local OCI CLI, replace it with the path to your private key.</li></ul>
+          </section>
+          <section class="article-section" id="check-key" tabindex="-1">
+          <h2>Verify the fingerprint and reopen the preview</h2>
+          <p>Close the preview. Compare the new entry in the API keys list with the <code>fingerprint</code> in your configuration. Open the three-dot menu at the end of that row and select <strong>View configuration file</strong>.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/api-tokens-keys-page.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/api-tokens-keys-page.png" width="1280" height="658" loading="lazy" decoding="async" alt="Each row corresponds to one key. View configuration file reopens its preview.">
+            </a>
+            <figcaption><span>Each row corresponds to one key. View configuration file reopens its preview. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/tokens-keys-page.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/api-tokens-keys-page.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <ul class="article-bullets"><li><strong>Lost the private key?</strong> Generate a new pair and switch to its configuration. OCI allows three keys per user. Check which services still depend on an old key before retiring it. Revoke a suspected compromised key immediately.</li></ul>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
+          <h2>Connect your tenancy to OCI-Start</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Tenant list</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">API import</span></div>
+          <p>With the configuration and private key ready, open <strong>API import</strong> on an OCI-Start installation you trust. If the key already belongs to a dedicated user, choose <strong>Import the original API</strong>. OCI-Start stores those credentials and keeps the user’s current permissions.</p>
+          <p>For an administrator key, prefer <strong>Create a restricted API</strong>. This creates or updates a dedicated user in OCI and requires permission to manage users, groups and policies. Review the default selections. For example, clear the power and launch permissions if you only need to list instances.</p>
+          <ol class="article-steps"><li>Paste the copied text into <strong>Account configuration</strong>. Check the user, fingerprint, tenancy and region that appear on the right and enter a recognizable account name.</li><li>Leave the <code>key_file</code> placeholder in place. Under <strong>Private key file</strong>, select the downloaded private key. Check the filename for the <code>_public</code> suffix to avoid picking the public key.</li><li>Select <strong>Save tenant</strong>. In the tenant list, open <strong>Tenant details</strong>, confirm the home region and select a subscribed region by name. Check that its instance list loads successfully.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/oci-start-import-en.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/oci-start-import-en.png" width="1110" height="894" loading="lazy" decoding="async" alt="OCI-Start filled the fields on the right from sample data. You still need to select the private key file below Region.">
+            </a>
+            <figcaption><span>OCI-Start filled the fields on the right from sample data. You still need to select the private key file below Region. <span class="guide-credit">OCI-Start</span></span>
+              <a class="guide-shot-link" href="../../assets/guides/oci-start-import-en.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">An empty instance list can be correct</p><p>In Tenant details, select Sync for the region to refresh its resources. If you have permission to launch instances, Add boot task opens the setup form for that region. Check the Free Tier limits in the next guide before submitting.</p></aside>
+          <a class="guide-connect" href="../../#quick-start">Install OCI-Start →</a>
           </section>
           <section class="article-section" id="fix-401" tabindex="-1">
-          <h2>Stuck on 401 / Unauthorized After Importing?</h2>
-          <p>Nine times out of ten, it is one of these two culprits:</p>
-          <ul class="article-bullets"><li>Mismatched or truncated key: Make sure both <code>-----BEGIN PRIVATE KEY-----</code> and <code>-----END PRIVATE KEY-----</code> lines are intact and that the <code>fingerprint</code> matches the public key uploaded in OCI.</li><li>Server clock skew: OCI signs every request with a timestamp. If your host clock drifts by more than a few minutes, OCI rejects every call with 401. Check <code>timedatectl status</code> and enable NTP (<code>timedatectl set-ntp true</code>).</li></ul>
+          <h2>If OCI-Start cannot list instances</h2>
+          <ul class="article-bullets"><li><strong>Getting <code>401 NotAuthenticated</code>?</strong> Check the fingerprint, user and tenancy. Confirm that the private key and configuration came from the same pair. Check the clock on the OCI-Start host too. A difference of more than five minutes can invalidate a request.</li><li><strong>One operation returns <code>NotAuthorizedOrNotFound</code>?</strong> Check the region, compartment and resource ID, then review the user’s access to that resource.</li></ul>
           </section>
+          <aside class="guide-docs">
+            <h2>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/API/Concepts/apisigningkey.htm" target="_blank" rel="noopener noreferrer">Required Keys and OCIDs ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingcredentials.htm" target="_blank" rel="noopener noreferrer">Managing User Credentials ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/API/References/apierrors.htm" target="_blank" rel="noopener noreferrer">API Errors ↗</a></li></ul>
+          </aside>
           <nav class="article-pager" aria-label="Guide pagination">
-          <a class="pager-card pager-prev" href="./mfa-bypass-code.html"><span class="pager-dir">← Previous</span><span class="pager-title">04 · MFA &amp; Bypass Codes</span></a>
-          <a class="pager-card pager-next" href="./domain-security-alerts.html"><span class="pager-dir">Next →</span><span class="pager-title">06 · Domain Security Notifications</span></a>
+          <a class="pager-card pager-next" href="./concepts-free-tier.html"><span class="pager-dir">Next →</span><span class="pager-title">02 · Free compute and storage</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
           <p class="reader-toc-title">On this page</p>
           <nav class="toc-nav" id="articleToc">
-            <a href="#generate-key">Step 1: Generate an API Key Pair in the Console</a>
-            <a href="#least-privilege">Step 2: Scope a Dedicated Least-Privilege API User</a>
-            <a href="#fix-401">Stuck on 401 / Unauthorized After Importing?</a>
+            <a href="#user-settings">Check which user is signed in</a>
+            <a href="#api-keys">Find the API keys section</a>
+            <a href="#generate-key">Download the private key before selecting Add</a>
+            <a href="#config-preview">Copy the whole [DEFAULT] profile</a>
+            <a href="#check-key">Verify the fingerprint and reopen the preview</a>
+            <a href="#oci-start">Connect your tenancy to OCI-Start</a>
+            <a href="#fix-401">If OCI-Start cannot list instances</a>
           </nav>
         </aside>
       </div>
@@ -278,6 +287,7 @@ Allow group oci-ops-group to read usage-reports in tenancy</code></pre></div>
         <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
         <p class="footer-links">
           <a href="../../">Home</a>
+          <a href="../../assets/guides/NOTICE.txt">Console screenshots and licenses</a>
           <a href="./">Guides</a>
           <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>

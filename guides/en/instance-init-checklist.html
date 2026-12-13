@@ -14,27 +14,26 @@
   </script>
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
-  <title>First 5 Minutes After Launching an OCI Instance: A Practical Setup Checklist | OCI-Start</title>
-  <meta name="description" content="Key options not to miss on the Create Instance screen, plus NTP clock sync, swap for 1GB AMD VMs, SSH hygiene, and traffic guardrails.">
+  <title>Your first SSH login to an OCI Linux instance | OCI-Start</title>
+  <meta name="description" content="Save the private key, find the public address and connect. The error message tells you whether to check networking or authentication.">
   <link rel="canonical" href="https://oci.objboy.com/guides/en/instance-init-checklist.html">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/instance-init-checklist.html">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/instance-init-checklist.html">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/instance-init-checklist.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="First 5 Minutes After Launching an OCI Instance: A Practical Setup Checklist | OCI-Start">
-  <meta property="og:description" content="Key options not to miss on the Create Instance screen, plus NTP clock sync, swap for 1GB AMD VMs, SSH hygiene, and traffic guardrails.">
+  <meta property="og:title" content="Your first SSH login to an OCI Linux instance | OCI-Start">
+  <meta property="og:description" content="Save the private key, find the public address and connect. The error message tells you whether to check networking or authentication.">
   <meta property="og:url" content="https://oci.objboy.com/guides/en/instance-init-checklist.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/instance-init-checklist-keys.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="First 5 Minutes After Launching an OCI Instance: A Practical Setup Checklist | OCI-Start">
-  <meta name="twitter:description" content="Key options not to miss on the Create Instance screen, plus NTP clock sync, swap for 1GB AMD VMs, SSH hygiene, and traffic guardrails.">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"First 5 Minutes After Launching an OCI Instance: A Practical Setup Checklist","description":"Key options not to miss on the Create Instance screen, plus NTP clock sync, swap for 1GB AMD VMs, SSH hygiene, and traffic guardrails.","image":"https://oci.objboy.com/assets/shots/dashboard-en-small.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/instance-init-checklist.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Instance Init Checklist","item":"https://oci.objboy.com/guides/en/instance-init-checklist.html"}]}]</script>
+  <meta name="twitter:title" content="Your first SSH login to an OCI Linux instance | OCI-Start">
+  <meta name="twitter:description" content="Save the private key, find the public address and connect. The error message tells you whether to check networking or authentication.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/instance-init-checklist-keys.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Your first SSH login to an OCI Linux instance","description":"Save the private key, find the public address and connect. The error message tells you whether to check networking or authentication.","image":"https://oci.objboy.com/assets/guides/instance-init-checklist-keys.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/instance-init-checklist.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"First SSH login","item":"https://oci.objboy.com/guides/en/instance-init-checklist.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
   <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../guides.css?v=3">
+  <link rel="stylesheet" href="../../sections.css?v=17">
+  <link rel="stylesheet" href="../guides.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -100,30 +99,30 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+          <a class="sidebar-back" href="./">← All guides</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html" aria-current="page"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html" aria-current="page"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
         </aside>
@@ -131,30 +130,30 @@
           <details class="mobile-chapters">
             <summary><span>Switch guide (7 / 10)</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+              <a class="sidebar-back" href="./">← All guides</a>
               <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html" aria-current="page"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html" aria-current="page"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
             </div>
@@ -162,98 +161,82 @@
           <div class="article-meta-bar">
             <span class="article-stage-pill">Compute &amp; Network</span>
             <span>07 / 10</span>
-            <span>6 min read</span>
+            <span>4 min read</span>
           </div>
-          <h1>First 5 Minutes After Launching an OCI Instance: A Practical Setup Checklist</h1>
-          <p class="article-summary">Key options not to miss on the Create Instance screen, plus NTP clock sync, swap for 1GB AMD VMs, SSH hygiene, and traffic guardrails.</p>
-          <figure class="article-cover">
-            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Instance Launch &amp; First 5 Minutes Checklist">
-  <defs>
-    <pattern id="dg-grid-instance-init-checklist-en" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
-    </pattern>
-    <marker id="dg-arrow-instance-init-checklist-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
-    </marker>
-    <marker id="dg-arrow-m-instance-init-checklist-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
-    </marker>
-  </defs>
-  <rect width="960" height="540" fill="var(--bg)"/>
-  <rect width="960" height="540" fill="url(#dg-grid-instance-init-checklist-en)"/>
-  
-        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
-  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">FIRST 5 MINUTES CHECKLIST</text>
-        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">ARM A1.FLEX / AMD E2.1.MICRO</text>
-
-        <!-- 4 sequential cards in 2x2 grid with arrows -->
-        <rect x="44" y="92" width="412" height="182" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="45" y="93" width="410" height="5" rx="2" fill="var(--accent)"/><text x="62" y="122" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">01 · CREATE INSTANCE</text><text x="62" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">3 Checks Before Clicking Create</text><text x="62" y="172" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Image arch + SSH key + Boot Volume cap</text>
-        <text x="64" y="206" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• ARM requires aarch64 (Debian 12 / Ubuntu)</text>
-        <text x="64" y="232" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Save private key or paste id_ed25519.pub</text>
-        <text x="64" y="258" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Budget your 200GB pool (50GB per VM)</text>
-
-        <line x1="458" y1="183" x2="498" y2="183" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-instance-init-checklist-en)"/>
-
-        <rect x="504" y="92" width="412" height="182" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="505" y="93" width="410" height="5" rx="2" fill="#2e7d52"/><text x="522" y="122" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">02 · NTP CLOCK SYNC</text><text x="522" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Enable NTP Clock Sync &amp; Updates</text><text x="522" y="172" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">timedatectl set-ntp true</text>
-        <text x="524" y="206" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Prevents TLS failures & OCI API 401 errors</text>
-        <text x="524" y="232" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Run apt update && apt upgrade immediately</text>
-        <text x="524" y="258" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Keep key-only SSH; test port changes first</text>
-
-        <rect x="44" y="308" width="412" height="186" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="45" y="309" width="410" height="5" rx="2" fill="#d97706"/><text x="62" y="338" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03 · 1GB AMD ANTI-OOM</text><text x="62" y="364" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Add 2GB Swap on 1GB Micro VMs</text><text x="62" y="388" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">fallocate -l 2G /swapfile</text>
-        <text x="64" y="422" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 1GB RAM easily freezes during apt or builds</text>
-        <text x="64" y="448" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Persist in /etc/fstab across reboots</text>
-        <text x="64" y="474" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="600">chmod 600 /swapfile && swapon /swapfile</text>
-
-        <line x1="458" y1="401" x2="498" y2="401" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-instance-init-checklist-en)"/>
-
-        <rect x="504" y="308" width="412" height="186" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="505" y="309" width="410" height="5" rx="2" fill="var(--accent)"/><text x="522" y="338" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">04 · 10TB EGRESS GUARD</text><text x="522" y="364" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">10TB Egress Guard &amp; OCI-Start</text><text x="522" y="388" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">10TB/mo free egress — guard PAYG bills</text>
-        <text x="524" y="422" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Auto-shutdown at monthly traffic cap</text>
-        <text x="524" y="448" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 1-click Cloud Agent monitoring & Web SSH</text>
-        <text x="524" y="474" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="600">✓ Boot tasks, SSH & telemetry unified</text>
-      
-</svg>
-          </figure>
+          <h1>Your first SSH login to an OCI Linux instance</h1>
+          <p class="article-summary">Save the private key, find the public address and connect. The error message tells you whether to check networking or authentication.</p>
           <div class="author-note">
-            <div class="author-note-label">Before we start</div>
-            <p>Once your ARM or AMD instance finally provisions, spend five minutes locking down the basics before deploying workloads. Fixing NTP drift, adding swap on 1GB micro VMs, and setting traffic alerts early saves hours of debugging later.</p>
+            <div class="author-note-label">Before you begin</div>
+            <p>The launch form has two download buttons. Keep the file from Download private key for SSH. A public key alone or the PEM used to sign OCI API calls won’t get you into this VM.</p>
           </div>
           <section class="article-section" id="before-create" tabindex="-1">
-          <h2>Three Settings to Double-Check Before Clicking Create</h2>
-          <p>Under Compute → Instances → Create instance, slow down on these three fields:</p>
-          <ul class="article-bullets"><li>Image &amp; architecture: Debian 12 or Ubuntu 22.04/24.04 Minimal are lean and predictable. For ARM (A1.Flex), make sure you select an <code>aarch64</code> image.</li><li>SSH keys: Paste your own <code>~/.ssh/id_ed25519.pub</code> public key or download the generated private key—OCI images disable password SSH by default.</li><li>Boot volume size: Keep your 200GB free-tier pool in mind (e.g., 50GB per VM) instead of giving one VM the whole quota.</li></ul>
+          <h2>Save the private key before you launch</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Compute</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instances</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Create instance</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Add SSH keys</span></div>
+          <p>Note which image you select. To connect directly from home you need a public subnet and a public IP on the primary network interface. Use a bastion or VPN for a private subnet.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/instance-init-checklist-keys.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/instance-init-checklist-keys.png" width="1280" height="561" loading="lazy" decoding="async" alt="With Generate a key pair for me selected, use Download private key at the bottom left.">
+            </a>
+            <figcaption><span>With Generate a key pair for me selected, use Download private key at the bottom left. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-add-ssh-keys.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/instance-init-checklist-keys.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <ul class="article-bullets"><li><strong>New key pair</strong> — Select Generate a key pair for me and click Download private key. Check that the file arrived before creating the VM. OCI doesn’t retain a copy for later download.</li><li><strong>Existing key pair</strong> — Upload or paste the public key. If you have <code>id_ed25519</code> and <code>id_ed25519.pub</code>, only the file ending in <code>.pub</code> goes to OCI.</li></ul>
+          </section>
+          <section class="article-section" id="public-address" tabindex="-1">
+          <h2>Find the address you can reach from home</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Compute</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instances</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Your instance</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Networking</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Primary VNIC</span></div>
+          <p>Wait for Running, then copy <strong>Public IPv4 address</strong>. The address beginning with 10 on the next line requires private routing. If the public field is empty, check whether the subnet permits public IPs.</p>
+          <p>Check for a route to the internet gateway. A security list or network security group must allow TCP port 22 from your public IP. For individual access, use your address followed by <code>/32</code>.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/instance-init-checklist-ip.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/instance-init-checklist-ip.png" width="1280" height="462" loading="lazy" decoding="async" alt="The primary VNIC lists both addresses. Here 10.0.0.107 is the private one.">
+            </a>
+            <figcaption><span>The primary VNIC lists both addresses. Here 10.0.0.107 is the private one. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-public-ip.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/instance-init-checklist-ip.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
           </section>
           <section class="article-section" id="first-ssh" tabindex="-1">
-          <h2>Four Quick Tasks on Your First SSH Login</h2>
-          <p>Sign in as <code>ubuntu</code> (Ubuntu) or <code>opc</code>/<code>debian</code> (Oracle Linux / Debian), then run through these steps:</p>
-          <ol class="article-steps"><li>Verify NTP time sync immediately—clock drift breaks TLS checks and OCI API signatures (401 errors).</li><li>Apply OS security updates.</li><li>Keep SSH key-only authentication enabled (if you change the SSH port, test a second session before closing the first).</li><li>On 1GB RAM AMD micro VMs, add a 2GB swap file so package upgrades or containers don't OOM-freeze the host.</li></ol>
-          <div class="guide-code"><div class="guide-code-head"><span>Baseline checks &amp; swap setup (Debian / Ubuntu)</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-6-1" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-6-1"># 1. Enable and verify NTP clock sync
-sudo timedatectl set-ntp true
+          <h2>Connect from your own terminal</h2>
+          <p>On macOS or Linux, substitute your private key path and public IP. Use <code>opc</code> for Oracle Linux and <code>ubuntu</code> for Ubuntu. On first contact, verify the host fingerprint through a trusted channel before accepting it.</p>
+          <ul class="article-bullets"><li><strong>Connection timed out</strong> usually means authentication hasn’t started. Check the IP, route, port 22 rules and host firewall.</li><li><strong>Permission denied (publickey)</strong> means the SSH server responded. Check the image’s username and confirm that <code>-i</code> points to the matching private key.</li></ul>
+          <div class="guide-code"><div class="guide-code-head"><span>On your computer, for an Oracle Linux VM</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-6-2" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-6-2">chmod 400 ~/Downloads/my-vm.key
+ssh -o IdentitiesOnly=yes -i ~/Downloads/my-vm.key opc@192.0.2.10</code></pre></div>
+          </section>
+          <section class="article-section" id="system-checks" tabindex="-1">
+          <h2>Check the host before updating packages</h2>
+          <p>These read-only commands show the current user, distribution, clock sync status and free space on the root filesystem.</p>
+          <div class="guide-code"><div class="guide-code-head"><span>On the VM</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-6-3" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-6-3">whoami
+cat /etc/os-release
 timedatectl status
-
-# 2. Update packages
-sudo apt update &amp;&amp; sudo apt upgrade -y
-
-# 3. Optional for 1GB AMD VMs: add 2GB swap
-sudo fallocate -l 2G /swapfile &amp;&amp; sudo chmod 600 /swapfile
-sudo mkswap /swapfile &amp;&amp; sudo swapon /swapfile
-echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab</code></pre></div>
+df -h /</code></pre></div>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">Keep your first session open</p><p>Review the proposed updates with <code>sudo apt update &amp;&amp; sudo apt upgrade</code> on Ubuntu or <code>sudo dnf upgrade</code> on Oracle Linux 8 and later. After changing SSH or firewall settings, verify a second login before closing the original session.</p></aside>
           </section>
-          <section class="article-section" id="bandwidth-and-idle" tabindex="-1">
-          <h2>Guard Your Monthly Egress Allowance</h2>
-          <p>OCI includes 10 TB/month of outbound data transfer per tenancy—plenty for personal services—but runaway traffic on a PAYG account can still generate charges if left unwatched.</p>
-          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">All-in-one instance ops in OCI-Start</p><p>Use OCI-Start for ARM/AMD boot tasks, built-in Web SSH/SFTP, one-click Cloud Agent monitoring toggles, and monthly traffic alerts with automatic shutdown.</p></aside>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
+          <h2>Find the IP and open a terminal in OCI-Start</h2>
+          <p>After importing the tenancy, open OCI Instances, filter by tenant and region and click the public IPv4 to copy it. On a key-only VM, keep using the local SSH command above.</p>
+          <p>If the account already supports password login, choose SSH connection from the instance actions. Check the host, username and port, then enter the OS password. Once connected, open the file transfer panel for uploads and downloads. Keep private keys out of the password field.</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
           </section>
+          <aside class="guide-docs">
+            <h2>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/managingkeypairs.htm" target="_blank" rel="noopener noreferrer">Managing Key Pairs on Linux Instances ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/connect-to-linux-instance.htm" target="_blank" rel="noopener noreferrer">Connecting to a Linux Instance ↗</a></li></ul>
+          </aside>
           <nav class="article-pager" aria-label="Guide pagination">
-          <a class="pager-card pager-prev" href="./domain-security-alerts.html"><span class="pager-dir">← Previous</span><span class="pager-title">06 · Domain Security Notifications</span></a>
-          <a class="pager-card pager-next" href="./vcn-firewall-ports.html"><span class="pager-dir">Next →</span><span class="pager-title">08 · VCN Security Lists &amp; Ports</span></a>
+          <a class="pager-card pager-prev" href="./domain-security-alerts.html"><span class="pager-dir">← Previous</span><span class="pager-title">06 · Identity domain email</span></a>
+          <a class="pager-card pager-next" href="./vcn-firewall-ports.html"><span class="pager-dir">Next →</span><span class="pager-title">08 · Security lists and web ports</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
           <p class="reader-toc-title">On this page</p>
           <nav class="toc-nav" id="articleToc">
-            <a href="#before-create">Three Settings to Double-Check Before Clicking Create</a>
-            <a href="#first-ssh">Four Quick Tasks on Your First SSH Login</a>
-            <a href="#bandwidth-and-idle">Guard Your Monthly Egress Allowance</a>
+            <a href="#before-create">Save the private key before you launch</a>
+            <a href="#public-address">Find the address you can reach from home</a>
+            <a href="#first-ssh">Connect from your own terminal</a>
+            <a href="#system-checks">Check the host before updating packages</a>
+            <a href="#oci-start">Find the IP and open a terminal in OCI-Start</a>
           </nav>
         </aside>
       </div>
@@ -266,6 +249,7 @@ echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab</code></pre></div>
         <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
         <p class="footer-links">
           <a href="../../">Home</a>
+          <a href="../../assets/guides/NOTICE.txt">Console screenshots and licenses</a>
           <a href="./">Guides</a>
           <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>

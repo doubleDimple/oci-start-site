@@ -1,0 +1,130 @@
+{
+  "api-click-my-profile-redwood.png": {
+    "width": 1280,
+    "height": 500,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/click-my-profile-redwood.png"
+  },
+  "api-add-api-key-redwood.png": {
+    "width": 1167,
+    "height": 1280,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/add-api-key-redwood.png"
+  },
+  "api-add-api-key-panel-redwood.png": {
+    "width": 1154,
+    "height": 898,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/add-api-key-panel-redwood.png"
+  },
+  "api-config-file-preview.png": {
+    "width": 1253,
+    "height": 744,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/config-file-preview.png"
+  },
+  "api-tokens-keys-page.png": {
+    "width": 1280,
+    "height": 658,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/adb/images/tokens-keys-page.png"
+  },
+  "oci-start-import-zh.png": {
+    "width": 1110,
+    "height": 894
+  },
+  "oci-start-import-en.png": {
+    "width": 1110,
+    "height": 894
+  },
+  "concepts-free-tier-instances.png": {
+    "width": 1006,
+    "height": 575,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/compute-instance-compartment.png"
+  },
+  "concepts-free-tier-volume.png": {
+    "width": 1280,
+    "height": 479,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/block-volume/bv/images/available.png"
+  },
+  "region-speed-test-regions.png": {
+    "width": 1280,
+    "height": 740,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/manage-regions.png"
+  },
+  "region-speed-test-menu.png": {
+    "width": 219,
+    "height": 409,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/regions.png"
+  },
+  "iam-password-policy-list.png": {
+    "width": 1129,
+    "height": 277,
+    "source": "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/setting_password_policies.html"
+  },
+  "iam-password-policy-expiry.png": {
+    "width": 620,
+    "height": 454,
+    "source": "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/setting_password_policies.html"
+  },
+  "mfa-bypass-code-enroll.png": {
+    "width": 1280,
+    "height": 726,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/select-mfa-method.png"
+  },
+  "mfa-bypass-code-alternative.png": {
+    "width": 1280,
+    "height": 615,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/sso-multi-factor-authentication.png"
+  },
+  "mfa-bypass-code-factors.png": {
+    "width": 652,
+    "height": 589,
+    "source": "https://docs.oracle.com/en-us/iaas/Content/Security/Reference/iam_security_topic-iam_mfa_with_identity_domains.htm"
+  },
+  "domain-security-alerts-settings.jpg": {
+    "width": 1123,
+    "height": 463,
+    "source": "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/4_managing_epm_cloud_users_roles_manage_notification_emails.html"
+  },
+  "domain-security-alerts-events.png": {
+    "width": 447,
+    "height": 454,
+    "source": "https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/4_managing_epm_cloud_users_roles_manage_notification_emails.html"
+  },
+  "instance-init-checklist-keys.png": {
+    "width": 1280,
+    "height": 561,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-add-ssh-keys.png"
+  },
+  "instance-init-checklist-ip.png": {
+    "width": 1280,
+    "height": 462,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-public-ip.png"
+  },
+  "vcn-firewall-ports-subnet.png": {
+    "width": 1280,
+    "height": 737,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/subnet-security-list.png"
+  },
+  "vcn-firewall-ports-ingress.png": {
+    "width": 1280,
+    "height": 838,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/ingress-rule.png"
+  },
+  "public-ip-ipv6-edit.png": {
+    "width": 1280,
+    "height": 512,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/edit-ip-address.png"
+  },
+  "public-ip-ipv6-release.png": {
+    "width": 1280,
+    "height": 1162,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/reserved-public-ip/images/unassign-ephemeral-public-ip.png"
+  },
+  "vnc-rescue-recovery-clone.png": {
+    "width": 664,
+    "height": 295,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/ha-using-lb/images/boot-volume-create-clone.png"
+  },
+  "vnc-rescue-recovery-attach.png": {
+    "width": 1280,
+    "height": 557,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/block-volume/images/attach-bv-1.png"
+  }
+}

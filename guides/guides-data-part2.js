@@ -1,4 +1,4 @@
-/* OCI-Start Guides Data — Part 2 (Articles 06–10, original author-voice bilingual content) */
+/* OCI-Start guides 06–10 */
 window.OCI_GUIDES = window.OCI_GUIDES || [];
 
 window.OCI_GUIDES.push(
@@ -6,98 +6,152 @@ window.OCI_GUIDES.push(
     id: "domain-security-alerts",
     num: "06",
     stage: "security",
-    image: "../assets/guides/domain-security-alerts.webp",
-    readMin: 4,
+    readMin: 3,
+    docs: [
+      { zh: "电子邮件通知", en: "About Email Notifications", url: "https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/about-notifications-concepts.htm" },
+      { zh: "选择通知事件", en: "Selecting Notifications", url: "https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/select-notifications.htm" },
+      { zh: "通知投递状态报告", en: "Notification Delivery Status Report", url: "https://docs.oracle.com/en-us/iaas/Content/Identity/reports/notifications.htm" }
+    ],
     zh: {
-      title: "身份域安全通知怎么配？账号一有风吹草动第一时间收提醒",
-      shortTitle: "身份域安全通知设置",
-      summary: "花三分钟把 Identity Domain 的关键事件通知和审计日志打通，有人改密码、加用户或改 MFA 时立刻能收到邮件。",
-      note: "平时我们不可能天天去刷 OCI 控制台的审计日志。最省心的防护是把系统自带的身份域通知打开——万一出现异常改密、新增用户或重置 MFA，你的安全邮箱几秒钟就能响。",
-      tags: ["域通知", "审计日志", "异常告警"],
+      title: "OCI 改了密码却没收到邮件？检查身份域通知",
+      shortTitle: "身份域邮件通知",
+      summary: "核对密码变更、账号锁定和陌生设备登录提醒。用投递报告查邮件发给了谁、有没有送达。",
+      note: "用户自己改密码，通知会发给这个用户。管理员不会自动收到一份副本。排查前先记下操作时间、用户邮箱和登录时选择的身份域，方便后面查记录。",
+      tags: ["邮件提醒", "身份域", "投递报告"],
       sections: [
         {
           id: "where-to-enable",
-          heading: "入口藏在哪里？跟着路径直接点进去",
-          consolePath: ["身份与安全", "域", "Default", "设置", "通知"],
+          heading: "先看域内是否允许发信",
+          consolePath: ["身份与安全", "域", "目标身份域", "通知"],
           paragraphs: [
-            "Identity Domain 的通知设置藏在默认域的「设置」菜单下面，很多人找半天都在根账号设置里打转，按上面路径点进去就看到了："
+            "请身份域管理员或安全管理员打开对应的域。在顶部标签里找「通知」（Notifications），窄屏下可能需要向右滚动。这里有两处值得先看。"
           ],
-          steps: [
-            "左上角菜单 → 身份与安全（Identity & Security）→ 域（Domains）→ 点进 Default 域。",
-            "在左侧栏最下方找到「设置（Settings）」→ 点击「通知（Notifications）」。",
-            "先在「设置（Settings）」标签确认发件人邮箱和通知开关已启用，并核对你的管理员主邮箱/备用恢复邮箱都能正常收信。"
-          ]
+          list: [
+            "「常规通知」里的全域通知开关应为 Enabled。核对发件地址和验证状态。沿用已验证的默认地址即可。",
+            "「收件人」里的 Limited recipients list 用于测试。若它仍处于开启状态，邮件会受测试名单限制。确认测试结束后再取消限制并保存。"
+          ],
+          shot: {
+            file: "domain-security-alerts-settings.jpg",
+            caption: "图中全域通知已打开，发件地址已验证，测试名单限制为 No。点 Edit notifications 查看各项开关。"
+          }
         },
         {
           id: "key-events",
-          heading: "哪些通知事件一定要勾上？",
+          heading: "在最终用户通知里选对事件",
           paragraphs: [
-            "通知列表里事件很多，不需要全勾免得变成垃圾邮件，重点盯着和“账号控制权”直接相关的几类就够了："
+            "点「编辑通知」，展开「最终用户通知」（End user notifications）。如果看到的是旧版页面，在 Configure 标签下展开同名分组。"
           ],
           list: [
-            "密码重置与修改通知：防止有人偷偷触发改密。",
-            "新增用户与管理员组变更：第一时间发现未知用户被加进 Administrators。",
-            "MFA 因子增删或绕过码生成：验证手段被改往往是账号被接管的前兆。",
-            "账户锁定通知：发现有人在撞库或反复尝试登录你的控制台。"
-          ]
+            "用户知道旧密码，主动改密，检查 Password change。用户走找回流程，检查发送重置链接的 Password recovery 和重置成功后的 Password reset。",
+            "想在主邮箱被更改时收到提醒，检查 Primary email update。这类通知会发到原来的主邮箱。",
+            "需要关注陌生设备或登录失败导致的锁定时，查找 New device sign in 和 User account locked。"
+          ],
+          steps: [
+            "保留其他业务需要的选项，打开所需事件，点「保存更改」并确认。",
+            "让一个测试用户正常修改自己的密码，记下时间。用该用户的邮箱查收一次改密通知。"
+          ],
+          shot: {
+            file: "domain-security-alerts-events.png",
+            caption: "展开 End user notifications 后向下找密码相关选项。图中只显示列表开头，保存按钮在右下角。"
+          }
         },
         {
           id: "audit-and-panel",
-          heading: "配合审计日志与 Cloud Guard 做事后复盘",
+          heading: "用投递报告定位问题",
+          consolePath: ["目标身份域", "报告", "通知投递状态", "查看报告"],
           paragraphs: [
-            "收到邮件告警后，直接去 身份与安全 → 审计（Audit）按时间筛选过去 24 小时的事件，就能看到具体是谁、从哪个 IP、调了什么接口。"
+            "请有报告权限的管理员进入「报告」（Reporting），找到 Notification Delivery Status，点 View report。按收件地址筛选最近 14 天的记录，对照时间和描述。"
+          ],
+          list: [
+            "查不到记录时，重新核对域、事件类型和实际收件人。通过公司单点登录改的密码，还要查公司身份服务的通知。",
+            "状态为 Delivered 时，核对收件地址，再去垃圾邮件、归档和企业邮件隔离区查找。",
+            "如果收到自己没有触发的改密通知，直接从平时使用的控制台入口登录，联系管理员按通知时间查 Audit Log 并尽快保护账号。"
+          ]
+        },
+        {
+          id: "oci-start",
+          heading: "在 OCI-Start 对照审计记录和测试名单",
+          consolePath: ["OCI-Start", "OCI 租户管理", "审计日志"],
+          paragraphs: [
+            "从租户的「…」菜单打开「审计日志」，按 UTC 日期查询。对照邮件时间，检查记录里的用户名、来源 IP 和事件类型。要核实邮件是否送达，仍需查看控制台的投递报告。",
+            "如果怀疑通知被限制在测试名单内，有域安全管理权限的管理员可从同一菜单进入「用户管理 → 通知收件人」核对地址。"
           ],
           callout: {
-            type: "tip",
-            title: "在 OCI-Start 里集中看告警和审计",
-            text: "如果你管着好几个租户，在 OCI-Start 的「安全与事件」里可以直接查看 Cloud Guard 风险与 ONS / Events 规则，在「租户审计日志」里按租户翻查操作记录，还能把异常登录提醒直接推到 Telegram / Bark / 钉钉 / 飞书。"
+            type: "warn",
+            title: "更改收件人会开启测试模式",
+            text: "当前版本在保存收件人变更时会启用身份域的测试模式，可能影响其他用户收信。仅排查时只查看名单。测试完成后，回到 OCI 控制台取消 Limited recipients list 并保存。"
           }
         }
       ]
     },
     en: {
-      title: "Setting Up Identity Domain Security Alerts (Know Instantly When Anything Changes)",
-      shortTitle: "Domain Security Notifications",
-      summary: "Spend three minutes wiring up Identity Domain notifications so password changes, new admins, or MFA edits hit your inbox immediately.",
-      note: "Nobody checks OCI audit logs every morning. Turning on built-in Identity Domain notifications takes three minutes and gives you an instant heads-up the moment someone touches a password, MFA factor, or admin user.",
-      tags: ["Domain Alerts", "Audit Logs", "Security"],
+      title: "Missing a password change email from OCI?",
+      shortTitle: "Identity domain email",
+      summary: "Check alerts for password changes, account locks and unfamiliar devices. Use the delivery report to trace a missing message.",
+      note: "When a user changes a password, the email goes to that user. Administrators don’t automatically get a copy. Record the time, the user’s email address and the identity domain they used to sign in.",
+      tags: ["Email alerts", "Identity domains", "Delivery status"],
       sections: [
         {
           id: "where-to-enable",
-          heading: "Where the Setting Lives in the Console",
-          consolePath: ["Identity & Security", "Domains", "Default", "Settings", "Notifications"],
+          heading: "Check whether the domain can send email",
+          consolePath: ["Identity & Security", "Domains", "Your domain", "Notifications"],
           paragraphs: [
-            "This screen is tucked inside the Default Identity Domain rather than top-level tenancy settings:"
+            "Ask an identity domain administrator or security administrator to open the domain. Find the Notifications tab, scrolling right on narrow screens, and check two settings."
           ],
-          steps: [
-            "Open Navigation Menu → Identity & Security → Domains → Default.",
-            "Scroll to Settings in the left sidebar → Notifications.",
-            "Check that notifications are enabled and verify that your admin primary/recovery inbox receives test messages cleanly."
-          ]
+          list: [
+            "Under General notifications, look for Enabled on the domain-wide switch. Check the sender address and verification status. You can keep the verified default sender.",
+            "Under Recipients, check Limited recipients list. When enabled, it restricts delivery to test recipients. Once testing is complete, clear the option and save."
+          ],
+          shot: {
+            file: "domain-security-alerts-settings.jpg",
+            caption: "This domain has notifications enabled, a verified sender and no recipient restriction. Select Edit notifications to inspect individual events."
+          }
         },
         {
           id: "key-events",
-          heading: "The Events Worth Enabling",
+          heading: "Choose the matching end-user event",
           paragraphs: [
-            "Skip the noisy notifications and focus on events tied to account takeover:"
+            "Select Edit notifications and expand End user notifications. In the older layout, expand the same group on the Configure tab."
           ],
           list: [
-            "Password resets and changes.",
-            "New user creation and Administrators group membership edits.",
-            "MFA factor enrollment/removal and bypass code generation.",
-            "Account lockout alerts indicating repeated sign-in attempts."
-          ]
+            "For a user who knows their password and changes it, check Password change. For a forgotten password, Password recovery sends the reset link and Password reset confirms completion.",
+            "To alert a user when their primary address changes, check Primary email update. The message goes to the previous primary address.",
+            "For unfamiliar sign-ins and lockouts after failed attempts, look for New device sign in and User account locked."
+          ],
+          steps: [
+            "Enable the events you need, leaving unrelated settings intact. Select Save changes and confirm.",
+            "Have a test user change their password normally. Note the time and check that user’s inbox for the confirmation."
+          ],
+          shot: {
+            file: "domain-security-alerts-events.png",
+            caption: "The screenshot shows the start of End user notifications. Scroll to the password entries and save at the lower right."
+          }
         },
         {
           id: "audit-and-panel",
-          heading: "Tracing What Happened With Audit Logs",
+          heading: "Trace the email in the delivery report",
+          consolePath: ["Your domain", "Reporting", "Notification Delivery Status", "View report"],
           paragraphs: [
-            "Whenever an unexpected alert arrives, head to Identity & Security → Audit and filter the last 24 hours to see the exact caller, source IP, and API action."
+            "Ask an administrator with reporting access to open Notification Delivery Status under Reporting. Filter the last 14 days by recipient address, then match the time and description."
+          ],
+          list: [
+            "If the event is missing, check the domain, event type and intended recipient. For a password changed through corporate single sign-on, check with your identity provider.",
+            "If the status is Delivered, verify the destination address, then check spam, archived mail and any corporate quarantine.",
+            "If you receive a password change alert you didn’t initiate, open the Console through your usual sign-in page. Contact your administrator to check the Audit Log around that time and secure the account."
+          ]
+        },
+        {
+          id: "oci-start",
+          heading: "Cross-check audit events and test recipients in OCI-Start",
+          consolePath: ["OCI-Start", "OCI Tenants", "Audit logs"],
+          paragraphs: [
+            "Select Audit logs from the tenant’s … menu and search by UTC date. Match the time of the message to the username, source IP and event type. Use the Console delivery report to verify email delivery.",
+            "If you suspect a restricted test list, an administrator with domain security permissions can open User management → Recipients from the same tenant menu to review the addresses."
           ],
           callout: {
-            type: "tip",
-            title: "Centralized security visibility in OCI-Start",
-            text: "OCI-Start pulls tenant Audit Logs, Cloud Guard problems, and ONS/Events rules into one workspace—and forwards panel login protection alerts straight to Telegram, Bark, DingTalk, or Feishu."
+            type: "warn",
+            title: "Changing recipients enables test mode",
+            text: "Saving changes to this list enables test mode in the identity domain and may interrupt delivery to other users. For diagnosis, just inspect the list. After testing, clear Limited recipients list in the OCI Console and save."
           }
         }
       ]
@@ -107,125 +161,170 @@ window.OCI_GUIDES.push(
     id: "instance-init-checklist",
     num: "07",
     stage: "ops",
-    image: "../assets/guides/instance-init-checklist.webp",
-    readMin: 6,
+    readMin: 4,
+    docs: [
+      { zh: "管理 Linux 实例密钥对", en: "Managing Key Pairs on Linux Instances", url: "https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/managingkeypairs.htm" },
+      { zh: "连接 Linux 实例", en: "Connecting to a Linux Instance", url: "https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/connect-to-linux-instance.htm" }
+    ],
     zh: {
-      title: "实例刚开出来先做什么？这份初始化避坑清单直接照着走",
-      shortTitle: "开机规划与初始化清单",
-      summary: "从开机前的规格/硬盘规划，到连上 SSH 后的校时、系统更新、SSH 加固和月流量防超额，一次把基础打牢。",
-      note: "好不容易抢到一台 ARM，千万别连上去就开始狂装业务。花 5 分钟把下面几步初始化做完，后面机器稳如老狗，也不会因为系统时间不准、SSH 被爆破或流量跑飞翻车。",
-      tags: ["初始化", "SSH 安全", "系统校时"],
+      title: "新建 Linux 实例后，第一次 SSH 怎么连？",
+      shortTitle: "第一次 SSH 登录",
+      summary: "在创建页保存 SSH 私钥，从主网卡找到公网地址。用一条命令登录，分清连接超时和密钥被拒。",
+      note: "开机页上有两个下载按钮。以后每次从电脑登录，要用的是「下载私钥」保存的文件。只有公钥，或只有调用 OCI API 的 PEM 文件，都没法完成这次登录。",
+      tags: ["SSH", "Oracle Linux", "Ubuntu"],
       sections: [
         {
           id: "before-create",
-          heading: "开机页面上最容易漏看的 3 个选项",
+          heading: "创建实例时，把私钥留在自己电脑上",
+          consolePath: ["计算", "实例", "创建实例", "添加 SSH 密钥"],
           paragraphs: [
-            "在控制台点「计算 → 实例 → 创建实例」时，别一路默认点到底，重点核对这三项："
+            "选好镜像和规格后，记下镜像名称。想直接从家里连，实例要在公共子网里，主网卡要有公网 IP。私有子网里的机器可以走堡垒机或 VPN。"
           ],
           list: [
-            "系统镜像：推荐 Debian 12 或 Ubuntu 22.04 / 24.04 Minimal，内存占用低、社区脚本兼容性最好；注意 ARM（A1.Flex）必须选标注 `aarch64` 的镜像。",
-            "SSH 密钥：务必下载控制台生成的 `.key` 私钥，或者直接粘贴你自己的 `~/.ssh/id_ed25519.pub` 公钥——OCI 默认镜像不允许直接用密码登录。",
-            "引导卷大小：按第 01 篇的 200GB 总额度提前规划好（比如每台留 50GB），别把第一台直接拉满。"
-          ]
+            "**第一次配密钥**就选「为我生成密钥对」，点 Download private key。确认文件已下载，再提交创建。OCI 不保留这把私钥，关掉页面后无法补下。",
+            "**已经有 SSH 密钥**就选上传或粘贴公钥。比如本机有一对 `id_ed25519` 和 `id_ed25519.pub`，只把带 `.pub` 的那份交给控制台。"
+          ],
+          shot: {
+            file: "instance-init-checklist-keys.png",
+            caption: "选中 Generate a key pair for me 后，左下角的 Download private key 用来保存私钥。"
+          }
+        },
+        {
+          id: "public-address",
+          heading: "确认你要连的是哪个地址",
+          consolePath: ["计算", "实例", "实例名称", "网络", "主 VNIC"],
+          paragraphs: [
+            "等状态变为 Running，在 Networking 页复制 **Public IPv4 address**。下面一行的 10 开头地址只在有私网路由时才用得上。公网一栏为空时，先确认子网允许分配公网 IP。",
+            "检查该子网的互联网网关路由，再确认安全列表或网络安全组允许你的公网出口 IP 访问 TCP 22。若只给自己用，来源可限定为这个地址加 `/32`。"
+          ],
+          shot: {
+            file: "instance-init-checklist-ip.png",
+            caption: "主网卡同时列出了公网和私网地址。图中的 10.0.0.107 是私网地址。"
+          }
         },
         {
           id: "first-ssh",
-          heading: "连上 SSH 后优先执行的 4 件基础事",
+          heading: "在本机终端发起连接",
           paragraphs: [
-            "Ubuntu 镜像默认用户名是 `ubuntu`，Debian / Oracle Linux 常见是 `opc` 或 `debian`。登录进去后按顺序走一遍："
-          ],
-          steps: [
-            "校准系统时间与时区：系统时间漂移会导致证书校验和 OCI API 签名直接报错 401，先确认 NTP 开启。",
-            "更新系统安全补丁，并顺手安装常用基础工具（`curl`、`htop`、`vim`）。",
-            "如果你打算用自己的高强度 SSH 密钥并顺手把 22 端口换成冷门端口，先测试新端口能连上再关闭旧会话，千万别直接断网把自己关在外面。",
-            "AMD 1GB 内存机器强烈建议加一个 1~2GB 的 Swap 交换文件，不然跑个 `apt upgrade` 或编译任务很容易 OOM 卡死。"
+            "以下命令适用于 macOS 和 Linux。把文件路径和示例地址换成自己的。Oracle Linux 用 `opc`，Ubuntu 用 `ubuntu`。首次连接时，通过可信渠道核对主机指纹，确认后再接受。"
           ],
           code: {
-            label: "初始化基础检查与校时命令（Debian / Ubuntu）",
-            content: `# 1. 检查并开启 NTP 自动校时
-sudo timedatectl set-ntp true
+            label: "在自己的电脑上执行，以 Oracle Linux 为例",
+            content: `chmod 400 ~/Downloads/my-vm.key
+ssh -o IdentitiesOnly=yes -i ~/Downloads/my-vm.key opc@192.0.2.10`
+          },
+          list: [
+            "**Connection timed out** 通常说明连接还没到登录这一步。检查 IP、路由、22 端口规则和系统防火墙。",
+            "**Permission denied (publickey)** 说明 SSH 服务已经回应。先对照镜像检查用户名，再确认 `-i` 指向配套私钥。"
+          ]
+        },
+        {
+          id: "system-checks",
+          heading: "登录后先认一下机器，再做更新",
+          paragraphs: [
+            "执行下面几条只读命令。核对登录用户和系统版本，确认时间已同步，再看根分区还剩多少空间。"
+          ],
+          code: {
+            label: "在实例里执行",
+            content: `whoami
+cat /etc/os-release
 timedatectl status
-
-# 2. 更新软件源与安全补丁
-sudo apt update && sudo apt upgrade -y
-
-# 3. 1GB 内存小机可选：创建 2GB Swap 防止 OOM
-sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile
-sudo mkswap /swapfile && sudo swapon /swapfile
-echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab`
+df -h /`
+          },
+          callout: {
+            type: "tip",
+            title: "先保留这条连接",
+            text: "Ubuntu 可用 `sudo apt update && sudo apt upgrade`，Oracle Linux 8 及以上可用 `sudo dnf upgrade`。更新前看清软件包清单。如果还改了 SSH 或防火墙设置，另开一个终端验证能登录，再退出原会话。"
           }
         },
         {
-          id: "bandwidth-and-idle",
-          heading: "顺手做好流量监控与合理使用",
+          id: "oci-start",
+          heading: "在 OCI-Start 里查地址、开终端",
           paragraphs: [
-            "OCI 免费账号每月提供 10TB 出站流量，日常建站、自托管面板、备份完全绰绰有余。但也别忘了开启流量盯防，防止服务被刷流量导致意外账单（尤其是 PAYG 账号）。"
-          ],
-          callout: {
-            type: "tip",
-            title: "用 OCI-Start 一键管齐开机、终端和流量保护",
-            text: "在 OCI-Start 里可以直接配好 ARM/AMD 开机任务和费用估算；开机后自带 Web SSH / SFTP，还能给每个实例设置月度流量预警阈值，超线自动关机，也支持一键开启 Cloud Agent 监控。"
-          }
+            "租户接入后，在「OCI 实例列表」按租户和区域查找这台机器，点公网 IPv4 就能复制地址。实例只允许密钥登录时，继续在本机用上面的 SSH 命令。",
+            "已有密码登录权限的账号，可以在实例操作里选「SSH 连接」，核对主机、用户名和端口，输入系统登录密码。连接成功后，打开「文件传输」即可上传、下载文件。私钥内容不能填进密码框。"
+          ]
         }
       ]
     },
     en: {
-      title: "First 5 Minutes After Launching an OCI Instance: A Practical Setup Checklist",
-      shortTitle: "Instance Init Checklist",
-      summary: "Key options not to miss on the Create Instance screen, plus NTP clock sync, swap for 1GB AMD VMs, SSH hygiene, and traffic guardrails.",
-      note: "Once your ARM or AMD instance finally provisions, spend five minutes locking down the basics before deploying workloads. Fixing NTP drift, adding swap on 1GB micro VMs, and setting traffic alerts early saves hours of debugging later.",
-      tags: ["Setup", "SSH Hygiene", "NTP Sync"],
+      title: "Your first SSH login to an OCI Linux instance",
+      shortTitle: "First SSH login",
+      summary: "Save the private key, find the public address and connect. The error message tells you whether to check networking or authentication.",
+      note: "The launch form has two download buttons. Keep the file from Download private key for SSH. A public key alone or the PEM used to sign OCI API calls won’t get you into this VM.",
+      tags: ["SSH", "Oracle Linux", "Ubuntu"],
       sections: [
         {
           id: "before-create",
-          heading: "Three Settings to Double-Check Before Clicking Create",
+          heading: "Save the private key before you launch",
+          consolePath: ["Compute", "Instances", "Create instance", "Add SSH keys"],
           paragraphs: [
-            "Under Compute → Instances → Create instance, slow down on these three fields:"
+            "Note which image you select. To connect directly from home you need a public subnet and a public IP on the primary network interface. Use a bastion or VPN for a private subnet."
           ],
           list: [
-            "Image & architecture: Debian 12 or Ubuntu 22.04/24.04 Minimal are lean and predictable. For ARM (A1.Flex), make sure you select an `aarch64` image.",
-            "SSH keys: Paste your own `~/.ssh/id_ed25519.pub` public key or download the generated private key—OCI images disable password SSH by default.",
-            "Boot volume size: Keep your 200GB free-tier pool in mind (e.g., 50GB per VM) instead of giving one VM the whole quota."
-          ]
+            "**New key pair** — Select Generate a key pair for me and click Download private key. Check that the file arrived before creating the VM. OCI doesn’t retain a copy for later download.",
+            "**Existing key pair** — Upload or paste the public key. If you have `id_ed25519` and `id_ed25519.pub`, only the file ending in `.pub` goes to OCI."
+          ],
+          shot: {
+            file: "instance-init-checklist-keys.png",
+            caption: "With Generate a key pair for me selected, use Download private key at the bottom left."
+          }
+        },
+        {
+          id: "public-address",
+          heading: "Find the address you can reach from home",
+          consolePath: ["Compute", "Instances", "Your instance", "Networking", "Primary VNIC"],
+          paragraphs: [
+            "Wait for Running, then copy **Public IPv4 address**. The address beginning with 10 on the next line requires private routing. If the public field is empty, check whether the subnet permits public IPs.",
+            "Check for a route to the internet gateway. A security list or network security group must allow TCP port 22 from your public IP. For individual access, use your address followed by `/32`."
+          ],
+          shot: {
+            file: "instance-init-checklist-ip.png",
+            caption: "The primary VNIC lists both addresses. Here 10.0.0.107 is the private one."
+          }
         },
         {
           id: "first-ssh",
-          heading: "Four Quick Tasks on Your First SSH Login",
+          heading: "Connect from your own terminal",
           paragraphs: [
-            "Sign in as `ubuntu` (Ubuntu) or `opc`/`debian` (Oracle Linux / Debian), then run through these steps:"
-          ],
-          steps: [
-            "Verify NTP time sync immediately—clock drift breaks TLS checks and OCI API signatures (401 errors).",
-            "Apply OS security updates.",
-            "Keep SSH key-only authentication enabled (if you change the SSH port, test a second session before closing the first).",
-            "On 1GB RAM AMD micro VMs, add a 2GB swap file so package upgrades or containers don't OOM-freeze the host."
+            "On macOS or Linux, substitute your private key path and public IP. Use `opc` for Oracle Linux and `ubuntu` for Ubuntu. On first contact, verify the host fingerprint through a trusted channel before accepting it."
           ],
           code: {
-            label: "Baseline checks & swap setup (Debian / Ubuntu)",
-            content: `# 1. Enable and verify NTP clock sync
-sudo timedatectl set-ntp true
+            label: "On your computer, for an Oracle Linux VM",
+            content: `chmod 400 ~/Downloads/my-vm.key
+ssh -o IdentitiesOnly=yes -i ~/Downloads/my-vm.key opc@192.0.2.10`
+          },
+          list: [
+            "**Connection timed out** usually means authentication hasn’t started. Check the IP, route, port 22 rules and host firewall.",
+            "**Permission denied (publickey)** means the SSH server responded. Check the image’s username and confirm that `-i` points to the matching private key."
+          ]
+        },
+        {
+          id: "system-checks",
+          heading: "Check the host before updating packages",
+          paragraphs: [
+            "These read-only commands show the current user, distribution, clock sync status and free space on the root filesystem."
+          ],
+          code: {
+            label: "On the VM",
+            content: `whoami
+cat /etc/os-release
 timedatectl status
-
-# 2. Update packages
-sudo apt update && sudo apt upgrade -y
-
-# 3. Optional for 1GB AMD VMs: add 2GB swap
-sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile
-sudo mkswap /swapfile && sudo swapon /swapfile
-echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab`
+df -h /`
+          },
+          callout: {
+            type: "tip",
+            title: "Keep your first session open",
+            text: "Review the proposed updates with `sudo apt update && sudo apt upgrade` on Ubuntu or `sudo dnf upgrade` on Oracle Linux 8 and later. After changing SSH or firewall settings, verify a second login before closing the original session."
           }
         },
         {
-          id: "bandwidth-and-idle",
-          heading: "Guard Your Monthly Egress Allowance",
+          id: "oci-start",
+          heading: "Find the IP and open a terminal in OCI-Start",
           paragraphs: [
-            "OCI includes 10 TB/month of outbound data transfer per tenancy—plenty for personal services—but runaway traffic on a PAYG account can still generate charges if left unwatched."
-          ],
-          callout: {
-            type: "tip",
-            title: "All-in-one instance ops in OCI-Start",
-            text: "Use OCI-Start for ARM/AMD boot tasks, built-in Web SSH/SFTP, one-click Cloud Agent monitoring toggles, and monthly traffic alerts with automatic shutdown."
-          }
+            "After importing the tenancy, open OCI Instances, filter by tenant and region and click the public IPv4 to copy it. On a key-only VM, keep using the local SSH command above.",
+            "If the account already supports password login, choose SSH connection from the instance actions. Check the host, username and port, then enter the OS password. Once connected, open the file transfer panel for uploads and downloads. Keep private keys out of the password field."
+          ]
         }
       ]
     }
@@ -234,135 +333,164 @@ echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab`
     id: "vcn-firewall-ports",
     num: "08",
     stage: "ops",
-    image: "../assets/guides/vcn-firewall-ports.webp",
     readMin: 5,
+    docs: [
+      { zh: "安全列表", en: "Security Lists", url: "https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securitylists.htm" },
+      { zh: "安全规则", en: "Security Rules", url: "https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm" }
+    ],
     zh: {
-      title: "服务跑起来却连不上？一文搞懂 OCI 安全列表与系统双层防火墙",
-      shortTitle: "VCN 安全列表与端口放行",
-      summary: "为什么在网页配了安全规则还是访问不了 80 / 443？因为 OCI 机器外面有一层 VCN 安全列表，系统里还默认拦了一层 iptables。",
-      note: "这是新手问得最多的问题，没有之一：“我 Nginx / 面板明明跑起来了，端口也监听了，为什么公网死活打不开？” 记住一句话：OCI 放行端口一定要**云端 + 机内**两层同时看。",
-      tags: ["VCN 安全列表", "iptables", "端口放行"],
+      title: "网站在实例里能打开，公网却超时，怎么查？",
+      shortTitle: "安全列表与端口放行",
+      summary: "以 HTTP 的 80 端口为例，查清服务监听在哪个地址、子网用了哪张安全列表，以及系统防火墙是否允许访问。",
+      note: "能 SSH 登录，只能说明 22 端口可达。排查网站时，用同一个端口做两次测试，一次在实例里，一次在自己的电脑上。两次的结果往往能省掉好几轮改规则。",
+      tags: ["安全列表", "TCP 80", "firewalld"],
       sections: [
         {
           id: "two-layers",
-          heading: "先看懂这两层拦截分别在哪",
+          heading: "在实例内确认 80 端口有人接",
           paragraphs: [
-            "一个公网请求想打到你实例里的服务，必须连续过两道门，任何一道没开都会直接超时或被拒："
+            "假设这台 Linux 实例直接对外提供 HTTP 服务，没有前置负载均衡器。先在 SSH 终端执行下面两条命令。"
           ],
+          code: {
+            label: "查看监听地址和本机 HTTP 响应",
+            content: `sudo ss -lntp 'sport = :80'
+curl -I --connect-timeout 5 http://127.0.0.1/`
+          },
           list: [
-            "第一道门（云端）：VCN 子网绑定的「安全列表（Security List）」或实例网卡绑定的「网络安全组（NSG）」。默认新建的 VCN 只放行了 TCP 22 端口和 ICMP，其他端口全拦。",
-            "第二道门（系统内部）：OCI 官方 Ubuntu / Debian / Oracle Linux 镜像里，默认预置了一套很严的 `iptables`（或 `firewalld`）规则，即便你云端全放行了，系统里面依然可能只放了 22 端口。"
+            "查不到监听记录，先检查 Web 服务是否启动、端口是否写对。",
+            "只看到 `127.0.0.1:80`，服务仅接受本机请求。公开站点应监听网卡的私网地址或 `0.0.0.0:80`。如果只监听私网地址，测试命令里也要换成它。",
+            "能收到 HTTP 状态码说明该地址有服务响应。即便是 404，也可以先把端口连通和网站内容分开查。"
           ]
         },
         {
-          id: "cloud-security-list",
-          heading: "第一步：在 OCI 控制台的 VCN 安全列表里放行目标端口",
-          consolePath: ["计算", "实例", "子网", "默认安全列表", "添加入站规则"],
+          id: "find-list",
+          heading: "从实例找到实际生效的安全列表",
+          consolePath: ["计算", "实例", "实例名称", "网络", "主 VNIC", "子网", "安全"],
           paragraphs: [
-            "最顺手的入口是从你的实例详情页直接点过去，不用去网络菜单里大海捞针："
+            "在主网卡下确认公网 IPv4 地址和通往互联网网关的路由，再点子网名称。打开 Security 页，点列表中已关联的安全列表名称。一个子网可以关联多张表，名称不一定带 Default。",
+            "安全列表的规则会影响关联子网里的所有网卡。如果只想给一台机器开端口，可将规则加到只绑定这张网卡的网络安全组（NSG）。两处的允许规则合并生效，已有的宽泛规则仍然有效。"
           ],
+          shot: {
+            file: "vcn-firewall-ports-subnet.png",
+            caption: "在子网的 Security 页点击已有安全列表的蓝色名称。Add Security List 是给子网再关联一张表。"
+          }
+        },
+        {
+          id: "cloud-security-list",
+          heading: "添加一条入站规则，80 填在目标端口",
+          consolePath: ["安全列表", "入站规则", "添加入站规则"],
           steps: [
-            "打开「计算 → 实例」点进目标实例 → 点「子网（Subnet）」链接进入子网详情。",
-            "点进绑定的「安全列表（Default Security List）」→ 点击「添加入站规则（Add Ingress Rules）」。",
-            "源 CIDR 填 `0.0.0.0/0`（或填你自己的固定公网 IP/32 更安全），IP 协议选 TCP 或 UDP，目标端口范围按需填写（例如 `80,443` 或单个自定义冷门端口如 `18423`），保存即可秒级生效。"
+            "保持 Stateless 关闭，使用有状态规则。源类型选 CIDR。",
+            "仅供自己测试，Source CIDR 填自己的公网出口地址加 `/32`。确实要公开 HTTP 网站时，才使用图里的 `0.0.0.0/0`。",
+            "协议选 TCP，Source Port Range 留空，Destination Port Range 填 `80`，点 Add Ingress Rules 保存。HTTPS 用 `443`，需要有对应的 TLS 服务监听。"
           ],
-          callout: {
-            type: "warn",
-            title: "安全建议：按需放行，别动不动把所有端口全开给 0.0.0.0/0",
-            text: "业务用哪几个端口就只放哪几个（比如 Web 只放 80/443，管理面板放冷门端口或配合反向代理），数据库端口（3306/5432/6379）千万不要暴露到公网。"
+          shot: {
+            file: "vcn-firewall-ports-ingress.png",
+            caption: "公开 HTTP 站点的示例。浏览器会临时选择源端口，右侧的目标端口才是服务器的 80。"
           }
         },
         {
           id: "os-firewall",
-          heading: "第二步：处理实例内部的 iptables / firewalld 规则",
+          heading: "检查系统防火墙，再从外部试一次",
           paragraphs: [
-            "放行完云端安全列表还连不上，八成是被系统内置的 `REJECT` 规则拦了。推荐**按端口精确放行**，或者用 `ufw` / `firewalld` 接管规则："
+            "在 Oracle Linux 上先用 `sudo firewall-cmd --get-active-zones` 找到网卡所在区域。下面只适用于该区域为 `public`、已运行 firewalld 且计划公开 HTTP 的主机。临时规则十分钟后自动失效。"
           ],
           code: {
-            label: "精确放行端口示例（以 Ubuntu/Debian 放行 80、443 为例）",
-            content: `# 查看当前 INPUT 链规则与行号（注意是否有一条靠前的 REJECT 规则）
-sudo iptables -L INPUT -n --line-numbers
-
-# 在 REJECT 之前插入精确放行规则（把 80,443 换成你的实际端口）
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp -m multiport --dports 80,443 -j ACCEPT
-
-# 持久化保存规则，防止重启后失效
-sudo netfilter-persistent save
-
-# Oracle Linux / RHEL 系使用 firewalld：
-# sudo firewall-cmd --permanent --add-port=80/tcp --add-port=443/tcp
-# sudo firewall-cmd --reload`
+            label: "在实例上临时允许 HTTP",
+            content: `sudo firewall-cmd --zone=public --list-all
+sudo firewall-cmd --zone=public --add-service=http --timeout=10m`
           },
-          callout: {
-            type: "tip",
-            title: "在 OCI-Start 里直接改安全列表规则",
-            text: "不用每次都层层点进 VCN 子网——在 OCI-Start 的「虚拟云网络」页面可以直接可视化查看和增删各租户的 VCN 安全列表入站/出站规则，顺带还能用「网络路径分析」排查到底卡在哪一跳。"
-          }
+          list: [
+            "回到本机执行 `curl -I --connect-timeout 5 http://192.0.2.10/`，把地址换成实例的公网 IPv4。拿到响应后再试域名，单独排查 DNS 和虚拟主机配置。",
+            "确认需要长期开放时，执行 `sudo firewall-cmd --permanent --zone=public --add-service=http`。永久配置在下次重载或重启后生效。重载前核对永久配置中保留了 SSH 访问。",
+            "Ubuntu 可先用 `sudo iptables -S INPUT` 或 `sudo nft list ruleset` 查看当前规则。保留已有管理和存储访问规则，按实际规则顺序排查。"
+          ]
+        },
+        {
+          id: "oci-start",
+          heading: "用 OCI-Start 复查云端路径",
+          paragraphs: [
+            "在「OCI 运维工具 → 网络路径诊断」选好租户和区域，填写源 IP 和目标网卡 OCID，协议选 TCP、目的端口填 80。运行诊断，查看哪一跳提示缺少路由或入站规则。路径可达时，仍要用浏览器或 curl 验证服务。",
+            "需要调整规则时，从「租户区域列表」打开对应区域的「安全规则 → 入站规则」。确认对应目标子网后再添加规则。80 和 443 要分两条填，端口留空会放行全部端口。系统防火墙仍在实例内维护。"
+          ]
         }
       ]
     },
     en: {
-      title: "Service Running But Unreachable? Mastering OCI's Two-Layer Firewall",
-      shortTitle: "VCN Security Lists & Ports",
-      summary: "Opened port 80/443 in the OCI console and still getting timeouts? Here is how VCN Security Lists and the guest OS iptables rules interact.",
-      note: "This is easily the #1 question from new OCI users: 'My web server is listening, why does every external request time out?' The answer is almost always OCI's two-layer firewall: you have to check both the cloud VCN and the OS inside the VM.",
-      tags: ["Security Lists", "iptables", "Firewall"],
+      title: "Why does my site work on the VM but time out in a browser?",
+      shortTitle: "Security lists and web ports",
+      summary: "Trace HTTP on port 80 from the listening process through the subnet’s security list and the host firewall.",
+      note: "An SSH login proves that you can reach port 22. For a website, test the same HTTP port twice, once from the instance and once from your computer. The difference helps narrow the search.",
+      tags: ["Security lists", "TCP 80", "firewalld"],
       sections: [
         {
           id: "two-layers",
-          heading: "Two Gates Every Packet Must Pass",
+          heading: "Check what is listening on port 80",
           paragraphs: [
-            "Traffic to your VM has to clear two separate firewalls—if either blocks it, connections hang or fail:"
+            "This example uses a Linux VM serving HTTP directly, without a load balancer. Start in an SSH session."
           ],
+          code: {
+            label: "Check the listener and local HTTP response",
+            content: `sudo ss -lntp 'sport = :80'
+curl -I --connect-timeout 5 http://127.0.0.1/`
+          },
           list: [
-            "Layer 1 (Cloud): The VCN Subnet's Security List (or Network Security Group). By default, OCI only opens TCP 22 and ICMP.",
-            "Layer 2 (Inside the OS): Official OCI Ubuntu, Debian, and Oracle Linux images ship with strict default `iptables` (or `firewalld`) rules that still reject non-SSH ports even after you open the VCN."
+            "No listener? Check that the web server is running and configured for this port.",
+            "Only `127.0.0.1:80`? The process accepts local traffic only. For a public site, bind to the private interface address or `0.0.0.0:80`. If bound only to the private IP, use that IP in the local test too.",
+            "Any HTTP status confirms a response on that address. Even a 404 helps separate connectivity from content problems."
           ]
         },
         {
-          id: "cloud-security-list",
-          heading: "Step 1: Add Ingress Rules to Your VCN Security List",
-          consolePath: ["Compute", "Instances", "Subnet", "Default Security List", "Add Ingress Rules"],
+          id: "find-list",
+          heading: "Follow the subnet link to the active security list",
+          consolePath: ["Compute", "Instances", "Your instance", "Networking", "Primary VNIC", "Subnet", "Security"],
           paragraphs: [
-            "The fastest route is directly from your instance details page:"
+            "Check the public IPv4 address and route to an internet gateway, then select the subnet name. On the Security tab, open an attached list. A subnet can have several lists and their names may vary.",
+            "A security list applies to every VNIC in the associated subnets. To target just this VNIC, use a dedicated network security group (NSG). Allow rules from both sources apply together, so check for broader rules already in place."
           ],
+          shot: {
+            file: "vcn-firewall-ports-subnet.png",
+            caption: "Select the linked list name under Security. Add Security List associates another list with this subnet."
+          }
+        },
+        {
+          id: "cloud-security-list",
+          heading: "Add an ingress rule with destination port 80",
+          consolePath: ["Security list", "Ingress rules", "Add ingress rules"],
           steps: [
-            "Go to Compute → Instances → click your instance → click the linked Subnet name.",
-            "Open the attached Security List → click Add Ingress Rules.",
-            "Set Source CIDR (`0.0.0.0/0` or your own static IP `/32`), pick TCP or UDP, enter only the destination ports you need (for example `80,443` or a non-standard port like `18423`), and save."
+            "Leave Stateless off to track responses. Choose CIDR as the source type.",
+            "For a personal test use your public IP followed by `/32` in Source CIDR. Use the pictured `0.0.0.0/0` only for a publicly accessible HTTP site.",
+            "Choose TCP. Leave Source Port Range empty, enter `80` in Destination Port Range and select Add Ingress Rules. HTTPS requires a TLS listener and port `443`."
           ],
-          callout: {
-            type: "warn",
-            title: "Open only what you need",
-            text: "Avoid opening all ports to `0.0.0.0/0`. Expose only required web or app ports, and never open database ports (3306, 5432, 6379) directly to the public internet."
+          shot: {
+            file: "vcn-firewall-ports-ingress.png",
+            caption: "A public HTTP example. The browser picks a temporary source port. The destination field on the right holds the server’s port 80."
           }
         },
         {
           id: "os-firewall",
-          heading: "Step 2: Allow the Port Inside the Guest OS",
+          heading: "Check the host firewall and test from outside",
           paragraphs: [
-            "If cloud rules are open but traffic still fails, inspect the VM's built-in `iptables` (note the default `REJECT` rule) or `firewalld`:"
+            "On Oracle Linux, run `sudo firewall-cmd --get-active-zones` to identify the interface zone. The example assumes firewalld is running, the zone is `public` and HTTP should be public. This test rule expires after ten minutes."
           ],
           code: {
-            label: "Allow specific TCP ports cleanly (Ubuntu/Debian & Oracle Linux)",
-            content: `# Inspect INPUT chain line numbers (watch for an early REJECT rule)
-sudo iptables -L INPUT -n --line-numbers
-
-# Insert an allow rule above REJECT (replace 80,443 with your ports)
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp -m multiport --dports 80,443 -j ACCEPT
-
-# Persist across reboots
-sudo netfilter-persistent save
-
-# On Oracle Linux / RHEL (firewalld):
-# sudo firewall-cmd --permanent --add-port=80/tcp --add-port=443/tcp
-# sudo firewall-cmd --reload`
+            label: "Temporarily allow HTTP on the VM",
+            content: `sudo firewall-cmd --zone=public --list-all
+sudo firewall-cmd --zone=public --add-service=http --timeout=10m`
           },
-          callout: {
-            type: "tip",
-            title: "Visual VCN rules & path diagnostics in OCI-Start",
-            text: "Edit VCN security list rules across tenancies from OCI-Start's Virtual Cloud Network view—and run OCI Network Path Analyzer when you want to verify reachability hop by hop."
-          }
+          list: [
+            "On your computer run `curl -I --connect-timeout 5 http://192.0.2.10/` with your VM’s public IPv4. Once it responds, test the domain separately to check DNS and virtual host settings.",
+            "To persist public HTTP, run `sudo firewall-cmd --permanent --zone=public --add-service=http`. It takes effect at the next reload or restart. Verify permanent SSH access before reloading.",
+            "On Ubuntu, inspect `sudo iptables -S INPUT` or `sudo nft list ruleset`. Check the actual rule order and preserve existing management and storage access."
+          ]
+        },
+        {
+          id: "oci-start",
+          heading: "Check the cloud path in OCI-Start",
+          paragraphs: [
+            "Open OCI Ops Tools → Network Path Analyzer. Select the tenant and region, enter the source IP and destination VNIC OCID, and test TCP destination port 80. Review the hops for missing routes or denied ingress. Even after a reachable result, test the service with a browser or curl.",
+            "To adjust rules, open Security rules → Ingress rules for the relevant row under Tenant regions. Confirm the target subnet before adding rules. Enter 80 and 443 separately. A blank port field allows all ports. Manage the host firewall inside the VM."
+          ]
         }
       ]
     }
@@ -371,135 +499,159 @@ sudo netfilter-persistent save
     id: "public-ip-ipv6",
     num: "09",
     stage: "ops",
-    image: "../assets/guides/public-ip-ipv6.webp",
-    readMin: 6,
+    readMin: 5,
+    docs: [
+      { zh: "删除临时公网 IP", en: "Deleting an Ephemeral Public IP From an Instance", url: "https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/deleting-ephemeral-public-ip-from-instance.htm" },
+      { zh: "分配临时公网 IP", en: "Assigning an Ephemeral Public IP to an Existing Primary Private IP", url: "https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/assigning-ephemeral-public-existing-private-ip.htm" },
+      { zh: "IPv6 地址", en: "IPv6 Addresses", url: "https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/ipv6.htm" }
+    ],
     zh: {
-      title: "更换公网 IPv4 与开启 IPv6 全流程：控制台一步步配通",
-      shortTitle: "换公网 IPv4 与开 IPv6",
-      summary: "公网 IP 路由不理想或需要重分地址怎么换？想给机器同时配上原生 IPv6 要改哪 5 个地方？按顺序配一遍不漏项。",
-      note: "换临时公网 IPv4 其实 30 秒就能搞定，但开启 IPv6 稍微绕一点——很多人只给 VCN 开完 CIDR 就去网卡点分配，结果死活 Ping 不通，多半是漏了路由表或者安全列表里的 `::/0` 规则。",
-      tags: ["公网 IPv4", "原生 IPv6", "VNIC"],
+      title: "给实例换临时公网 IPv4，或保留原地址加 IPv6",
+      shortTitle: "公网 IPv4 与 IPv6",
+      summary: "从主网卡编辑临时公网 IP。要让同一台机器支持双栈，还要检查 IPv6 前缀、路由和系统拿到的地址。",
+      note: "如果只想开 IPv6，直接跳到第三节，原来的 IPv4 和 SSH 连接都可以保留。更换临时公网 IPv4 会中断依赖旧地址的连接，释放后也无法指定取回原地址。",
+      tags: ["公网 IPv4", "IPv6", "VNIC"],
       sections: [
         {
           id: "rotate-ipv4",
-          heading: "一、如何给实例更换一个新的公网 IPv4",
-          consolePath: ["计算", "实例", "附加的 VNIC", "主 VNIC", "IPv4 地址", "编辑"],
+          heading: "先确认旧地址是临时的还是保留的",
+          consolePath: ["计算", "实例", "实例名称", "网络", "附加的 VNIC", "主 VNIC", "IP 管理"],
           paragraphs: [
-            "OCI 实例自带的免费公网 IP 通常是「临时公共 IP（Ephemeral Public IP）」，更换不需要重启机器，直接在网卡（VNIC）里取消再重新分配即可："
+            "打开 IP administration，在 IPv4 addresses 里找标有 Primary IP 的那行。看 **Public IP address** 后面的标记。Ephemeral 表示临时地址，Reserved 表示保留地址。要长期对外提供固定地址，可以单独考虑保留 IP。",
+            "如果显示 Ephemeral，先列出需要更新的 DNS 记录、第三方白名单和 SSH 配置。确认能从控制台重新分配公网地址后，点行尾的三个点，选 Edit。"
           ],
+          shot: {
+            file: "public-ip-ipv6-edit.png",
+            caption: "图中公网地址后标有 Ephemeral。打开主私网地址那一行的菜单，点 Edit。"
+          }
+        },
+        {
+          id: "replace-ephemeral",
+          heading: "分两次保存，先释放再申请",
           steps: [
-            "进入「计算 → 实例」点进目标实例 → 左侧资源栏选「附加的 VNIC（Attached VNICs）」。",
-            "点进主 VNIC → 左侧选「IPv4 地址」→ 找到右侧三个点菜单点击「编辑（Edit）」。",
-            "先把公共 IP 类型改为「无公共 IP（No public IP）」并更新（旧 IP 立即释放）。",
-            "再次点「编辑」→ 改回「临时公共 IP（Ephemeral public IP）」并更新，系统会自动分配一个新的公网 IPv4。"
+            "在 Public IP type 下选 No public IP。核对黄色提示框中的旧地址，确认可以断开后再点 Update。",
+            "等公网地址显示为未分配，再次编辑同一行。选 Ephemeral public IP 并保存。原本就没有公网地址的公共子网实例，可以从这一步开始。",
+            "回列表复制实际分到的地址。先用它直接登录，再更新 DNS 的 A 记录、白名单和客户端配置。"
           ],
-          callout: {
-            type: "warn",
-            title: "注意别把正在连的 SSH 搞混",
-            text: "旧 IP 一释放，你当前连着旧 IP 的 SSH 会立即断开，等新 IP 出来后换新 IP 重连就行。另外每个实例只绑定 1 个免费临时公网 IP，别频繁短时间狂刷。"
+          shot: {
+            file: "public-ip-ipv6-release.png",
+            caption: "No public IP 会释放旧的临时地址。再次编辑时选下一项 Ephemeral public IP。"
           }
         },
         {
           id: "enable-ipv6",
-          heading: "二、给实例开通原生 IPv6 的 5 步完整链路",
+          heading: "给现有公共子网里的实例加 IPv6",
           paragraphs: [
-            "IPv6 要从上到下把 VCN → 子网 → 路由表 → 安全列表 → VNIC 全部串起来，按下面 5 步一步不漏："
+            "这里以 Oracle 分配的公网 IPv6 前缀为例。先记下主网卡所在的 VCN 和子网，下面已有的配置可以跳过。子网一旦添加 IPv6 前缀，就必须至少保留一个。"
           ],
           steps: [
-            "开启 VCN IPv6 CIDR：进入该实例所在的 VCN →「CIDR 块 / 前缀」→ 添加 IPv6 前缀（选 Oracle 分配的 `/56`）。",
-            "给子网分 `/64` 前缀：进入实例所在子网 →「IPv6 前缀」→ 添加 IPv6 前缀（填任意两位十六进制如 `01`）。",
-            "加 IPv6 默认路由：进入子网关联的「路由表（Route Table）」→ 添加路由规则：目标类型选「Internet 网关」，目标 CIDR 块填 `::/0`，指向你的 Internet Gateway。",
-            "放行安全列表 IPv6：在子网的「安全列表」中，**出站规则**添加目标 `::/0` 放行全部协议；**入站规则**按需添加源 `::/0` 放行对应 TCP/UDP 或 ICMPv6。",
-            "给网卡分配 IPv6 地址：回到实例 → 附加的 VNIC → 主 VNIC →「IPv6 地址」→ 点击「分配 IPv6 地址」，系统会自动生成一个公网 IPv6。"
+            "到「网络 → 虚拟云网络」打开这个 VCN。在 IP 管理的 CIDR 块/前缀中添加 Oracle 分配的 IPv6 前缀，等 VCN 更新完成。它的长度是 `/56`。",
+            "点进对应的公共子网，在 IP 管理的 IPv6 前缀中选「添加 IPv6 前缀」。从上一步的地址段中划出未使用的 `/64`。",
+            "检查子网实际使用的路由表。公网 IPv6 默认路由的目标是 `::/0`，下一跳选该 VCN 已启用的互联网网关。已有的 IPv4 默认路由仍要保留。",
+            "检查 IPv6 安全规则。要做下面的 HTTPS 出站测试，允许有状态的 TCP 443 出站访问目标 IPv6 地址段。要对外提供服务，再按客户端网段、端口单独配置入站规则。",
+            "回主 VNIC 的 IP 管理，在 IPv6 地址一栏选择分配地址。选刚才的子网前缀，让 OCI 自动分配，记下结果。"
           ]
         },
         {
           id: "verify-ipv6",
-          heading: "三、登录实例验证与快速生效",
+          heading: "在 Linux 里核对地址和默认路由",
           paragraphs: [
-            "大部分新版本 Ubuntu / Debian 镜像会自动通过 DHCPv6 拿到刚分配的 IPv6；如果几分钟还没生效，在机器里触发一下 DHCPv6 或重启网络即可："
+            "对照第一条命令输出和控制台里的完整地址。第二条应有默认路由，最后一条会强制通过 IPv6 请求网站。"
           ],
           code: {
-            label: "检查并测试 IPv6 连通性",
-            content: `# 查看网卡是否已拿到全球单播 IPv6 地址（非 fe80:: 开头）
-ip -6 addr show
-
-# 若未自动获取，可手动触发一次 dhclient（视网卡名如 ens3 / enp0s3 调整）
-sudo dhclient -6
-
-# 测试 IPv6 出站连通性
-curl -6 -s https://ifconfig.co && echo`
+            label: "在实例里验证 IPv6 出站连接",
+            content: `ip -6 addr show scope global
+ip -6 route show default
+curl -6 -I --connect-timeout 5 https://www.cloudflare.com/`
           },
           callout: {
             type: "tip",
-            title: "OCI-Start 支持按网段换 IPv4 与批量开 IPv6",
-            text: "在 OCI-Start 实例详情里，可以直接一键更换公网 IPv4（还支持按目标 CIDR 网段筛选）以及批量给实例添加 IPv6 和附属 VNIC，省得每次在控制台五个页面之间来回切。"
+            title: "控制台有地址，系统里却没有",
+            text: "检查对应网卡的 IPv6 与 DHCPv6 设置。只有 fe80 开头的链路本地地址时，还无法访问公网。出站成功后，另找一台支持 IPv6 的设备测试入站服务，确认可用再发布 AAAA 记录。"
           }
+        },
+        {
+          id: "oci-start",
+          heading: "在 OCI-Start 里按网卡管理地址",
+          paragraphs: [
+            "在「OCI 实例列表」找到目标实例，点「网络管理 → 刷新云端网卡」。按 VNIC 的 OCID 核对网卡，再点「更换公网 IP」或「管理 IPv6」。只想看现有地址时，打开 IPv6 列的数量即可。",
+            "通过网卡菜单点「新增 IPv6」要提前安排停机。该操作尝试分配地址后会请求硬重启，即使分配失败也可能中断业务。先保存工作，操作后刷新网卡，并再次登录实例核对网络。"
+          ]
         }
       ]
     },
     en: {
-      title: "Rotating Public IPv4 & Enabling Native IPv6 End-to-End in OCI",
-      shortTitle: "Public IPv4 & Native IPv6",
-      summary: "Swap an instance's ephemeral public IPv4 in 30 seconds without rebooting, and wire up all 5 layers needed for working native IPv6.",
-      note: "Swapping an ephemeral IPv4 takes half a minute. Enabling IPv6 trips more people up because missing just one of the five links—especially the `::/0` route or security list egress rule—leaves the address silently unreachable.",
-      tags: ["Public IPv4", "Native IPv6", "VNIC"],
+      title: "Replace an ephemeral public IPv4 or add IPv6 alongside it",
+      shortTitle: "Public IPv4 and IPv6",
+      summary: "Edit the primary VNIC’s public IP. For dual stack, check the IPv6 prefixes, routing and address inside Linux.",
+      note: "To add IPv6, skip to section three and keep your existing IPv4 and SSH session. Releasing an ephemeral IPv4 drops connections using it. You can’t request that exact address back.",
+      tags: ["Public IPv4", "IPv6", "VNIC"],
       sections: [
         {
           id: "rotate-ipv4",
-          heading: "Part 1: Rotate an Ephemeral Public IPv4",
-          consolePath: ["Compute", "Instances", "Attached VNICs", "Primary VNIC", "IPv4 Addresses", "Edit"],
+          heading: "Check whether the public address is ephemeral",
+          consolePath: ["Compute", "Instances", "Your instance", "Networking", "Attached VNICs", "Primary VNIC", "IP administration"],
           paragraphs: [
-            "You don't need to reboot the VM—just unassign and reassign the ephemeral public IP on its primary VNIC:"
+            "Under IPv4 addresses, locate the Primary IP row. The **Public IP address** column identifies the address as Ephemeral or Reserved. Consider a reserved IP if you need a stable endpoint.",
+            "For an ephemeral address, first list the DNS records, external allowlists and SSH configuration entries that use it. Confirm that you can assign a public IP in the Console. Open the row menu and choose Edit."
           ],
+          shot: {
+            file: "public-ip-ipv6-edit.png",
+            caption: "The public address is marked Ephemeral. Choose Edit on the row for the primary private IP."
+          }
+        },
+        {
+          id: "replace-ephemeral",
+          heading: "Release the address, then request another",
           steps: [
-            "Go to Compute → Instances → select your instance → Attached VNICs.",
-            "Click the primary VNIC → IPv4 Addresses → open the row menu → Edit.",
-            "Switch Public IP Type to No public IP and save (this releases the old address).",
-            "Click Edit again, switch back to Ephemeral public IP, and save to receive a fresh public IPv4."
+            "Select No public IP under Public IP type. Check the old address in the caution box and select Update when the connection can drop.",
+            "Wait for the public address to show as unassigned. Edit the same row again, choose Ephemeral public IP and save. Start here if the VM is in a public subnet and has no public IP.",
+            "Copy the assigned IP and connect to it directly. Then update the DNS A record, allowlists and client settings."
           ],
-          callout: {
-            type: "warn",
-            title: "Your current SSH session will drop",
-            text: "Releasing the old IP immediately disconnects active SSH sessions on that IP. Reconnect using the new IPv4 once assigned."
+          shot: {
+            file: "public-ip-ipv6-release.png",
+            caption: "No public IP releases the ephemeral address. On the second edit choose Ephemeral public IP just below it."
           }
         },
         {
           id: "enable-ipv6",
-          heading: "Part 2: All 5 Steps for Working Native IPv6",
+          heading: "Add IPv6 to an instance in an existing public subnet",
           paragraphs: [
-            "Follow these five steps top-to-bottom from VCN down to the VNIC:"
+            "This example uses a globally routable Oracle-allocated prefix. Note the primary VNIC’s VCN and subnet and skip any settings already in place. Once a subnet has an IPv6 prefix, it must retain at least one."
           ],
           steps: [
-            "Add an IPv6 prefix to the VCN: VCN → CIDR Blocks/Prefixes → Add CIDR Block / IPv6 Prefix (Oracle-allocated `/56`).",
-            "Assign a `/64` prefix to the subnet: Subnet → IPv6 Prefixes → Add IPv6 Prefix (pick any 2 hex chars like `01`).",
-            "Add the default IPv6 route: Subnet's Route Table → Add Route Rule → Target Type: Internet Gateway, Destination CIDR: `::/0`.",
-            "Update Security Lists: Add an Egress rule for `::/0` (All Protocols), and Ingress rules from `::/0` only for the TCP/UDP/ICMPv6 ports you need.",
-            "Assign an address on the VNIC: Instance → Attached VNICs → primary VNIC → IPv6 Addresses → Assign IPv6 Address."
+            "In Networking → Virtual cloud networks, open the VCN. Under IP administration → CIDR blocks/prefixes, add an Oracle-allocated IPv6 prefix. Wait for the VCN update to finish. The prefix length is `/56`.",
+            "Open the public subnet and choose IP administration → IPv6 prefixes → Add IPv6 prefix. Allocate an unused `/64` from the VCN’s prefix.",
+            "Check the subnet’s active route table. The default IPv6 route points `::/0` to the VCN’s enabled internet gateway. Keep the IPv4 default route.",
+            "Check IPv6 security rules. The HTTPS test below needs stateful TCP egress to destination port 443 on the target IPv6 range. For inbound services, allow only the required client ranges and ports.",
+            "On the primary VNIC, open IP administration → IPv6 addresses and assign an address. Select the subnet prefix, let OCI pick the address and record it."
           ]
         },
         {
           id: "verify-ipv6",
-          heading: "Part 3: Verify Inside the VM",
+          heading: "Verify the address and route in Linux",
           paragraphs: [
-            "Modern Ubuntu and Debian images usually pick up the new IPv6 automatically via DHCPv6. Verify with:"
+            "Match the address from the first command to the one on the VNIC. The second should return a default route. The last forces an HTTPS request over IPv6."
           ],
           code: {
-            label: "Verify IPv6 address & outbound connectivity",
-            content: `# Confirm a global unicast IPv6 address (not just fe80::)
-ip -6 addr show
-
-# Trigger DHCPv6 manually if needed
-sudo dhclient -6
-
-# Test outbound IPv6
-curl -6 -s https://ifconfig.co && echo`
+            label: "Test outbound IPv6 from the VM",
+            content: `ip -6 addr show scope global
+ip -6 route show default
+curl -6 -I --connect-timeout 5 https://www.cloudflare.com/`
           },
           callout: {
             type: "tip",
-            title: "Faster IP rotation & batch IPv6 in OCI-Start",
-            text: "OCI-Start lets you rotate public IPv4 (even filtering by preferred CIDR ranges), batch-add IPv6 addresses, and manage secondary VNICs from one screen."
+            title: "OCI shows an address but Linux doesn’t",
+            text: "Check IPv6 and DHCPv6 settings for the correct interface. A link-local address starting with fe80 alone can’t reach the internet. After verifying outbound traffic, test the inbound service from another IPv6 host before publishing an AAAA record."
           }
+        },
+        {
+          id: "oci-start",
+          heading: "Manage addresses per VNIC in OCI-Start",
+          paragraphs: [
+            "In OCI Instances, choose Network management → Refresh cloud interfaces. Match the VNIC OCID before choosing Change public IP or Manage IPv6. Click the IPv6 count to inspect addresses without changing them.",
+            "Schedule downtime before using Add IPv6 in the VNIC menu. The service requests a hard reset after attempting allocation, even if allocation fails. Save your work first, then refresh the interfaces and reconnect to verify networking."
+          ]
         }
       ]
     }
@@ -508,139 +660,189 @@ curl -6 -s https://ifconfig.co && echo`
     id: "vnc-rescue-recovery",
     num: "10",
     stage: "ops",
-    image: "../assets/guides/vnc-rescue-recovery.webp",
     readMin: 6,
+    docs: [
+      { zh: "通过实例控制台排查故障", en: "Troubleshooting Instances Using Instance Console Connection", url: "https://docs.oracle.com/en-us/iaas/Content/Compute/References/serialconsole.htm" },
+      { zh: "克隆引导卷", en: "Cloning a Boot Volume", url: "https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-clone-bv-boot-volume.htm" },
+      { zh: "附加块存储卷", en: "Attaching a Block Volume to an Instance", url: "https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/attach-compute-volume-attachment.htm" }
+    ],
     zh: {
-      title: "SSH 连不上、防火墙锁死或系统炸了？VNC 控制台与挂载引导卷救砖指南",
-      shortTitle: "VNC 控制台与救砖排错",
-      summary: "改炸 `sshd_config`、防火墙把自己关外面、甚至 DD 重装卡住都不用慌：用官方控制台连接和引导卷挂载把机器拉回来。",
-      note: "玩服务器久了谁都手滑过——改完防火墙规则回过神发现 SSH 断了，或者改内核/网络配置重启起不来。只要数据盘（Boot Volume）还在，OCI 几乎没有救不回来的机器。",
-      tags: ["VNC 控制台", "挂载救砖", "引导卷"],
+      title: "SSH 失联后，怎样看启动画面、从引导卷找回文件？",
+      shortTitle: "串口、VNC 与引导卷恢复",
+      summary: "从串口或 VNC 观察启动过程。系统无法启动时，克隆引导卷，挂到另一台 Linux 实例上读取文件。",
+      note: "先记下 SSH 的报错。出现 Permission denied 时，主机已经回应，可以先查用户名和密钥。连接超时或刚改过启动配置，就从控制台看看机器停在了哪一步。",
+      tags: ["串口", "VNC", "引导卷"],
       sections: [
         {
           id: "method-console",
-          heading: "办法一：先用控制台串行 / VNC 连接直接进去修（最轻量）",
-          consolePath: ["计算", "实例", "控制台连接", "启动 Cloud Shell / 本地连接"],
+          heading: "用 Cloud Shell 看最后一屏输出",
+          consolePath: ["计算", "实例", "故障实例", "操作系统管理", "控制台连接"],
           paragraphs: [
-            "只要系统还能正常引导进登录界面（比如只是改坏了防火墙、`sshd` 或网卡 IP），完全不用拆盘，直接通过 OCI 官方的「控制台连接（Console Connection）」连进底层串口或 VNC："
+            "在 OS Management 下找到 Console connection。旧界面把它放在左侧 Resources 里。点 Launch Cloud Shell connection，等终端连上后按一次回车。已有连接时，先确认其他人是否还在使用。"
           ],
+          list: [
+            "看到 `login:` 说明系统已经到了登录阶段。串口仍需要系统账号认证，默认只配置 SSH 密钥的镜像可能没有可用密码。先查公网地址、路由和 22 端口规则。",
+            "看到挂载失败、找不到根分区或内核报错，记录最后几行和设备标识。若已配置本地登录，可核对系统日志和最近改动。",
+            "需要图形画面时，结束串口会话，清理自己创建的临时连接。再选 Create local connection，上传专用的 RSA SSH 公钥，等待连接就绪。"
+          ]
+        },
+        {
+          id: "vnc-tunnel",
+          heading: "通过本地隧道看 VNC 画面",
           steps: [
-            "进入「计算 → 实例」点进失联机器 → 左侧选「控制台连接（Console connection）」。",
-            "如果页面上有「启动 Cloud Shell 连接（Launch Cloud Shell connection）」，点一下几秒就能在网页里直接看到串口登录画面；也可以点「创建本地连接」上传你的 SSH 公钥，复制官网给出的 SSH 代理命令在本地终端连接。",
-            "连上后敲几下回车唤出登录提示。若忘记 root 密码，可以在控制台点一次「重启（Reboot）」，在 GRUB 引导倒计时按 `e` 进入单用户模式（`init=/bin/bash`）改回密码或直接删掉改错的防火墙规则。"
+            "在连接的操作菜单中复制适合自己系统的 VNC 连接命令。检查其中每一处私钥路径，换成与刚才公钥配对的文件。",
+            "在本地终端运行命令并核对服务端指纹。保持终端开着，用兼容的 VNC 客户端连接主机 `localhost`，端口 `5900`。无需给实例开放公网 5900。",
+            "如果只是要确认启动状态，看到系统登录页即可退出。若系统无法启动且需要拿回文件，先保留原盘。"
           ]
         },
         {
           id: "method-attach-volume",
-          heading: "办法二：系统彻底起不来？拆引导卷挂到另一台机子救砖",
+          heading: "保留原盘，先克隆引导卷",
+          consolePath: ["存储", "块存储", "引导卷", "创建克隆"],
           paragraphs: [
-            "如果连 GRUB 都炸了、或者重装系统失败想先抢救里面的重要文件，OCI 支持直接把故障机的 Boot Volume 拆下来，当成普通数据盘挂到同区域另一台正常机器上："
+            "选好同一区域、同一可用性域内可正常登录的 Linux 救援机。克隆卷会占用额外的块存储，先核对容量和费用。允许停机时，在故障实例上执行正常停止，等状态变成 Stopped。保留实例和原引导卷。"
           ],
           steps: [
-            "先把故障实例「停止（Stop）」；如果想彻底重开新机器但保数据，也可以在「终止（Terminate）」时**千万别勾选**“永久删除引导卷”。",
-            "记下故障机的引导卷名称，进入另一台同可用性域（AD）的正常实例 → 左侧「附加的块存储卷（Attached block volumes）」→「附加块存储卷」→ 选刚才那个引导卷（建议选「半虚拟化 / Paravirtualized」，省去手工 iSCSI 命令）。",
-            "登录这台正常机器，用 `lsblk` 找到刚挂进来的磁盘分区（通常是 `/dev/sdb1`），挂载到 `/mnt/rescue` 就能随便修配置文件或拷走数据。",
-            "修完执行 `sudo umount /mnt/rescue`，回控制台卸载块存储卷，再挂回原实例（或基于该引导卷新建实例）启动即可。"
+            "从故障实例的存储页核对引导卷名称、OCID 和可用性域。到引导卷列表找到对应行，点 Create clone。给副本起个能和原卷区分的名字。",
+            "等克隆卷状态变为 Available，记录它的 OCID。在救援机上先执行一次 `lsblk -f`，记下现有设备。"
           ],
-          code: {
-            label: "在救援机上挂载并修复故障引导卷",
-            content: `# 查看新挂载的块设备与分区
-lsblk -f
-
-# 挂载目标根分区（示例为 /dev/sdb1，请按 lsblk 实际结果替换）
-sudo mkdir -p /mnt/rescue
-sudo mount /dev/sdb1 /mnt/rescue
-
-# 例如：检查或修复被改坏的 SSH / 网络配置
-sudo ls -la /mnt/rescue/etc/ssh/
-
-# 修复完成后务必安全卸载
-sudo umount /mnt/rescue`
+          shot: {
+            file: "vnc-rescue-recovery-clone.png",
+            caption: "在 Boot volumes 列表中打开源卷的操作菜单，选择 Create clone。后续读取的是副本。"
+          }
+        },
+        {
+          id: "read-clone",
+          heading: "把副本作为数据盘附加到救援机",
+          consolePath: ["计算", "实例", "救援机", "存储", "附加的块存储卷", "附加块存储卷"],
+          paragraphs: [
+            "在卷选择器中找到引导卷副本，核对 OCID。救援虚拟机支持时，选 Paravirtualized（半虚拟化）和只读访问。等状态变为 Attached，再运行一次 `lsblk -f`，找出新增的磁盘和文件系统。"
+          ],
+          shot: {
+            file: "vnc-rescue-recovery-attach.png",
+            caption: "图里选中的是默认的读写模式。只读恢复时，在上排选 Paravirtualized，下排选右侧的 Read-only - shareable。"
+          },
+          callout: {
+            type: "warn",
+            title: "先确认分区类型",
+            text: "看到 LVM2_member、加密卷或不认识的分区布局时，先按对应系统的恢复流程识别逻辑卷。不要格式化新出现的磁盘，也不要把救援机自己的根分区当成副本。"
           }
         },
         {
           id: "after-reinstall",
-          heading: "重装系统 / 救砖完成后的 3 个收尾检查",
+          heading: "只读挂载、核对文件，再安全分离",
           paragraphs: [
-            "不管你是通过救援修好，还是重新 DD 了新系统，上线前顺手核对三件事："
+            "下面只适用于普通 ext4 分区。将示例路径换成刚才确认的副本根分区。`noload` 禁止回放日志，文件系统未正常卸载时可能看不到最新改动。"
           ],
-          list: [
-            "磁盘扩容：如果之前调整过引导卷容量，进入系统跑一下 `lsblk` / `df -h` 确认根分区已撑满，没撑满就用 `growpart` + `resize2fs` 扩一下。",
-            "网络与 IPv6：确认公网 IPv4、DNS 解析以及 IPv6（如有）都能正常连通。",
-            "控制台连接清理：救砖结束后，建议回到「控制台连接」把临时创建的连接删掉，顺手做好一次引导卷快照备份。"
-          ],
-          callout: {
-            type: "tip",
-            title: "OCI-Start 内置 VNC 控制台、一键救援与块存储快照",
-            text: "在 OCI-Start 实例操作菜单里可以直接拉起 Web VNC 控制台、使用系统救援和一键 DD 重装，还能在「块存储与快照」页面定期给引导卷做快照——出事之前留个快照，比什么救砖都快。"
-          }
+          code: {
+            label: "在救援机挂载 ext4 副本",
+            content: `sudo mkdir -p /mnt/rescue
+sudo mount -t ext4 -o ro,noload /dev/REPLACE_WITH_PARTITION /mnt/rescue
+findmnt /mnt/rescue`
+          },
+          steps: [
+            "确认 findmnt 的源设备与预期相同，选项里有 `ro`。再从 `/mnt/rescue/home` 或应用目录复制文件到独立位置。抽查文件内容和大小。",
+            "退出挂载目录，运行 `sudo umount /mnt/rescue`。确认成功后再从控制台分离副本。关闭自己的临时控制台连接。",
+            "在修复或新建的实例上验证 SSH 和应用数据。确认已有可用备份后，再决定是否清理克隆卷。"
+          ]
+        },
+        {
+          id: "oci-start",
+          heading: "从 OCI-Start 里查看远程画面",
+          paragraphs: [
+            "在「OCI 实例列表」找到故障实例，操作菜单里的「串行控制台」会打开实例控制台页。点「创建控制台」前先确认没人正在使用，因为新连接会替换已有的云端控制台连接。",
+            "点「创建并连接」，等浏览器显示 VNC 画面。只查启动报错时可勾选「仅查看」。点「断开」会关闭当前页面的通道，云端连接仍保留。用完后回 OCI 核对并清理临时连接。"
+          ]
         }
       ]
     },
     en: {
-      title: "Locked Out of SSH or Broken Boot? VNC Console & Boot Volume Rescue Guide",
-      shortTitle: "VNC Console & Rescue",
-      summary: "Broke `sshd_config`, locked yourself out with iptables, or botched an OS reinstall? Recover via OCI Console Connections or by mounting the boot volume on a healthy VM.",
-      note: "Everyone breaks a firewall rule or SSH config eventually. As long as your boot volume is intact, an OCI instance is almost always recoverable—no need to panic and wipe your data.",
-      tags: ["VNC Console", "Boot Volume Rescue", "Recovery"],
+      title: "When SSH fails, inspect the boot screen and recover files",
+      shortTitle: "Serial console, VNC and recovery",
+      summary: "Use the serial console or VNC to check startup. If Linux won’t boot, attach a clone of the boot volume to a second instance and retrieve files.",
+      note: "Save the SSH error first. Permission denied means a server answered, so check the username and key. For timeouts or recent boot changes, inspect how far startup progressed.",
+      tags: ["Serial console", "VNC", "Boot volume"],
       sections: [
         {
           id: "method-console",
-          heading: "Option 1: Use an OCI Console Connection (Fastest for Firewall/SSH Lockouts)",
-          consolePath: ["Compute", "Instances", "Console connection", "Launch Cloud Shell / Local"],
+          heading: "Read the last lines of serial output",
+          consolePath: ["Compute", "Instances", "Affected instance", "OS Management", "Console connection"],
           paragraphs: [
-            "If the OS still boots normally and only SSH or networking is broken, connect directly to the serial/VNC console without detaching disks:"
+            "Look under OS Management for Console connection. Older layouts list it under Resources. Select Launch Cloud Shell connection, wait for the terminal and press Enter. If a connection already exists, check who is using it first."
           ],
+          list: [
+            "A `login:` prompt means the OS reached the login stage. The serial console still requires OS credentials. A key-only image may have no usable password. Check the public IP, route and port 22 rules first.",
+            "For mount failures, a missing root partition or a kernel error, record the last lines and device identifiers. If local login is configured, inspect the logs and recent changes.",
+            "For a graphical view, exit the serial session and remove your temporary connection. Select Create local connection, upload a dedicated RSA SSH public key and wait for the connection to become active."
+          ]
+        },
+        {
+          id: "vnc-tunnel",
+          heading: "View the screen over a local VNC tunnel",
           steps: [
-            "Open Compute → Instances → select the unreachable VM → Console connection.",
-            "Click Launch Cloud Shell connection for instant browser serial access, or create a Local connection with your SSH public key and run the generated proxy command locally.",
-            "Press Enter to wake the login prompt. If you need to reset a password or clear bad firewall rules, reboot the instance from the console and press `e` at GRUB to boot into single-user mode (`init=/bin/bash`)."
+            "Copy the VNC connection command for your OS from the connection’s actions menu. Check every private key path in the command and point it to the key matching the public key you supplied.",
+            "Run it in a local terminal and verify the server fingerprint. Leave the tunnel open and connect a compatible VNC client to host `localhost` on port `5900`. Keep public port 5900 closed.",
+            "If all you needed was proof of startup, exit at the login screen. If startup fails and you need files, preserve the original disk."
           ]
         },
         {
           id: "method-attach-volume",
-          heading: "Option 2: Mount the Boot Volume on Another VM to Repair or Rescue Data",
+          heading: "Clone the boot volume and keep the original",
+          consolePath: ["Storage", "Block Storage", "Boot volumes", "Create clone"],
           paragraphs: [
-            "If the OS won't boot at all, detach the broken boot volume and attach it as a regular block disk to a healthy VM in the same Availability Domain:"
+            "Choose a working Linux rescue instance in the same region and availability domain. Check capacity and cost for the extra block storage. When downtime is acceptable, stop the affected VM gracefully and wait for Stopped. Keep the instance and its original boot volume."
           ],
           steps: [
-            "Stop the broken instance (or if terminating it, make sure Permanently delete the attached boot volume stays UNCHECKED).",
-            "Open a healthy VM in the same AD → Attached block volumes → Attach block volume → pick the boot volume (choose Paravirtualized so it appears automatically without manual iSCSI commands).",
-            "SSH into the healthy VM, locate the new partition with `lsblk`, and mount it under `/mnt/rescue` to edit broken configs or back up files.",
-            "Run `sudo umount /mnt/rescue`, detach the volume in the console, and reattach it (or launch a new instance from that boot volume)."
+            "Under Storage on the affected instance, verify the boot volume’s name, OCID and availability domain. Find that volume in Boot volumes, select Create clone and give the copy a distinct name.",
+            "Wait for Available and record the clone’s OCID. Run `lsblk -f` on the rescue VM before attachment to identify existing devices."
           ],
-          code: {
-            label: "Mount and inspect a rescued boot volume",
-            content: `# Identify the attached disk & partition
-lsblk -f
-
-# Mount the root partition (replace /dev/sdb1 with your actual partition)
-sudo mkdir -p /mnt/rescue
-sudo mount /dev/sdb1 /mnt/rescue
-
-# Inspect or repair broken configs
-sudo ls -la /mnt/rescue/etc/ssh/
-
-# Always unmount cleanly before detaching in OCI
-sudo umount /mnt/rescue`
+          shot: {
+            file: "vnc-rescue-recovery-clone.png",
+            caption: "In Boot volumes, open the source volume’s menu and select Create clone. Use the copy for recovery."
+          }
+        },
+        {
+          id: "read-clone",
+          heading: "Attach the copy to the rescue VM as a data disk",
+          consolePath: ["Compute", "Instances", "Rescue VM", "Storage", "Attached block volumes", "Attach block volume"],
+          paragraphs: [
+            "Find the cloned boot volume in the selector and verify its OCID. Where the VM supports it, choose Paravirtualized with read-only access. After the attachment shows Attached, run `lsblk -f` again and identify the new disk and filesystem."
+          ],
+          shot: {
+            file: "vnc-rescue-recovery-attach.png",
+            caption: "The screenshot shows the default read/write mode. For read-only recovery, choose Paravirtualized in the first row and Read-only - shareable in the second."
+          },
+          callout: {
+            type: "warn",
+            title: "Identify the partition first",
+            text: "For LVM2_member, encryption or an unfamiliar layout, follow the OS recovery procedure to identify the right volume. Avoid formatting the new disk. Check that you have distinguished the clone from the rescue VM’s root filesystem."
           }
         },
         {
           id: "after-reinstall",
-          heading: "Three Quick Checks After Recovery or Reinstall",
+          heading: "Mount read-only, verify files and detach safely",
           paragraphs: [
-            "Before putting the VM back into service:"
+            "This example applies only to a plain ext4 partition. Replace the path with the clone’s verified root partition. The `noload` option skips journal replay, so recent changes may be missing after an unclean shutdown."
           ],
-          list: [
-            "Verify disk size (`df -h` / `lsblk`) and grow the root partition if you resized the boot volume.",
-            "Test public IPv4, DNS resolution, and IPv6 connectivity.",
-            "Delete temporary console connections and take a boot volume snapshot so future rollbacks take one click."
-          ],
-          callout: {
-            type: "tip",
-            title: "VNC, Rescue & Snapshots inside OCI-Start",
-            text: "OCI-Start integrates Web VNC console access, one-click rescue/DD workflows, and Block Storage snapshots so you can recover quickly—and snapshot before risky changes."
-          }
+          code: {
+            label: "Mount the ext4 copy on the rescue VM",
+            content: `sudo mkdir -p /mnt/rescue
+sudo mount -t ext4 -o ro,noload /dev/REPLACE_WITH_PARTITION /mnt/rescue
+findmnt /mnt/rescue`
+          },
+          steps: [
+            "Confirm the source device in findmnt and check for `ro` in its options. Copy files from `/mnt/rescue/home` or the application directory to independent storage. Check file contents and sizes.",
+            "Leave the mounted directory and run `sudo umount /mnt/rescue`. After a successful unmount, detach the copy in OCI. Close any temporary console connection you created.",
+            "Verify SSH and application data on the repaired or replacement VM. Confirm you have a usable backup before deciding whether to remove the clone."
+          ]
+        },
+        {
+          id: "oci-start",
+          heading: "View the remote screen in OCI-Start",
+          paragraphs: [
+            "In OCI Instances, choose Serial console from the affected VM’s actions to open the instance console. Before selecting Create console, check that nobody else is using the existing cloud connection. Creating a new one replaces it.",
+            "Select Create and connect and wait for the browser to display VNC. Enable View only while checking boot errors. Disconnect closes the browser channel and leaves the cloud connection in place. Review and remove your temporary connection in OCI when finished."
+          ]
         }
       ]
     }

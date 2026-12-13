@@ -11,12 +11,15 @@
 oci-start-site/
 ├── assets/
 │   ├── fonts/                     # 自托管 Geist 字体与 OFL 许可证
+│   ├── guides/                    # 教程截图、来源说明和 Oracle LiveLabs 许可
 │   ├── hero/                      # 浅色与深色主题的服务器主视觉
 │   └── shots/                     # 13 组中英文界面截图（Web 7、手机浏览器 3、macOS 3），含演示数据缩略图与高清图
 ├── index.html                     # 单页：项目介绍、核心功能、界面截图、快速开始、完整功能清单、社区与赞助、FAQ
 ├── styles.css                     # 主题、导航、首屏与响应式布局
 ├── sections.css                   # 界面预览、部署步骤、功能清单、社区与 FAQ
 ├── app.js                         # 交互（中英文切换、主题切换、截图与部署方式标签页、复制按钮、GitHub Star 与最新版本号）
+├── guides/                        # 实战教程正文数据、阅读页及英文版 en/
+├── scripts/                       # 静态教程生成脚本和配图清单
 ├── favicon.svg                    # OCI-Start 品牌图标
 ├── _headers                       # Cloudflare Pages 安全与缓存响应头配置
 ├── .nojekyll                      # GitHub Pages 免 Jekyll 构建标记
@@ -29,6 +32,14 @@ oci-start-site/
 python3 -m http.server 8080
 # 浏览器访问 http://localhost:8080
 ```
+
+## 更新实战教程
+
+1. 在 `guides/guides-data-part1.js` 和 `guides/guides-data-part2.js` 里维护中英文稿件。先写 OCI 控制台步骤和验证方法，再用 `id: "oci-start"` 的小节介绍面板管理入口。
+2. 把截图放进 `assets/guides/`，在 `scripts/guide-shots.json` 登记原始尺寸和来源。用 `shot.file` 和 `shot.caption` 把图片、图注放在对应步骤。目录默认使用第一张截图，也可以把文章的 `cover` 设为配图所在小节的 ID。
+3. 在仓库根目录执行 `node scripts/build-guides.mjs`。脚本同步首页推荐、目录、双语文章、站点地图和 robots.txt。将生成结果一同提交，部署时仍可直接托管静态文件。
+
+Oracle 控制台截图保留原图，来源与许可见 [截图说明](assets/guides/NOTICE.txt) 和 [图片清单](scripts/guide-shots.json)。OCI-Start 导入界面使用示例数据。新增图片时请检查有没有暴露账号信息、私钥、二维码或恢复码。
 
 ---
 

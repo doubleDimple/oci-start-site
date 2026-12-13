@@ -14,27 +14,26 @@
   </script>
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
-  <title>主区域怎么挑？别盲跟风，先测延迟再看订阅规则 | OCI-Start</title>
-  <meta name="description" content="Home Region 选定后不能改，本文讲清楚选区时的线路、库存和免费额度权衡，以及怎么提前实测各区延迟。">
+  <title>在哪看 OCI 主区域？怎么测不同区域的延迟？ | OCI-Start</title>
+  <meta name="description" content="查出主区域和区域标识符，再用同一条网络线路比较东京、首尔两个区域的响应时间。">
   <link rel="canonical" href="https://oci.objboy.com/guides/region-speed-test.html">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/region-speed-test.html">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/region-speed-test.html">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/region-speed-test.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="主区域怎么挑？别盲跟风，先测延迟再看订阅规则 | OCI-Start">
-  <meta property="og:description" content="Home Region 选定后不能改，本文讲清楚选区时的线路、库存和免费额度权衡，以及怎么提前实测各区延迟。">
+  <meta property="og:title" content="在哪看 OCI 主区域？怎么测不同区域的延迟？ | OCI-Start">
+  <meta property="og:description" content="查出主区域和区域标识符，再用同一条网络线路比较东京、首尔两个区域的响应时间。">
   <meta property="og:url" content="https://oci.objboy.com/guides/region-speed-test.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/region-speed-test-regions.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="主区域怎么挑？别盲跟风，先测延迟再看订阅规则 | OCI-Start">
-  <meta name="twitter:description" content="Home Region 选定后不能改，本文讲清楚选区时的线路、库存和免费额度权衡，以及怎么提前实测各区延迟。">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"主区域怎么挑？别盲跟风，先测延迟再看订阅规则","description":"Home Region 选定后不能改，本文讲清楚选区时的线路、库存和免费额度权衡，以及怎么提前实测各区延迟。","image":"https://oci.objboy.com/assets/shots/dashboard-zh-small.png","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/region-speed-test.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"区域选择与延迟测速","item":"https://oci.objboy.com/guides/region-speed-test.html"}]}]</script>
+  <meta name="twitter:title" content="在哪看 OCI 主区域？怎么测不同区域的延迟？ | OCI-Start">
+  <meta name="twitter:description" content="查出主区域和区域标识符，再用同一条网络线路比较东京、首尔两个区域的响应时间。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/region-speed-test-regions.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"在哪看 OCI 主区域？怎么测不同区域的延迟？","description":"查出主区域和区域标识符，再用同一条网络线路比较东京、首尔两个区域的响应时间。","image":"https://oci.objboy.com/assets/guides/region-speed-test-regions.png","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/region-speed-test.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"主区域与延迟测试","item":"https://oci.objboy.com/guides/region-speed-test.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="./guides.css?v=3">
+  <link rel="stylesheet" href="../sections.css?v=17">
+  <link rel="stylesheet" href="./guides.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -100,187 +99,142 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+          <a class="sidebar-back" href="./">← 返回教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html" aria-current="page"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html" aria-current="page"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">安全与 API</p>
+          <p class="sidebar-group-title">账号安全</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">实例与网络</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
           </ul>
         </div>
         </aside>
         <article class="reader-article">
           <details class="mobile-chapters">
-            <summary><span>切换章节（2 / 10）</span><span aria-hidden="true">▾</span></summary>
+            <summary><span>切换章节（3 / 10）</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+              <a class="sidebar-back" href="./">← 返回教程目录</a>
               <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html" aria-current="page"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html" aria-current="page"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">安全与 API</p>
+          <p class="sidebar-group-title">账号安全</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">实例与网络</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
           </ul>
         </div>
             </div>
           </details>
           <div class="article-meta-bar">
             <span class="article-stage-pill">入门基础</span>
-            <span>02 / 10</span>
-            <span>约 4 分钟阅读</span>
+            <span>03 / 10</span>
+            <span>约 3 分钟阅读</span>
           </div>
-          <h1>主区域怎么挑？别盲跟风，先测延迟再看订阅规则</h1>
-          <p class="article-summary">Home Region 选定后不能改，本文讲清楚选区时的线路、库存和免费额度权衡，以及怎么提前实测各区延迟。</p>
-          <figure class="article-cover">
-            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI 主区域规则与区域延迟测速对比">
-  <defs>
-    <pattern id="dg-grid-region-speed-test-zh" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
-    </pattern>
-    <marker id="dg-arrow-region-speed-test-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
-    </marker>
-    <marker id="dg-arrow-m-region-speed-test-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
-    </marker>
-  </defs>
-  <rect width="960" height="540" fill="var(--bg)"/>
-  <rect width="960" height="540" fill="url(#dg-grid-region-speed-test-zh)"/>
-  
-        <rect x="44" y="34" width="224" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
-  <text x="156" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">选区决策与延迟测速</text>
-        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">45+ COMMERCIAL REGIONS</text>
-
-        <!-- Left: Home Region vs Extra Region -->
-        <rect x="44" y="88" width="396" height="190" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="45" y="89" width="394" height="5" rx="2" fill="var(--accent)"/><text x="62" y="118" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">HOME REGION · 不可更改</text><text x="62" y="144" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">注册时选定的主区域</text><text x="62" y="168" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">IAM 身份管理 + Always Free 永久免费计算额度</text>
-        <text x="64" y="210" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 优先挑晚高峰不绕路、丢包低的区</text>
-        <text x="64" y="236" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 多 AD 区域（AD-1/2/3）抢机回旋更大</text>
-        <text x="64" y="262" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="600">✓ 免费额度仅在 Home Region 生效</text>
-
-        <rect x="44" y="302" width="396" height="196" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="45" y="303" width="394" height="5" rx="2" fill="#d97706"/><text x="62" y="332" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">SUBSCRIBED REGIONS · 谨慎订阅</text><text x="62" y="358" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">额外订阅的商业区域</text><text x="62" y="382" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">仅 PAYG 升级号可订阅，且无法退订</text>
-        <text x="64" y="424" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 非主区域开机按量计费，不走免费额度</text>
-        <text x="64" y="450" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 无跨区需求保持单主区最干净</text>
-        <text x="64" y="476" fill="#d97706" font-family="var(--mono)" font-size="12.5" font-weight="600">! 订阅后不可撤销</text>
-
-        <!-- Right: Latency Bar Comparison Card -->
-        <rect x="468" y="88" width="448" height="410" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="494" y="122" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">OCI-START · 浏览器直连区域测速示意</text>
-        <text x="494" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">白天 vs 晚高峰实测 RTT（示例参考）</text>
-
-        <!-- Region rows -->
-        
-            <text x="494" y="191" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">日本 · 东京</text>
-            <text x="612" y="191" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ap-tokyo-1</text>
-            <rect x="494" y="199" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
-            <rect x="494" y="199" width="118" height="12" rx="6" fill="var(--accent)"/>
-            <text x="824" y="209" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">58 ms</text>
-            <text x="888" y="191" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
-          
-            <text x="494" y="241" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">韩国 · 春川</text>
-            <text x="612" y="241" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ap-chuncheon-1</text>
-            <rect x="494" y="249" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
-            <rect x="494" y="249" width="132" height="12" rx="6" fill="var(--accent)"/>
-            <text x="824" y="259" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">66 ms</text>
-            <text x="888" y="241" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
-          
-            <text x="494" y="291" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">新加坡</text>
-            <text x="612" y="291" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ap-singapore-1</text>
-            <rect x="494" y="299" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
-            <rect x="494" y="299" width="162" height="12" rx="6" fill="var(--accent)"/>
-            <text x="824" y="309" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">84 ms</text>
-            <text x="888" y="291" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
-          
-            <text x="494" y="341" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">美西 · 圣何塞</text>
-            <text x="612" y="341" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">us-sanjose-1</text>
-            <rect x="494" y="349" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
-            <rect x="494" y="349" width="238" height="12" rx="6" fill="#4c7c66"/>
-            <text x="824" y="359" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">148 ms</text>
-            <text x="888" y="341" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
-          
-            <text x="494" y="391" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">美西 · 凤凰城</text>
-            <text x="612" y="391" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">us-phoenix-1</text>
-            <rect x="494" y="399" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
-            <rect x="494" y="399" width="256" height="12" rx="6" fill="#4c7c66"/>
-            <text x="824" y="409" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">162 ms</text>
-            <text x="888" y="391" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">3 ADs</text>
-          
-            <text x="494" y="441" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">德国 · 法兰克福</text>
-            <text x="612" y="441" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">eu-frankfurt-1</text>
-            <rect x="494" y="449" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
-            <rect x="494" y="449" width="292" height="12" rx="6" fill="#4c7c66"/>
-            <text x="824" y="459" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">194 ms</text>
-            <text x="888" y="441" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">3 ADs</text>
-          
-      
-</svg>
-          </figure>
+          <h1>在哪看 OCI 主区域？怎么测不同区域的延迟？</h1>
+          <p class="article-summary">查出主区域和区域标识符，再用同一条网络线路比较东京、首尔两个区域的响应时间。</p>
           <div class="author-note">
-            <div class="author-note-label">写在前面</div>
-            <p>选区是注册甲骨文唯一“不可逆”的决定——Home Region 定了就改不了。很多人听别人说某个区好就闭眼选，结果自己本地宽带绕路延迟 300ms，或者热门区常年没货。</p>
+            <div class="author-note-label">开始前</div>
+            <p>如果你正在注册，先跳到下面的测速步骤。已经有账号的话，先看一次区域列表。顶部显示的城市可能只是你上次切换到的区域。</p>
           </div>
           <section class="article-section" id="home-region-rule" tabindex="-1">
-          <h2>先搞明白：主区域（Home Region）和订阅区域的关系</h2>
-          <p>你注册账号时选的那个区域就是 Home Region。所有 IAM 用户、权限策略都在主区域管理，而 Always Free 的免费计算资源也只绑定在主区域生效。</p>
-          <p>升级 PAYG 后虽然可以订阅其他商业区域（Region Subscription），但在非主区域开出来的机器是按量计费的，不走永久免费额度。所以哪怕以后打算升级，主区域也一定要认真挑。</p>
-          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">别随便点订阅一堆新区域</p><p>在 OCI 控制台的「区域管理」里，订阅一个新区域操作是不可撤销的（无法退订）。没实际跨区部署需求的话，保持默认主区域最干净。</p></aside>
+          <h2>找到带 Home Region 标记的那一行</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">顶部区域菜单</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">管理区域（Manage regions）</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">基础设施区域</span></div>
+          <ol class="article-steps"><li>点控制台顶部的区域名称，选择「管理区域」。在列表中找到带 <strong>Home Region</strong> 标记的区域。</li><li>记下同一行的区域标识符（Region identifier）。填写 API 配置里的 <code>region</code> 时，用目标资源所在区域的这串代码。</li><li>检查订阅状态。<code>Subscribed</code> 表示租户已订阅该区域。查看列表和测试延迟都不需要新增订阅。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/region-speed-test-regions.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/region-speed-test-regions.png" width="1280" height="740" loading="lazy" decoding="async" alt="示例租户的主区域是美国东部的阿什本，标识符为 us-ashburn-1。东京也已订阅，但没有 Home Region 标记。">
+            </a>
+            <figcaption><span>示例租户的主区域是美国东部的阿什本，标识符为 us-ashburn-1。东京也已订阅，但没有 Home Region 标记。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/manage-regions.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/region-speed-test-regions.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">主区域在租户创建后就固定了</p><p>新增区域订阅无法撤销。订阅其他区域也不会把免费计算实例或块存储的额度转过去。</p></aside>
           </section>
-          <section class="article-section" id="how-to-choose" tabindex="-1">
-          <h2>挑区域看这 3 个维度，不要只看网上的“神区”</h2>
-          <p>不同运营商（电信 / 联通 / 移动）和不同地区访问同一个 OCI 机房，体验差别可能非常大：</p>
-          <ul class="article-bullets"><li>看你自己的实测延迟与丢包：日本（东京 / 大阪）、韩国（春川 / 首尔）、新加坡物理距离近，但晚高峰部分线路可能拥堵；美西（圣何塞 / 凤凰城）跨洋延迟高一点，但很多时候更稳、机器库存也更宽松。</li><li>看 ARM 库存压力：越多人扎堆的热门区（尤其是新加坡、东京、春川），免费号抢 ARM 的排队时间越长；相对冷门的欧美或中东/南美区库存宽裕，但要先测清楚你的业务能不能接受那个延迟。</li><li>看是否需要多 AD：部分大型区域（如凤凰城、阿什本、法兰克福、伦敦）有 3 个可用性域（AD-1~3），调度和抢机时的回旋余地比单 AD 区域更大。</li></ul>
+          <section class="article-section" id="switch-region" tabindex="-1">
+          <h2>切换后实例列表空了怎么办</h2>
+          <p>回到顶部区域菜单，选回创建实例时使用的区域。再打开「计算 → 实例」，核对区间筛选。切换区域只改变控制台展示的资源范围，已有实例仍在原区域运行。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/region-speed-test-menu.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/region-speed-test-menu.png" width="219" height="409" loading="lazy" decoding="async" alt="点城市名可以切换视图。菜单底部的 Manage regions 打开订阅列表。">
+            </a>
+            <figcaption><span>点城市名可以切换视图。菜单底部的 Manage regions 打开订阅列表。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/regions.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/region-speed-test-menu.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
           </section>
           <section class="article-section" id="speed-test-steps" tabindex="-1">
-          <h2>怎么在开机器前就把延迟摸清楚</h2>
-          <p>不用到处找来路不明的测速 IP，OCI 每个商业区域都有公开的对象存储端点，直接在浏览器发探测请求就能看到大致 RTT 排序。</p>
-          <p>测试的时候建议挑两个时间点：工作日白天测一次，晚上 20:00–23:00 再测一次，晚高峰不炸线的区域才是真稳。</p>
-          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">用 OCI-Start 直接浏览器测 45+ 区域</p><p>在 OCI-Start 左侧打开「区域延迟测试」，不用配任何密钥就能一键并发测遍全球 45+ 个 OCI 商业区域；已经开了机器的话，还能在「VPS 监控」里挂探针持续盯电信 / 联通 / 移动三网丢包。</p></aside>
+          <h2>用自己的网络测东京和首尔</h2>
+          <p>在平时访问服务的电脑上打开终端。下面的命令向两个区域的对象存储公网地址各发一次请求，无需账号或密钥。要测其他区域，先在文末的 API 文档里核对对象存储地址。</p>
+          <ul class="article-bullets"><li>每行末尾是请求总耗时，<code>0.120s</code> 就是 120 毫秒。根路径返回 <code>404</code> 也表示收到了 HTTP 响应。出现 <code>000</code> 或超时就单独记为失败。</li></ul>
+          <div class="guide-code"><div class="guide-code-head"><span>Bash / Zsh</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-2-2" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-2-2">for region in ap-tokyo-1 ap-seoul-1; do
+  curl -sS -I -o /dev/null --max-time 10 \
+    -w &quot;$region  HTTP %{http_code}  %{time_total}s\n&quot; \
+    &quot;https://objectstorage.$region.oraclecloud.com/&quot;
+done</code></pre></div>
           </section>
+          <section class="article-section" id="how-to-choose" tabindex="-1">
+          <h2>怎样比较两条线路</h2>
+          <p>白天和常用时段各测三轮，每轮用同一种方法。比如晚上甲区连续测出 80 毫秒、超时、350 毫秒，乙区则是 110、112、115 毫秒。如果你主要在晚上远程操作，乙区的表现更稳定。</p>
+          <p>耗时包含建立连接和服务响应的时间，无法据此推断实例带宽、丢包率或 A1 可用容量。选定候选区域后，还要核对目标服务和规格是否在当地提供。</p>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>用 OCI-Start 批量测速并核对订阅</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 延迟测试</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">重新测试</span></div>
+          <p>在平时使用的网络下打开网页版「延迟测试」。浏览器会并行请求多个区域的对象存储地址。每个区域首次请求成功后再测一次，取有效样本中较小的值。点「重新测试」多跑几轮，留意经常超时的区域。</p>
+          <p>已经导入租户并有相应权限时，打开「OCI 租户管理」，从目标账号的操作菜单进入「区域订阅」。在「已订阅」里搜索区域标识，就能核对主区域和订阅状态。仅做测速时无须点击「订阅」。</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/regions/managingregions.htm" target="_blank" rel="noopener noreferrer">管理区域 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/regions/To_subscribe_to_an_infrastructure_region.htm" target="_blank" rel="noopener noreferrer">订阅基础设施区域 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/api/" target="_blank" rel="noopener noreferrer">OCI API 参考与端点 ↗</a></li></ul>
+          </aside>
           <nav class="article-pager" aria-label="Guide pagination">
-          <a class="pager-card pager-prev" href="./concepts-free-tier.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">01 · 核心概念与免费额度</span></a>
-          <a class="pager-card pager-next" href="./iam-password-policy.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">03 · IAM 管理员与密码策略</span></a>
+          <a class="pager-card pager-prev" href="./concepts-free-tier.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">02 · 核对实例与磁盘免费额度</span></a>
+          <a class="pager-card pager-next" href="./iam-password-policy.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">04 · 密码有效期与管理员交接</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
           <p class="reader-toc-title">本篇目录</p>
           <nav class="toc-nav" id="articleToc">
-            <a href="#home-region-rule">先搞明白：主区域（Home Region）和订阅区域的关系</a>
-            <a href="#how-to-choose">挑区域看这 3 个维度，不要只看网上的“神区”</a>
-            <a href="#speed-test-steps">怎么在开机器前就把延迟摸清楚</a>
+            <a href="#home-region-rule">找到带 Home Region 标记的那一行</a>
+            <a href="#switch-region">切换后实例列表空了怎么办</a>
+            <a href="#speed-test-steps">用自己的网络测东京和首尔</a>
+            <a href="#how-to-choose">怎样比较两条线路</a>
+            <a href="#oci-start">用 OCI-Start 批量测速并核对订阅</a>
           </nav>
         </aside>
       </div>
@@ -293,6 +247,7 @@
         <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
         <p class="footer-links">
           <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
           <a href="./">实战教程</a>
           <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>

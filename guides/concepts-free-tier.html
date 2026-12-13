@@ -14,27 +14,26 @@
   </script>
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
-  <title>刚拿到甲骨文号别乱点：核心概念、账号类型与免费额度怎么算 | OCI-Start</title>
-  <meta name="description" content="把租户、区间、可用性域、OCID 和永久免费额度一次讲透，避免刚上手就把 200GB 启动盘一口气分完。">
+  <title>再开一台免费实例，A1 和磁盘额度还够吗？ | OCI-Start</title>
+  <meta name="description" content="从实例列表查规格，再把引导卷和块存储卷加起来。用一台 1 OCPU、6 GB 内存的 A1 试算还剩多少空间。">
   <link rel="canonical" href="https://oci.objboy.com/guides/concepts-free-tier.html">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/concepts-free-tier.html">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/concepts-free-tier.html">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/concepts-free-tier.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="刚拿到甲骨文号别乱点：核心概念、账号类型与免费额度怎么算 | OCI-Start">
-  <meta property="og:description" content="把租户、区间、可用性域、OCID 和永久免费额度一次讲透，避免刚上手就把 200GB 启动盘一口气分完。">
+  <meta property="og:title" content="再开一台免费实例，A1 和磁盘额度还够吗？ | OCI-Start">
+  <meta property="og:description" content="从实例列表查规格，再把引导卷和块存储卷加起来。用一台 1 OCPU、6 GB 内存的 A1 试算还剩多少空间。">
   <meta property="og:url" content="https://oci.objboy.com/guides/concepts-free-tier.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/concepts-free-tier-instances.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="刚拿到甲骨文号别乱点：核心概念、账号类型与免费额度怎么算 | OCI-Start">
-  <meta name="twitter:description" content="把租户、区间、可用性域、OCID 和永久免费额度一次讲透，避免刚上手就把 200GB 启动盘一口气分完。">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"刚拿到甲骨文号别乱点：核心概念、账号类型与免费额度怎么算","description":"把租户、区间、可用性域、OCID 和永久免费额度一次讲透，避免刚上手就把 200GB 启动盘一口气分完。","image":"https://oci.objboy.com/assets/shots/dashboard-zh-small.png","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/concepts-free-tier.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"核心概念与免费额度","item":"https://oci.objboy.com/guides/concepts-free-tier.html"}]}]</script>
+  <meta name="twitter:title" content="再开一台免费实例，A1 和磁盘额度还够吗？ | OCI-Start">
+  <meta name="twitter:description" content="从实例列表查规格，再把引导卷和块存储卷加起来。用一台 1 OCPU、6 GB 内存的 A1 试算还剩多少空间。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/concepts-free-tier-instances.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"再开一台免费实例，A1 和磁盘额度还够吗？","description":"从实例列表查规格，再把引导卷和块存储卷加起来。用一台 1 OCPU、6 GB 内存的 A1 试算还剩多少空间。","image":"https://oci.objboy.com/assets/guides/concepts-free-tier-instances.png","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/concepts-free-tier.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"核对实例与磁盘免费额度","item":"https://oci.objboy.com/guides/concepts-free-tier.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="./guides.css?v=3">
+  <link rel="stylesheet" href="../sections.css?v=17">
+  <link rel="stylesheet" href="./guides.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -100,186 +99,139 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+          <a class="sidebar-back" href="./">← 返回教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html" aria-current="page"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html" aria-current="page"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">安全与 API</p>
+          <p class="sidebar-group-title">账号安全</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">实例与网络</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
           </ul>
         </div>
         </aside>
         <article class="reader-article">
           <details class="mobile-chapters">
-            <summary><span>切换章节（1 / 10）</span><span aria-hidden="true">▾</span></summary>
+            <summary><span>切换章节（2 / 10）</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+              <a class="sidebar-back" href="./">← 返回教程目录</a>
               <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html" aria-current="page"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html" aria-current="page"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">安全与 API</p>
+          <p class="sidebar-group-title">账号安全</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">实例与网络</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
           </ul>
         </div>
             </div>
           </details>
           <div class="article-meta-bar">
             <span class="article-stage-pill">入门基础</span>
-            <span>01 / 10</span>
-            <span>约 5 分钟阅读</span>
+            <span>02 / 10</span>
+            <span>约 4 分钟阅读</span>
           </div>
-          <h1>刚拿到甲骨文号别乱点：核心概念、账号类型与免费额度怎么算</h1>
-          <p class="article-summary">把租户、区间、可用性域、OCID 和永久免费额度一次讲透，避免刚上手就把 200GB 启动盘一口气分完。</p>
-          <figure class="article-cover">
-            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI 租户层级与 200GB 免费额度分配图">
-  <defs>
-    <pattern id="dg-grid-concepts-free-tier-zh" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
-    </pattern>
-    <marker id="dg-arrow-concepts-free-tier-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
-    </marker>
-    <marker id="dg-arrow-m-concepts-free-tier-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
-    </marker>
-  </defs>
-  <rect width="960" height="540" fill="var(--bg)"/>
-  <rect width="960" height="540" fill="url(#dg-grid-concepts-free-tier-zh)"/>
-  
-        <rect x="44" y="34" width="210" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
-  <text x="149" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">OCI 架构与免费额度</text>
-        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">ALWAYS FREE · 200 GB TOTAL</text>
-
-        <!-- Top Tenancy Hierarchy -->
-        <rect x="44" y="84" width="872" height="148" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="68" y="114" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">TENANCY · 租户（账号根容器）</text>
-        <rect x="68" y="130" width="252" height="82" rx="8" fill="var(--bg-soft)" stroke="var(--border)"/>
-        <text x="86" y="158" fill="var(--text-1)" font-family="var(--sans)" font-size="15" font-weight="700">Compartment（区间）</text>
-        <text x="86" y="182" fill="var(--text-2)" font-family="var(--sans)" font-size="13">默认放 root 区间隔离资源</text>
-        <text x="86" y="201" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ocid1.compartment.oc1..</text>
-
-        <line x1="320" y1="171" x2="352" y2="171" stroke="var(--brand)" stroke-width="2" marker-end="url(#dg-arrow-concepts-free-tier-zh)"/>
-
-        <rect x="356" y="130" width="252" height="82" rx="8" fill="var(--bg-soft)" stroke="var(--border)"/>
-        <text x="374" y="158" fill="var(--text-1)" font-family="var(--sans)" font-size="15" font-weight="700">Home Region（主区域）</text>
-        <text x="374" y="182" fill="var(--text-2)" font-family="var(--sans)" font-size="13">绑定 IAM 与免费计算额度</text>
-        <text x="374" y="201" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">AD-1 / AD-2 / AD-3</text>
-
-        <line x1="608" y1="171" x2="640" y2="171" stroke="var(--brand)" stroke-width="2" marker-end="url(#dg-arrow-concepts-free-tier-zh)"/>
-
-        <rect x="644" y="130" width="248" height="82" rx="8" fill="var(--brand-soft)" stroke="var(--brand)"/>
-        <text x="662" y="158" fill="var(--brand)" font-family="var(--sans)" font-size="15" font-weight="700">账号状态（3 种）</text>
-        <text x="662" y="182" fill="var(--text-1)" font-family="var(--sans)" font-size="13">Trial 赠金 / Always Free</text>
-        <text x="662" y="201" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">PAYG 升级号（免费内 0 元）</text>
-
-        <!-- Bottom: 200GB Boot Volume Split Comparison -->
-        <rect x="44" y="258" width="872" height="244" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="68" y="290" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">200GB 免费引导卷额度：两种稳妥分配方案（每台最小 ~47GB）</text>
-
-        <!-- Plan A: 4 VMs -->
-        <text x="68" y="324" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">方案 A · 稳妥 4 机（总计 200GB）</text>
-        <rect x="68" y="336" width="196" height="54" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
-        <text x="84" y="360" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #1 · 50GB</text>
-        <text x="84" y="379" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">E2.1.Micro · 1GB</text>
-
-        <rect x="276" y="336" width="196" height="54" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
-        <text x="292" y="360" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #2 · 50GB</text>
-        <text x="292" y="379" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">E2.1.Micro · 1GB</text>
-
-        <rect x="484" y="336" width="198" height="54" rx="7" fill="var(--brand-soft)" stroke="var(--brand)"/>
-        <text x="500" y="360" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">ARM #1 · 50GB</text>
-        <text x="500" y="379" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5">A1.Flex · 2C 12GB</text>
-
-        <rect x="694" y="336" width="198" height="54" rx="7" fill="var(--brand-soft)" stroke="var(--brand)"/>
-        <text x="710" y="360" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">ARM #2 · 50GB</text>
-        <text x="710" y="379" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5">A1.Flex · 2C 12GB</text>
-
-        <!-- Plan B: 3 VMs -->
-        <text x="68" y="422" fill="var(--text-2)" font-family="var(--mono)" font-size="12.5" font-weight="700">方案 B · 大内存 3 机（总计 200GB）</text>
-        <rect x="68" y="434" width="196" height="50" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
-        <text x="84" y="464" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #1 · 50GB</text>
-
-        <rect x="276" y="434" width="196" height="50" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
-        <text x="292" y="464" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #2 · 50GB</text>
-
-        <rect x="484" y="434" width="408" height="50" rx="7" fill="var(--brand-soft)" stroke="var(--brand)"/>
-        <text x="504" y="464" fill="var(--brand)" font-family="var(--mono)" font-size="13.5" font-weight="700">ARM FULL · 4 OCPU · 24GB RAM · 100GB BOOT VOLUME</text>
-      
-</svg>
-          </figure>
+          <h1>再开一台免费实例，A1 和磁盘额度还够吗？</h1>
+          <p class="article-summary">从实例列表查规格，再把引导卷和块存储卷加起来。用一台 1 OCPU、6 GB 内存的 A1 试算还剩多少空间。</p>
           <div class="author-note">
-            <div class="author-note-label">写在前面</div>
-            <p>我自己刚开始用 OCI 的时候，也被控制台里满屏的 Tenancy、Compartment、OCID 绕晕过。其实日常用得上的概念就五六个，花 5 分钟理顺，后面不管看文档还是用 OCI-Start 都不会抓瞎。</p>
+            <div class="author-note-label">开始前</div>
+            <p>假设你已经有一台 A1，想再开一台跑测试。即使第一台的系统盘只写了 3 GB 文件，OCI 计算免费额度时也会计入整块盘的容量。先把两张清单列出来。</p>
           </div>
           <section class="article-section" id="core-terms" tabindex="-1">
-          <h2>控制台里最常碰到的 5 个词</h2>
-          <p>甲骨文云（OCI）的命名和阿里云、AWS 稍微有点不一样，别被吓住，对照下面这几个意思就行：</p>
-          <ul class="article-bullets"><li>Tenancy（租户）：就是你的整个账号根容器。登录官网第一页填的 Cloud Account Name 就是它。</li><li>Compartment（区间）：可以理解成租户里面的文件夹，用来把实例、网络、存储分组隔开。个人用户基本全程放在默认的 root 区间就够了。</li><li>Region 与 Availability Domain（区域 / AD）：Region 是大区（比如东京、新加坡、圣何塞），AD 是大区里的物理机房（AD-1 / AD-2 / AD-3）。抢 ARM 经常要切换不同 AD 试试。</li><li>Shape（实例规格）：机器的 CPU 和内存配置，最常见的是免费 AMD（VM.Standard.E2.1.Micro）和免费 ARM（VM.Standard.A1.Flex）。</li><li>OCID：OCI 里所有资源的唯一身份证号，长得像 ocid1.tenancy.oc1..xxxx。后面配 API 密钥时，租户 OCID 和用户 OCID 都靠它认人。</li></ul>
-          </section>
-          <section class="article-section" id="account-types" tabindex="-1">
-          <h2>免费号、试用号、升级号（PAYG）有什么区别</h2>
-          <p>很多人分不清自己手里是什么状态，尤其刚注册前 30 天界面上会显示赠金余额，以为 30 天后机器就没了。其实按阶段看很简单：</p>
-          <ul class="article-bullets"><li>30 天试用期（Free Trial）：自带 300 美元试用赠金，可以开付费规格体验，也可以顺手开永久免费机型。注意：别拿赠金开一堆付费盘和公网负载均衡忘了关，试用期一结束这些付费资源会被停掉。</li><li>永久免费账号（Always Free）：30 天赠金到期后自动转成这个状态，只要资源都在 Always Free 额度内，机器可以一直跑，不会扣费。缺点是热门区域 ARM 经常提示 Out of capacity（库存不足）。</li><li>按量付费升级号（PAYG）：绑卡升级后解除免费号的配额限制，开 ARM 成功率高很多，也能用官方支持和更多云服务。只要你开的资源依然严格卡在免费额度里，账单照样是 0 元。</li></ul>
-          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">升级 PAYG 后最容易踩的坑</p><p>升级号不是“随便开都不收费”。超出的引导卷容量、付费机型、超过每月 10TB 的出站流量都会真实扣款。建议升级完第一时间去「预算」里设一个 1 美元预警，心里踏实。</p></aside>
+          <h2>在主区域列出已有实例</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">区间（Compartment）</span></div>
+          <ol class="article-steps"><li>打开控制台顶部的区域菜单，切到标有 <strong>Home region</strong> 的主区域。免费计算实例要建在这里。</li><li>打开「实例」，检查列表上方的区间筛选条件。同一租户下的多个区间共用免费额度，有多个区间就逐个查看。</li><li>按「配置（Shape）」区分机型。把 <code>VM.Standard.A1.Flex</code> 各行的 OCPU 数量、内存分别相加。另数一下 <code>VM.Standard.E2.1.Micro</code> 有几台。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/concepts-free-tier-instances.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/concepts-free-tier-instances.png" width="1006" height="575" loading="lazy" decoding="async" alt="先看红框里的区间，再读右侧的 Shape、OCPU count 和 Memory。图中这台 E2.1.Micro 单独计数，不占 A1 额度。">
+            </a>
+            <figcaption><span>先看红框里的区间，再读右侧的 Shape、OCPU count 和 Memory。图中这台 E2.1.Micro 单独计数，不占 A1 额度。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/compute-instance-compartment.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/concepts-free-tier-instances.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
           </section>
           <section class="article-section" id="quota-math" tabindex="-1">
-          <h2>永久免费额度怎么分最划算（别一把把 200GB 用光）</h2>
-          <p>官方给每个账号的 Always Free 计算和存储核心额度是：2 台 1/8 OCPU + 1GB 内存的 AMD 机器、总共 4 OCPU + 24GB 内存的 ARM 额度（可拆成 1~4 台），以及总共 200GB 的块存储/引导卷额度。</p>
-          <p>注意！每开一台机器，系统盘（Boot Volume）默认最小就是 47GB（通常写 50GB）。算笔账就知道为什么好多人开到第三台就报错：</p>
-          <ul class="article-bullets"><li>稳妥 4 机方案（刚好吃满 200GB）：2 台 AMD（各 50GB）+ 2 台 ARM（各 2C12G + 50GB）= 4 台机器，磁盘总计 200GB，一点不浪费。</li><li>大内存 3 机方案：2 台 AMD（各 50GB）+ 1 台满血 ARM（4C24G + 100GB）= 3 台机器，总共 200GB，适合跑 Docker 或大内存服务。</li><li>千万别干的事：第一台 ARM 顺手把引导卷拉到 200GB，后面你想再补两台 AMD 会直接提示磁盘超免费额度。</li></ul>
+          <h2>把系统盘和数据盘合并计算</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">块存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">块存储卷（Block Volumes）</span></div>
+          <p>主区域的引导卷（系统盘）和块存储卷（数据盘）合计有 <strong>200 GB</strong> 免费容量。关机不会释放这些容量。</p>
+          <ol class="article-steps"><li>打开「块存储卷」，记下每块现有卷的「大小（Size）」。再从侧栏进入「引导卷（Boot Volumes）」，把系统盘也加进去。</li><li>核对每个区间。以前终止实例时保留下来的引导卷、已卸载但仍保留的数据盘，都要算进去。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/concepts-free-tier-volume.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/concepts-free-tier-volume.png" width="1280" height="479" loading="lazy" decoding="async" alt="图中的块存储卷大小为 50 GB。红框里的 Available 表示卷可用，右侧的 Always Free 才是免费标记。左栏还能切到 Boot Volumes。">
+            </a>
+            <figcaption><span>图中的块存储卷大小为 50 GB。红框里的 Available 表示卷可用，右侧的 Always Free 才是免费标记。左栏还能切到 Boot Volumes。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/block-volume/bv/images/available.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/concepts-free-tier-volume.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">找到了闲置卷，先确认里面有什么</p><p>打开卷详情，核对挂载记录、用途和备份。旧系统盘可能是某台实例仅存的数据副本。</p></aside>
           </section>
-          <section class="article-section" id="oci-start-tip" tabindex="-1">
-          <h2>在 OCI-Start 里怎么一眼看清账号状态</h2>
-          <p>如果你手里不止一个租户，每次去官网切账号看配额、查账单会很折腾。</p>
-          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">用 OCI-Start 更省事</p><p>把租户导入 OCI-Start 后，在「租户管理」里点批量测活，面板会自动识别免费号 / 试用号 / PAYG 升级号；在「云体检与预算」里还能直接配月度 0 元/低额度预算告警和出站流量超限自动关机。</p></aside>
+          <section class="article-section" id="remaining-capacity" tabindex="-1">
+          <h2>算一遍第二台 A1 能分到多少</h2>
+          <p>A1 每月有 1,500 OCPU 小时和 9,000 GB 内存小时的免费用量。按整月连续运行来规划，一个租户的 A1 合计可按 <strong>2 OCPU、12 GB 内存</strong> 计算。AMD 的 E2.1.Micro 另有最多两台的免费额度。</p>
+          <ul class="article-bullets"><li>现有一台 A1 用了 1 OCPU、6 GB 内存，第二台还可以分 <strong>1 OCPU、6 GB 内存</strong>。</li><li>如果现有系统盘 100 GB、数据盘 50 GB，剩余容量就是 <code>200 − 100 − 50 = 50 GB</code>。</li><li>提交前，在创建页核对镜像、规格和引导卷大小。新系统盘若是 50 GB，刚好用完免费存储。如果改成 80 GB，总量就会超出 30 GB。</li></ul>
           </section>
+          <section class="article-section" id="account-types" tabindex="-1">
+          <h2>试用到期前再查一次</h2>
+          <p>试用赠金可以支付额外资源。准备继续用免费账户时，先备份数据，再核对所有 A1 的合计配置。若试用结束时仍超额且没有升级，OCI 会停用该租户下的全部 A1 实例，30 天后删除。</p>
+          <p>按量付费（PAYG）账户也能使用符合条件的免费额度，超额用量可能产生费用。遇到 <code>Out of host capacity</code> 表示当前没有合适的主机容量，可换同区域内支持该规格的可用性域或稍后重试。</p>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>在 OCI-Start 复查配额和磁盘用量</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">查看配额</span></div>
+          <ol class="article-steps"><li>在租户列表找到要核对的账号，从操作菜单打开「查看配额」。选中主区域，分别选择「计算」和「块存储」，各点一次「查询配额」，对照总量、已用和可用三列。</li><li>使用 Redwood 界面时，在顶栏选好账号和主区域，打开「块存储与快照」。在「当前区域块存储总量」下核对引导卷和数据盘各占多少 GB。按上面的例子，两项合计应为 150 GB。</li></ol>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">「可用」列代表服务配额余量</p><p>按量付费账号的服务配额可能高于免费额度。即使面板显示还有配额，也要按前面的免费用量单独算一次。部分受限账号看不到「查看配额」，可以直接用控制台里的实例和卷清单核对。</p></aside>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm" target="_blank" rel="noopener noreferrer">永久免费资源 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm" target="_blank" rel="noopener noreferrer">免费套餐与试用期 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/list-bv-boot-volume.htm" target="_blank" rel="noopener noreferrer">列出引导卷 ↗</a></li></ul>
+          </aside>
           <nav class="article-pager" aria-label="Guide pagination">
-          <a class="pager-card pager-next" href="./region-speed-test.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">02 · 区域选择与延迟测速</span></a>
+          <a class="pager-card pager-prev" href="./api-key-least-privilege.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">01 · 获取 API 配置和私钥</span></a>
+          <a class="pager-card pager-next" href="./region-speed-test.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">03 · 主区域与延迟测试</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
           <p class="reader-toc-title">本篇目录</p>
           <nav class="toc-nav" id="articleToc">
-            <a href="#core-terms">控制台里最常碰到的 5 个词</a>
-            <a href="#account-types">免费号、试用号、升级号（PAYG）有什么区别</a>
-            <a href="#quota-math">永久免费额度怎么分最划算（别一把把 200GB 用光）</a>
-            <a href="#oci-start-tip">在 OCI-Start 里怎么一眼看清账号状态</a>
+            <a href="#core-terms">在主区域列出已有实例</a>
+            <a href="#quota-math">把系统盘和数据盘合并计算</a>
+            <a href="#remaining-capacity">算一遍第二台 A1 能分到多少</a>
+            <a href="#account-types">试用到期前再查一次</a>
+            <a href="#oci-start">在 OCI-Start 复查配额和磁盘用量</a>
           </nav>
         </aside>
       </div>
@@ -292,6 +244,7 @@
         <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
         <p class="footer-links">
           <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
           <a href="./">实战教程</a>
           <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>

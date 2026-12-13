@@ -21,6 +21,20 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://oci.objboy.com/guides/api-key-least-privilege.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/api-key-least-privilege.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/api-key-least-privilege.html"/>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/en/api-key-least-privilege.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/api-key-least-privilege.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/api-key-least-privilege.html"/>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://oci.objboy.com/guides/concepts-free-tier.html</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/concepts-free-tier.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/concepts-free-tier.html"/>
@@ -73,20 +87,6 @@
     <loc>https://oci.objboy.com/guides/en/mfa-bypass-code.html</loc>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/mfa-bypass-code.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/mfa-bypass-code.html"/>
-    <lastmod>2026-12-13</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://oci.objboy.com/guides/api-key-least-privilege.html</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/api-key-least-privilege.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/api-key-least-privilege.html"/>
-    <lastmod>2026-12-13</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://oci.objboy.com/guides/en/api-key-least-privilege.html</loc>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/api-key-least-privilege.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/api-key-least-privilege.html"/>
     <lastmod>2026-12-13</lastmod>
     <priority>0.8</priority>
   </url>

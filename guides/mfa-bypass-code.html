@@ -14,27 +14,26 @@
   </script>
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
-  <title>MFA 两步验证防锁号指南：TOTP、邮箱验证与绕过码三保险 | OCI-Start</title>
-  <meta name="description" content="千万别一烦就把 MFA 关了！教你同时配上移动 App、电子邮件验证和备用绕过码，换手机或丢设备也能稳稳进控制台。">
+  <title>换手机前，给 OCI 登录留一个 MFA 绕过码 | OCI-Start</title>
+  <meta name="description" content="趁旧手机还能验证，生成一次性绕过码。换机时先验证新设备，再移除旧设备。">
   <link rel="canonical" href="https://oci.objboy.com/guides/mfa-bypass-code.html">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/mfa-bypass-code.html">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/mfa-bypass-code.html">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/mfa-bypass-code.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="MFA 两步验证防锁号指南：TOTP、邮箱验证与绕过码三保险 | OCI-Start">
-  <meta property="og:description" content="千万别一烦就把 MFA 关了！教你同时配上移动 App、电子邮件验证和备用绕过码，换手机或丢设备也能稳稳进控制台。">
+  <meta property="og:title" content="换手机前，给 OCI 登录留一个 MFA 绕过码 | OCI-Start">
+  <meta property="og:description" content="趁旧手机还能验证，生成一次性绕过码。换机时先验证新设备，再移除旧设备。">
   <meta property="og:url" content="https://oci.objboy.com/guides/mfa-bypass-code.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/mfa-bypass-code-enroll.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MFA 两步验证防锁号指南：TOTP、邮箱验证与绕过码三保险 | OCI-Start">
-  <meta name="twitter:description" content="千万别一烦就把 MFA 关了！教你同时配上移动 App、电子邮件验证和备用绕过码，换手机或丢设备也能稳稳进控制台。">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"MFA 两步验证防锁号指南：TOTP、邮箱验证与绕过码三保险","description":"千万别一烦就把 MFA 关了！教你同时配上移动 App、电子邮件验证和备用绕过码，换手机或丢设备也能稳稳进控制台。","image":"https://oci.objboy.com/assets/shots/dashboard-zh-small.png","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/mfa-bypass-code.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"MFA 与绕过码防锁号","item":"https://oci.objboy.com/guides/mfa-bypass-code.html"}]}]</script>
+  <meta name="twitter:title" content="换手机前，给 OCI 登录留一个 MFA 绕过码 | OCI-Start">
+  <meta name="twitter:description" content="趁旧手机还能验证，生成一次性绕过码。换机时先验证新设备，再移除旧设备。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/mfa-bypass-code-enroll.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"换手机前，给 OCI 登录留一个 MFA 绕过码","description":"趁旧手机还能验证，生成一次性绕过码。换机时先验证新设备，再移除旧设备。","image":"https://oci.objboy.com/assets/guides/mfa-bypass-code-enroll.png","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/mfa-bypass-code.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"MFA 与绕过码","item":"https://oci.objboy.com/guides/mfa-bypass-code.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="./guides.css?v=3">
+  <link rel="stylesheet" href="../sections.css?v=17">
+  <link rel="stylesheet" href="./guides.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -100,161 +99,144 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+          <a class="sidebar-back" href="./">← 返回教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">安全与 API</p>
+          <p class="sidebar-group-title">账号安全</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html" aria-current="page"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html" aria-current="page"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">实例与网络</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
           </ul>
         </div>
         </aside>
         <article class="reader-article">
           <details class="mobile-chapters">
-            <summary><span>切换章节（4 / 10）</span><span aria-hidden="true">▾</span></summary>
+            <summary><span>切换章节（5 / 10）</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+              <a class="sidebar-back" href="./">← 返回教程目录</a>
               <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">安全与 API</p>
+          <p class="sidebar-group-title">账号安全</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html" aria-current="page"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html" aria-current="page"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">实例与网络</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
           </ul>
         </div>
             </div>
           </details>
           <div class="article-meta-bar">
-            <span class="article-stage-pill">安全与 API</span>
-            <span>04 / 10</span>
-            <span>约 6 分钟阅读</span>
+            <span class="article-stage-pill">账号安全</span>
+            <span>05 / 10</span>
+            <span>约 4 分钟阅读</span>
           </div>
-          <h1>MFA 两步验证防锁号指南：TOTP、邮箱验证与绕过码三保险</h1>
-          <p class="article-summary">千万别一烦就把 MFA 关了！教你同时配上移动 App、电子邮件验证和备用绕过码，换手机或丢设备也能稳稳进控制台。</p>
-          <figure class="article-cover">
-            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI MFA 三重防锁号保护架构">
-  <defs>
-    <pattern id="dg-grid-mfa-bypass-code-zh" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
-    </pattern>
-    <marker id="dg-arrow-mfa-bypass-code-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
-    </marker>
-    <marker id="dg-arrow-m-mfa-bypass-code-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
-    </marker>
-  </defs>
-  <rect width="960" height="540" fill="var(--bg)"/>
-  <rect width="960" height="540" fill="url(#dg-grid-mfa-bypass-code-zh)"/>
-  
-        <rect x="44" y="34" width="224" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
-  <text x="156" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">OCI 两步验证三保险</text>
-        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">NEVER GET LOCKED OUT</text>
-
-        <!-- Top center sign-in node -->
-        <rect x="300" y="84" width="360" height="72" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.8"/>
-        <text x="480" y="114" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">ORACLE CLOUD CONSOLE</text>
-        <text x="480" y="140" text-anchor="middle" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">2-Step Verification 登录鉴权入口</text>
-
-        <!-- Connector lines -->
-        <path d="M 480 156 L 480 186 M 176 186 L 784 186 M 176 186 L 176 218 M 480 186 L 480 218 M 784 186 L 784 218" fill="none" stroke="var(--brand)" stroke-width="2" marker-end="url(#dg-arrow-mfa-bypass-code-zh)"/>
-
-        <!-- 3 Layers -->
-        <rect x="44" y="224" width="264" height="270" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="45" y="225" width="262" height="5" rx="2" fill="var(--accent)"/><text x="62" y="254" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">LAYER 01 · 主力日常</text><text x="62" y="280" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">标准 TOTP 验证器</text><text x="62" y="304" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Bitwarden / 1Password / 2FAS</text>
-        <text x="62" y="338" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 不必强装甲骨文官方 App</text>
-        <text x="62" y="366" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 扫码同时保存明文 Secret</text>
-        <text x="62" y="394" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 换手机 1 秒恢复动态码</text>
-        <rect x="62" y="424" width="228" height="46" rx="6" fill="var(--brand-soft)"/>
-        <text x="74" y="452" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">→ 可存入 OCI-Start MFA 备份</text>
-
-        <rect x="348" y="224" width="264" height="270" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="349" y="225" width="262" height="5" rx="2" fill="#2e7d52"/><text x="366" y="254" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">LAYER 02 · 无手机备用</text><text x="366" y="280" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">电子邮件验证码</text><text x="366" y="304" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">手机没电 / 不在身边兜底</text>
-        <text x="366" y="338" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 先去 Default 域 → 安全 → MFA</text>
-        <text x="366" y="366" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 勾选允许 Email 验证因子</text>
-        <text x="366" y="394" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 回个人页绑定常用邮箱</text>
-        <rect x="366" y="424" width="228" height="46" rx="6" fill="var(--bg-soft)"/>
-        <text x="378" y="452" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700">✓ OCI-Start 支持开关邮箱 MFA</text>
-
-        <rect x="652" y="224" width="264" height="270" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="653" y="225" width="262" height="5" rx="2" fill="#d97706"/><text x="670" y="254" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">LAYER 03 · 终极底牌</text><text x="670" y="280" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">离线绕过码</text><text x="670" y="304" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Bypass Code (User Security)</text>
-        <text x="670" y="338" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 域用户详情 → 安全 → 绕过码</text>
-        <text x="670" y="366" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 自定义次数与较长有效期</text>
-        <text x="670" y="394" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 存离线加密库，用完重签</text>
-        <rect x="670" y="424" width="228" height="46" rx="6" fill="var(--bg-soft)"/>
-        <text x="682" y="452" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700">! 验证器+邮箱全挂时的门票</text>
-      
-</svg>
-          </figure>
+          <h1>换手机前，给 OCI 登录留一个 MFA 绕过码</h1>
+          <p class="article-summary">趁旧手机还能验证，生成一次性绕过码。换机时先验证新设备，再移除旧设备。</p>
           <div class="author-note">
-            <div class="author-note-label">写在前面</div>
-            <p>我见过太多人因为换手机没迁移验证器，直接把甲骨文账号锁死了；也见过嫌麻烦想直接关 MFA 结果被策略拦住。正确姿势不是关闭验证，而是提前备好“三保险”。</p>
+            <div class="author-note-label">开始前</div>
+            <p>已经卡在等待手机确认的页面？直接看「收不到推送时怎么登录」。自助生成绕过码需要先登录。如果没有提前保存，也没有其他验证方式，就需要管理员协助。</p>
           </div>
-          <section class="article-section" id="why-not-disable" tabindex="-1">
-          <h2>先说结论：不建议彻底关闭 MFA</h2>
-          <p>现在 OCI 默认域的登录策略基本都强制开启两步验证，而且哪怕能改策略关掉，账号裸奔风险也太高。真正好用的做法是同时配好两套验证手段 + 一组离线绕过码，平时顺手，出事有退路。</p>
-          </section>
           <section class="article-section" id="totp-app" tabindex="-1">
-          <h2>第一道保险：用通用验证器绑定移动 App（别只绑一个设备）</h2>
-          <p>OCI 提示扫二维码时，很多人以为只能装 Oracle Mobile Authenticator，其实完全不用！任何标准 TOTP 验证器（如 Bitwarden、1Password、Ente Auth、2FAS 或自托管 Vaultwarden）都能直接扫。</p>
-          <ol class="article-steps"><li>点击控制台右上角头像 → 我的概要信息（My profile）→ 左侧「安全性（Security）」→「两步验证（2-Step Verification）」。</li><li>点「启用 / 添加验证方法」→ 选择「移动应用程序（Mobile App）」。</li><li>扫二维码的同时，把页面上的密钥明文（Secret Key）顺手抄一份存进你的密码管理器或 OCI-Start 的「MFA 备份」，以后换手机一秒恢复。</li></ol>
-          </section>
-          <section class="article-section" id="email-mfa" tabindex="-1">
-          <h2>第二道保险：开启“电子邮件”作为备用验证方式</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">身份与安全</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Default</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">安全</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">MFA</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">启用电子邮件</span></div>
-          <p>默认情况下，身份域的 MFA 列表里可能没勾选 Email，所以你个人页看不到邮箱验证选项。先在域设置里打开开关：</p>
-          <ol class="article-steps"><li>进入 身份与安全 → 域 → Default 域 → 左侧「安全（Security）」→「MFA」。</li><li>勾选启用「电子邮件（Email）」验证因子并保存。</li><li>回到右上角「我的概要信息」→「安全性」→ 添加验证方法，现在就能把你的安全邮箱绑进 MFA 列表了。以后手机不在身边，直接收邮件验证码也能登。</li></ol>
+          <h2>先确认验证器已绑定</h2>
+          <p>平时已经用手机批准登录或输入动态码，可以直接去下一节。首次登录看到「启用安全验证」时，按提示添加一种验证方式。</p>
+          <ol class="article-steps"><li>选择 Mobile App，用手机上的 Oracle Mobile Authenticator 扫描自己登录页显示的二维码，按页面提示完成验证。二维码包含绑定信息，请勿截屏分享。</li><li>看到 Successfully Enrolled 再点 Done。如果还提供 FIDO Authenticator，可以把独立的安全密钥也登记为备用方式。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/mfa-bypass-code-enroll.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/mfa-bypass-code-enroll.png" width="1280" height="726" loading="lazy" decoding="async" alt="首次设置时，这个身份域提供手机应用和 FIDO 验证器两种选择。可用选项取决于域的设置。">
+            </a>
+            <figcaption><span>首次设置时，这个身份域提供手机应用和 FIDO 验证器两种选择。可用选项取决于域的设置。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/select-mfa-method.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/mfa-bypass-code-enroll.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
           </section>
           <section class="article-section" id="bypass-code" tabindex="-1">
-          <h2>第三道保险：生成绕过码（Bypass Code）当救命底牌</h2>
-          <p>如果连验证器带邮箱同时出状况，绕过码就是最后一张门票。控制台里可以在用户详情页直接签发：</p>
-          <ol class="article-steps"><li>进入 身份与安全 → 域 → Default 域 →「用户」→ 点进你自己的用户详情。</li><li>打开「安全（Security）」标签 → 找到「绕过码（Bypass code）」→ 点击「生成（Generate）」。</li><li>可以自定义使用次数（例如 3~5 次）和有效期（留空或调长，按域策略上限设置），生成后立即复制到离线加密笔记里保管，用完随时可以重新生成。</li></ol>
-          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">用 OCI-Start 顺手备份 TOTP 密钥</p><p>OCI-Start 内置了「MFA 备份」模块，可以统一存放各个云账号的 TOTP 密钥并实时生成 6 位动态码，配合「数据保险库加密」和「加密迁移」，换服务器也不怕丢。</p></aside>
+          <h2>在个人资料里生成绕过码</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">右上角头像</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">用户设置</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">安全性</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">绕过码</span></div>
+          <ol class="article-steps"><li>登录后点右上角头像，选「用户设置」（User settings）。在「我的概要信息」（My profile）里打开「安全性」（Security）。</li><li>找到「绕过码」（Bypass codes），点「生成」（Generate）。把代码和对应的租户、用户名一起存到手机丢失后仍能安全取用的地方，例如离线加密存储。</li><li>确认能取出这份记录，再关闭弹窗。自助生成的代码没有到期日，但只能用一次。用掉后回到这里重新生成，替换旧记录。</li></ol>
           </section>
+          <section class="article-section" id="alternative-login" tabindex="-1">
+          <h2>收不到推送时怎么登录</h2>
+          <ol class="article-steps"><li>输入用户名和密码后，在等待手机确认的页面底部点「显示其他登录方法」（Show alternative login methods）。</li><li>选择已登记的备用方式，或者点「使用绕过码」，输入预存的代码并验证。若两者都没有，联系身份域管理员核验身份后申请临时绕过码。唯一管理员无法登录时，可联系 Oracle 支持。</li><li>进入控制台后，回到「安全性 → 两步验证」，添加新设备。保留原窗口，另开隐私窗口用新设备登录一次。验证通过后移除旧设备。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/mfa-bypass-code-alternative.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/mfa-bypass-code-alternative.png" width="1280" height="615" loading="lazy" decoding="async" alt="推送一直没到时，点等待页面最下方的蓝色链接即可切换验证方法。">
+            </a>
+            <figcaption><span>推送一直没到时，点等待页面最下方的蓝色链接即可切换验证方法。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/sso-multi-factor-authentication.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/mfa-bypass-code-alternative.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="email-mfa" tabindex="-1">
+          <h2>个人页面没有绕过码或邮箱选项</h2>
+          <p>先确认已经完成两步验证注册。仍找不到选项时，请管理员核对该身份域允许的验证因素和控制台登录规则。账号有恢复邮箱，也可能无法用邮件验证码登录。</p>
+          <p>下图供管理员对照。这里勾选 Bypass code 只表示在域内允许这种方式。个人仍需回到自己的「安全性」页面生成代码。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/mfa-bypass-code-factors.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/mfa-bypass-code-factors.png" width="652" height="589" loading="lazy" decoding="async" alt="身份域的 MFA 设置示例。Bypass code 已启用，Email 未启用。">
+            </a>
+            <figcaption><span>身份域的 MFA 设置示例。Bypass code 已启用，Email 未启用。 <span class="guide-credit"><a href="https://docs.oracle.com/en-us/iaas/Content/Security/Reference/iam_security_topic-iam_mfa_with_identity_domains.htm" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/mfa-bypass-code-factors.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>用 OCI-Start 查看 MFA 状态</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">用户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">多因子认证</span></div>
+          <p>在目标租户的「…」菜单里打开「用户管理」。有域安全管理权限时，切到「多因子认证」，点「刷新状态」，核对邮箱验证、短信或推送、动态验证码的启用情况。邮箱验证开关会影响整个租户，个人换机时无需改动。</p>
+          <p>如果已在自己信任的 OCI-Start 面板备份过兼容的 TOTP 账号，可以在「我的工具 → MFA 备份」里按名称找到它，复制当前动态码。绕过码仍在 OCI 控制台生成，单独保管。</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/usersettings/generate-bypass-code.htm" target="_blank" rel="noopener noreferrer">生成绕过码 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/mfa/manage-2-step-verification.htm" target="_blank" rel="noopener noreferrer">管理两步验证 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/usersettings/sign-in-identity-domain-alternative-login-method.htm" target="_blank" rel="noopener noreferrer">使用其他方法登录身份域 ↗</a></li></ul>
+          </aside>
           <nav class="article-pager" aria-label="Guide pagination">
-          <a class="pager-card pager-prev" href="./iam-password-policy.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">03 · IAM 管理员与密码策略</span></a>
-          <a class="pager-card pager-next" href="./api-key-least-privilege.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">05 · API 密钥与最小权限</span></a>
+          <a class="pager-card pager-prev" href="./iam-password-policy.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">04 · 密码有效期与管理员交接</span></a>
+          <a class="pager-card pager-next" href="./domain-security-alerts.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">06 · 身份域邮件通知</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
           <p class="reader-toc-title">本篇目录</p>
           <nav class="toc-nav" id="articleToc">
-            <a href="#why-not-disable">先说结论：不建议彻底关闭 MFA</a>
-            <a href="#totp-app">第一道保险：用通用验证器绑定移动 App（别只绑一个设备）</a>
-            <a href="#email-mfa">第二道保险：开启“电子邮件”作为备用验证方式</a>
-            <a href="#bypass-code">第三道保险：生成绕过码（Bypass Code）当救命底牌</a>
+            <a href="#totp-app">先确认验证器已绑定</a>
+            <a href="#bypass-code">在个人资料里生成绕过码</a>
+            <a href="#alternative-login">收不到推送时怎么登录</a>
+            <a href="#email-mfa">个人页面没有绕过码或邮箱选项</a>
+            <a href="#oci-start">用 OCI-Start 查看 MFA 状态</a>
           </nav>
         </aside>
       </div>
@@ -267,6 +249,7 @@
         <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
         <p class="footer-links">
           <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
           <a href="./">实战教程</a>
           <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>

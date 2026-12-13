@@ -14,27 +14,26 @@
   </script>
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
-  <title>服务跑起来却连不上？一文搞懂 OCI 安全列表与系统双层防火墙 | OCI-Start</title>
-  <meta name="description" content="为什么在网页配了安全规则还是访问不了 80 / 443？因为 OCI 机器外面有一层 VCN 安全列表，系统里还默认拦了一层 iptables。">
+  <title>网站在实例里能打开，公网却超时，怎么查？ | OCI-Start</title>
+  <meta name="description" content="以 HTTP 的 80 端口为例，查清服务监听在哪个地址、子网用了哪张安全列表，以及系统防火墙是否允许访问。">
   <link rel="canonical" href="https://oci.objboy.com/guides/vcn-firewall-ports.html">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/vcn-firewall-ports.html">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/vcn-firewall-ports.html">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/vcn-firewall-ports.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="服务跑起来却连不上？一文搞懂 OCI 安全列表与系统双层防火墙 | OCI-Start">
-  <meta property="og:description" content="为什么在网页配了安全规则还是访问不了 80 / 443？因为 OCI 机器外面有一层 VCN 安全列表，系统里还默认拦了一层 iptables。">
+  <meta property="og:title" content="网站在实例里能打开，公网却超时，怎么查？ | OCI-Start">
+  <meta property="og:description" content="以 HTTP 的 80 端口为例，查清服务监听在哪个地址、子网用了哪张安全列表，以及系统防火墙是否允许访问。">
   <meta property="og:url" content="https://oci.objboy.com/guides/vcn-firewall-ports.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/vcn-firewall-ports-subnet.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="服务跑起来却连不上？一文搞懂 OCI 安全列表与系统双层防火墙 | OCI-Start">
-  <meta name="twitter:description" content="为什么在网页配了安全规则还是访问不了 80 / 443？因为 OCI 机器外面有一层 VCN 安全列表，系统里还默认拦了一层 iptables。">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"服务跑起来却连不上？一文搞懂 OCI 安全列表与系统双层防火墙","description":"为什么在网页配了安全规则还是访问不了 80 / 443？因为 OCI 机器外面有一层 VCN 安全列表，系统里还默认拦了一层 iptables。","image":"https://oci.objboy.com/assets/shots/dashboard-zh-small.png","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/vcn-firewall-ports.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"VCN 安全列表与端口放行","item":"https://oci.objboy.com/guides/vcn-firewall-ports.html"}]}]</script>
+  <meta name="twitter:title" content="网站在实例里能打开，公网却超时，怎么查？ | OCI-Start">
+  <meta name="twitter:description" content="以 HTTP 的 80 端口为例，查清服务监听在哪个地址、子网用了哪张安全列表，以及系统防火墙是否允许访问。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/vcn-firewall-ports-subnet.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"网站在实例里能打开，公网却超时，怎么查？","description":"以 HTTP 的 80 端口为例，查清服务监听在哪个地址、子网用了哪张安全列表，以及系统防火墙是否允许访问。","image":"https://oci.objboy.com/assets/guides/vcn-firewall-ports-subnet.png","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/vcn-firewall-ports.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"安全列表与端口放行","item":"https://oci.objboy.com/guides/vcn-firewall-ports.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="./guides.css?v=3">
+  <link rel="stylesheet" href="../sections.css?v=17">
+  <link rel="stylesheet" href="./guides.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -100,30 +99,30 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+          <a class="sidebar-back" href="./">← 返回教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">安全与 API</p>
+          <p class="sidebar-group-title">账号安全</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">实例与网络</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html" aria-current="page"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html" aria-current="page"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
           </ul>
         </div>
         </aside>
@@ -131,30 +130,30 @@
           <details class="mobile-chapters">
             <summary><span>切换章节（8 / 10）</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+              <a class="sidebar-back" href="./">← 返回教程目录</a>
               <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">安全与 API</p>
+          <p class="sidebar-group-title">账号安全</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">实例与网络</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html" aria-current="page"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html" aria-current="page"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
           </ul>
         </div>
             </div>
@@ -164,128 +163,77 @@
             <span>08 / 10</span>
             <span>约 5 分钟阅读</span>
           </div>
-          <h1>服务跑起来却连不上？一文搞懂 OCI 安全列表与系统双层防火墙</h1>
-          <p class="article-summary">为什么在网页配了安全规则还是访问不了 80 / 443？因为 OCI 机器外面有一层 VCN 安全列表，系统里还默认拦了一层 iptables。</p>
-          <figure class="article-cover">
-            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI 双层防火墙结构：VCN 安全列表 + 实例内部 iptables">
-  <defs>
-    <pattern id="dg-grid-vcn-firewall-ports-zh" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
-    </pattern>
-    <marker id="dg-arrow-vcn-firewall-ports-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
-    </marker>
-    <marker id="dg-arrow-m-vcn-firewall-ports-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
-    </marker>
-  </defs>
-  <rect width="960" height="540" fill="var(--bg)"/>
-  <rect width="960" height="540" fill="url(#dg-grid-vcn-firewall-ports-zh)"/>
-  
-        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
-  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">OCI 双层防火墙放行原理</text>
-        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">CLOUD VCN + GUEST OS</text>
-
-        <!-- Client -->
-        <rect x="44" y="160" width="136" height="190" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="112" y="218" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">PUBLIC</text>
-        <text x="112" y="248" text-anchor="middle" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">公网访问</text>
-        <text x="112" y="276" text-anchor="middle" fill="var(--text-2)" font-family="var(--mono)" font-size="12">TCP 80 / 443</text>
-        <text x="112" y="298" text-anchor="middle" fill="var(--text-2)" font-family="var(--mono)" font-size="12">or 18423</text>
-
-        <line x1="180" y1="255" x2="226" y2="255" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-vcn-firewall-ports-zh)"/>
-
-        <!-- Gate 1: Cloud VCN Security List -->
-        <rect x="232" y="106" width="224" height="298" rx="12" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.8"/>
-        <rect x="233" y="107" width="222" height="6" rx="2" fill="var(--accent)"/>
-        <text x="252" y="140" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">GATE 01 · 云端</text>
-        <text x="252" y="168" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">VCN 安全列表 / NSG</text>
-        <text x="252" y="196" fill="var(--text-2)" font-family="var(--sans)" font-size="13">默认仅放行 TCP 22 & ICMP</text>
-
-        <rect x="252" y="220" width="184" height="66" rx="7" fill="var(--brand-soft)"/>
-        <text x="264" y="246" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">Ingress Rule</text>
-        <text x="264" y="268" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5">0.0.0.0/0 → TCP 80,443</text>
-
-        <text x="252" y="320" fill="var(--text-3)" font-family="var(--sans)" font-size="12.5">未放行结果：</text>
-        <text x="252" y="342" fill="#c2410c" font-family="var(--mono)" font-size="12.5" font-weight="700">✕ Connection timed out</text>
-        <text x="252" y="378" fill="var(--brand)" font-family="var(--sans)" font-size="12.5" font-weight="600">→ OCI-Start 可视化增删规则</text>
-
-        <line x1="456" y1="255" x2="502" y2="255" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-vcn-firewall-ports-zh)"/>
-
-        <!-- Gate 2: OS Firewall -->
-        <rect x="508" y="106" width="224" height="298" rx="12" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.8"/>
-        <rect x="509" y="107" width="222" height="6" rx="2" fill="#d97706"/>
-        <text x="528" y="140" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700">GATE 02 · 系统内部</text>
-        <text x="528" y="168" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">iptables / firewalld</text>
-        <text x="528" y="196" fill="var(--text-2)" font-family="var(--sans)" font-size="13">官方镜像自带靠前 REJECT 规则</text>
-
-        <rect x="528" y="220" width="184" height="66" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
-        <text x="540" y="246" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5" font-weight="700">iptables -I INPUT 6</text>
-        <text x="540" y="268" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">--dports 80,443 ACCEPT</text>
-
-        <text x="528" y="320" fill="var(--text-3)" font-family="var(--sans)" font-size="12.5">漏配结果：</text>
-        <text x="528" y="342" fill="#d97706" font-family="var(--mono)" font-size="12.5" font-weight="700">✕ Port still unreachable</text>
-        <text x="528" y="378" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">netfilter-persistent save</text>
-
-        <line x1="732" y1="255" x2="778" y2="255" stroke="#2e7d52" stroke-width="2.5" marker-end="url(#dg-arrow-vcn-firewall-ports-zh)"/>
-
-        <!-- Service -->
-        <rect x="784" y="160" width="132" height="190" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.8"/>
-        <text x="850" y="218" text-anchor="middle" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700">REACHABLE</text>
-        <text x="850" y="248" text-anchor="middle" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">你的服务</text>
-        <text x="850" y="278" text-anchor="middle" fill="var(--text-2)" font-family="var(--mono)" font-size="12">Nginx / Web</text>
-        <text x="850" y="300" text-anchor="middle" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700">✓ 200 OK</text>
-
-        <!-- Bottom tip bar -->
-        <rect x="44" y="432" width="872" height="62" rx="10" fill="var(--bg-soft)" stroke="var(--divider)"/>
-        <text x="68" y="468" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">安全底线：两层都按需放行指定端口，切勿把 3306 / 5432 / 6379 等数据库端口暴露给 0.0.0.0/0</text>
-      
-</svg>
-          </figure>
+          <h1>网站在实例里能打开，公网却超时，怎么查？</h1>
+          <p class="article-summary">以 HTTP 的 80 端口为例，查清服务监听在哪个地址、子网用了哪张安全列表，以及系统防火墙是否允许访问。</p>
           <div class="author-note">
-            <div class="author-note-label">写在前面</div>
-            <p>这是新手问得最多的问题，没有之一：“我 Nginx / 面板明明跑起来了，端口也监听了，为什么公网死活打不开？” 记住一句话：OCI 放行端口一定要<strong>云端 + 机内</strong>两层同时看。</p>
+            <div class="author-note-label">开始前</div>
+            <p>能 SSH 登录，只能说明 22 端口可达。排查网站时，用同一个端口做两次测试，一次在实例里，一次在自己的电脑上。两次的结果往往能省掉好几轮改规则。</p>
           </div>
           <section class="article-section" id="two-layers" tabindex="-1">
-          <h2>先看懂这两层拦截分别在哪</h2>
-          <p>一个公网请求想打到你实例里的服务，必须连续过两道门，任何一道没开都会直接超时或被拒：</p>
-          <ul class="article-bullets"><li>第一道门（云端）：VCN 子网绑定的「安全列表（Security List）」或实例网卡绑定的「网络安全组（NSG）」。默认新建的 VCN 只放行了 TCP 22 端口和 ICMP，其他端口全拦。</li><li>第二道门（系统内部）：OCI 官方 Ubuntu / Debian / Oracle Linux 镜像里，默认预置了一套很严的 <code>iptables</code>（或 <code>firewalld</code>）规则，即便你云端全放行了，系统里面依然可能只放了 22 端口。</li></ul>
+          <h2>在实例内确认 80 端口有人接</h2>
+          <p>假设这台 Linux 实例直接对外提供 HTTP 服务，没有前置负载均衡器。先在 SSH 终端执行下面两条命令。</p>
+          <ul class="article-bullets"><li>查不到监听记录，先检查 Web 服务是否启动、端口是否写对。</li><li>只看到 <code>127.0.0.1:80</code>，服务仅接受本机请求。公开站点应监听网卡的私网地址或 <code>0.0.0.0:80</code>。如果只监听私网地址，测试命令里也要换成它。</li><li>能收到 HTTP 状态码说明该地址有服务响应。即便是 404，也可以先把端口连通和网站内容分开查。</li></ul>
+          <div class="guide-code"><div class="guide-code-head"><span>查看监听地址和本机 HTTP 响应</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-7-0" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-7-0">sudo ss -lntp 'sport = :80'
+curl -I --connect-timeout 5 http://127.0.0.1/</code></pre></div>
+          </section>
+          <section class="article-section" id="find-list" tabindex="-1">
+          <h2>从实例找到实际生效的安全列表</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例名称</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">主 VNIC</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">子网</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">安全</span></div>
+          <p>在主网卡下确认公网 IPv4 地址和通往互联网网关的路由，再点子网名称。打开 Security 页，点列表中已关联的安全列表名称。一个子网可以关联多张表，名称不一定带 Default。</p>
+          <p>安全列表的规则会影响关联子网里的所有网卡。如果只想给一台机器开端口，可将规则加到只绑定这张网卡的网络安全组（NSG）。两处的允许规则合并生效，已有的宽泛规则仍然有效。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/vcn-firewall-ports-subnet.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/vcn-firewall-ports-subnet.png" width="1280" height="737" loading="lazy" decoding="async" alt="在子网的 Security 页点击已有安全列表的蓝色名称。Add Security List 是给子网再关联一张表。">
+            </a>
+            <figcaption><span>在子网的 Security 页点击已有安全列表的蓝色名称。Add Security List 是给子网再关联一张表。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/subnet-security-list.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/vcn-firewall-ports-subnet.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
           </section>
           <section class="article-section" id="cloud-security-list" tabindex="-1">
-          <h2>第一步：在 OCI 控制台的 VCN 安全列表里放行目标端口</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">子网</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">默认安全列表</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">添加入站规则</span></div>
-          <p>最顺手的入口是从你的实例详情页直接点过去，不用去网络菜单里大海捞针：</p>
-          <ol class="article-steps"><li>打开「计算 → 实例」点进目标实例 → 点「子网（Subnet）」链接进入子网详情。</li><li>点进绑定的「安全列表（Default Security List）」→ 点击「添加入站规则（Add Ingress Rules）」。</li><li>源 CIDR 填 <code>0.0.0.0/0</code>（或填你自己的固定公网 IP/32 更安全），IP 协议选 TCP 或 UDP，目标端口范围按需填写（例如 <code>80,443</code> 或单个自定义冷门端口如 <code>18423</code>），保存即可秒级生效。</li></ol>
-          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">安全建议：按需放行，别动不动把所有端口全开给 0.0.0.0/0</p><p>业务用哪几个端口就只放哪几个（比如 Web 只放 80/443，管理面板放冷门端口或配合反向代理），数据库端口（3306/5432/6379）千万不要暴露到公网。</p></aside>
+          <h2>添加一条入站规则，80 填在目标端口</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">安全列表</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">入站规则</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">添加入站规则</span></div>
+          <ol class="article-steps"><li>保持 Stateless 关闭，使用有状态规则。源类型选 CIDR。</li><li>仅供自己测试，Source CIDR 填自己的公网出口地址加 <code>/32</code>。确实要公开 HTTP 网站时，才使用图里的 <code>0.0.0.0/0</code>。</li><li>协议选 TCP，Source Port Range 留空，Destination Port Range 填 <code>80</code>，点 Add Ingress Rules 保存。HTTPS 用 <code>443</code>，需要有对应的 TLS 服务监听。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/vcn-firewall-ports-ingress.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/vcn-firewall-ports-ingress.png" width="1280" height="838" loading="lazy" decoding="async" alt="公开 HTTP 站点的示例。浏览器会临时选择源端口，右侧的目标端口才是服务器的 80。">
+            </a>
+            <figcaption><span>公开 HTTP 站点的示例。浏览器会临时选择源端口，右侧的目标端口才是服务器的 80。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/ingress-rule.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/vcn-firewall-ports-ingress.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
           </section>
           <section class="article-section" id="os-firewall" tabindex="-1">
-          <h2>第二步：处理实例内部的 iptables / firewalld 规则</h2>
-          <p>放行完云端安全列表还连不上，八成是被系统内置的 <code>REJECT</code> 规则拦了。推荐<strong>按端口精确放行</strong>，或者用 <code>ufw</code> / <code>firewalld</code> 接管规则：</p>
-          <div class="guide-code"><div class="guide-code-head"><span>精确放行端口示例（以 Ubuntu/Debian 放行 80、443 为例）</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-7-2" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-7-2"># 查看当前 INPUT 链规则与行号（注意是否有一条靠前的 REJECT 规则）
-sudo iptables -L INPUT -n --line-numbers
-
-# 在 REJECT 之前插入精确放行规则（把 80,443 换成你的实际端口）
-sudo iptables -I INPUT 6 -m state --state NEW -p tcp -m multiport --dports 80,443 -j ACCEPT
-
-# 持久化保存规则，防止重启后失效
-sudo netfilter-persistent save
-
-# Oracle Linux / RHEL 系使用 firewalld：
-# sudo firewall-cmd --permanent --add-port=80/tcp --add-port=443/tcp
-# sudo firewall-cmd --reload</code></pre></div>
-          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">在 OCI-Start 里直接改安全列表规则</p><p>不用每次都层层点进 VCN 子网——在 OCI-Start 的「虚拟云网络」页面可以直接可视化查看和增删各租户的 VCN 安全列表入站/出站规则，顺带还能用「网络路径分析」排查到底卡在哪一跳。</p></aside>
+          <h2>检查系统防火墙，再从外部试一次</h2>
+          <p>在 Oracle Linux 上先用 <code>sudo firewall-cmd --get-active-zones</code> 找到网卡所在区域。下面只适用于该区域为 <code>public</code>、已运行 firewalld 且计划公开 HTTP 的主机。临时规则十分钟后自动失效。</p>
+          <ul class="article-bullets"><li>回到本机执行 <code>curl -I --connect-timeout 5 http://192.0.2.10/</code>，把地址换成实例的公网 IPv4。拿到响应后再试域名，单独排查 DNS 和虚拟主机配置。</li><li>确认需要长期开放时，执行 <code>sudo firewall-cmd --permanent --zone=public --add-service=http</code>。永久配置在下次重载或重启后生效。重载前核对永久配置中保留了 SSH 访问。</li><li>Ubuntu 可先用 <code>sudo iptables -S INPUT</code> 或 <code>sudo nft list ruleset</code> 查看当前规则。保留已有管理和存储访问规则，按实际规则顺序排查。</li></ul>
+          <div class="guide-code"><div class="guide-code-head"><span>在实例上临时允许 HTTP</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-7-3" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-7-3">sudo firewall-cmd --zone=public --list-all
+sudo firewall-cmd --zone=public --add-service=http --timeout=10m</code></pre></div>
           </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>用 OCI-Start 复查云端路径</h2>
+          <p>在「OCI 运维工具 → 网络路径诊断」选好租户和区域，填写源 IP 和目标网卡 OCID，协议选 TCP、目的端口填 80。运行诊断，查看哪一跳提示缺少路由或入站规则。路径可达时，仍要用浏览器或 curl 验证服务。</p>
+          <p>需要调整规则时，从「租户区域列表」打开对应区域的「安全规则 → 入站规则」。确认对应目标子网后再添加规则。80 和 443 要分两条填，端口留空会放行全部端口。系统防火墙仍在实例内维护。</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securitylists.htm" target="_blank" rel="noopener noreferrer">安全列表 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm" target="_blank" rel="noopener noreferrer">安全规则 ↗</a></li></ul>
+          </aside>
           <nav class="article-pager" aria-label="Guide pagination">
-          <a class="pager-card pager-prev" href="./instance-init-checklist.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">07 · 开机规划与初始化清单</span></a>
-          <a class="pager-card pager-next" href="./public-ip-ipv6.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">09 · 换公网 IPv4 与开 IPv6</span></a>
+          <a class="pager-card pager-prev" href="./instance-init-checklist.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">07 · 第一次 SSH 登录</span></a>
+          <a class="pager-card pager-next" href="./public-ip-ipv6.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">09 · 公网 IPv4 与 IPv6</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
           <p class="reader-toc-title">本篇目录</p>
           <nav class="toc-nav" id="articleToc">
-            <a href="#two-layers">先看懂这两层拦截分别在哪</a>
-            <a href="#cloud-security-list">第一步：在 OCI 控制台的 VCN 安全列表里放行目标端口</a>
-            <a href="#os-firewall">第二步：处理实例内部的 iptables / firewalld 规则</a>
+            <a href="#two-layers">在实例内确认 80 端口有人接</a>
+            <a href="#find-list">从实例找到实际生效的安全列表</a>
+            <a href="#cloud-security-list">添加一条入站规则，80 填在目标端口</a>
+            <a href="#os-firewall">检查系统防火墙，再从外部试一次</a>
+            <a href="#oci-start">用 OCI-Start 复查云端路径</a>
           </nav>
         </aside>
       </div>
@@ -298,6 +246,7 @@ sudo netfilter-persistent save
         <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
         <p class="footer-links">
           <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
           <a href="./">实战教程</a>
           <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>

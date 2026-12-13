@@ -14,27 +14,26 @@
   </script>
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
-  <title>Locked Out of SSH or Broken Boot? VNC Console &amp; Boot Volume Rescue Guide | OCI-Start</title>
-  <meta name="description" content="Broke `sshd_config`, locked yourself out with iptables, or botched an OS reinstall? Recover via OCI Console Connections or by mounting the boot volume on a healthy VM.">
+  <title>When SSH fails, inspect the boot screen and recover files | OCI-Start</title>
+  <meta name="description" content="Use the serial console or VNC to check startup. If Linux won’t boot, attach a clone of the boot volume to a second instance and retrieve files.">
   <link rel="canonical" href="https://oci.objboy.com/guides/en/vnc-rescue-recovery.html">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/vnc-rescue-recovery.html">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/vnc-rescue-recovery.html">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/vnc-rescue-recovery.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Locked Out of SSH or Broken Boot? VNC Console &amp; Boot Volume Rescue Guide | OCI-Start">
-  <meta property="og:description" content="Broke `sshd_config`, locked yourself out with iptables, or botched an OS reinstall? Recover via OCI Console Connections or by mounting the boot volume on a healthy VM.">
+  <meta property="og:title" content="When SSH fails, inspect the boot screen and recover files | OCI-Start">
+  <meta property="og:description" content="Use the serial console or VNC to check startup. If Linux won’t boot, attach a clone of the boot volume to a second instance and retrieve files.">
   <meta property="og:url" content="https://oci.objboy.com/guides/en/vnc-rescue-recovery.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/vnc-rescue-recovery-clone.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Locked Out of SSH or Broken Boot? VNC Console &amp; Boot Volume Rescue Guide | OCI-Start">
-  <meta name="twitter:description" content="Broke `sshd_config`, locked yourself out with iptables, or botched an OS reinstall? Recover via OCI Console Connections or by mounting the boot volume on a healthy VM.">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Locked Out of SSH or Broken Boot? VNC Console & Boot Volume Rescue Guide","description":"Broke `sshd_config`, locked yourself out with iptables, or botched an OS reinstall? Recover via OCI Console Connections or by mounting the boot volume on a healthy VM.","image":"https://oci.objboy.com/assets/shots/dashboard-en-small.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/vnc-rescue-recovery.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"VNC Console & Rescue","item":"https://oci.objboy.com/guides/en/vnc-rescue-recovery.html"}]}]</script>
+  <meta name="twitter:title" content="When SSH fails, inspect the boot screen and recover files | OCI-Start">
+  <meta name="twitter:description" content="Use the serial console or VNC to check startup. If Linux won’t boot, attach a clone of the boot volume to a second instance and retrieve files.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/vnc-rescue-recovery-clone.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"When SSH fails, inspect the boot screen and recover files","description":"Use the serial console or VNC to check startup. If Linux won’t boot, attach a clone of the boot volume to a second instance and retrieve files.","image":"https://oci.objboy.com/assets/guides/vnc-rescue-recovery-clone.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/vnc-rescue-recovery.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Serial console, VNC and recovery","item":"https://oci.objboy.com/guides/en/vnc-rescue-recovery.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
   <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../guides.css?v=3">
+  <link rel="stylesheet" href="../../sections.css?v=17">
+  <link rel="stylesheet" href="../guides.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -100,30 +99,30 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+          <a class="sidebar-back" href="./">← All guides</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html" aria-current="page"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html" aria-current="page"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
         </aside>
@@ -131,30 +130,30 @@
           <details class="mobile-chapters">
             <summary><span>Switch guide (10 / 10)</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+              <a class="sidebar-back" href="./">← All guides</a>
               <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html" aria-current="page"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html" aria-current="page"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
             </div>
@@ -164,98 +163,82 @@
             <span>10 / 10</span>
             <span>6 min read</span>
           </div>
-          <h1>Locked Out of SSH or Broken Boot? VNC Console &amp; Boot Volume Rescue Guide</h1>
-          <p class="article-summary">Broke `sshd_config`, locked yourself out with iptables, or botched an OS reinstall? Recover via OCI Console Connections or by mounting the boot volume on a healthy VM.</p>
-          <figure class="article-cover">
-            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Dual-Path Instance Recovery: VNC Console &amp; Boot Volume Mount">
-  <defs>
-    <pattern id="dg-grid-vnc-rescue-recovery-en" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
-    </pattern>
-    <marker id="dg-arrow-vnc-rescue-recovery-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
-    </marker>
-    <marker id="dg-arrow-m-vnc-rescue-recovery-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
-    </marker>
-  </defs>
-  <rect width="960" height="540" fill="var(--bg)"/>
-  <rect width="960" height="540" fill="url(#dg-grid-vnc-rescue-recovery-en)"/>
-  
-        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
-  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">DUAL-PATH INSTANCE RESCUE</text>
-        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">VNC / SERIAL + BOOT VOLUME</text>
-
-        <!-- Path A: Soft lockout -->
-        <rect x="44" y="88" width="872" height="176" rx="12" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.6"/>
-        <text x="68" y="120" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">PATH A · OS BOOTS, ONLY SSH / FIREWALL LOCKED (FASTEST)</text>
-
-        <rect x="68" y="138" width="236" height="104" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="69" y="139" width="234" height="5" rx="2" fill="var(--divider)"/><text x="86" y="168" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">01</text><text x="86" y="194" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Console Connection</text><text x="86" y="218" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Cloud Shell / VNC</text>
-        <line x1="306" y1="190" x2="344" y2="190" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-en)"/>
-        <rect x="348" y="138" width="250" height="104" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="349" y="139" width="248" height="5" rx="2" fill="var(--divider)"/><text x="366" y="168" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">02</text><text x="366" y="194" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Serial Login / GRUB</text><text x="366" y="218" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Single-user recovery</text>
-        <line x1="600" y1="190" x2="638" y2="190" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-en)"/>
-        <rect x="642" y="138" width="250" height="104" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="643" y="139" width="248" height="5" rx="2" fill="#2e7d52"/><text x="660" y="168" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03</text><text x="660" y="194" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Fix Config &amp; Reboot</text><text x="660" y="218" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">No disk detach needed</text>
-
-        <!-- Path B: Hard boot failure -->
-        <rect x="44" y="288" width="872" height="212" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="68" y="320" fill="#d97706" font-family="var(--mono)" font-size="12.5" font-weight="700">PATH B · BROKEN BOOT / REINSTALL FAILED → MOUNT BOOT VOLUME ON HEALTHY VM</text>
-
-        <rect x="68" y="340" width="184" height="136" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="69" y="341" width="182" height="5" rx="2" fill="#d97706"/><text x="86" y="370" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">01</text><text x="86" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Stop Broken VM</text><text x="86" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Keep Boot Volume</text>
-        <line x1="254" y1="408" x2="282" y2="408" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-en)"/>
-
-        <rect x="286" y="340" width="198" height="136" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="287" y="341" width="196" height="5" rx="2" fill="var(--divider)"/><text x="304" y="370" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">02 · SAME AD</text><text x="304" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Attach to Healthy VM</text><text x="304" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Paravirtualized</text>
-        <line x1="486" y1="408" x2="514" y2="408" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-en)"/>
-
-        <rect x="518" y="340" width="184" height="136" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="519" y="341" width="182" height="5" rx="2" fill="var(--divider)"/><text x="536" y="370" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03</text><text x="536" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Mount &amp; Repair</text><text x="536" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">mount /mnt/rescue</text>
-        <line x1="704" y1="408" x2="732" y2="408" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-en)"/>
-
-        <rect x="736" y="340" width="156" height="136" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="737" y="341" width="154" height="5" rx="2" fill="#2e7d52"/><text x="754" y="370" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">04</text><text x="754" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Reattach &amp; Boot</text><text x="754" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Snapshot after!</text>
-      
-</svg>
-          </figure>
+          <h1>When SSH fails, inspect the boot screen and recover files</h1>
+          <p class="article-summary">Use the serial console or VNC to check startup. If Linux won’t boot, attach a clone of the boot volume to a second instance and retrieve files.</p>
           <div class="author-note">
-            <div class="author-note-label">Before we start</div>
-            <p>Everyone breaks a firewall rule or SSH config eventually. As long as your boot volume is intact, an OCI instance is almost always recoverable—no need to panic and wipe your data.</p>
+            <div class="author-note-label">Before you begin</div>
+            <p>Save the SSH error first. Permission denied means a server answered, so check the username and key. For timeouts or recent boot changes, inspect how far startup progressed.</p>
           </div>
           <section class="article-section" id="method-console" tabindex="-1">
-          <h2>Option 1: Use an OCI Console Connection (Fastest for Firewall/SSH Lockouts)</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">Compute</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instances</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Console connection</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Launch Cloud Shell / Local</span></div>
-          <p>If the OS still boots normally and only SSH or networking is broken, connect directly to the serial/VNC console without detaching disks:</p>
-          <ol class="article-steps"><li>Open Compute → Instances → select the unreachable VM → Console connection.</li><li>Click Launch Cloud Shell connection for instant browser serial access, or create a Local connection with your SSH public key and run the generated proxy command locally.</li><li>Press Enter to wake the login prompt. If you need to reset a password or clear bad firewall rules, reboot the instance from the console and press <code>e</code> at GRUB to boot into single-user mode (<code>init=/bin/bash</code>).</li></ol>
+          <h2>Read the last lines of serial output</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Compute</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instances</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Affected instance</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OS Management</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Console connection</span></div>
+          <p>Look under OS Management for Console connection. Older layouts list it under Resources. Select Launch Cloud Shell connection, wait for the terminal and press Enter. If a connection already exists, check who is using it first.</p>
+          <ul class="article-bullets"><li>A <code>login:</code> prompt means the OS reached the login stage. The serial console still requires OS credentials. A key-only image may have no usable password. Check the public IP, route and port 22 rules first.</li><li>For mount failures, a missing root partition or a kernel error, record the last lines and device identifiers. If local login is configured, inspect the logs and recent changes.</li><li>For a graphical view, exit the serial session and remove your temporary connection. Select Create local connection, upload a dedicated RSA SSH public key and wait for the connection to become active.</li></ul>
+          </section>
+          <section class="article-section" id="vnc-tunnel" tabindex="-1">
+          <h2>View the screen over a local VNC tunnel</h2>
+          <ol class="article-steps"><li>Copy the VNC connection command for your OS from the connection’s actions menu. Check every private key path in the command and point it to the key matching the public key you supplied.</li><li>Run it in a local terminal and verify the server fingerprint. Leave the tunnel open and connect a compatible VNC client to host <code>localhost</code> on port <code>5900</code>. Keep public port 5900 closed.</li><li>If all you needed was proof of startup, exit at the login screen. If startup fails and you need files, preserve the original disk.</li></ol>
           </section>
           <section class="article-section" id="method-attach-volume" tabindex="-1">
-          <h2>Option 2: Mount the Boot Volume on Another VM to Repair or Rescue Data</h2>
-          <p>If the OS won't boot at all, detach the broken boot volume and attach it as a regular block disk to a healthy VM in the same Availability Domain:</p>
-          <ol class="article-steps"><li>Stop the broken instance (or if terminating it, make sure Permanently delete the attached boot volume stays UNCHECKED).</li><li>Open a healthy VM in the same AD → Attached block volumes → Attach block volume → pick the boot volume (choose Paravirtualized so it appears automatically without manual iSCSI commands).</li><li>SSH into the healthy VM, locate the new partition with <code>lsblk</code>, and mount it under <code>/mnt/rescue</code> to edit broken configs or back up files.</li><li>Run <code>sudo umount /mnt/rescue</code>, detach the volume in the console, and reattach it (or launch a new instance from that boot volume).</li></ol>
-          <div class="guide-code"><div class="guide-code-head"><span>Mount and inspect a rescued boot volume</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-9-1" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-9-1"># Identify the attached disk &amp; partition
-lsblk -f
-
-# Mount the root partition (replace /dev/sdb1 with your actual partition)
-sudo mkdir -p /mnt/rescue
-sudo mount /dev/sdb1 /mnt/rescue
-
-# Inspect or repair broken configs
-sudo ls -la /mnt/rescue/etc/ssh/
-
-# Always unmount cleanly before detaching in OCI
-sudo umount /mnt/rescue</code></pre></div>
+          <h2>Clone the boot volume and keep the original</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Storage</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Block Storage</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Boot volumes</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Create clone</span></div>
+          <p>Choose a working Linux rescue instance in the same region and availability domain. Check capacity and cost for the extra block storage. When downtime is acceptable, stop the affected VM gracefully and wait for Stopped. Keep the instance and its original boot volume.</p>
+          <ol class="article-steps"><li>Under Storage on the affected instance, verify the boot volume’s name, OCID and availability domain. Find that volume in Boot volumes, select Create clone and give the copy a distinct name.</li><li>Wait for Available and record the clone’s OCID. Run <code>lsblk -f</code> on the rescue VM before attachment to identify existing devices.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/vnc-rescue-recovery-clone.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/vnc-rescue-recovery-clone.png" width="664" height="295" loading="lazy" decoding="async" alt="In Boot volumes, open the source volume’s menu and select Create clone. Use the copy for recovery.">
+            </a>
+            <figcaption><span>In Boot volumes, open the source volume’s menu and select Create clone. Use the copy for recovery. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/ha-using-lb/images/boot-volume-create-clone.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/vnc-rescue-recovery-clone.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="read-clone" tabindex="-1">
+          <h2>Attach the copy to the rescue VM as a data disk</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Compute</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instances</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Rescue VM</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Storage</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Attached block volumes</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Attach block volume</span></div>
+          <p>Find the cloned boot volume in the selector and verify its OCID. Where the VM supports it, choose Paravirtualized with read-only access. After the attachment shows Attached, run <code>lsblk -f</code> again and identify the new disk and filesystem.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/vnc-rescue-recovery-attach.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/vnc-rescue-recovery-attach.png" width="1280" height="557" loading="lazy" decoding="async" alt="The screenshot shows the default read/write mode. For read-only recovery, choose Paravirtualized in the first row and Read-only - shareable in the second.">
+            </a>
+            <figcaption><span>The screenshot shows the default read/write mode. For read-only recovery, choose Paravirtualized in the first row and Read-only - shareable in the second. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/block-volume/images/attach-bv-1.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/vnc-rescue-recovery-attach.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Identify the partition first</p><p>For LVM2_member, encryption or an unfamiliar layout, follow the OS recovery procedure to identify the right volume. Avoid formatting the new disk. Check that you have distinguished the clone from the rescue VM’s root filesystem.</p></aside>
           </section>
           <section class="article-section" id="after-reinstall" tabindex="-1">
-          <h2>Three Quick Checks After Recovery or Reinstall</h2>
-          <p>Before putting the VM back into service:</p>
-          <ul class="article-bullets"><li>Verify disk size (<code>df -h</code> / <code>lsblk</code>) and grow the root partition if you resized the boot volume.</li><li>Test public IPv4, DNS resolution, and IPv6 connectivity.</li><li>Delete temporary console connections and take a boot volume snapshot so future rollbacks take one click.</li></ul>
-          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">VNC, Rescue &amp; Snapshots inside OCI-Start</p><p>OCI-Start integrates Web VNC console access, one-click rescue/DD workflows, and Block Storage snapshots so you can recover quickly—and snapshot before risky changes.</p></aside>
+          <h2>Mount read-only, verify files and detach safely</h2>
+          <p>This example applies only to a plain ext4 partition. Replace the path with the clone’s verified root partition. The <code>noload</code> option skips journal replay, so recent changes may be missing after an unclean shutdown.</p>
+          <ol class="article-steps"><li>Confirm the source device in findmnt and check for <code>ro</code> in its options. Copy files from <code>/mnt/rescue/home</code> or the application directory to independent storage. Check file contents and sizes.</li><li>Leave the mounted directory and run <code>sudo umount /mnt/rescue</code>. After a successful unmount, detach the copy in OCI. Close any temporary console connection you created.</li><li>Verify SSH and application data on the repaired or replacement VM. Confirm you have a usable backup before deciding whether to remove the clone.</li></ol>
+          <div class="guide-code"><div class="guide-code-head"><span>Mount the ext4 copy on the rescue VM</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-9-4" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-9-4">sudo mkdir -p /mnt/rescue
+sudo mount -t ext4 -o ro,noload /dev/REPLACE_WITH_PARTITION /mnt/rescue
+findmnt /mnt/rescue</code></pre></div>
           </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
+          <h2>View the remote screen in OCI-Start</h2>
+          <p>In OCI Instances, choose Serial console from the affected VM’s actions to open the instance console. Before selecting Create console, check that nobody else is using the existing cloud connection. Creating a new one replaces it.</p>
+          <p>Select Create and connect and wait for the browser to display VNC. Enable View only while checking boot errors. Disconnect closes the browser channel and leaves the cloud connection in place. Review and remove your temporary connection in OCI when finished.</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/References/serialconsole.htm" target="_blank" rel="noopener noreferrer">Troubleshooting Instances Using Instance Console Connection ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-clone-bv-boot-volume.htm" target="_blank" rel="noopener noreferrer">Cloning a Boot Volume ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/attach-compute-volume-attachment.htm" target="_blank" rel="noopener noreferrer">Attaching a Block Volume to an Instance ↗</a></li></ul>
+          </aside>
           <nav class="article-pager" aria-label="Guide pagination">
-          <a class="pager-card pager-prev" href="./public-ip-ipv6.html"><span class="pager-dir">← Previous</span><span class="pager-title">09 · Public IPv4 &amp; Native IPv6</span></a>
+          <a class="pager-card pager-prev" href="./public-ip-ipv6.html"><span class="pager-dir">← Previous</span><span class="pager-title">09 · Public IPv4 and IPv6</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
           <p class="reader-toc-title">On this page</p>
           <nav class="toc-nav" id="articleToc">
-            <a href="#method-console">Option 1: Use an OCI Console Connection (Fastest for Firewall/SSH Lockouts)</a>
-            <a href="#method-attach-volume">Option 2: Mount the Boot Volume on Another VM to Repair or Rescue Data</a>
-            <a href="#after-reinstall">Three Quick Checks After Recovery or Reinstall</a>
+            <a href="#method-console">Read the last lines of serial output</a>
+            <a href="#vnc-tunnel">View the screen over a local VNC tunnel</a>
+            <a href="#method-attach-volume">Clone the boot volume and keep the original</a>
+            <a href="#read-clone">Attach the copy to the rescue VM as a data disk</a>
+            <a href="#after-reinstall">Mount read-only, verify files and detach safely</a>
+            <a href="#oci-start">View the remote screen in OCI-Start</a>
           </nav>
         </aside>
       </div>
@@ -268,6 +251,7 @@ sudo umount /mnt/rescue</code></pre></div>
         <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
         <p class="footer-links">
           <a href="../../">Home</a>
+          <a href="../../assets/guides/NOTICE.txt">Console screenshots and licenses</a>
           <a href="./">Guides</a>
           <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>

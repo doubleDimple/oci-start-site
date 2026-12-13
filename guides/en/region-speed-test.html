@@ -14,27 +14,26 @@
   </script>
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
-  <title>Picking an OCI Home Region: Measure First, Follow Hype Last | OCI-Start</title>
-  <meta name="description" content="Your Home Region is permanent and anchors your Always Free compute quota. Here is how to balance latency, ARM stock, and AD count before committing.">
+  <title>Find your OCI home region and compare latency | OCI-Start</title>
+  <meta name="description" content="Locate the home region and its identifier, then compare request times for Tokyo and Seoul from the same network.">
   <link rel="canonical" href="https://oci.objboy.com/guides/en/region-speed-test.html">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/region-speed-test.html">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/region-speed-test.html">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/region-speed-test.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Picking an OCI Home Region: Measure First, Follow Hype Last | OCI-Start">
-  <meta property="og:description" content="Your Home Region is permanent and anchors your Always Free compute quota. Here is how to balance latency, ARM stock, and AD count before committing.">
+  <meta property="og:title" content="Find your OCI home region and compare latency | OCI-Start">
+  <meta property="og:description" content="Locate the home region and its identifier, then compare request times for Tokyo and Seoul from the same network.">
   <meta property="og:url" content="https://oci.objboy.com/guides/en/region-speed-test.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/region-speed-test-regions.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Picking an OCI Home Region: Measure First, Follow Hype Last | OCI-Start">
-  <meta name="twitter:description" content="Your Home Region is permanent and anchors your Always Free compute quota. Here is how to balance latency, ARM stock, and AD count before committing.">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Picking an OCI Home Region: Measure First, Follow Hype Last","description":"Your Home Region is permanent and anchors your Always Free compute quota. Here is how to balance latency, ARM stock, and AD count before committing.","image":"https://oci.objboy.com/assets/shots/dashboard-en-small.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/region-speed-test.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Regions & Latency Testing","item":"https://oci.objboy.com/guides/en/region-speed-test.html"}]}]</script>
+  <meta name="twitter:title" content="Find your OCI home region and compare latency | OCI-Start">
+  <meta name="twitter:description" content="Locate the home region and its identifier, then compare request times for Tokyo and Seoul from the same network.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/region-speed-test-regions.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Find your OCI home region and compare latency","description":"Locate the home region and its identifier, then compare request times for Tokyo and Seoul from the same network.","image":"https://oci.objboy.com/assets/guides/region-speed-test-regions.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/region-speed-test.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Home region and latency","item":"https://oci.objboy.com/guides/en/region-speed-test.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
   <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../guides.css?v=3">
+  <link rel="stylesheet" href="../../sections.css?v=17">
+  <link rel="stylesheet" href="../guides.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -100,187 +99,142 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+          <a class="sidebar-back" href="./">← All guides</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html" aria-current="page"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html" aria-current="page"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
         </aside>
         <article class="reader-article">
           <details class="mobile-chapters">
-            <summary><span>Switch guide (2 / 10)</span><span aria-hidden="true">▾</span></summary>
+            <summary><span>Switch guide (3 / 10)</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+              <a class="sidebar-back" href="./">← All guides</a>
               <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html" aria-current="page"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html" aria-current="page"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
             </div>
           </details>
           <div class="article-meta-bar">
             <span class="article-stage-pill">Basics</span>
-            <span>02 / 10</span>
-            <span>4 min read</span>
+            <span>03 / 10</span>
+            <span>3 min read</span>
           </div>
-          <h1>Picking an OCI Home Region: Measure First, Follow Hype Last</h1>
-          <p class="article-summary">Your Home Region is permanent and anchors your Always Free compute quota. Here is how to balance latency, ARM stock, and AD count before committing.</p>
-          <figure class="article-cover">
-            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Home Region Rules &amp; Latency Comparison">
-  <defs>
-    <pattern id="dg-grid-region-speed-test-en" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
-    </pattern>
-    <marker id="dg-arrow-region-speed-test-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
-    </marker>
-    <marker id="dg-arrow-m-region-speed-test-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
-    </marker>
-  </defs>
-  <rect width="960" height="540" fill="var(--bg)"/>
-  <rect width="960" height="540" fill="url(#dg-grid-region-speed-test-en)"/>
-  
-        <rect x="44" y="34" width="224" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
-  <text x="156" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">REGION SELECTION &amp; RTT</text>
-        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">45+ COMMERCIAL REGIONS</text>
-
-        <!-- Left: Home Region vs Extra Region -->
-        <rect x="44" y="88" width="396" height="190" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="45" y="89" width="394" height="5" rx="2" fill="var(--accent)"/><text x="62" y="118" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">HOME REGION · PERMANENT</text><text x="62" y="144" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Primary Home Region</text><text x="62" y="168" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Owns IAM &amp; all Always Free compute quotas</text>
-        <text x="64" y="210" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Test both daytime & peak evening routing</text>
-        <text x="64" y="236" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 3-AD regions give more ARM capacity pools</text>
-        <text x="64" y="262" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="600">✓ Always Free compute only counts here</text>
-
-        <rect x="44" y="302" width="396" height="196" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="45" y="303" width="394" height="5" rx="2" fill="#d97706"/><text x="62" y="332" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">SUBSCRIBED REGIONS · IRREVERSIBLE</text><text x="62" y="358" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Extra Subscribed Regions</text><text x="62" y="382" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">PAYG only — cannot be unsubscribed once added</text>
-        <text x="64" y="424" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Instances launched here are billed normally</text>
-        <text x="64" y="450" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Keep single-region unless truly needed</text>
-        <text x="64" y="476" fill="#d97706" font-family="var(--mono)" font-size="12.5" font-weight="600">! Subscription cannot be reversed</text>
-
-        <!-- Right: Latency Bar Comparison Card -->
-        <rect x="468" y="88" width="448" height="410" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="494" y="122" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">OCI-START · IN-BROWSER REGION BENCHMARK</text>
-        <text x="494" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">Daytime vs. Peak Evening RTT (Example)</text>
-
-        <!-- Region rows -->
-        
-            <text x="494" y="191" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">Japan · Tokyo</text>
-            <text x="612" y="191" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ap-tokyo-1</text>
-            <rect x="494" y="199" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
-            <rect x="494" y="199" width="118" height="12" rx="6" fill="var(--accent)"/>
-            <text x="824" y="209" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">58 ms</text>
-            <text x="888" y="191" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
-          
-            <text x="494" y="241" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">Korea · Chuncheon</text>
-            <text x="612" y="241" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ap-chuncheon-1</text>
-            <rect x="494" y="249" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
-            <rect x="494" y="249" width="132" height="12" rx="6" fill="var(--accent)"/>
-            <text x="824" y="259" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">66 ms</text>
-            <text x="888" y="241" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
-          
-            <text x="494" y="291" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">Singapore</text>
-            <text x="612" y="291" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ap-singapore-1</text>
-            <rect x="494" y="299" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
-            <rect x="494" y="299" width="162" height="12" rx="6" fill="var(--accent)"/>
-            <text x="824" y="309" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">84 ms</text>
-            <text x="888" y="291" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
-          
-            <text x="494" y="341" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">US West · San Jose</text>
-            <text x="612" y="341" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">us-sanjose-1</text>
-            <rect x="494" y="349" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
-            <rect x="494" y="349" width="238" height="12" rx="6" fill="#4c7c66"/>
-            <text x="824" y="359" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">148 ms</text>
-            <text x="888" y="341" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
-          
-            <text x="494" y="391" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">US West · Phoenix</text>
-            <text x="612" y="391" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">us-phoenix-1</text>
-            <rect x="494" y="399" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
-            <rect x="494" y="399" width="256" height="12" rx="6" fill="#4c7c66"/>
-            <text x="824" y="409" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">162 ms</text>
-            <text x="888" y="391" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">3 ADs</text>
-          
-            <text x="494" y="441" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">EU · Frankfurt</text>
-            <text x="612" y="441" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">eu-frankfurt-1</text>
-            <rect x="494" y="449" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
-            <rect x="494" y="449" width="292" height="12" rx="6" fill="#4c7c66"/>
-            <text x="824" y="459" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">194 ms</text>
-            <text x="888" y="441" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">3 ADs</text>
-          
-      
-</svg>
-          </figure>
+          <h1>Find your OCI home region and compare latency</h1>
+          <p class="article-summary">Locate the home region and its identifier, then compare request times for Tokyo and Seoul from the same network.</p>
           <div class="author-note">
-            <div class="author-note-label">Before we start</div>
-            <p>Choosing your Home Region is the one truly irreversible choice when opening an OCI account. Too many people pick whatever region is trending online, only to discover their ISP routes around the globe or ARM stock stays dry for weeks.</p>
+            <div class="author-note-label">Before you begin</div>
+            <p>If you are still signing up, skip to the latency test. If you already have an account, check the region list first. The city at the top of the Console may simply be the last region you selected.</p>
           </div>
           <section class="article-section" id="home-region-rule" tabindex="-1">
-          <h2>Home Region vs. Subscribed Regions</h2>
-          <p>Your Home Region holds your IAM identities and policies—and crucially, Always Free compute resources only count inside your Home Region.</p>
-          <p>PAYG accounts can subscribe to extra commercial regions, but resources launched outside your Home Region are billed normally. That makes getting the Home Region right worth a few minutes upfront.</p>
-          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Region subscriptions cannot be undone</p><p>Once you subscribe a tenancy to an extra region in the console, OCI does not let you unsubscribe. Only add regions you actually intend to deploy into.</p></aside>
+          <h2>Find the row marked Home Region</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Region menu</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Manage regions</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Infrastructure regions</span></div>
+          <ol class="article-steps"><li>Open the region menu in the top bar, select Manage regions and look for the <strong>Home Region</strong> label.</li><li>Read the Region identifier in the same row. For the <code>region</code> field in an API configuration, use the identifier of the region that hosts your target resources.</li><li>Check the subscription status. <code>Subscribed</code> marks a region your tenancy has already joined. You can view the list and run latency tests without adding a subscription.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/region-speed-test-regions.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/region-speed-test-regions.png" width="1280" height="740" loading="lazy" decoding="async" alt="This tenancy’s home region is US East (Ashburn), identified by us-ashburn-1. Tokyo is also subscribed, but only Ashburn carries the Home Region label.">
+            </a>
+            <figcaption><span>This tenancy’s home region is US East (Ashburn), identified by us-ashburn-1. Tokyo is also subscribed, but only Ashburn carries the Home Region label. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/manage-regions.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/region-speed-test-regions.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Your home region is fixed when the tenancy is created</p><p>Region subscriptions are permanent. Adding a region leaves your Always Free compute and block storage allowances in the home region.</p></aside>
           </section>
-          <section class="article-section" id="how-to-choose" tabindex="-1">
-          <h2>Three Things That Actually Matter</h2>
-          <p>Ignore blanket rankings—routing varies dramatically by ISP and location:</p>
-          <ul class="article-bullets"><li>Your own latency &amp; packet loss: Nearby APAC regions (Tokyo, Osaka, Seoul, Singapore) offer low RTT, while US West (San Jose, Phoenix) or Europe (Frankfurt, London) can be steadier during peak hours depending on your carrier.</li><li>ARM capacity pressure: The most crowded free-tier regions see the fiercest A1.Flex contention. Less hyped regions often provision faster if the latency fits your use case.</li><li>Multi-AD availability: Major regions like Phoenix, Ashburn, Frankfurt, and London have 3 Availability Domains (AD-1 through AD-3), giving you three separate pools to try when capacity is tight.</li></ul>
+          <section class="article-section" id="switch-region" tabindex="-1">
+          <h2>Recover an empty instance list after switching</h2>
+          <p>Open the region menu and select the region where you created the VM. Go to Compute → Instances and check the compartment filter. Switching regions changes the Console view while existing instances stay in their original region.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/region-speed-test-menu.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/region-speed-test-menu.png" width="219" height="409" loading="lazy" decoding="async" alt="Select a city to change the current region. Manage regions at the bottom opens the subscription list.">
+            </a>
+            <figcaption><span>Select a city to change the current region. Manage regions at the bottom opens the subscription list. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/console-tour/images/regions.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/region-speed-test-menu.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
           </section>
           <section class="article-section" id="speed-test-steps" tabindex="-1">
-          <h2>Test Both Daytime and Peak Evening Hours</h2>
-          <p>Every commercial OCI region exposes public Object Storage endpoints, so you can gauge round-trip times straight from your browser before launching anything.</p>
-          <p>Run a pass during the day and another during local evening peak hours—a region that stays flat at 9 PM beats one that looks fast only at noon.</p>
-          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">Built right into OCI-Start</p><p>Open the Region Latency Test in OCI-Start to benchmark 45+ OCI commercial regions directly from your browser, and use the built-in probe monitor to track ongoing packet loss once your instances are live.</p></aside>
+          <h2>Compare Tokyo and Seoul from your network</h2>
+          <p>Open a terminal on the computer you normally use. The command below sends one request to each public Object Storage endpoint without credentials. To test other regions, check their Object Storage endpoints in the API reference below.</p>
+          <ul class="article-bullets"><li>Each line ends with the total request time. For example, <code>0.120s</code> means 120 milliseconds. A <code>404</code> at the root path still indicates an HTTP response. Log <code>000</code> and timeouts as failures.</li></ul>
+          <div class="guide-code"><div class="guide-code-head"><span>Bash / Zsh</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-2-2" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-2-2">for region in ap-tokyo-1 ap-seoul-1; do
+  curl -sS -I -o /dev/null --max-time 10 \
+    -w &quot;$region  HTTP %{http_code}  %{time_total}s\n&quot; \
+    &quot;https://objectstorage.$region.oraclecloud.com/&quot;
+done</code></pre></div>
           </section>
+          <section class="article-section" id="how-to-choose" tabindex="-1">
+          <h2>Compare consistency at the times you use the service</h2>
+          <p>Run three rounds during the day and three during your usual working hours, using the same method throughout. Suppose one region returns 80 ms, a timeout and 350 ms in the evening. Another returns 110, 112 and 115 ms. The second has been more consistent for evening access.</p>
+          <p>Request times include connection setup and service response time. They tell you little about a VM’s bandwidth, packet loss or available A1 capacity. Check that each shortlisted region offers the services and shapes you need.</p>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
+          <h2>Compare regions and check subscriptions in OCI-Start</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI Latency Test</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Run again</span></div>
+          <p>Open Latency Test in the web app on your usual network. Your browser queries regional Object Storage endpoints in parallel. It repeats each successful first request and displays the lower valid time. Select Run again for a few more rounds and watch for recurring timeouts.</p>
+          <p>If you have imported the tenant and have permission, open OCI Tenants and select Region subscriptions from its actions menu. Search for the region identifier under Subscribed to check the home region and subscription status. Latency testing requires no new subscriptions.</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/regions/managingregions.htm" target="_blank" rel="noopener noreferrer">Managing Regions ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/regions/To_subscribe_to_an_infrastructure_region.htm" target="_blank" rel="noopener noreferrer">Subscribing to an Infrastructure Region ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/api/" target="_blank" rel="noopener noreferrer">Oracle Cloud Infrastructure API Reference and Endpoints ↗</a></li></ul>
+          </aside>
           <nav class="article-pager" aria-label="Guide pagination">
-          <a class="pager-card pager-prev" href="./concepts-free-tier.html"><span class="pager-dir">← Previous</span><span class="pager-title">01 · Core Concepts &amp; Free Tier</span></a>
-          <a class="pager-card pager-next" href="./iam-password-policy.html"><span class="pager-dir">Next →</span><span class="pager-title">03 · IAM Admins &amp; Password Policy</span></a>
+          <a class="pager-card pager-prev" href="./concepts-free-tier.html"><span class="pager-dir">← Previous</span><span class="pager-title">02 · Free compute and storage</span></a>
+          <a class="pager-card pager-next" href="./iam-password-policy.html"><span class="pager-dir">Next →</span><span class="pager-title">04 · Password expiry and admin access</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
           <p class="reader-toc-title">On this page</p>
           <nav class="toc-nav" id="articleToc">
-            <a href="#home-region-rule">Home Region vs. Subscribed Regions</a>
-            <a href="#how-to-choose">Three Things That Actually Matter</a>
-            <a href="#speed-test-steps">Test Both Daytime and Peak Evening Hours</a>
+            <a href="#home-region-rule">Find the row marked Home Region</a>
+            <a href="#switch-region">Recover an empty instance list after switching</a>
+            <a href="#speed-test-steps">Compare Tokyo and Seoul from your network</a>
+            <a href="#how-to-choose">Compare consistency at the times you use the service</a>
+            <a href="#oci-start">Compare regions and check subscriptions in OCI-Start</a>
           </nav>
         </aside>
       </div>
@@ -293,6 +247,7 @@
         <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
         <p class="footer-links">
           <a href="../../">Home</a>
+          <a href="../../assets/guides/NOTICE.txt">Console screenshots and licenses</a>
           <a href="./">Guides</a>
           <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>

@@ -14,27 +14,26 @@
   </script>
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
-  <title>Bulletproof OCI MFA: TOTP App, Email Backup, and Bypass Codes | OCI-Start</title>
-  <meta name="description" content="Don't try to strip MFA off your account—set up a three-layer safety net (standard TOTP app, email factor, and bypass codes) so a lost phone never locks you out.">
+  <title>Save an OCI MFA bypass code before changing phones | OCI-Start</title>
+  <meta name="description" content="Generate a single-use code while your old phone still works. Test the new device before removing the old one.">
   <link rel="canonical" href="https://oci.objboy.com/guides/en/mfa-bypass-code.html">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/mfa-bypass-code.html">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/mfa-bypass-code.html">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/mfa-bypass-code.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Bulletproof OCI MFA: TOTP App, Email Backup, and Bypass Codes | OCI-Start">
-  <meta property="og:description" content="Don't try to strip MFA off your account—set up a three-layer safety net (standard TOTP app, email factor, and bypass codes) so a lost phone never locks you out.">
+  <meta property="og:title" content="Save an OCI MFA bypass code before changing phones | OCI-Start">
+  <meta property="og:description" content="Generate a single-use code while your old phone still works. Test the new device before removing the old one.">
   <meta property="og:url" content="https://oci.objboy.com/guides/en/mfa-bypass-code.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/mfa-bypass-code-enroll.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Bulletproof OCI MFA: TOTP App, Email Backup, and Bypass Codes | OCI-Start">
-  <meta name="twitter:description" content="Don't try to strip MFA off your account—set up a three-layer safety net (standard TOTP app, email factor, and bypass codes) so a lost phone never locks you out.">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Bulletproof OCI MFA: TOTP App, Email Backup, and Bypass Codes","description":"Don't try to strip MFA off your account—set up a three-layer safety net (standard TOTP app, email factor, and bypass codes) so a lost phone never locks you out.","image":"https://oci.objboy.com/assets/shots/dashboard-en-small.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/mfa-bypass-code.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"MFA & Bypass Codes","item":"https://oci.objboy.com/guides/en/mfa-bypass-code.html"}]}]</script>
+  <meta name="twitter:title" content="Save an OCI MFA bypass code before changing phones | OCI-Start">
+  <meta name="twitter:description" content="Generate a single-use code while your old phone still works. Test the new device before removing the old one.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/mfa-bypass-code-enroll.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Save an OCI MFA bypass code before changing phones","description":"Generate a single-use code while your old phone still works. Test the new device before removing the old one.","image":"https://oci.objboy.com/assets/guides/mfa-bypass-code-enroll.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/mfa-bypass-code.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"MFA and bypass codes","item":"https://oci.objboy.com/guides/en/mfa-bypass-code.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
   <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../guides.css?v=3">
+  <link rel="stylesheet" href="../../sections.css?v=17">
+  <link rel="stylesheet" href="../guides.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -100,161 +99,144 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="Guides">
-          <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+          <a class="sidebar-back" href="./">← All guides</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html" aria-current="page"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html" aria-current="page"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
         </aside>
         <article class="reader-article">
           <details class="mobile-chapters">
-            <summary><span>Switch guide (4 / 10)</span><span aria-hidden="true">▾</span></summary>
+            <summary><span>Switch guide (5 / 10)</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+              <a class="sidebar-back" href="./">← All guides</a>
               <div class="sidebar-group">
           <p class="sidebar-group-title">Basics</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">Security &amp; API</p>
+          <p class="sidebar-group-title">Account security</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html" aria-current="page"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html" aria-current="page"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">Compute &amp; Network</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
           </ul>
         </div>
             </div>
           </details>
           <div class="article-meta-bar">
-            <span class="article-stage-pill">Security &amp; API</span>
-            <span>04 / 10</span>
-            <span>6 min read</span>
+            <span class="article-stage-pill">Account security</span>
+            <span>05 / 10</span>
+            <span>4 min read</span>
           </div>
-          <h1>Bulletproof OCI MFA: TOTP App, Email Backup, and Bypass Codes</h1>
-          <p class="article-summary">Don't try to strip MFA off your account—set up a three-layer safety net (standard TOTP app, email factor, and bypass codes) so a lost phone never locks you out.</p>
-          <figure class="article-cover">
-            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Three-Layer MFA Recovery Architecture">
-  <defs>
-    <pattern id="dg-grid-mfa-bypass-code-en" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
-    </pattern>
-    <marker id="dg-arrow-mfa-bypass-code-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
-    </marker>
-    <marker id="dg-arrow-m-mfa-bypass-code-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
-    </marker>
-  </defs>
-  <rect width="960" height="540" fill="var(--bg)"/>
-  <rect width="960" height="540" fill="url(#dg-grid-mfa-bypass-code-en)"/>
-  
-        <rect x="44" y="34" width="224" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
-  <text x="156" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">3-LAYER MFA SAFETY NET</text>
-        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">NEVER GET LOCKED OUT</text>
-
-        <!-- Top center sign-in node -->
-        <rect x="300" y="84" width="360" height="72" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.8"/>
-        <text x="480" y="114" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">ORACLE CLOUD CONSOLE</text>
-        <text x="480" y="140" text-anchor="middle" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">2-Step Verification Sign-in Gate</text>
-
-        <!-- Connector lines -->
-        <path d="M 480 156 L 480 186 M 176 186 L 784 186 M 176 186 L 176 218 M 480 186 L 480 218 M 784 186 L 784 218" fill="none" stroke="var(--brand)" stroke-width="2" marker-end="url(#dg-arrow-mfa-bypass-code-en)"/>
-
-        <!-- 3 Layers -->
-        <rect x="44" y="224" width="264" height="270" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="45" y="225" width="262" height="5" rx="2" fill="var(--accent)"/><text x="62" y="254" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">LAYER 01 · PRIMARY</text><text x="62" y="280" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Standard TOTP App</text><text x="62" y="304" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Bitwarden / 1Password / 2FAS</text>
-        <text x="62" y="338" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• No proprietary app needed</text>
-        <text x="62" y="366" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Export raw Secret Key</text>
-        <text x="62" y="394" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Restore on new phone fast</text>
-        <rect x="62" y="424" width="228" height="46" rx="6" fill="var(--brand-soft)"/>
-        <text x="74" y="452" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">→ Sync in OCI-Start MFA Vault</text>
-
-        <rect x="348" y="224" width="264" height="270" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="349" y="225" width="262" height="5" rx="2" fill="#2e7d52"/><text x="366" y="254" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">LAYER 02 · BACKUP</text><text x="366" y="280" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Email Verification</text><text x="366" y="304" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">When phone is unavailable</text>
-        <text x="366" y="338" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Enable Email in Domain MFA</text>
-        <text x="366" y="366" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Default hides Email factor</text>
-        <text x="366" y="394" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Enroll inbox in My profile</text>
-        <rect x="366" y="424" width="228" height="46" rx="6" fill="var(--bg-soft)"/>
-        <text x="378" y="452" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700">✓ Configurable in OCI-Start</text>
-
-        <rect x="652" y="224" width="264" height="270" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="653" y="225" width="262" height="5" rx="2" fill="#d97706"/><text x="670" y="254" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">LAYER 03 · EMERGENCY</text><text x="670" y="280" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Offline Bypass Code</text><text x="670" y="304" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Bypass Code (User Security)</text>
-        <text x="670" y="338" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Users → Security → Bypass</text>
-        <text x="670" y="366" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Set uses & long validity</text>
-        <text x="670" y="394" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Store offline, rotate anytime</text>
-        <rect x="670" y="424" width="228" height="46" rx="6" fill="var(--bg-soft)"/>
-        <text x="682" y="452" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700">! Last-resort recovery ticket</text>
-      
-</svg>
-          </figure>
+          <h1>Save an OCI MFA bypass code before changing phones</h1>
+          <p class="article-summary">Generate a single-use code while your old phone still works. Test the new device before removing the old one.</p>
           <div class="author-note">
-            <div class="author-note-label">Before we start</div>
-            <p>Too many people get locked out of OCI when they wipe a phone without exporting their authenticator. The fix isn't turning MFA off—it's setting up a clean backup path before you ever need it.</p>
+            <div class="author-note-label">Before you begin</div>
+            <p>Stuck waiting for a push notification? Skip to “Sign in without a push notification.” Generating your own code requires an active session. If you have neither a saved code nor another enrolled method, ask your administrator for help.</p>
           </div>
-          <section class="article-section" id="why-not-disable" tabindex="-1">
-          <h2>Don't Turn MFA Off—Make It Resilient Instead</h2>
-          <p>OCI's default Identity Domain sign-on policies enforce MFA by default, and running a cloud root account without it is asking for trouble. Pair a portable TOTP secret with Email MFA and a stored bypass code so everyday login stays fast while recovery stays painless.</p>
-          </section>
           <section class="article-section" id="totp-app" tabindex="-1">
-          <h2>Layer 1: Standard TOTP App (With Exportable Secret)</h2>
-          <p>You do not have to use Oracle's proprietary authenticator app—standard TOTP apps like Bitwarden, 1Password, 2FAS, or Ente Auth work seamlessly.</p>
-          <ol class="article-steps"><li>Click your profile avatar (top right) → My profile → Security → 2-Step Verification.</li><li>Click Enable / Add and choose Mobile App.</li><li>Scan the QR code AND save the raw secret key into your password manager (or OCI-Start's MFA Backup) so switching phones later takes seconds.</li></ol>
-          </section>
-          <section class="article-section" id="email-mfa" tabindex="-1">
-          <h2>Layer 2: Enable Email as a Secondary MFA Factor</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">Identity &amp; Security</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Domains</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Default</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Security</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">MFA</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Email</span></div>
-          <p>Email verification is often hidden until you allow it at the domain level:</p>
-          <ol class="article-steps"><li>Go to Identity &amp; Security → Domains → Default → Security → MFA.</li><li>Check Email as an allowed factor and save.</li><li>Return to My profile → Security → 2-Step Verification and enroll your email address. Now you can verify via email whenever your phone isn't handy.</li></ol>
+          <h2>Check that your authenticator is enrolled</h2>
+          <p>Already approving sign-ins or entering mobile passcodes? Go to the next section. If you see Enable Secure Verification during your first sign-in, enroll a method first.</p>
+          <ol class="article-steps"><li>Choose Mobile App. Scan the QR code on your sign-in page with Oracle Mobile Authenticator and complete verification. Keep that QR code private because it contains enrollment data.</li><li>Wait for Successfully Enrolled and select Done. If FIDO Authenticator is available, you can also enroll a separate security key as a backup.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/mfa-bypass-code-enroll.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/mfa-bypass-code-enroll.png" width="1280" height="726" loading="lazy" decoding="async" alt="This identity domain offers a mobile app and a FIDO authenticator at enrollment. Your domain controls which methods appear.">
+            </a>
+            <figcaption><span>This identity domain offers a mobile app and a FIDO authenticator at enrollment. Your domain controls which methods appear. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/select-mfa-method.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/mfa-bypass-code-enroll.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
           </section>
           <section class="article-section" id="bypass-code" tabindex="-1">
-          <h2>Layer 3: Generate an Offline Bypass Code</h2>
-          <p>Think of a bypass code as your physical spare key if both phone and inbox are temporarily unavailable:</p>
-          <ol class="article-steps"><li>Open Identity &amp; Security → Domains → Default → Users and click your user record.</li><li>Open the Security tab → Bypass code → Generate.</li><li>Choose a small usage count and desired expiration window, then store the generated code offline in an encrypted vault.</li></ol>
-          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">Store TOTP secrets safely in OCI-Start</p><p>OCI-Start includes an MFA Backup tool that generates live 6-digit TOTP codes locally, protected by Data Vault encryption and encrypted migration backups.</p></aside>
+          <h2>Generate a code in your profile</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Profile menu</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">User settings</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Security</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Bypass codes</span></div>
+          <ol class="article-steps"><li>Open the profile menu at the top right and select User settings. On the My profile page, select Security.</li><li>Under Bypass codes, choose Generate. Store the code with the tenancy and username somewhere secure that you can still access if you lose your phone, such as encrypted offline storage.</li><li>Check that you can retrieve the record before closing the dialog. A code you generate yourself has no expiry date and works once. After using it, generate a replacement and update your record.</li></ol>
           </section>
+          <section class="article-section" id="alternative-login" tabindex="-1">
+          <h2>Sign in without a push notification</h2>
+          <ol class="article-steps"><li>Enter your username and password. While the page is waiting for your phone, select Show alternative login methods.</li><li>Select an enrolled backup method or choose Use a bypass code and enter the saved code. If neither is available, ask a domain administrator to verify your identity and issue a temporary code. If you’re the only administrator, contact Oracle Support.</li><li>Return to Security → 2-Step Verification and enroll your new device. Keep that session open while testing the new device in a private window. Remove the old device once the test succeeds.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/mfa-bypass-code-alternative.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/mfa-bypass-code-alternative.png" width="1280" height="615" loading="lazy" decoding="async" alt="The blue link at the bottom of the waiting screen lets you switch verification methods.">
+            </a>
+            <figcaption><span>The blue link at the bottom of the waiting screen lets you switch verification methods. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/sso-multi-factor-authentication.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/mfa-bypass-code-alternative.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="email-mfa" tabindex="-1">
+          <h2>If bypass codes or email are missing</h2>
+          <p>Confirm that you’ve enrolled in two-step verification. Ask your administrator to check the factors allowed in your domain and the Console sign-on rule. A recovery email address alone doesn’t enable email verification at sign-in.</p>
+          <p>The administrator view below shows which factors the domain allows. Each user still needs to generate a code on their own Security page.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/mfa-bypass-code-factors.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/mfa-bypass-code-factors.png" width="652" height="589" loading="lazy" decoding="async" alt="In this domain’s MFA settings, Bypass code is enabled and Email is off.">
+            </a>
+            <figcaption><span>In this domain’s MFA settings, Bypass code is enabled and Email is off. <span class="guide-credit"><a href="https://docs.oracle.com/en-us/iaas/Content/Security/Reference/iam_security_topic-iam_mfa_with_identity_domains.htm" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/mfa-bypass-code-factors.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
+          <h2>Check MFA status in OCI-Start</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI Tenants</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">User management</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Multi-factor auth</span></div>
+          <p>Open the tenant’s … menu and choose User management. With domain security permissions, select Multi-factor auth and refresh the status of email, SMS or push, and authenticator codes. The email switch affects the tenant as a whole. Leave it unchanged when replacing your phone.</p>
+          <p>If you previously backed up a compatible TOTP account on an OCI-Start installation you trust, open Tools → MFA backup, search for its name and copy the current code. Generate bypass codes in the OCI Console and keep them separately.</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/usersettings/generate-bypass-code.htm" target="_blank" rel="noopener noreferrer">Generating a Bypass Code ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/mfa/manage-2-step-verification.htm" target="_blank" rel="noopener noreferrer">Managing 2-Step Verification ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/usersettings/sign-in-identity-domain-alternative-login-method.htm" target="_blank" rel="noopener noreferrer">Signing In to an Identity Domain Using an Alternative Login Method ↗</a></li></ul>
+          </aside>
           <nav class="article-pager" aria-label="Guide pagination">
-          <a class="pager-card pager-prev" href="./iam-password-policy.html"><span class="pager-dir">← Previous</span><span class="pager-title">03 · IAM Admins &amp; Password Policy</span></a>
-          <a class="pager-card pager-next" href="./api-key-least-privilege.html"><span class="pager-dir">Next →</span><span class="pager-title">05 · API Keys &amp; Least Privilege</span></a>
+          <a class="pager-card pager-prev" href="./iam-password-policy.html"><span class="pager-dir">← Previous</span><span class="pager-title">04 · Password expiry and admin access</span></a>
+          <a class="pager-card pager-next" href="./domain-security-alerts.html"><span class="pager-dir">Next →</span><span class="pager-title">06 · Identity domain email</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="On this page">
           <p class="reader-toc-title">On this page</p>
           <nav class="toc-nav" id="articleToc">
-            <a href="#why-not-disable">Don't Turn MFA Off—Make It Resilient Instead</a>
-            <a href="#totp-app">Layer 1: Standard TOTP App (With Exportable Secret)</a>
-            <a href="#email-mfa">Layer 2: Enable Email as a Secondary MFA Factor</a>
-            <a href="#bypass-code">Layer 3: Generate an Offline Bypass Code</a>
+            <a href="#totp-app">Check that your authenticator is enrolled</a>
+            <a href="#bypass-code">Generate a code in your profile</a>
+            <a href="#alternative-login">Sign in without a push notification</a>
+            <a href="#email-mfa">If bypass codes or email are missing</a>
+            <a href="#oci-start">Check MFA status in OCI-Start</a>
           </nav>
         </aside>
       </div>
@@ -267,6 +249,7 @@
         <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
         <p class="footer-links">
           <a href="../../">Home</a>
+          <a href="../../assets/guides/NOTICE.txt">Console screenshots and licenses</a>
           <a href="./">Guides</a>
           <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>

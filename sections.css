@@ -580,11 +580,8 @@
 }
 .guide-preview-card {
   position: relative;
-  grid-row: span 3;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  grid-template-rows: subgrid;
-  row-gap: 0;
   min-inline-size: 0;
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -600,33 +597,29 @@
   outline: 2px solid var(--brand);
   outline-offset: 4px;
 }
-.guide-preview-media {
-  position: relative;
+.guide-preview-media, .guide-card-media {
   aspect-ratio: 16 / 9;
-  border-block-end: 1px solid var(--divider);
-  background: var(--bg);
-  overflow: clip;
-}
-.guide-preview-media svg.oci-diagram {
-  display: block;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
   inline-size: 100%;
-  block-size: 100%;
+  min-block-size: 0;
+  padding: clamp(12px, 1.5vw, 22px);
+  border-block-end: 1px solid var(--divider);
+  background: var(--bg-soft);
 }
-html[lang="en"] [data-diagram-lang="zh"],
-html[lang="zh-CN"] [data-diagram-lang="en"] {
+.guide-preview-media img, .guide-card-media img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  box-shadow: 0 1px 3px rgb(25 28 25 / .12), 0 6px 12px rgb(25 28 25 / .05);
+}
+html[lang="en"] :is(.guides-featured, .guides-syllabus) [lang="zh-CN"],
+html[lang="zh-CN"] :is(.guides-featured, .guides-syllabus) [lang="en"] {
   display: none;
-}
-.guide-preview-num {
-  position: absolute;
-  inset-block-start: 10px;
-  inset-inline-start: 10px;
-  padding: 3px 8px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--bg-elv);
-  color: var(--brand);
-  font: 700 .7rem/1 var(--mono);
-  z-index: 1;
 }
 .guide-preview-body { padding: 16px 18px 14px; }
 .guide-preview-body h3 {
@@ -807,7 +800,6 @@ html[lang="zh-CN"] [data-diagram-lang="en"] {
   .sponsors { grid-template-columns: repeat(3,minmax(0,1fr)); border-right: 0; border-bottom: 0; }
   .sponsors li, .sponsors li + li { border: 0; border-right: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
   .guides-featured, .guides-syllabus { grid-template-columns: minmax(0, 1fr); }
-  .guide-preview-card { grid-row: auto; grid-template-rows: auto 1fr auto; }
 }
 @media (max-width: 720px) {
   :is(#screenshots, #quick-start, #all-features, #guides, #community, #faq) .section-head { display: block; }

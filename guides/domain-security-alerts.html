@@ -14,27 +14,26 @@
   </script>
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
-  <title>身份域安全通知怎么配？账号一有风吹草动第一时间收提醒 | OCI-Start</title>
-  <meta name="description" content="花三分钟把 Identity Domain 的关键事件通知和审计日志打通，有人改密码、加用户或改 MFA 时立刻能收到邮件。">
+  <title>OCI 改了密码却没收到邮件？检查身份域通知 | OCI-Start</title>
+  <meta name="description" content="核对密码变更、账号锁定和陌生设备登录提醒。用投递报告查邮件发给了谁、有没有送达。">
   <link rel="canonical" href="https://oci.objboy.com/guides/domain-security-alerts.html">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/domain-security-alerts.html">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/domain-security-alerts.html">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/domain-security-alerts.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="身份域安全通知怎么配？账号一有风吹草动第一时间收提醒 | OCI-Start">
-  <meta property="og:description" content="花三分钟把 Identity Domain 的关键事件通知和审计日志打通，有人改密码、加用户或改 MFA 时立刻能收到邮件。">
+  <meta property="og:title" content="OCI 改了密码却没收到邮件？检查身份域通知 | OCI-Start">
+  <meta property="og:description" content="核对密码变更、账号锁定和陌生设备登录提醒。用投递报告查邮件发给了谁、有没有送达。">
   <meta property="og:url" content="https://oci.objboy.com/guides/domain-security-alerts.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="720">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/domain-security-alerts-settings.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="身份域安全通知怎么配？账号一有风吹草动第一时间收提醒 | OCI-Start">
-  <meta name="twitter:description" content="花三分钟把 Identity Domain 的关键事件通知和审计日志打通，有人改密码、加用户或改 MFA 时立刻能收到邮件。">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"身份域安全通知怎么配？账号一有风吹草动第一时间收提醒","description":"花三分钟把 Identity Domain 的关键事件通知和审计日志打通，有人改密码、加用户或改 MFA 时立刻能收到邮件。","image":"https://oci.objboy.com/assets/shots/dashboard-zh-small.png","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/domain-security-alerts.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"身份域安全通知设置","item":"https://oci.objboy.com/guides/domain-security-alerts.html"}]}]</script>
+  <meta name="twitter:title" content="OCI 改了密码却没收到邮件？检查身份域通知 | OCI-Start">
+  <meta name="twitter:description" content="核对密码变更、账号锁定和陌生设备登录提醒。用投递报告查邮件发给了谁、有没有送达。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/domain-security-alerts-settings.jpg">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"OCI 改了密码却没收到邮件？检查身份域通知","description":"核对密码变更、账号锁定和陌生设备登录提醒。用投递报告查邮件发给了谁、有没有送达。","image":"https://oci.objboy.com/assets/guides/domain-security-alerts-settings.jpg","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/domain-security-alerts.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"身份域邮件通知","item":"https://oci.objboy.com/guides/domain-security-alerts.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="./guides.css?v=3">
+  <link rel="stylesheet" href="../sections.css?v=17">
+  <link rel="stylesheet" href="./guides.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -100,30 +99,30 @@
     <div class="container">
       <div class="reader-layout">
         <aside class="reader-sidebar" aria-label="实战教程">
-          <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+          <a class="sidebar-back" href="./">← 返回教程目录</a>
           <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">安全与 API</p>
+          <p class="sidebar-group-title">账号安全</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html" aria-current="page"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html" aria-current="page"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">实例与网络</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
           </ul>
         </div>
         </aside>
@@ -131,140 +130,104 @@
           <details class="mobile-chapters">
             <summary><span>切换章节（6 / 10）</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
-              <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+              <a class="sidebar-back" href="./">← 返回教程目录</a>
               <div class="sidebar-group">
           <p class="sidebar-group-title">入门基础</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
-            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">安全与 API</p>
+          <p class="sidebar-group-title">账号安全</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
-            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
-            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
-            <li><a class="sidebar-link" href="./domain-security-alerts.html" aria-current="page"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html" aria-current="page"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
           <p class="sidebar-group-title">实例与网络</p>
           <ul class="sidebar-list">
-            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
-            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
-            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
-            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
           </ul>
         </div>
             </div>
           </details>
           <div class="article-meta-bar">
-            <span class="article-stage-pill">安全与 API</span>
+            <span class="article-stage-pill">账号安全</span>
             <span>06 / 10</span>
-            <span>约 4 分钟阅读</span>
+            <span>约 3 分钟阅读</span>
           </div>
-          <h1>身份域安全通知怎么配？账号一有风吹草动第一时间收提醒</h1>
-          <p class="article-summary">花三分钟把 Identity Domain 的关键事件通知和审计日志打通，有人改密码、加用户或改 MFA 时立刻能收到邮件。</p>
-          <figure class="article-cover">
-            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI 身份域安全事件与实时告警链路">
-  <defs>
-    <pattern id="dg-grid-domain-security-alerts-zh" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
-    </pattern>
-    <marker id="dg-arrow-domain-security-alerts-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
-    </marker>
-    <marker id="dg-arrow-m-domain-security-alerts-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
-    </marker>
-  </defs>
-  <rect width="960" height="540" fill="var(--bg)"/>
-  <rect width="960" height="540" fill="url(#dg-grid-domain-security-alerts-zh)"/>
-  
-        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
-  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">身份域安全通知链路</text>
-        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">IDENTITY DOMAIN → AUDIT → NOTIFY</text>
-
-        <!-- Column 1: Triggers -->
-        <rect x="44" y="96" width="262" height="390" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
-        <text x="66" y="130" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">01 · 关键敏感动作</text>
-        
-          <rect x="64" y="152" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
-          <circle cx="84" cy="181" r="5" fill="var(--accent)"/>
-          <text x="98" y="186" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">修改 / 重置密码</text>
-        
-          <rect x="64" y="230" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
-          <circle cx="84" cy="259" r="5" fill="var(--accent)"/>
-          <text x="98" y="264" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">新增管理员用户</text>
-        
-          <rect x="64" y="308" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
-          <circle cx="84" cy="337" r="5" fill="var(--accent)"/>
-          <text x="98" y="342" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">增删 MFA / 生成绕过码</text>
-        
-          <rect x="64" y="386" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
-          <circle cx="84" cy="415" r="5" fill="var(--accent)"/>
-          <text x="98" y="420" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">异常登录账户锁定</text>
-        
-
-        <line x1="308" y1="290" x2="354" y2="290" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-domain-security-alerts-zh)"/>
-
-        <!-- Column 2: Default Domain Notifications -->
-        <rect x="358" y="144" width="244" height="292" rx="12" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.8"/>
-        <rect x="359" y="145" width="242" height="6" rx="2" fill="var(--accent)"/>
-        <text x="380" y="182" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">02 · DEFAULT DOMAIN</text>
-        <text x="380" y="212" fill="var(--text-1)" font-family="var(--sans)" font-size="18" font-weight="700">域设置 · 通知中心</text>
-        <text x="380" y="244" fill="var(--text-2)" font-family="var(--mono)" font-size="12">Domains → Default</text>
-        <text x="380" y="266" fill="var(--text-2)" font-family="var(--mono)" font-size="12">→ Settings → Notifications</text>
-        <rect x="380" y="294" width="200" height="52" rx="7" fill="var(--brand-soft)"/>
-        <text x="394" y="325" fill="var(--brand)" font-family="var(--sans)" font-size="13.5" font-weight="700">✓ 秒级触发安全邮件</text>
-        <rect x="380" y="360" width="200" height="52" rx="7" fill="var(--bg-soft)"/>
-        <text x="394" y="391" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">✓ 同步写入 Audit 日志</text>
-
-        <line x1="604" y1="240" x2="650" y2="200" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-domain-security-alerts-zh)"/>
-        <line x1="604" y1="340" x2="650" y2="380" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-domain-security-alerts-zh)"/>
-
-        <!-- Column 3: Outputs -->
-        <rect x="654" y="114" width="262" height="166" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="655" y="115" width="260" height="5" rx="2" fill="#2e7d52"/><text x="672" y="144" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03A · 第一时间感知</text><text x="672" y="170" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">管理员安全邮箱</text><text x="672" y="194" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">秒知密码、MFA 与权限改动</text>
-        <text x="672" y="246" fill="var(--text-2)" font-family="var(--mono)" font-size="12">→ 立刻回审计查来源 IP</text>
-
-        <rect x="654" y="306" width="262" height="180" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="655" y="307" width="260" height="5" rx="2" fill="var(--accent)"/><text x="672" y="336" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03B · OCI-START</text><text x="672" y="362" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">多租户集中监控告警</text><text x="672" y="386" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Cloud Guard + ONS + Events</text>
-        <text x="672" y="424" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• 异常登录直推 TG / Bark / 飞书</text>
-        <text x="672" y="452" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• 集中翻查各租户审计日志</text>
-      
-</svg>
-          </figure>
+          <h1>OCI 改了密码却没收到邮件？检查身份域通知</h1>
+          <p class="article-summary">核对密码变更、账号锁定和陌生设备登录提醒。用投递报告查邮件发给了谁、有没有送达。</p>
           <div class="author-note">
-            <div class="author-note-label">写在前面</div>
-            <p>平时我们不可能天天去刷 OCI 控制台的审计日志。最省心的防护是把系统自带的身份域通知打开——万一出现异常改密、新增用户或重置 MFA，你的安全邮箱几秒钟就能响。</p>
+            <div class="author-note-label">开始前</div>
+            <p>用户自己改密码，通知会发给这个用户。管理员不会自动收到一份副本。排查前先记下操作时间、用户邮箱和登录时选择的身份域，方便后面查记录。</p>
           </div>
           <section class="article-section" id="where-to-enable" tabindex="-1">
-          <h2>入口藏在哪里？跟着路径直接点进去</h2>
-          <div class="console-path" aria-label="Console path"><span class="console-path-step">身份与安全</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Default</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">设置</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">通知</span></div>
-          <p>Identity Domain 的通知设置藏在默认域的「设置」菜单下面，很多人找半天都在根账号设置里打转，按上面路径点进去就看到了：</p>
-          <ol class="article-steps"><li>左上角菜单 → 身份与安全（Identity &amp; Security）→ 域（Domains）→ 点进 Default 域。</li><li>在左侧栏最下方找到「设置（Settings）」→ 点击「通知（Notifications）」。</li><li>先在「设置（Settings）」标签确认发件人邮箱和通知开关已启用，并核对你的管理员主邮箱/备用恢复邮箱都能正常收信。</li></ol>
+          <h2>先看域内是否允许发信</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">身份与安全</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">目标身份域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">通知</span></div>
+          <p>请身份域管理员或安全管理员打开对应的域。在顶部标签里找「通知」（Notifications），窄屏下可能需要向右滚动。这里有两处值得先看。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/domain-security-alerts-settings.jpg" target="_blank" rel="noopener">
+              <img src="../assets/guides/domain-security-alerts-settings.jpg" width="1123" height="463" loading="lazy" decoding="async" alt="图中全域通知已打开，发件地址已验证，测试名单限制为 No。点 Edit notifications 查看各项开关。">
+            </a>
+            <figcaption><span>图中全域通知已打开，发件地址已验证，测试名单限制为 No。点 Edit notifications 查看各项开关。 <span class="guide-credit"><a href="https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/4_managing_epm_cloud_users_roles_manage_notification_emails.html" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/domain-security-alerts-settings.jpg" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <ul class="article-bullets"><li>「常规通知」里的全域通知开关应为 Enabled。核对发件地址和验证状态。沿用已验证的默认地址即可。</li><li>「收件人」里的 Limited recipients list 用于测试。若它仍处于开启状态，邮件会受测试名单限制。确认测试结束后再取消限制并保存。</li></ul>
           </section>
           <section class="article-section" id="key-events" tabindex="-1">
-          <h2>哪些通知事件一定要勾上？</h2>
-          <p>通知列表里事件很多，不需要全勾免得变成垃圾邮件，重点盯着和“账号控制权”直接相关的几类就够了：</p>
-          <ul class="article-bullets"><li>密码重置与修改通知：防止有人偷偷触发改密。</li><li>新增用户与管理员组变更：第一时间发现未知用户被加进 Administrators。</li><li>MFA 因子增删或绕过码生成：验证手段被改往往是账号被接管的前兆。</li><li>账户锁定通知：发现有人在撞库或反复尝试登录你的控制台。</li></ul>
+          <h2>在最终用户通知里选对事件</h2>
+          <p>点「编辑通知」，展开「最终用户通知」（End user notifications）。如果看到的是旧版页面，在 Configure 标签下展开同名分组。</p>
+          <ul class="article-bullets"><li>用户知道旧密码，主动改密，检查 Password change。用户走找回流程，检查发送重置链接的 Password recovery 和重置成功后的 Password reset。</li><li>想在主邮箱被更改时收到提醒，检查 Primary email update。这类通知会发到原来的主邮箱。</li><li>需要关注陌生设备或登录失败导致的锁定时，查找 New device sign in 和 User account locked。</li></ul>
+          <ol class="article-steps"><li>保留其他业务需要的选项，打开所需事件，点「保存更改」并确认。</li><li>让一个测试用户正常修改自己的密码，记下时间。用该用户的邮箱查收一次改密通知。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/domain-security-alerts-events.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/domain-security-alerts-events.png" width="447" height="454" loading="lazy" decoding="async" alt="展开 End user notifications 后向下找密码相关选项。图中只显示列表开头，保存按钮在右下角。">
+            </a>
+            <figcaption><span>展开 End user notifications 后向下找密码相关选项。图中只显示列表开头，保存按钮在右下角。 <span class="guide-credit"><a href="https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/cgsad/4_managing_epm_cloud_users_roles_manage_notification_emails.html" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/domain-security-alerts-events.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
           </section>
           <section class="article-section" id="audit-and-panel" tabindex="-1">
-          <h2>配合审计日志与 Cloud Guard 做事后复盘</h2>
-          <p>收到邮件告警后，直接去 身份与安全 → 审计（Audit）按时间筛选过去 24 小时的事件，就能看到具体是谁、从哪个 IP、调了什么接口。</p>
-          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">在 OCI-Start 里集中看告警和审计</p><p>如果你管着好几个租户，在 OCI-Start 的「安全与事件」里可以直接查看 Cloud Guard 风险与 ONS / Events 规则，在「租户审计日志」里按租户翻查操作记录，还能把异常登录提醒直接推到 Telegram / Bark / 钉钉 / 飞书。</p></aside>
+          <h2>用投递报告定位问题</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">目标身份域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">报告</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">通知投递状态</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">查看报告</span></div>
+          <p>请有报告权限的管理员进入「报告」（Reporting），找到 Notification Delivery Status，点 View report。按收件地址筛选最近 14 天的记录，对照时间和描述。</p>
+          <ul class="article-bullets"><li>查不到记录时，重新核对域、事件类型和实际收件人。通过公司单点登录改的密码，还要查公司身份服务的通知。</li><li>状态为 Delivered 时，核对收件地址，再去垃圾邮件、归档和企业邮件隔离区查找。</li><li>如果收到自己没有触发的改密通知，直接从平时使用的控制台入口登录，联系管理员按通知时间查 Audit Log 并尽快保护账号。</li></ul>
           </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>在 OCI-Start 对照审计记录和测试名单</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">审计日志</span></div>
+          <p>从租户的「…」菜单打开「审计日志」，按 UTC 日期查询。对照邮件时间，检查记录里的用户名、来源 IP 和事件类型。要核实邮件是否送达，仍需查看控制台的投递报告。</p>
+          <p>如果怀疑通知被限制在测试名单内，有域安全管理权限的管理员可从同一菜单进入「用户管理 → 通知收件人」核对地址。</p>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">更改收件人会开启测试模式</p><p>当前版本在保存收件人变更时会启用身份域的测试模式，可能影响其他用户收信。仅排查时只查看名单。测试完成后，回到 OCI 控制台取消 Limited recipients list 并保存。</p></aside>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/about-notifications-concepts.htm" target="_blank" rel="noopener noreferrer">电子邮件通知 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/select-notifications.htm" target="_blank" rel="noopener noreferrer">选择通知事件 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/reports/notifications.htm" target="_blank" rel="noopener noreferrer">通知投递状态报告 ↗</a></li></ul>
+          </aside>
           <nav class="article-pager" aria-label="Guide pagination">
-          <a class="pager-card pager-prev" href="./api-key-least-privilege.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">05 · API 密钥与最小权限</span></a>
-          <a class="pager-card pager-next" href="./instance-init-checklist.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">07 · 开机规划与初始化清单</span></a>
+          <a class="pager-card pager-prev" href="./mfa-bypass-code.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">05 · MFA 与绕过码</span></a>
+          <a class="pager-card pager-next" href="./instance-init-checklist.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">07 · 第一次 SSH 登录</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
           <p class="reader-toc-title">本篇目录</p>
           <nav class="toc-nav" id="articleToc">
-            <a href="#where-to-enable">入口藏在哪里？跟着路径直接点进去</a>
-            <a href="#key-events">哪些通知事件一定要勾上？</a>
-            <a href="#audit-and-panel">配合审计日志与 Cloud Guard 做事后复盘</a>
+            <a href="#where-to-enable">先看域内是否允许发信</a>
+            <a href="#key-events">在最终用户通知里选对事件</a>
+            <a href="#audit-and-panel">用投递报告定位问题</a>
+            <a href="#oci-start">在 OCI-Start 对照审计记录和测试名单</a>
           </nav>
         </aside>
       </div>
@@ -277,6 +240,7 @@
         <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
         <p class="footer-links">
           <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
           <a href="./">实战教程</a>
           <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
