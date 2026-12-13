@@ -1,10 +1,10 @@
-/* OCI-Start guides 01–05 */
+/* OCI-Start guides 02–06 */
 window.OCI_GUIDES = window.OCI_GUIDES || [];
 
 window.OCI_GUIDES.push(
   {
     id: "api-key-least-privilege",
-    num: "01",
+    num: "02",
     published: "2026-12-13",
     cover: "config-preview",
     stage: "basics",
@@ -243,7 +243,7 @@ window.OCI_GUIDES.push(
   },
   {
     id: "concepts-free-tier",
-    num: "02",
+    num: "03",
     published: "2026-12-13",
     stage: "basics",
     readMin: 4,
@@ -411,7 +411,7 @@ window.OCI_GUIDES.push(
   },
   {
     id: "region-speed-test",
-    num: "03",
+    num: "04",
     published: "2026-12-13",
     stage: "basics",
     readMin: 3,
@@ -563,7 +563,7 @@ window.OCI_GUIDES.push(
   },
   {
     id: "iam-password-policy",
-    num: "04",
+    num: "05",
     published: "2026-12-13",
     stage: "security",
     readMin: 4,
@@ -695,7 +695,7 @@ window.OCI_GUIDES.push(
   },
   {
     id: "mfa-bypass-code",
-    num: "05",
+    num: "06",
     published: "2026-12-13",
     stage: "security",
     readMin: 4,

@@ -21,6 +21,32 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/"/>
   </url>
   <url>
+    <loc>https://oci.objboy.com/guides/first-day-account.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/first-day-account.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/first-day-account.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/first-day-account.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-home.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-account.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-profile.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-tenancy.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/region-speed-test-regions.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/cost-analysis-filters.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/en/first-day-account.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/first-day-account.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/first-day-account.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/first-day-account.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-home.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-account.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-profile.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-tenancy.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/region-speed-test-regions.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/cost-analysis-filters.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://oci.objboy.com/guides/api-key-least-privilege.html</loc>
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/api-key-least-privilege.html"/>
@@ -405,31 +431,5 @@
     <image:image><image:loc>https://oci.objboy.com/assets/guides/budget-alerts-budgets.png</image:loc></image:image>
     <image:image><image:loc>https://oci.objboy.com/assets/guides/budget-alerts-target.png</image:loc></image:image>
     <image:image><image:loc>https://oci.objboy.com/assets/guides/budget-alerts-schedule.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://oci.objboy.com/guides/first-day-account.html</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/first-day-account.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/first-day-account.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/first-day-account.html"/>
-    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-home.png</image:loc></image:image>
-    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-account.png</image:loc></image:image>
-    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-profile.png</image:loc></image:image>
-    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-tenancy.png</image:loc></image:image>
-    <image:image><image:loc>https://oci.objboy.com/assets/guides/region-speed-test-regions.png</image:loc></image:image>
-    <image:image><image:loc>https://oci.objboy.com/assets/guides/cost-analysis-filters.png</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://oci.objboy.com/guides/en/first-day-account.html</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/first-day-account.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/first-day-account.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/first-day-account.html"/>
-    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-home.png</image:loc></image:image>
-    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-account.png</image:loc></image:image>
-    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-profile.png</image:loc></image:image>
-    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-tenancy.png</image:loc></image:image>
-    <image:image><image:loc>https://oci.objboy.com/assets/guides/region-speed-test-regions.png</image:loc></image:image>
-    <image:image><image:loc>https://oci.objboy.com/assets/guides/cost-analysis-filters.png</image:loc></image:image>
   </url>
 </urlset>

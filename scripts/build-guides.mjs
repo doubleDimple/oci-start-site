@@ -20,7 +20,8 @@ const parts = fs.readdirSync(dataDir)
 for (const file of parts) {
   new Function("window", fs.readFileSync(path.join(dataDir, file), "utf8"))(sandbox);
 }
-const GUIDES = sandbox.OCI_GUIDES;
+// The reading order is independent of which source file holds each guide.
+const GUIDES = sandbox.OCI_GUIDES.sort((a, b) => Number(a.num) - Number(b.num));
 const STAGES = [...new Set(GUIDES.map((guide) => guide.stage))];
 const latestUpdate = GUIDES.map((guide) => guide.updated || guide.published).sort().at(-1);
 const SHOTS = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/guide-shots.json"), "utf8"));
@@ -90,7 +91,7 @@ const UI = {
     footCopy: "基于 Apache-2.0 协议发布 · Copyright © 2024–present",
     heroEyebrow: "OCI FIELD GUIDES",
     heroTitle: "甲骨文云控制台实战指南",
-    heroLead: "刚注册账号？先看[免费开机与跨区域收费](./first-day-account.html)。已有实例？从[第 01 篇获取 API 配置](./api-key-least-privilege.html)，再接入 OCI-Start。",
+    heroLead: "刚注册账号？先看[第 01 篇的免费开机与跨区费用指南](./first-day-account.html)。已有实例？按[第 02 篇获取 API 配置](./api-key-least-privilege.html)，再接入 OCI-Start。",
     stat1: "篇图文教程",
     stat2: `${STAGES.length} 个主题`,
     updated: "更新于",
@@ -147,7 +148,7 @@ const UI = {
     footCopy: "Released under the Apache-2.0 License · Copyright © 2024–present",
     heroEyebrow: "OCI FIELD GUIDES",
     heroTitle: "Oracle Cloud Console Field Guides",
-    heroLead: "New to OCI? [Plan your first VM and check regional costs](./first-day-account.html). Already running a VM? [Get your API configuration in guide 01](./api-key-least-privilege.html) to connect OCI-Start.",
+    heroLead: "New to OCI? [Plan your first VM and check regional costs in guide 01](./first-day-account.html). Already running a VM? [Get your API configuration in guide 02](./api-key-least-privilege.html) to connect OCI-Start.",
     stat1: "guides",
     stat2: `${STAGES.length} topics`,
     updated: "Updated",
@@ -774,8 +775,7 @@ function bilingual(zh, en) {
   return `<span lang="en">${esc(en)}</span><span lang="zh-CN">${esc(zh)}</span>`;
 }
 
-const featured = [API_GUIDE, "first-day-account", "create-linux-instance"].map((id) => {
-  const g = GUIDES.find((guide) => guide.id === id);
+const featured = GUIDES.slice(0, 3).map((g) => {
   return `<article class="guide-preview-card">
             <div class="guide-preview-media">
               <img src="./assets/guides/${esc(coverFile(g, "en"))}" alt="" loading="lazy" decoding="async">

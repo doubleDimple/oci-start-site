@@ -35,7 +35,7 @@ python3 -m http.server 8080
 
 ## 更新实战教程
 
-1. 在 `guides/guides-data-part*.js` 里维护中英文稿件。脚本按文件编号顺序读取。填写连续的 `num` 和首发日期 `published`，实质性修订时再填写 `updated`，日期格式为 `YYYY-MM-DD`。先写 OCI 控制台步骤和验证方法，再用 `id: "oci-start"` 的小节介绍面板管理入口。
+1. 在 `guides/guides-data-part*.js` 里维护中英文稿件。教程按 `num` 排序，与稿件所在文件的编号无关。篇号从 `01` 起连续填写。填写首发日期 `published`，实质性修订时再填写 `updated`，日期格式为 `YYYY-MM-DD`。先写 OCI 控制台步骤和验证方法，再用 `id: "oci-start"` 的小节介绍面板管理入口。
 2. 把截图放进 `assets/guides/`，在 `scripts/guide-shots.json` 登记原始尺寸和来源。用 `shot.file` 和 `shot.caption` 把图片、图注放在对应步骤。目录默认使用第一张截图，也可以把文章的 `cover` 设为配图所在小节的 ID。
 3. 在仓库根目录执行 `node scripts/build-guides.mjs`。脚本同步首页推荐、目录、双语文章、站点地图和 robots.txt。
 4. 执行 `node scripts/check-guides.mjs`，检查从首页出发的静态链接、规范网址、中英文互链、结构化数据及站点地图。将生成结果一同提交，部署时仍可直接托管静态文件。

@@ -65,6 +65,12 @@ for (const url of discovered) {
   assert.equal(page?.inLanguage, url === zh ? "zh-CN" : "en", url);
   if (url.endsWith("/")) {
     assert.equal(page["@type"], "CollectionPage", url);
+    const cards = matches(html, /<a class="guide-card-link" href="([^"]+)"/g);
+    const numbers = matches(html, /<span class="guide-card-num">(\d+)<\/span>/g);
+    assert.equal(cards[0], "./first-day-account.html", "New account guide must come first at " + url);
+    assert.deepEqual(numbers, cards.map((_, i) => String(i + 1).padStart(2, "0")), "Guide numbering at " + url);
+    assert.deepEqual(page.hasPart.map((part) => part.url), cards.map((href) => new URL(href, url).href),
+      "Structured guide order at " + url);
     continue;
   }
   assert.equal(page["@type"], "Article", url);

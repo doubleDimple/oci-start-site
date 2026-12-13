@@ -1,10 +1,10 @@
-/* OCI-Start guides 11–13 */
+/* OCI-Start guides 12–14 */
 window.OCI_GUIDES = window.OCI_GUIDES || [];
 
 window.OCI_GUIDES.push(
   {
     id: "create-linux-instance",
-    num: "11",
+    num: "12",
     published: "2026-12-13",
     stage: "compute",
     readMin: 5,
@@ -170,7 +170,7 @@ window.OCI_GUIDES.push(
   },
   {
     id: "resize-instance-shape",
-    num: "12",
+    num: "13",
     published: "2026-12-13",
     stage: "compute",
     readMin: 4,
@@ -321,7 +321,7 @@ free -h`
   },
   {
     id: "expand-boot-volume",
-    num: "13",
+    num: "14",
     published: "2026-12-13",
     stage: "compute",
     readMin: 5,

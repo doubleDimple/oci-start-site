@@ -1,10 +1,10 @@
-/* OCI-Start guides 14–16 */
+/* OCI-Start guides 15–17 */
 window.OCI_GUIDES = window.OCI_GUIDES || [];
 
 window.OCI_GUIDES.push(
   {
     id: "boot-volume-backup",
-    num: "14",
+    num: "15",
     published: "2026-12-13",
     stage: "storage",
     readMin: 4,
@@ -156,7 +156,7 @@ window.OCI_GUIDES.push(
   },
   {
     id: "attach-data-volume",
-    num: "15",
+    num: "16",
     published: "2026-12-13",
     stage: "storage",
     readMin: 3,
@@ -294,7 +294,7 @@ window.OCI_GUIDES.push(
   },
   {
     id: "private-bucket",
-    num: "16",
+    num: "17",
     published: "2026-12-13",
     stage: "storage",
     readMin: 3,

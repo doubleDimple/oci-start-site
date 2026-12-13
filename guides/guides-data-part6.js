@@ -1,10 +1,10 @@
-/* OCI-Start guides 19–20 */
+/* OCI-Start guides 20–21 */
 window.OCI_GUIDES = window.OCI_GUIDES || [];
 
 window.OCI_GUIDES.push(
   {
     id: "cost-analysis",
-    num: "19",
+    num: "20",
     published: "2026-12-13",
     stage: "billing",
     cover: "daily-chart",
@@ -138,7 +138,7 @@ window.OCI_GUIDES.push(
   },
   {
     id: "budget-alerts",
-    num: "20",
+    num: "21",
     published: "2026-12-13",
     stage: "billing",
     cover: "alert",

@@ -1,10 +1,10 @@
-/* OCI-Start guides 06–10 */
+/* OCI-Start guides 07–11 */
 window.OCI_GUIDES = window.OCI_GUIDES || [];
 
 window.OCI_GUIDES.push(
   {
     id: "domain-security-alerts",
-    num: "06",
+    num: "07",
     published: "2026-12-13",
     stage: "security",
     readMin: 3,
@@ -160,7 +160,7 @@ window.OCI_GUIDES.push(
   },
   {
     id: "instance-init-checklist",
-    num: "07",
+    num: "08",
     published: "2026-12-13",
     stage: "ops",
     readMin: 4,
@@ -333,7 +333,7 @@ df -h /`
   },
   {
     id: "vcn-firewall-ports",
-    num: "08",
+    num: "09",
     published: "2026-12-13",
     stage: "ops",
     readMin: 5,
@@ -500,7 +500,7 @@ sudo firewall-cmd --zone=public --add-service=http --timeout=10m`
   },
   {
     id: "public-ip-ipv6",
-    num: "09",
+    num: "10",
     published: "2026-12-13",
     stage: "ops",
     readMin: 5,
@@ -662,7 +662,7 @@ curl -6 -I --connect-timeout 5 https://www.cloudflare.com/`
   },
   {
     id: "vnc-rescue-recovery",
-    num: "10",
+    num: "11",
     published: "2026-12-13",
     stage: "ops",
     readMin: 6,

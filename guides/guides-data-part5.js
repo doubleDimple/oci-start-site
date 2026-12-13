@@ -1,10 +1,10 @@
-/* OCI-Start guides 17–18 */
+/* OCI-Start guides 18–19 */
 window.OCI_GUIDES = window.OCI_GUIDES || [];
 
 window.OCI_GUIDES.push(
   {
     id: "vcn-wizard",
-    num: "17",
+    num: "18",
     published: "2026-12-13",
     stage: "network",
     readMin: 4,
@@ -170,7 +170,7 @@ window.OCI_GUIDES.push(
   },
   {
     id: "reserved-public-ip",
-    num: "18",
+    num: "19",
     published: "2026-12-13",
     stage: "network",
     readMin: 5,

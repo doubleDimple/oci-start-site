@@ -1,10 +1,10 @@
-/* OCI-Start guide 21 */
+/* OCI-Start guide 01 */
 window.OCI_GUIDES = window.OCI_GUIDES || [];
 
 window.OCI_GUIDES.push(
   {
     id: "first-day-account",
-    num: "21",
+    num: "01",
     published: "2026-12-13",
     stage: "basics",
     cover: "launch",
@@ -250,7 +250,7 @@ window.OCI_GUIDES.push(
           heading: "在 OCI-Start 里复查区域、配额和费用",
           consolePath: ["OCI-Start", "OCI 租户管理", "目标租户的操作菜单"],
           paragraphs: [
-            "用第 01 篇的方法导入租户后，先核对已有资源。官网已经开好的机器无需再提交一次开机任务。"
+            "按照[第 02 篇](./api-key-least-privilege.html)导入租户后，先核对已有资源。官网已经开好的机器无需再提交一次开机任务。"
           ],
           steps: [
             "打开「区域订阅 → 已订阅」，认准主区域。打开「查看配额」，选对应区域，分别查询计算和块存储。这里的「可用」代表还允许申请多少资源，免费余量要另外算。选择开机模板时也要核对数字。看到 4 OCPU、24 GB 的 ARM 模板，先确认是否为付费租户及当月余量，免费账号不要按这个配置规划整月运行。",
@@ -480,7 +480,7 @@ window.OCI_GUIDES.push(
           heading: "Review regions, quotas and costs in OCI-Start",
           consolePath: ["OCI-Start", "OCI Tenants", "Tenant actions menu"],
           paragraphs: [
-            "Once you’ve imported your tenant as shown in guide 01, check your existing resources. VMs you launched in the OCI Console are already there. You can skip creating a launch task."
+            "Once you’ve imported your tenant as shown in [guide 02](./api-key-least-privilege.html), check your existing resources. VMs you launched in the OCI Console are already there. You can skip creating a launch task."
           ],
           steps: [
             "Open Region subscriptions → Subscribed and identify the home region. Open View quotas, select the region and check Compute and Block Storage separately. Available shows how much more you can request under the service limit. Calculate your remaining free allowance separately. If you see an Arm template with 4 OCPUs and 24 GB, check your plan and remaining monthly allowance. That template exceeds the full-month allowance on a free account.",
