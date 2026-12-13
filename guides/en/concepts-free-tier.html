@@ -238,7 +238,7 @@
           <section class="article-section" id="core-terms" tabindex="-1">
           <h2>List the instances in your home region</h2>
           <div class="console-path" aria-label="Console path"><span class="console-path-step">Compute</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instances</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Compartment</span></div>
-          <ol class="article-steps"><li>Open the region menu at the top of the Console and select the region marked <strong>Home region</strong>. Always Free compute instances must be created there.</li><li>Open Instances and check the Compartment filter. Repeat for each compartment because the allowance applies across the tenancy.</li><li>Check the Shape column. Add up the OCPUs and memory for all <code>VM.Standard.A1.Flex</code> rows. Count <code>VM.Standard.E2.1.Micro</code> instances separately.</li></ol>
+          <ol class="article-steps"><li>Open the region menu at the top of the Console and select the region marked <strong>Home region</strong>. Use this region for free account VMs. On PAYG, also check A1 usage in every other region this month.</li><li>Open Instances and check the Compartment filter. Repeat for each compartment because the allowance applies across the tenancy.</li><li>Check the Shape column. Add up the OCPUs and memory for all <code>VM.Standard.A1.Flex</code> rows. Count <code>VM.Standard.E2.1.Micro</code> instances separately.</li></ol>
           <figure class="guide-shot">
             <a href="../../assets/guides/concepts-free-tier-instances.png" target="_blank" rel="noopener">
               <img src="../../assets/guides/concepts-free-tier-instances.png" width="1006" height="575" loading="lazy" decoding="async" alt="Check the highlighted compartment, then read Shape, OCPU count and Memory. The E2.1.Micro shown here has its own allowance.">
@@ -271,7 +271,7 @@
           <section class="article-section" id="account-types" tabindex="-1">
           <h2>Check again before the trial ends</h2>
           <p>Trial credits can cover additional resources. If you plan to stay on the free tier, back up your data and check your combined A1 allocation before the trial expires. Exceeding the limit at expiry without upgrading can disable all A1 instances in the tenancy and lead to deletion after 30 days.</p>
-          <p>After upgrading, check the <a href="./first-day-account.html">paid A1 allowance and regional charges</a> for your subscription. An <code>Out of host capacity</code> error means suitable hosts are unavailable. Try another supported availability domain in the same region or retry later.</p>
+          <p>After upgrading to PAYG, the monthly A1 tier can cover a combined 4 OCPUs and 24 GB. See <a href="./first-day-account.html">the cost of two A1 VMs in different regions</a>. An <code>Out of host capacity</code> error means suitable hosts are unavailable. Try another supported availability domain in the same region or retry later.</p>
           </section>
           <section class="article-section" id="oci-start" tabindex="-1">
           <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>

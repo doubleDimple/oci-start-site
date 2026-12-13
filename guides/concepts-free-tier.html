@@ -238,7 +238,7 @@
           <section class="article-section" id="core-terms" tabindex="-1">
           <h2>在主区域列出已有实例</h2>
           <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">区间（Compartment）</span></div>
-          <ol class="article-steps"><li>打开控制台顶部的区域菜单，切到标有 <strong>Home region</strong> 的主区域。免费计算实例要建在这里。</li><li>打开「实例」，检查列表上方的区间筛选条件。同一租户下的多个区间共用免费额度，有多个区间就逐个查看。</li><li>按「配置（Shape）」区分机型。把 <code>VM.Standard.A1.Flex</code> 各行的 OCPU 数量、内存分别相加。另数一下 <code>VM.Standard.E2.1.Micro</code> 有几台。</li></ol>
+          <ol class="article-steps"><li>打开控制台顶部的区域菜单，切到标有 <strong>Home region</strong> 的主区域。未升级的免费账号在这里开机。PAYG 租户还要逐区统计当月的 A1 用量。</li><li>打开「实例」，检查列表上方的区间筛选条件。同一租户下的多个区间共用免费额度，有多个区间就逐个查看。</li><li>按「配置（Shape）」区分机型。把 <code>VM.Standard.A1.Flex</code> 各行的 OCPU 数量、内存分别相加。另数一下 <code>VM.Standard.E2.1.Micro</code> 有几台。</li></ol>
           <figure class="guide-shot">
             <a href="../assets/guides/concepts-free-tier-instances.png" target="_blank" rel="noopener">
               <img src="../assets/guides/concepts-free-tier-instances.png" width="1006" height="575" loading="lazy" decoding="async" alt="先看红框里的区间，再读右侧的 Shape、OCPU count 和 Memory。图中这台 E2.1.Micro 单独计数，不占 A1 额度。">
@@ -271,7 +271,7 @@
           <section class="article-section" id="account-types" tabindex="-1">
           <h2>试用到期前再查一次</h2>
           <p>试用赠金可以支付额外资源。准备继续用免费账户时，先备份数据，再核对所有 A1 的合计配置。若试用结束时仍超额且没有升级，OCI 会停用该租户下的全部 A1 实例，30 天后删除。</p>
-          <p>已升级的账号可对照<a href="./first-day-account.html">付费租户的 A1 额度和跨区费用</a>，按自己的订阅核算。遇到 <code>Out of host capacity</code> 表示当前没有合适的主机容量，可换同区域内支持该规格的可用性域或稍后重试。</p>
+          <p>升级到 PAYG 后，按同一租户 A1 月度免费档可规划合计 4 核 24 GB。详见<a href="./first-day-account.html">主区和副区各开一台 2+12 的费用</a>。遇到 <code>Out of host capacity</code> 表示当前没有合适的主机容量，可换同区域内支持该规格的可用性域或稍后重试。</p>
           </section>
           <section class="article-section" id="oci-start" tabindex="-1">
           <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>

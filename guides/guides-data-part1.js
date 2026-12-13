@@ -264,7 +264,7 @@ window.OCI_GUIDES.push(
           heading: "在主区域列出已有实例",
           consolePath: ["计算", "实例", "区间（Compartment）"],
           steps: [
-            "打开控制台顶部的区域菜单，切到标有 **Home region** 的主区域。免费计算实例要建在这里。",
+            "打开控制台顶部的区域菜单，切到标有 **Home region** 的主区域。未升级的免费账号在这里开机。PAYG 租户还要逐区统计当月的 A1 用量。",
             "打开「实例」，检查列表上方的区间筛选条件。同一租户下的多个区间共用免费额度，有多个区间就逐个查看。",
             "按「配置（Shape）」区分机型。把 `VM.Standard.A1.Flex` 各行的 OCPU 数量、内存分别相加。另数一下 `VM.Standard.E2.1.Micro` 有几台。"
           ],
@@ -311,7 +311,7 @@ window.OCI_GUIDES.push(
           heading: "试用到期前再查一次",
           paragraphs: [
             "试用赠金可以支付额外资源。准备继续用免费账户时，先备份数据，再核对所有 A1 的合计配置。若试用结束时仍超额且没有升级，OCI 会停用该租户下的全部 A1 实例，30 天后删除。",
-            "已升级的账号可对照[付费租户的 A1 额度和跨区费用](./first-day-account.html)，按自己的订阅核算。遇到 `Out of host capacity` 表示当前没有合适的主机容量，可换同区域内支持该规格的可用性域或稍后重试。"
+            "升级到 PAYG 后，按同一租户 A1 月度免费档可规划合计 4 核 24 GB。详见[主区和副区各开一台 2+12 的费用](./first-day-account.html)。遇到 `Out of host capacity` 表示当前没有合适的主机容量，可换同区域内支持该规格的可用性域或稍后重试。"
           ]
         },
         {
@@ -342,7 +342,7 @@ window.OCI_GUIDES.push(
           heading: "List the instances in your home region",
           consolePath: ["Compute", "Instances", "Compartment"],
           steps: [
-            "Open the region menu at the top of the Console and select the region marked **Home region**. Always Free compute instances must be created there.",
+            "Open the region menu at the top of the Console and select the region marked **Home region**. Use this region for free account VMs. On PAYG, also check A1 usage in every other region this month.",
             "Open Instances and check the Compartment filter. Repeat for each compartment because the allowance applies across the tenancy.",
             "Check the Shape column. Add up the OCPUs and memory for all `VM.Standard.A1.Flex` rows. Count `VM.Standard.E2.1.Micro` instances separately."
           ],
@@ -389,7 +389,7 @@ window.OCI_GUIDES.push(
           heading: "Check again before the trial ends",
           paragraphs: [
             "Trial credits can cover additional resources. If you plan to stay on the free tier, back up your data and check your combined A1 allocation before the trial expires. Exceeding the limit at expiry without upgrading can disable all A1 instances in the tenancy and lead to deletion after 30 days.",
-            "After upgrading, check the [paid A1 allowance and regional charges](./first-day-account.html) for your subscription. An `Out of host capacity` error means suitable hosts are unavailable. Try another supported availability domain in the same region or retry later."
+            "After upgrading to PAYG, the monthly A1 tier can cover a combined 4 OCPUs and 24 GB. See [the cost of two A1 VMs in different regions](./first-day-account.html). An `Out of host capacity` error means suitable hosts are unavailable. Try another supported availability domain in the same region or retry later."
           ]
         },
         {
@@ -443,7 +443,7 @@ window.OCI_GUIDES.push(
           callout: {
             type: "warn",
             title: "主区域在租户创建后就固定了",
-            text: "新增区域订阅无法撤销。订阅其他区域也不会把免费计算实例或块存储的额度转过去。"
+            text: "新增区域订阅无法撤销。PAYG 租户按同一费率合并计量的 A1 共用月度免费量。主区的 200 GB 免费磁盘额度只在主区有效，详见[扩区后的计算费和硬盘费](./first-day-account.html)。"
           }
         },
         {
@@ -513,7 +513,7 @@ window.OCI_GUIDES.push(
           callout: {
             type: "warn",
             title: "Your home region is fixed when the tenancy is created",
-            text: "Region subscriptions are permanent. Adding a region leaves your Always Free compute and block storage allowances in the home region."
+            text: "Region subscriptions are permanent. Eligible A1 usage billed under the same PAYG tenancy’s pricing tier shares one monthly allowance. The 200 GB storage allowance stays in the home region. See [compute and storage costs across regions](./first-day-account.html)."
           }
         },
         {

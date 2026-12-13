@@ -18,7 +18,9 @@ window.OCI_GUIDES.push(
       { zh: "永久免费资源清单", en: "Always Free resources", url: "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm" },
       { zh: "订阅区域上限与提额", en: "Subscribed region limits", url: "https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm" },
       { zh: "查看租户服务限额", en: "Check tenancy limits", url: "https://docs.oracle.com/en-us/iaas/Content/General/service-limits/view-tenancy.htm" },
-      { zh: "云服务价目表", en: "Cloud price list", url: "https://www.oracle.com/cloud/price-list/" },
+      { zh: "付费租户 A1 价目表", en: "Paid tenancy A1 pricing", url: "https://www.oracle.com/cloud/price-list/" },
+      { zh: "A1 月度计费规则（PDF 第 236 页）", en: "A1 monthly tiers (PDF, p. 236)", url: "https://www.oracle.com/contracts/docs/paas_iaas_universal_credits_3940775.pdf#page=236" },
+      { zh: "查看订阅和费率表", en: "Subscriptions and rate cards", url: "https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/infrastructure_subscriptions.htm" },
       { zh: "估算每月费用", en: "Estimate monthly costs", url: "https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm" },
       { zh: "服务条款及备份上限（PDF）", en: "Service terms and backup limits (PDF)", url: "https://www.oracle.com/contracts/docs/paas_iaas_universal_credits_3940775.pdf#page=264" },
       { zh: "公网流量计费", en: "Network pricing", url: "https://www.oracle.com/cloud/networking/virtual-cloud-network/pricing/" },
@@ -33,8 +35,8 @@ window.OCI_GUIDES.push(
     zh: {
       title: "甲骨文云新手怎么免费开机？升级和扩区后怎么收费？",
       shortTitle: "新账号开机与收费规则",
-      summary: "从首次登录 OCI 到读懂账单，查清什么时候会扣钱。试算一台 A1 加两台 AMD 的磁盘余量，比较只用主区域和增开一到两个副区域的月费。",
-      note: "只想免费用一台 Linux 服务器？保留 Free Tier，在主区域选符合条件的规格和镜像。标准试用到期不会自动转成按量付费。可以先看[什么时候会扣钱](#billing-plan)、[免费磁盘能开几台](#storage)，或直接对照[扩区后的省钱方案](#lowest-cost)。",
+      summary: "免费账号的 A1 能开 2+12，升级后怎么分配 4+24？从登录控制台到查账，用主区、副区各一台 2+12 算清计算费和硬盘费。",
+      note: "**升级到按量付费（PAYG）后，按同一租户的 A1 免费档合并计算，主区和副区共享 CPU 和内存额度，合计 4 核 24 GB 能免费跑满整月，副区系统盘从创建起就收费。** 例如[主区和副区各开一台 2+12](#lowest-cost)。还没升级？先看[免费账号能开几台](#instances)和[什么时候扣钱](#billing-plan)。",
       tags: ["新手入门", "免费套餐", "计费"],
       sections: [
         {
@@ -60,7 +62,7 @@ window.OCI_GUIDES.push(
           ],
           list: [
             "**Free Tier，试用中**。标准试用提供 300 美元赠金，最长 30 天，用完或到期就结束。比如你试了一台付费规格，产生 8 美元符合抵扣条件的费用，没有其他用量时，赠金余额会从 300 变成 292 美元。",
-            "**试用结束，未升级**。仍可使用符合条件的 Always Free 资源。付费资源会被回收，超出免费限制的新建请求可能被拒绝。别等到登录不上机器才备份。",
+            "**试用结束，未升级**。标准试用到期不会自动转为按量付费。仍可使用符合条件的 Always Free 资源。付费资源会被回收，超出免费限制的新建请求可能被拒绝。别等到登录不上机器才备份。",
             "**按量付费（Pay As You Go，简称 PAYG）**。在试用期间主动升级，仍可用剩余赠金。赠金耗尽或试用到期后，超出免费范围的用量按订阅费率结算，通常按月后付。即使没登录控制台，运行中的机器也可能产生账单。"
           ],
           callout: {
@@ -100,7 +102,8 @@ window.OCI_GUIDES.push(
             "只想搭个小网站，可以先开一台。看一下软件提供的安装包，支持 `arm64` 就可以考虑 A1，只有 `x86_64` 版本时再看 AMD。"
           ],
           list: [
-            "**Arm A1** 选 `VM.Standard.A1.Flex`。免费账号每月有 1,500 OCPU 小时和 9,000 GB 内存小时。连续运行一整月，合计按 **2 OCPU、12 GB** 规划。可以开一台 2+12，也可拆成两台 1+6。按 31 天算，两种方案都用 1,488 OCPU 小时和 8,928 GB 内存小时。",
+            "**未升级的免费账号**。Arm 选 `VM.Standard.A1.Flex`，在主区域按 **2 OCPU、12 GB** 规划。可以开一台 2+12，也可拆成两台 1+6。按 31 天算，两种方案都用 1,488 OCPU 小时和 8,928 GB 内存小时，在每月 1,500 和 9,000 的免费用量内。",
+            "**已升级的 PAYG 账号**。按 Oracle 付费租户价目表，同一租户每月前 **3,000 OCPU 小时、18,000 GB 内存小时** 的 A1 用量免费。整月运行可以开一台 4+24，也可以[分到主区和副区](#lowest-cost)。升级前后的两份额度不能相加。",
             "**AMD Micro** 认准 `VM.Standard.E2.1.Micro`，另有最多两台。常说的「1+1」容易让人以为每台有一整个 OCPU。实际每台有 1 GB 内存，CPU 基线为 1/8 OCPU，可突发使用更多算力。其他 AMD 规格要单独查价。",
             "**三台组合**可以是一台 2+12 的 A1 加两台 AMD Micro。还要看实际库存、服务限额和磁盘余量。遇到 `Out of host capacity`，可稍后重试或换主区域里支持该规格的可用性域。直接换成另一种 Flex 规格可能就要付费了。"
           ],
@@ -164,70 +167,51 @@ window.OCI_GUIDES.push(
             caption: "示例中阿什本是主区域，东京是另一个已订阅区域。Subscribed 表示可以使用该区域，具体资源仍需查价。"
           },
           callout: {
-            type: "warn",
-            title: "主区的 CPU 和内存没用完，能带去副区吗？",
-            text: "Oracle 价目表按付费租户列出每月 3,000 OCPU 小时和 18,000 GB 内存小时的 A1 免费用量，由符合条件的 A1 裸金属、虚拟机和容器实例共享。不要再加上免费账号的那一份。Always Free 文档要求免费计算实例建在主区域，价目表也没有承诺每个副区域都能抵扣。先按可能收费做预算，核对自己的订阅费率和分区账单。"
+            type: "tip",
+            title: "同一个 PAYG 租户，A1 额度怎么分？",
+            text: "按租户合并计算时，主区和各副区的 A1 共用一份月度免费量。主区开了 2+12，副区还能分到 2+12。主区已经开满 4+24，再开副区机器就要留意超额。符合条件的 A1 虚拟机、裸金属和容器实例都计入，其他机型要单独查价。"
           }
         },
         {
           id: "volume-bill",
           heading: "副区域只开一台，系统盘一个月要多少钱？",
           paragraphs: [
-            "**副区域的引导卷和数据盘按正常块存储费率计费**，主区域剩余空间抵不了。即使 A1 的计算费显示为零，系统盘仍可能单独出账。",
+            "**副区的引导卷（系统盘）从创建时就开始计费。** 只订阅区域不会创建硬盘。新建虚拟机时，控制台会一起创建引导卷。关机后只要保留这块盘，费用就会继续累积。主区 200 GB 的免费空间即使还没用完，也不能抵扣副区的引导卷或数据盘。",
             "以一块保留整月的 50 GB Balanced 付费卷为例。按 2026 年 12 月 13 日核对的美元公开单价，容量每 GB 每月 0.0255 美元，性能每 VPU 每 GB 每月 0.0017 美元。合计 `50 × (0.0255 + 10 × 0.0017) = 2.125`，约 **2.13 美元/月**。这里只算一块盘，未含计算、备份、流量和税费。下单前以自己订阅的币种和费率重算。"
           ]
         },
         {
           id: "lowest-cost",
-          heading: "扩区后怎么开机最省？",
+          heading: "主副区各一台 2+12，每月多花多少？",
           paragraphs: [
-            "假设主区域已有一台 2 OCPU、12 GB 的 A1，网站也能正常用。新区域刚获批，最省钱的做法是**先不建新机**。先[测网络延迟](./region-speed-test.html)，只有访问速度或业务确实需要时才增加实例。只是需要更多算力时，先查主区还剩多少 A1 用量和免费磁盘空间。主区能容纳就地扩容时，通常可以省下副区的系统盘费。",
-            "下面只比较新增的 A1 和系统盘。每台用一块 50 GB Balanced 卷，整月运行 31 天（744 小时），用免费 Linux 镜像。两列分别假设副区域的计算用量全部免计费、或全部按公开单价收费，都计入磁盘。部分抵扣时，按实际未抵扣用量算。"
+            "**这个例子每月只多付约 2.13 美元，花在副区的系统盘上。** 假设你已升级到 PAYG，主区有一台 2 核 12 GB 的 A1，副区也开一台同样的机器。两台按同一租户的 A1 费率合并计量，当月没有其他 A1 用量。",
+            "按 31 天、每台运行 744 小时算。两台的 CPU 用量合计为 `(2 + 2) × 744 = 2,976` OCPU 小时，内存用量合计为 `(12 + 12) × 744 = 17,856` GB 小时。两项都在 3,000 和 18,000 的免费档内，**计算费为 0**。",
+            "下表都用免授权费的 Linux 镜像，主区磁盘在免费范围内。每台副区机器配一块 50 GB Balanced 引导卷，保留整月。表中只算 A1 计算费和副区硬盘费，未计额外流量、备份和税费。"
           ],
           comparison: {
-            caption: "副区域每月比原来多花多少（美元，未含流量、备份和税费）",
-            headings: [
-              "新增方案",
-              "计算全抵扣",
-              "计算全自费"
-            ],
+            caption: "同一 PAYG 租户，连续运行 31 天的月费估算（美元）",
+            headings: ["A1 怎么分配", "计算费", "含副区硬盘"],
             rows: [
-              [
-                "只用主区域",
-                "$0.00",
-                "$0.00"
-              ],
-              [
-                "一个副区，1 台 1+6",
-                "$2.13",
-                "$16.26"
-              ],
-              [
-                "一个副区，1 台 2+12",
-                "$2.13",
-                "$30.40"
-              ],
-              [
-                "两个副区，各 1 台 1+6",
-                "$4.25",
-                "$32.52"
-              ]
+              ["主区一台 4+24", "$0.00", "$0.00"],
+              ["主区 2+12，副区 2+12", "$0.00", "$2.13"],
+              ["主区 2+12，两个副区各 1+6", "$0.00", "$4.25"],
+              ["主区 4+24，副区再开 2+12", "$27.82", "$29.94"]
             ]
           },
           callout: {
-            type: "tip",
-            title: "1+6 的 16.26 美元怎么算？",
-            text: "1 OCPU 每小时 0.01 美元，内存每 GB 每小时 0.0015 美元。`744 × (0.01 + 6 × 0.0015) + 2.125 = 16.261` 美元。表里先合计再四舍五入，两个副区的磁盘费按 `2 × 2.125` 计算。"
+            type: "warn",
+            title: "最后一行为什么要付计算费？",
+            text: "合计 6 核 36 GB，跑满 31 天后，CPU 超出 1,464 OCPU 小时，内存超出 8,784 GB 小时。按公开美元单价，超出部分为 `1,464 × 0.01 + 8,784 × 0.0015 = 27.816` 美元。再加一块盘的 2.125 美元，合计后四舍五入约 29.94 美元。"
           }
         },
         {
           id: "pick-a-plan",
           heading: "按用途选一套开法",
           list: [
-            "**只想跑一个小服务**。先在主区域用一台符合免费条件的机器。没有额外需求，两个 AMD 名额留空也没损失，还能把磁盘空间留给数据。",
-            "**只需要一个副区域**。在顶部切到目标区。程序支持 Arm 的话，选 A1.Flex，按负载分配 CPU 和内存，系统盘选镜像允许且够用的大小，核对默认性能。主区的两个 AMD Micro 免费名额也不能直接搬过来。两项服务能安全合用一台时，单台 2+12 和两台 1+6 算力合计相同，前者每月少一块盘，按本例约省 2.13 美元。",
-            "**两个副区域都要用**。主区 2+12，加两个副区各 1+6，合计 4 OCPU、24 GB。31 天是 2,976 OCPU 小时和 17,856 GB 内存小时。若三台都适用同一付费租户的 A1 免费档且没有别的 A1 用量，合计在价目表的月度范围内。两个副区的盘仍要付钱。创建前逐区确认，别把 4.25 美元当作账单上限。",
-            "**偶尔测试**。假设副区一台 1+6 只跑了 40 小时。全额计费时算力花 `40 × 0.019 = 0.76` 美元。若停机后把系统盘留了整月，磁盘还要约 2.13 美元。能重建的测试环境，先导出要保留的数据，确认后再终止实例并清理测试盘。"
+            "**只需要更多算力**。先看主区能否给现有 A1 [调整配置](./resize-instance-shape.html)。同样用到 4+24，留在主区能省下一块副区系统盘。之前跑过又删掉的 A1，当月用过的小时数仍要算进去。",
+            "**需要一个副区**。先[测延迟](./region-speed-test.html)，再切到目标区选 A1.Flex。主区保留 2+12，副区开一台 2+12。两项服务能安全合用一台机器时，比拆成两台 1+6 少付一块盘的钱。AMD Micro 的免费名额留在主区。",
+            "**两个副区都要用**。把副区的 2+12 拆成两台 1+6，每区一台。计算总量不变，但两块盘每月合计 `2 × 2.125 = 4.25` 美元。",
+            "**偶尔测试**。开一台 1+6 跑 40 小时，会用掉 40 OCPU 小时和 240 GB 内存小时。如果这两项免费量都已用尽，计算费为 `40 × 0.019 = 0.76` 美元。盘留整月仍要约 2.13 美元。确认测试环境可重建、数据已备份后再终止实例并清理测试盘。"
           ]
         },
         {
@@ -236,7 +220,8 @@ window.OCI_GUIDES.push(
           consolePath: ["账单和成本管理", "成本管理", "成本分析"],
           steps: [
             "准备升级或试用付费资源时，先[设置预算邮件预警](./budget-alerts.html)。可以给根区间设每月 5 美元预算，实际支出达到 20% 就提醒。规则一般每 24 小时评估，超过 1 美元不会自动停机。",
-            "在 Cost Analysis 里把时间选到创建日前后，按天看 Cost，先按 Service 分组。查副区域时添加 Region 筛选，再按 SKU 分组，分别找 A1 处理器（`B93297`）、内存（`B93298`）和块存储的容量、性能两项。成本数据最多可能延迟 48 小时，最终应付金额看 Invoices。",
+            "创建前，打开「账单和成本管理 → 订阅」，选择当前基础设施订阅。如果能查看 Rate Card，就搜索 A1 处理器 `B93297` 和内存 `B93298`，有 Multiple 时点开核对免费档。Oracle 价目表按付费租户列出 A1 额度，未逐区列出适用范围。跨区试算以两地适用同一免费档为前提，具体以自己的订阅为准。",
+            "创建后，在 Cost Analysis 选本月，先保留所有区域。把 Show 设为 Usage，按上述两个 SKU 分别查全月已用的 CPU 小时和内存小时。再切到 Cost，筛选副区，按 SKU 分组。看两项 A1 费用是否为零，再查硬盘容量 `B91961` 和性能 `B91962` 各收了多少。成本数据可能延迟 48 小时，最终金额看 Invoices。",
             "暂时不用标准虚拟机时，在控制台点 Stop，等状态变成 Stopped，标准机型会暂停计算计费，已分配的卷仍然保留。只在 Linux 里执行关机命令可能继续计费。Dense I/O、HPC 和部分 GPU 等规格即便停止也可能收费。",
             "确定不用时，先备份并验证能恢复。终止实例默认会保留引导卷。逐个区域检查引导卷、数据盘、备份、负载均衡器和存储桶，只清理确认不再需要的资源，再[按资源 OCID 复查费用](./cost-analysis.html)。"
           ],
@@ -263,8 +248,8 @@ window.OCI_GUIDES.push(
     en: {
       title: "Oracle Cloud Free Tier guide to launching VMs and regional costs",
       shortTitle: "Your first VM and its costs",
-      summary: "Check when OCI charges your card, plan free A1 and AMD instances, and compare the monthly cost of deploying in one or two additional regions.",
-      note: "For one free Linux VM, stay on Free Tier and choose an eligible shape and image in your home region. The standard trial won’t switch you to Pay As You Go automatically. Check [when billing starts](#billing-plan), [how many disks fit](#storage) or [the cheapest regional setup](#lowest-cost).",
+      summary: "Compare a free A1 with 2 OCPUs and 12 GB to the paid plan’s allowance of 4 OCPUs and 24 GB. See what two VMs in different regions cost and where to check your bill.",
+      note: "**Under the same Pay As You Go (PAYG) tenancy’s A1 pricing tier, a combined 4 OCPUs and 24 GB across regions can run all month at zero compute cost. A boot volume outside the home region starts accruing charges when you create it.** See [one VM in each of two regions](#lowest-cost). Still on Free Tier? Check [how many VMs fit](#instances) and [when billing starts](#billing-plan).",
       tags: ["Getting started", "Free Tier", "Billing"],
       sections: [
         {
@@ -290,7 +275,7 @@ window.OCI_GUIDES.push(
           ],
           list: [
             "**Free Tier during the trial.** The standard trial includes $300 in credits for up to 30 days. It ends when you use up the credits or reach the expiration date, whichever comes first. If your only usage is $8 in eligible charges for a paid VM, your balance drops from $300 to $292.",
-            "**After the trial without an upgrade.** You can keep eligible Always Free resources. Oracle reclaims paid resources and may reject requests that exceed free limits. Back up your data while you still have access.",
+            "**After the trial without an upgrade.** The standard trial won’t switch you to PAYG automatically. You can keep eligible Always Free resources. Oracle reclaims paid resources and may reject requests that exceed free limits. Back up your data while you still have access.",
             "**Pay As You Go (PAYG).** If you upgrade during the trial, you can use remaining credits until the original expiration date. After the trial, Oracle bills usage beyond your free allowances at your subscription rates, usually at the end of each month. A running VM can incur charges even if you never sign in."
           ],
           callout: {
@@ -330,7 +315,8 @@ window.OCI_GUIDES.push(
             "One VM is a good starting point for a small website. Check which builds your software offers. If it supports `arm64`, consider A1. If it only supports `x86_64`, look at AMD."
           ],
           list: [
-            "**Arm A1.** Choose `VM.Standard.A1.Flex`. Free accounts include 1,500 OCPU-hours and 9,000 GB-hours of memory per month. To run all month, plan for **2 OCPUs and 12 GB of memory** in total. Use one VM with 2 OCPUs and 12 GB or two with 1 OCPU and 6 GB each. Either setup uses 1,488 OCPU-hours and 8,928 GB-hours of memory in 31 days.",
+            "**Free account.** Choose `VM.Standard.A1.Flex` in your home region. Plan for **2 OCPUs and 12 GB** across one VM or two with 1 OCPU and 6 GB each. Either setup uses 1,488 OCPU-hours and 8,928 GB-hours of memory in 31 days, within the monthly allowances of 1,500 and 9,000 respectively.",
+            "**After upgrading to PAYG.** Oracle’s paid A1 pricing includes the first **3,000 OCPU-hours and 18,000 GB-hours of memory** per tenancy each month. That covers one VM with 4 OCPUs and 24 GB all month. You can also [split that capacity across regions](#lowest-cost). The paid tier replaces the free account allowance.",
             "**AMD Micro.** You can also run up to two `VM.Standard.E2.1.Micro` instances. The shorthand “1 + 1” can be misleading. Each VM has 1 GB of memory and a baseline of 1/8 OCPU, with the ability to burst above that baseline. Check prices separately for other AMD shapes.",
             "**A three-VM setup.** Try one A1 with 2 OCPUs and 12 GB of memory plus two AMD Micro VMs. Check host capacity, service limits and available storage. If you see `Out of host capacity`, try again later or choose another supported availability domain in your home region. Switching to another Flex shape may cost extra."
           ],
@@ -394,70 +380,51 @@ window.OCI_GUIDES.push(
             caption: "Ashburn is the home region here. The tenancy also subscribes to Tokyo. Subscribed means you can use the region. Check prices for the resources you plan to create there."
           },
           callout: {
-            type: "warn",
-            title: "Can I use spare CPU and memory allowances in another region?",
-            text: "Oracle’s price list gives paid tenancies 3,000 A1 OCPU-hours and 18,000 GB-hours of memory free each month, shared across eligible A1 bare metal, VM and container instances. Don’t add the free account allowance to those figures. The Always Free documentation requires free compute instances to be in your home region. The price list doesn’t guarantee that the allowance applies in every other region. Budget for possible charges and check your subscription rates and costs by region."
+            type: "tip",
+            title: "How much A1 capacity can I use in another region?",
+            text: "Count the A1 usage in every region that shares your PAYG tenancy’s pricing tier. A home VM with 2 OCPUs and 12 GB leaves room for another VM of the same size elsewhere. With 4 OCPUs and 24 GB already running at home, watch for overages. Include eligible A1 VMs, bare metal and container instances. Check other shapes separately."
           }
         },
         {
           id: "volume-bill",
           heading: "What does one boot volume cost outside my home region?",
           paragraphs: [
-            "**Boot and data volumes outside your home region use standard Block Volume rates.** Unused storage in your home region won’t cover them. Even if A1 compute shows $0, the boot volume can appear as a separate charge.",
+            "**A boot volume outside your home region starts accruing charges when you create it.** Subscribing to a region creates no disk. Launching a new VM with a new boot volume does. The disk keeps accruing charges while the VM is stopped. The home region’s 200 GB allowance can’t cover boot or data volumes in other regions.",
             "Take a paid 50 GB Balanced volume kept for a full month. At the USD list rates checked on December 13, 2026, capacity costs $0.0255 per GB per month and performance costs $0.0017 per VPU per GB per month. That gives `50 × (0.0255 + 10 × 0.0017) = 2.125`, or about **$2.13 per month** for one volume. Compute, backups, data transfer and taxes are extra. Recalculate using your subscription currency and rates before you launch."
           ]
         },
         {
           id: "lowest-cost",
-          heading: "What is the cheapest way to use another region?",
+          heading: "What do two A1 VMs with 2 OCPUs and 12 GB each cost across two regions?",
           paragraphs: [
-            "Suppose a 2 OCPU, 12 GB A1 in your home region already runs the site. **Leave the new region empty** until you have a reason to use it. [Compare latency](./region-speed-test.html) from your own connection before launching a second VM. If all you need is more capacity, check your home-region A1 and disk allowances. Resizing there may save the cost of an extra boot volume.",
-            "The table shows only the additional A1 VMs and their disks. Each VM runs a Linux image with no license fee for 31 days (744 hours) with one 50 GB Balanced boot volume. Both columns include the disks. Compute is either fully covered by the allowance or billed at full list price. For partial coverage, count only the uncovered hours."
+            "**The only extra cost in this example is about $2.13 a month for the second boot volume.** You have a PAYG tenancy with one A1 VM in your home region and another of the same size in a second region. Both use the same A1 pricing tier, with no other A1 usage that month.",
+            "Run each VM for 744 hours in a 31-day month. Together they use `(2 + 2) × 744 = 2,976` OCPU-hours and `(12 + 12) × 744 = 17,856` GB-hours of memory. Both fit within the monthly limits of 3,000 and 18,000, so **compute costs $0**.",
+            "Each example assumes a Linux image with no license fee and home storage within the free allowance. Each VM outside the home region keeps a 50 GB Balanced boot volume for the whole month. The totals include A1 compute and those disks. Data transfer, backups and taxes are excluded."
           ],
           comparison: {
-            caption: "Extra monthly cost in USD, excluding traffic, backups and taxes",
-            headings: [
-              "New deployment",
-              "Compute covered",
-              "Full compute rate"
-            ],
+            caption: "Estimated cost for one PAYG tenancy over 31 days in USD",
+            headings: ["A1 placement (OCPUs + GB)", "Compute", "With disks"],
             rows: [
-              [
-                "Home region only",
-                "$0.00",
-                "$0.00"
-              ],
-              [
-                "One VM with 1 OCPU and 6 GB",
-                "$2.13",
-                "$16.26"
-              ],
-              [
-                "One VM with 2 OCPUs and 12 GB",
-                "$2.13",
-                "$30.40"
-              ],
-              [
-                "Two extra regions, each with 1 OCPU and 6 GB",
-                "$4.25",
-                "$32.52"
-              ]
+              ["Home only, 4+24", "$0.00", "$0.00"],
+              ["Home 2+12, second region 2+12", "$0.00", "$2.13"],
+              ["Home 2+12, two more regions at 1+6 each", "$0.00", "$4.25"],
+              ["Home 4+24, second region 2+12", "$27.82", "$29.94"]
             ]
           },
           callout: {
-            type: "tip",
-            title: "Where does $16.26 come from?",
-            text: "At $0.01 per OCPU-hour and $0.0015 per GB-hour of memory, the total is `744 × (0.01 + 6 × 0.0015) + 2.125 = 16.261` dollars. Round after adding all charges. Two disks cost `2 × 2.125` dollars."
+            type: "warn",
+            title: "Why does the last row include a compute charge?",
+            text: "Running 6 OCPUs and 36 GB for 31 days exceeds the free tiers by 1,464 OCPU-hours and 8,784 GB-hours. At USD list rates, that costs `1,464 × 0.01 + 8,784 × 0.0015 = 27.816` dollars. Add $2.125 for one disk, then round the total to $29.94."
           }
         },
         {
           id: "pick-a-plan",
           heading: "Match the deployment to the workload",
           list: [
-            "**One small service.** Start with a qualifying home-region VM. Leave the AMD slots unused if you have no workload for them. This saves disk space for your data.",
-            "**One additional location.** Select the target region and A1.Flex, check Arm compatibility, and choose enough RAM for the application. Use the smallest practical boot volume allowed by the image and check its performance level. Your two free AMD Micro slots stay in your home region. If two services can safely share a host, one 2 OCPU, 12 GB VM provides the same total CPU and memory as two 1 OCPU, 6 GB VMs. You save one disk, about $2.13 per month here.",
-            "**Two additional locations.** With a 2 OCPU, 12 GB home VM and a 1 OCPU, 6 GB VM in each extra region, the total is 4 OCPUs and 24 GB. A 31-day month uses 2,976 OCPU-hours and 17,856 GB-hours. This fits the published paid A1 tiers if all three VMs qualify under the same tenancy and nothing else consumes those tiers. Check coverage for each region first. The $4.25 for the two extra disks is no cap on the bill.",
-            "**Occasional tests.** Running a 1 OCPU, 6 GB VM in another region for 40 hours at full price costs `40 × 0.019 = $0.76` in compute. Keep the boot volume all month and the disk still adds about $2.13. If you can rebuild the environment, export the data you need and verify it before terminating the VM and removing the test disk."
+            "**More capacity at home.** See if you can [resize your A1](./resize-instance-shape.html) to 4 OCPUs and 24 GB in the home region. That saves the cost of a second boot volume elsewhere. Include any A1 hours you used earlier this month, even on VMs you’ve since deleted.",
+            "**One additional location.** [Check latency](./region-speed-test.html) first. Select A1.Flex in the target region and run 2 OCPUs and 12 GB there as well as at home. If two services can share that VM safely, you save the cost of a disk compared with two smaller VMs. Keep free AMD Micro VMs in your home region.",
+            "**Two additional locations.** Split the 2 OCPUs and 12 GB outside the home region evenly between two regions. Total compute stays the same, but the two extra disks together cost `2 × 2.125 = $4.25` per month.",
+            "**Occasional tests.** A test VM with 1 OCPU and 6 GB running for 40 hours uses 40 OCPU-hours and 240 GB-hours. If both free tiers are exhausted, compute costs `40 × 0.019 = $0.76`. Keep the disk all month and it costs another $2.13. Verify your backups and make sure you can rebuild the test environment before terminating the VM and removing the disk."
           ]
         },
         {
@@ -466,7 +433,8 @@ window.OCI_GUIDES.push(
           consolePath: ["Billing & Cost Management", "Cost Management", "Cost Analysis"],
           steps: [
             "Before upgrading or trying paid resources, [set up budget alerts by email](./budget-alerts.html). For example, set a $5 monthly budget on the root compartment and trigger an alert when actual spending reaches 20%. Oracle generally checks the rule every 24 hours. Your VM will keep running if you spend more than $1.",
-            "In Cost Analysis, choose a date range around the launch date. Set Granularity to Daily, show Cost and group by Service. To check another region, add a Region filter and group by SKU. Look for separate entries for A1 processors, memory and Block Storage. Cost data can take up to 48 hours to appear. Check Invoices for the final amount due. A1 CPU and memory have separate SKUs, `B93297` and `B93298` respectively.",
+            "Before launch, open Billing & Cost Management → Subscriptions and select your infrastructure subscription. If Rate Card is available, look up A1 processors (`B93297`) and memory (`B93298`). Select Multiple where available to see the tiers. Oracle publishes the allowance per paid tenancy without listing coverage by region. The example assumes both regions use the same free tier. Check your subscription terms.",
+            "After launch, select the current month in Cost Analysis. Include all regions and set Show to Usage. Check each A1 SKU separately for total CPU and memory hours. Then switch to Cost, filter to the second region and group by SKU. Check for zero A1 charges and look up storage capacity (`B91961`) and performance (`B91962`). Data can take up to 48 hours to appear. See Invoices for the final amount.",
             "To pause a Standard VM, select Stop in the Console and wait for Stopped. This pauses Standard compute charges, while provisioned storage remains. Shutting down Linux alone can leave billing active. Dense I/O, HPC and some GPU shapes can incur charges even while stopped.",
             "Before terminating a VM, back up your data and verify that you can restore it. OCI keeps the boot volume by default. Check each region for boot volumes, data volumes, backups, load balancers and buckets. Remove only resources you’re sure you no longer need, then [check costs by resource OCID](./cost-analysis.html)."
           ],
