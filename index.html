@@ -318,7 +318,7 @@
           <ol class="steps">
             <li>
               <h3 data-i18n="start.s1t">Prepare a server</h3>
-              <p data-i18n="start.s1d">Any Linux server; Debian or Ubuntu is recommended. The script install needs Java 8 or later.</p>
+              <p data-i18n="start.s1d">Any Linux server with root access; Debian or Ubuntu is recommended. Both scripts install required dependencies (JDK / Docker and websockify) automatically, or you can pre-install JDK.</p>
               <div class="code-sm-box">
                 <pre class="code-sm"><code id="codeJdk">sudo apt update &amp;&amp; sudo apt install default-jdk</code></pre>
                 <span class="copy">
@@ -332,13 +332,13 @@
             </li>
             <li>
               <h3 data-i18n="start.s2t">Run the installer</h3>
-              <p data-i18n="start.s2d">Run the commands for your chosen deployment method on your server. New versions install Redis automatically, so check for port conflicts if Redis is already running.</p>
+              <p data-i18n="start.s2d">Run the commands for your chosen method. Without -p, the script picks a random unused port (3001–9855) and prints the URL; pass -p &lt;port&gt; to pin a port. Global commands oci-start / oci-start-docker are created automatically.</p>
             </li>
             <li>
               <h3 data-i18n="start.s3t">Open the panel</h3>
-              <p data-i18n="start.s3d">Open the address below on your computer or phone and sign in. In the macOS app, enter the same server address on the sign-in screen.</p>
+              <p data-i18n="start.s3d">Open the http://&lt;public-ip&gt;:&lt;port&gt; URL printed by the script on your computer or phone and sign in (use 9856 if you passed -p 9856). Enter the same server address in the macOS app.</p>
               <div class="code-sm-box">
-                <pre class="code-sm"><code id="codeUrl">http://your-ip:9856</code></pre>
+                <pre class="code-sm"><code id="codeUrl">http://your-ip:&lt;port&gt;</code></pre>
                 <span class="copy">
                   <button type="button" class="copy-btn" command="--copy" commandfor="codeUrl" aria-label="Copy panel URL" data-i18n-aria="copy.url">
                     <svg class="i-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -368,18 +368,19 @@
                       <span class="copy-tip" role="status"></span>
                     </span>
                   </div>
-<pre><code id="codeScript">mkdir -p oci-start &amp;&amp; cd oci-start
+<pre><code id="codeScript">mkdir -p /root/oci-start &amp;&amp; cd /root/oci-start
 wget -O oci-start.sh https://raw.githubusercontent.com/doubleDimple/shell-tools/master/oci-start.sh
 chmod +x oci-start.sh
-./oci-start.sh start</code></pre>
+./oci-start.sh start
+# ./oci-start.sh start -p 9856</code></pre>
                 </div>
                 <div class="code-block code-muted">
                   <div class="code-head"><span data-i18n="start.common">Common commands</span></div>
-<pre><code>./oci-start.sh stop        <span class="c">#</span> <span class="c" data-i18n="cmd.stop">stop</span>
-./oci-start.sh restart     <span class="c">#</span> <span class="c" data-i18n="cmd.restart">restart</span>
-./oci-start.sh status      <span class="c">#</span> <span class="c" data-i18n="cmd.status">status</span>
-./oci-start.sh update      <span class="c">#</span> <span class="c" data-i18n="cmd.update">upgrade</span>
-./oci-start.sh uninstall   <span class="c">#</span> <span class="c" data-i18n="cmd.uninstall">uninstall</span></code></pre>
+<pre><code>oci-start stop             <span class="c">#</span> <span class="c" data-i18n="cmd.stop">stop</span>
+oci-start restart          <span class="c">#</span> <span class="c" data-i18n="cmd.restart">restart (keeps last port; -p to change)</span>
+oci-start status           <span class="c">#</span> <span class="c" data-i18n="cmd.status">status</span>
+oci-start update           <span class="c">#</span> <span class="c" data-i18n="cmd.update">upgrade (auto-backup &amp; rollback)</span>
+oci-start uninstall        <span class="c">#</span> <span class="c" data-i18n="cmd.uninstall">uninstall</span></code></pre>
                 </div>
               </div>
               <div role="tabpanel" id="panel-docker" aria-labelledby="tab-docker" hidden="until-found">
@@ -397,11 +398,14 @@ chmod +x oci-start.sh
 <pre><code id="codeDocker">mkdir -p oci-start-docker &amp;&amp; cd oci-start-docker
 wget -O docker.sh https://raw.githubusercontent.com/doubleDimple/shell-tools/master/docker.sh
 chmod +x docker.sh
-./docker.sh install</code></pre>
+./docker.sh install
+# ./docker.sh install -p 9856</code></pre>
                 </div>
                 <div class="code-block code-muted">
                   <div class="code-head"><span data-i18n="start.common">Common commands</span></div>
-<pre><code>./docker.sh uninstall      <span class="c">#</span> <span class="c" data-i18n="cmd.uninstall">uninstall</span>
+<pre><code>oci-start-docker restart   <span class="c">#</span> <span class="c" data-i18n="cmd.restart">restart (keeps last port; -p to change)</span>
+oci-start-docker update    <span class="c">#</span> <span class="c" data-i18n="cmd.dockerUpdate">upgrade (keeps data &amp; port)</span>
+oci-start-docker uninstall <span class="c">#</span> <span class="c" data-i18n="cmd.dockerUninstall">uninstall (keeps data)</span>
 docker ps -a               <span class="c">#</span> <span class="c" data-i18n="cmd.ps">container status</span>
 docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="cmd.logs">follow logs</span></code></pre>
                 </div>
@@ -558,15 +562,15 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
           </details>
           <details>
             <summary data-i18n="faq.q3">What server do I need?</summary>
-            <p data-i18n="faq.a3">Debian or Ubuntu is recommended. The script install needs Java 8 or later; Docker works too.</p>
+            <p data-i18n="faq.a3">Debian or Ubuntu is recommended (CentOS / RHEL also supported). Running either deployment script as root automatically installs JDK / Docker, websockify, and required tools.</p>
           </details>
           <details>
             <summary data-i18n="faq.q4">How do I upgrade?</summary>
-            <p data-i18n="faq.a4">With the script install, run ./oci-start.sh update. The panel's About page also tells you when a new version is out.</p>
+            <p data-i18n="faq.a4">Run oci-start update for script installs (auto-backs up and rolls back on failure), or oci-start-docker update for Docker (preserves data and port). The panel's About page also notifies you of new releases.</p>
           </details>
           <details>
             <summary data-i18n="faq.q5">How do I change the port or set up a reverse proxy?</summary>
-            <p data-i18n="faq.a5">The default port is 9856 and can be changed with server.port. Behind Nginx or BT Panel you need to configure trusted proxies; see the configuration section of the README.</p>
+            <p data-i18n="faq.a5">Both scripts pick a random unused port in 3001–9855 unless you pass -p &lt;port&gt; on start, install, restart, or update, and restarts or upgrades keep the last port (direct JAR runs default to 9856 via server.port). Behind Nginx or BT Panel you need to configure trusted proxies; see the configuration section of the README.</p>
           </details>
           <details>
             <summary data-i18n="faq.q6">Does it support clouds other than Oracle?</summary>
