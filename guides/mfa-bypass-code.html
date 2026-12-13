@@ -24,17 +24,17 @@
   <meta property="og:title" content="MFA 两步验证防锁号指南：TOTP、邮箱验证与绕过码三保险 | OCI-Start">
   <meta property="og:description" content="千万别一烦就把 MFA 关了！教你同时配上移动 App、电子邮件验证和备用绕过码，换手机或丢设备也能稳稳进控制台。">
   <meta property="og:url" content="https://oci.objboy.com/guides/mfa-bypass-code.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/guides/mfa-bypass-code.webp">
+  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MFA 两步验证防锁号指南：TOTP、邮箱验证与绕过码三保险 | OCI-Start">
   <meta name="twitter:description" content="千万别一烦就把 MFA 关了！教你同时配上移动 App、电子邮件验证和备用绕过码，换手机或丢设备也能稳稳进控制台。">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/mfa-bypass-code.webp">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"MFA 两步验证防锁号指南：TOTP、邮箱验证与绕过码三保险","description":"千万别一烦就把 MFA 关了！教你同时配上移动 App、电子邮件验证和备用绕过码，换手机或丢设备也能稳稳进控制台。","image":"https://oci.objboy.com/assets/guides/mfa-bypass-code.webp","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/mfa-bypass-code.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"MFA 与绕过码防锁号","item":"https://oci.objboy.com/guides/mfa-bypass-code.html"}]}]</script>
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"MFA 两步验证防锁号指南：TOTP、邮箱验证与绕过码三保险","description":"千万别一烦就把 MFA 关了！教你同时配上移动 App、电子邮件验证和备用绕过码，换手机或丢设备也能稳稳进控制台。","image":"https://oci.objboy.com/assets/shots/dashboard-zh-small.png","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/mfa-bypass-code.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"MFA 与绕过码防锁号","item":"https://oci.objboy.com/guides/mfa-bypass-code.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="./guides.css?v=2">
+  <link rel="stylesheet" href="./guides.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -167,7 +167,56 @@
           <h1>MFA 两步验证防锁号指南：TOTP、邮箱验证与绕过码三保险</h1>
           <p class="article-summary">千万别一烦就把 MFA 关了！教你同时配上移动 App、电子邮件验证和备用绕过码，换手机或丢设备也能稳稳进控制台。</p>
           <figure class="article-cover">
-            <img src="../assets/guides/mfa-bypass-code.webp" width="1280" height="720" fetchpriority="high" alt="MFA 与绕过码防锁号">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI MFA 三重防锁号保护架构">
+  <defs>
+    <pattern id="dg-grid-mfa-bypass-code-zh" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-mfa-bypass-code-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-mfa-bypass-code-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-mfa-bypass-code-zh)"/>
+  
+        <rect x="44" y="34" width="224" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="156" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">OCI 两步验证三保险</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">NEVER GET LOCKED OUT</text>
+
+        <!-- Top center sign-in node -->
+        <rect x="300" y="84" width="360" height="72" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.8"/>
+        <text x="480" y="114" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">ORACLE CLOUD CONSOLE</text>
+        <text x="480" y="140" text-anchor="middle" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">2-Step Verification 登录鉴权入口</text>
+
+        <!-- Connector lines -->
+        <path d="M 480 156 L 480 186 M 176 186 L 784 186 M 176 186 L 176 218 M 480 186 L 480 218 M 784 186 L 784 218" fill="none" stroke="var(--brand)" stroke-width="2" marker-end="url(#dg-arrow-mfa-bypass-code-zh)"/>
+
+        <!-- 3 Layers -->
+        <rect x="44" y="224" width="264" height="270" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="45" y="225" width="262" height="5" rx="2" fill="var(--accent)"/><text x="62" y="254" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">LAYER 01 · 主力日常</text><text x="62" y="280" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">标准 TOTP 验证器</text><text x="62" y="304" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Bitwarden / 1Password / 2FAS</text>
+        <text x="62" y="338" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 不必强装甲骨文官方 App</text>
+        <text x="62" y="366" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 扫码同时保存明文 Secret</text>
+        <text x="62" y="394" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 换手机 1 秒恢复动态码</text>
+        <rect x="62" y="424" width="228" height="46" rx="6" fill="var(--brand-soft)"/>
+        <text x="74" y="452" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">→ 可存入 OCI-Start MFA 备份</text>
+
+        <rect x="348" y="224" width="264" height="270" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="349" y="225" width="262" height="5" rx="2" fill="#2e7d52"/><text x="366" y="254" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">LAYER 02 · 无手机备用</text><text x="366" y="280" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">电子邮件验证码</text><text x="366" y="304" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">手机没电 / 不在身边兜底</text>
+        <text x="366" y="338" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 先去 Default 域 → 安全 → MFA</text>
+        <text x="366" y="366" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 勾选允许 Email 验证因子</text>
+        <text x="366" y="394" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 回个人页绑定常用邮箱</text>
+        <rect x="366" y="424" width="228" height="46" rx="6" fill="var(--bg-soft)"/>
+        <text x="378" y="452" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700">✓ OCI-Start 支持开关邮箱 MFA</text>
+
+        <rect x="652" y="224" width="264" height="270" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="653" y="225" width="262" height="5" rx="2" fill="#d97706"/><text x="670" y="254" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">LAYER 03 · 终极底牌</text><text x="670" y="280" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">离线绕过码</text><text x="670" y="304" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Bypass Code (User Security)</text>
+        <text x="670" y="338" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 域用户详情 → 安全 → 绕过码</text>
+        <text x="670" y="366" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 自定义次数与较长有效期</text>
+        <text x="670" y="394" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 存离线加密库，用完重签</text>
+        <rect x="670" y="424" width="228" height="46" rx="6" fill="var(--bg-soft)"/>
+        <text x="682" y="452" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700">! 验证器+邮箱全挂时的门票</text>
+      
+</svg>
           </figure>
           <div class="author-note">
             <div class="author-note-label">写在前面</div>

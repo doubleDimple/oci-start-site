@@ -24,17 +24,17 @@
   <meta property="og:title" content="甲骨文云控制台实战指南 | OCI-Start">
   <meta property="og:description" content="面向甲骨文云用户的 10 篇原创避坑实战教程：覆盖免费额度规划、IAM 与 120 天密码策略、MFA 与绕过码、最小权限 API 密钥、VCN 安全列表、IPv6 与 VNC 救砖排错。">
   <meta property="og:url" content="https://oci.objboy.com/guides/">
-  <meta property="og:image" content="https://oci.objboy.com/assets/guides/concepts-free-tier.webp">
+  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="甲骨文云控制台实战指南 | OCI-Start">
   <meta name="twitter:description" content="面向甲骨文云用户的 10 篇原创避坑实战教程：覆盖免费额度规划、IAM 与 120 天密码策略、MFA 与绕过码、最小权限 API 密钥、VCN 安全列表、IPv6 与 VNC 救砖排错。">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/concepts-free-tier.webp">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-zh-small.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"甲骨文云控制台实战指南","description":"面向甲骨文云用户的 10 篇原创避坑实战教程：覆盖免费额度规划、IAM 与 120 天密码策略、MFA 与绕过码、最小权限 API 密钥、VCN 安全列表、IPv6 与 VNC 救砖排错。","url":"https://oci.objboy.com/guides/","inLanguage":"zh-CN","hasPart":[{"@type":"TechArticle","headline":"刚拿到甲骨文号别乱点：核心概念、账号类型与免费额度怎么算","url":"https://oci.objboy.com/guides/concepts-free-tier.html"},{"@type":"TechArticle","headline":"主区域怎么挑？别盲跟风，先测延迟再看订阅规则","url":"https://oci.objboy.com/guides/region-speed-test.html"},{"@type":"TechArticle","headline":"IAM 管理员接管与 120 天密码过期：新号到手先做这两件事","url":"https://oci.objboy.com/guides/iam-password-policy.html"},{"@type":"TechArticle","headline":"MFA 两步验证防锁号指南：TOTP、邮箱验证与绕过码三保险","url":"https://oci.objboy.com/guides/mfa-bypass-code.html"},{"@type":"TechArticle","headline":"创建 OCI API 密钥与最小权限控制：别把最高权限私钥到处放","url":"https://oci.objboy.com/guides/api-key-least-privilege.html"},{"@type":"TechArticle","headline":"身份域安全通知怎么配？账号一有风吹草动第一时间收提醒","url":"https://oci.objboy.com/guides/domain-security-alerts.html"},{"@type":"TechArticle","headline":"实例刚开出来先做什么？这份初始化避坑清单直接照着走","url":"https://oci.objboy.com/guides/instance-init-checklist.html"},{"@type":"TechArticle","headline":"服务跑起来却连不上？一文搞懂 OCI 安全列表与系统双层防火墙","url":"https://oci.objboy.com/guides/vcn-firewall-ports.html"},{"@type":"TechArticle","headline":"更换公网 IPv4 与开启 IPv6 全流程：控制台一步步配通","url":"https://oci.objboy.com/guides/public-ip-ipv6.html"},{"@type":"TechArticle","headline":"SSH 连不上、防火墙锁死或系统炸了？VNC 控制台与挂载引导卷救砖指南","url":"https://oci.objboy.com/guides/vnc-rescue-recovery.html"}]}</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="./guides.css?v=2">
+  <link rel="stylesheet" href="./guides.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -122,11 +122,87 @@
       <div class="guides-grid" id="guidesGrid">
         <article class="guide-card" data-stage="basics">
           <div class="guide-card-media">
-            <span class="guide-card-num">01</span>
-            <span class="guide-card-stage">入门基础</span>
-            <img src="../assets/guides/concepts-free-tier.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI 租户层级与 200GB 免费额度分配图">
+  <defs>
+    <pattern id="dg-grid-concepts-free-tier-zh" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-concepts-free-tier-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-concepts-free-tier-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-concepts-free-tier-zh)"/>
+  
+        <rect x="44" y="34" width="210" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="149" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">OCI 架构与免费额度</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">ALWAYS FREE · 200 GB TOTAL</text>
+
+        <!-- Top Tenancy Hierarchy -->
+        <rect x="44" y="84" width="872" height="148" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="68" y="114" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">TENANCY · 租户（账号根容器）</text>
+        <rect x="68" y="130" width="252" height="82" rx="8" fill="var(--bg-soft)" stroke="var(--border)"/>
+        <text x="86" y="158" fill="var(--text-1)" font-family="var(--sans)" font-size="15" font-weight="700">Compartment（区间）</text>
+        <text x="86" y="182" fill="var(--text-2)" font-family="var(--sans)" font-size="13">默认放 root 区间隔离资源</text>
+        <text x="86" y="201" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ocid1.compartment.oc1..</text>
+
+        <line x1="320" y1="171" x2="352" y2="171" stroke="var(--brand)" stroke-width="2" marker-end="url(#dg-arrow-concepts-free-tier-zh)"/>
+
+        <rect x="356" y="130" width="252" height="82" rx="8" fill="var(--bg-soft)" stroke="var(--border)"/>
+        <text x="374" y="158" fill="var(--text-1)" font-family="var(--sans)" font-size="15" font-weight="700">Home Region（主区域）</text>
+        <text x="374" y="182" fill="var(--text-2)" font-family="var(--sans)" font-size="13">绑定 IAM 与免费计算额度</text>
+        <text x="374" y="201" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">AD-1 / AD-2 / AD-3</text>
+
+        <line x1="608" y1="171" x2="640" y2="171" stroke="var(--brand)" stroke-width="2" marker-end="url(#dg-arrow-concepts-free-tier-zh)"/>
+
+        <rect x="644" y="130" width="248" height="82" rx="8" fill="var(--brand-soft)" stroke="var(--brand)"/>
+        <text x="662" y="158" fill="var(--brand)" font-family="var(--sans)" font-size="15" font-weight="700">账号状态（3 种）</text>
+        <text x="662" y="182" fill="var(--text-1)" font-family="var(--sans)" font-size="13">Trial 赠金 / Always Free</text>
+        <text x="662" y="201" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">PAYG 升级号（免费内 0 元）</text>
+
+        <!-- Bottom: 200GB Boot Volume Split Comparison -->
+        <rect x="44" y="258" width="872" height="244" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="68" y="290" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">200GB 免费引导卷额度：两种稳妥分配方案（每台最小 ~47GB）</text>
+
+        <!-- Plan A: 4 VMs -->
+        <text x="68" y="324" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">方案 A · 稳妥 4 机（总计 200GB）</text>
+        <rect x="68" y="336" width="196" height="54" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
+        <text x="84" y="360" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #1 · 50GB</text>
+        <text x="84" y="379" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">E2.1.Micro · 1GB</text>
+
+        <rect x="276" y="336" width="196" height="54" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
+        <text x="292" y="360" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #2 · 50GB</text>
+        <text x="292" y="379" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">E2.1.Micro · 1GB</text>
+
+        <rect x="484" y="336" width="198" height="54" rx="7" fill="var(--brand-soft)" stroke="var(--brand)"/>
+        <text x="500" y="360" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">ARM #1 · 50GB</text>
+        <text x="500" y="379" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5">A1.Flex · 2C 12GB</text>
+
+        <rect x="694" y="336" width="198" height="54" rx="7" fill="var(--brand-soft)" stroke="var(--brand)"/>
+        <text x="710" y="360" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">ARM #2 · 50GB</text>
+        <text x="710" y="379" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5">A1.Flex · 2C 12GB</text>
+
+        <!-- Plan B: 3 VMs -->
+        <text x="68" y="422" fill="var(--text-2)" font-family="var(--mono)" font-size="12.5" font-weight="700">方案 B · 大内存 3 机（总计 200GB）</text>
+        <rect x="68" y="434" width="196" height="50" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
+        <text x="84" y="464" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #1 · 50GB</text>
+
+        <rect x="276" y="434" width="196" height="50" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
+        <text x="292" y="464" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #2 · 50GB</text>
+
+        <rect x="484" y="434" width="408" height="50" rx="7" fill="var(--brand-soft)" stroke="var(--brand)"/>
+        <text x="504" y="464" fill="var(--brand)" font-family="var(--mono)" font-size="13.5" font-weight="700">ARM FULL · 4 OCPU · 24GB RAM · 100GB BOOT VOLUME</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">01</span>
+              <span class="guide-card-stage">入门基础</span>
+            </div>
             <h2><a class="guide-card-link" href="./concepts-free-tier.html">刚拿到甲骨文号别乱点：核心概念、账号类型与免费额度怎么算</a></h2>
             <p>把租户、区间、可用性域、OCID 和永久免费额度一次讲透，避免刚上手就把 200GB 启动盘一口气分完。</p>
           </div>
@@ -137,11 +213,93 @@
         </article>
         <article class="guide-card" data-stage="basics">
           <div class="guide-card-media">
-            <span class="guide-card-num">02</span>
-            <span class="guide-card-stage">入门基础</span>
-            <img src="../assets/guides/region-speed-test.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI 主区域规则与区域延迟测速对比">
+  <defs>
+    <pattern id="dg-grid-region-speed-test-zh" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-region-speed-test-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-region-speed-test-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-region-speed-test-zh)"/>
+  
+        <rect x="44" y="34" width="224" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="156" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">选区决策与延迟测速</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">45+ COMMERCIAL REGIONS</text>
+
+        <!-- Left: Home Region vs Extra Region -->
+        <rect x="44" y="88" width="396" height="190" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="45" y="89" width="394" height="5" rx="2" fill="var(--accent)"/><text x="62" y="118" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">HOME REGION · 不可更改</text><text x="62" y="144" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">注册时选定的主区域</text><text x="62" y="168" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">IAM 身份管理 + Always Free 永久免费计算额度</text>
+        <text x="64" y="210" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 优先挑晚高峰不绕路、丢包低的区</text>
+        <text x="64" y="236" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 多 AD 区域（AD-1/2/3）抢机回旋更大</text>
+        <text x="64" y="262" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="600">✓ 免费额度仅在 Home Region 生效</text>
+
+        <rect x="44" y="302" width="396" height="196" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="45" y="303" width="394" height="5" rx="2" fill="#d97706"/><text x="62" y="332" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">SUBSCRIBED REGIONS · 谨慎订阅</text><text x="62" y="358" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">额外订阅的商业区域</text><text x="62" y="382" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">仅 PAYG 升级号可订阅，且无法退订</text>
+        <text x="64" y="424" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 非主区域开机按量计费，不走免费额度</text>
+        <text x="64" y="450" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 无跨区需求保持单主区最干净</text>
+        <text x="64" y="476" fill="#d97706" font-family="var(--mono)" font-size="12.5" font-weight="600">! 订阅后不可撤销</text>
+
+        <!-- Right: Latency Bar Comparison Card -->
+        <rect x="468" y="88" width="448" height="410" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="494" y="122" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">OCI-START · 浏览器直连区域测速示意</text>
+        <text x="494" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">白天 vs 晚高峰实测 RTT（示例参考）</text>
+
+        <!-- Region rows -->
+        
+            <text x="494" y="191" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">日本 · 东京</text>
+            <text x="612" y="191" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ap-tokyo-1</text>
+            <rect x="494" y="199" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
+            <rect x="494" y="199" width="118" height="12" rx="6" fill="var(--accent)"/>
+            <text x="824" y="209" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">58 ms</text>
+            <text x="888" y="191" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
+          
+            <text x="494" y="241" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">韩国 · 春川</text>
+            <text x="612" y="241" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ap-chuncheon-1</text>
+            <rect x="494" y="249" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
+            <rect x="494" y="249" width="132" height="12" rx="6" fill="var(--accent)"/>
+            <text x="824" y="259" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">66 ms</text>
+            <text x="888" y="241" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
+          
+            <text x="494" y="291" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">新加坡</text>
+            <text x="612" y="291" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ap-singapore-1</text>
+            <rect x="494" y="299" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
+            <rect x="494" y="299" width="162" height="12" rx="6" fill="var(--accent)"/>
+            <text x="824" y="309" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">84 ms</text>
+            <text x="888" y="291" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
+          
+            <text x="494" y="341" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">美西 · 圣何塞</text>
+            <text x="612" y="341" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">us-sanjose-1</text>
+            <rect x="494" y="349" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
+            <rect x="494" y="349" width="238" height="12" rx="6" fill="#4c7c66"/>
+            <text x="824" y="359" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">148 ms</text>
+            <text x="888" y="341" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
+          
+            <text x="494" y="391" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">美西 · 凤凰城</text>
+            <text x="612" y="391" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">us-phoenix-1</text>
+            <rect x="494" y="399" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
+            <rect x="494" y="399" width="256" height="12" rx="6" fill="#4c7c66"/>
+            <text x="824" y="409" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">162 ms</text>
+            <text x="888" y="391" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">3 ADs</text>
+          
+            <text x="494" y="441" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">德国 · 法兰克福</text>
+            <text x="612" y="441" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">eu-frankfurt-1</text>
+            <rect x="494" y="449" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
+            <rect x="494" y="449" width="292" height="12" rx="6" fill="#4c7c66"/>
+            <text x="824" y="459" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">194 ms</text>
+            <text x="888" y="441" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">3 ADs</text>
+          
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">02</span>
+              <span class="guide-card-stage">入门基础</span>
+            </div>
             <h2><a class="guide-card-link" href="./region-speed-test.html">主区域怎么挑？别盲跟风，先测延迟再看订阅规则</a></h2>
             <p>Home Region 选定后不能改，本文讲清楚选区时的线路、库存和免费额度权衡，以及怎么提前实测各区延迟。</p>
           </div>
@@ -152,11 +310,66 @@
         </article>
         <article class="guide-card" data-stage="security">
           <div class="guide-card-media">
-            <span class="guide-card-num">03</span>
-            <span class="guide-card-stage">安全与 API</span>
-            <img src="../assets/guides/iam-password-policy.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Identity Domain 管理员接管与 120 天密码策略修改">
+  <defs>
+    <pattern id="dg-grid-iam-password-policy-zh" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-iam-password-policy-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-iam-password-policy-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-iam-password-policy-zh)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">IDENTITY DOMAIN 安全接管</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">DEFAULT DOMAIN · IAM</text>
+
+        <!-- Flow: 3 horizontal steps -->
+        <rect x="44" y="92" width="266" height="152" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="45" y="93" width="264" height="5" rx="2" fill="var(--accent)"/><text x="62" y="122" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">STEP 01</text><text x="62" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">新建自己的管理员</text><text x="62" y="172" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Default 域 → 用户 → 创建</text>
+        <text x="62" y="198" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• 勾选加入 Administrators 组</text>
+        <text x="62" y="222" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• 使用本人常用安全邮箱</text>
+
+        <line x1="312" y1="168" x2="344" y2="168" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-iam-password-policy-zh)"/>
+
+        <rect x="348" y="92" width="266" height="152" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="349" y="93" width="264" height="5" rx="2" fill="#2e7d52"/><text x="366" y="122" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">STEP 02 · 关键验证</text><text x="366" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">先用新号实测登录</text><text x="366" y="172" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">无痕窗口激活 + 绑定 MFA</text>
+        <text x="366" y="198" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• 确认能进 身份与安全 菜单</text>
+        <text x="366" y="222" fill="#2e7d52" font-family="var(--sans)" font-size="13">• 验证通过前绝不停用旧号</text>
+
+        <line x1="616" y1="168" x2="648" y2="168" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-iam-password-policy-zh)"/>
+
+        <rect x="652" y="92" width="264" height="152" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="653" y="93" width="262" height="5" rx="2" fill="var(--divider)"/><text x="670" y="122" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">STEP 03</text><text x="670" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">清理并停用旧用户</text><text x="670" y="172" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">删旧 API 密钥 → 先停用观察</text>
+        <text x="670" y="198" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• 不能登录旧号删自己</text>
+        <text x="670" y="222" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• 停用稳定后再彻底删除</text>
+
+        <!-- Bottom: Password Policy 120 -> 0 Highlight -->
+        <rect x="44" y="280" width="872" height="218" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="68" y="314" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">STANDARD PASSWORD POLICY · 解除 120 天强制改密</text>
+        <text x="68" y="340" fill="var(--text-2)" font-family="var(--mono)" font-size="12.5">身份与安全 → 域 → Default → 安全 → 密码策略 → Standard Password Policy → 编辑</text>
+
+        <rect x="68" y="366" width="336" height="104" rx="10" fill="var(--bg-soft)" stroke="#d97706" stroke-width="1.5"/>
+        <text x="88" y="394" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700">默认配置（易踩坑）</text>
+        <text x="88" y="424" fill="var(--text-1)" font-family="var(--mono)" font-size="22" font-weight="700">Expires after: 120 days</text>
+        <text x="88" y="452" fill="var(--text-2)" font-family="var(--sans)" font-size="13">放几个月未登录就会强制过期拦截</text>
+
+        <line x1="416" y1="418" x2="494" y2="418" stroke="var(--brand)" stroke-width="3" marker-end="url(#dg-arrow-iam-password-policy-zh)"/>
+
+        <rect x="506" y="366" width="386" height="104" rx="10" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.8"/>
+        <text x="526" y="394" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">推荐修改为</text>
+        <text x="526" y="424" fill="var(--text-1)" font-family="var(--mono)" font-size="22" font-weight="700">Expires after: 0 (永不过期)</text>
+        <text x="526" y="452" fill="var(--text-1)" font-family="var(--sans)" font-size="13">搭配强密码 + MFA，既安全又不怕过期锁号</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">03</span>
+              <span class="guide-card-stage">安全与 API</span>
+            </div>
             <h2><a class="guide-card-link" href="./iam-password-policy.html">IAM 管理员接管与 120 天密码过期：新号到手先做这两件事</a></h2>
             <p>手把手在身份域里新建备用管理员、调掉烦人的 120 天密码过期限制，顺带解决删不掉/停用不了旧用户的问题。</p>
           </div>
@@ -167,11 +380,62 @@
         </article>
         <article class="guide-card" data-stage="security">
           <div class="guide-card-media">
-            <span class="guide-card-num">04</span>
-            <span class="guide-card-stage">安全与 API</span>
-            <img src="../assets/guides/mfa-bypass-code.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI MFA 三重防锁号保护架构">
+  <defs>
+    <pattern id="dg-grid-mfa-bypass-code-zh" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-mfa-bypass-code-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-mfa-bypass-code-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-mfa-bypass-code-zh)"/>
+  
+        <rect x="44" y="34" width="224" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="156" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">OCI 两步验证三保险</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">NEVER GET LOCKED OUT</text>
+
+        <!-- Top center sign-in node -->
+        <rect x="300" y="84" width="360" height="72" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.8"/>
+        <text x="480" y="114" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">ORACLE CLOUD CONSOLE</text>
+        <text x="480" y="140" text-anchor="middle" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">2-Step Verification 登录鉴权入口</text>
+
+        <!-- Connector lines -->
+        <path d="M 480 156 L 480 186 M 176 186 L 784 186 M 176 186 L 176 218 M 480 186 L 480 218 M 784 186 L 784 218" fill="none" stroke="var(--brand)" stroke-width="2" marker-end="url(#dg-arrow-mfa-bypass-code-zh)"/>
+
+        <!-- 3 Layers -->
+        <rect x="44" y="224" width="264" height="270" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="45" y="225" width="262" height="5" rx="2" fill="var(--accent)"/><text x="62" y="254" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">LAYER 01 · 主力日常</text><text x="62" y="280" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">标准 TOTP 验证器</text><text x="62" y="304" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Bitwarden / 1Password / 2FAS</text>
+        <text x="62" y="338" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 不必强装甲骨文官方 App</text>
+        <text x="62" y="366" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 扫码同时保存明文 Secret</text>
+        <text x="62" y="394" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 换手机 1 秒恢复动态码</text>
+        <rect x="62" y="424" width="228" height="46" rx="6" fill="var(--brand-soft)"/>
+        <text x="74" y="452" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">→ 可存入 OCI-Start MFA 备份</text>
+
+        <rect x="348" y="224" width="264" height="270" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="349" y="225" width="262" height="5" rx="2" fill="#2e7d52"/><text x="366" y="254" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">LAYER 02 · 无手机备用</text><text x="366" y="280" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">电子邮件验证码</text><text x="366" y="304" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">手机没电 / 不在身边兜底</text>
+        <text x="366" y="338" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 先去 Default 域 → 安全 → MFA</text>
+        <text x="366" y="366" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 勾选允许 Email 验证因子</text>
+        <text x="366" y="394" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 回个人页绑定常用邮箱</text>
+        <rect x="366" y="424" width="228" height="46" rx="6" fill="var(--bg-soft)"/>
+        <text x="378" y="452" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700">✓ OCI-Start 支持开关邮箱 MFA</text>
+
+        <rect x="652" y="224" width="264" height="270" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="653" y="225" width="262" height="5" rx="2" fill="#d97706"/><text x="670" y="254" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">LAYER 03 · 终极底牌</text><text x="670" y="280" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">离线绕过码</text><text x="670" y="304" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Bypass Code (User Security)</text>
+        <text x="670" y="338" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 域用户详情 → 安全 → 绕过码</text>
+        <text x="670" y="366" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 自定义次数与较长有效期</text>
+        <text x="670" y="394" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 存离线加密库，用完重签</text>
+        <rect x="670" y="424" width="228" height="46" rx="6" fill="var(--bg-soft)"/>
+        <text x="682" y="452" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700">! 验证器+邮箱全挂时的门票</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">04</span>
+              <span class="guide-card-stage">安全与 API</span>
+            </div>
             <h2><a class="guide-card-link" href="./mfa-bypass-code.html">MFA 两步验证防锁号指南：TOTP、邮箱验证与绕过码三保险</a></h2>
             <p>千万别一烦就把 MFA 关了！教你同时配上移动 App、电子邮件验证和备用绕过码，换手机或丢设备也能稳稳进控制台。</p>
           </div>
@@ -182,11 +446,67 @@
         </article>
         <article class="guide-card" data-stage="security">
           <div class="guide-card-media">
-            <span class="guide-card-num">05</span>
-            <span class="guide-card-stage">安全与 API</span>
-            <img src="../assets/guides/api-key-least-privilege.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI 管理员 API 密钥与最小权限专用 API 用户对比">
+  <defs>
+    <pattern id="dg-grid-api-key-least-privilege-zh" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-api-key-least-privilege-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-api-key-least-privilege-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-api-key-least-privilege-zh)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">API 密钥权限最小化</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">IAM POLICY + 401 CHECK</text>
+
+        <!-- Left: Dangerous Admin Key -->
+        <rect x="44" y="88" width="404" height="270" rx="12" fill="var(--bg-elv)" stroke="#c2410c" stroke-width="1.6"/>
+        <rect x="45" y="89" width="402" height="6" rx="2" fill="#c2410c"/>
+        <text x="68" y="122" fill="#c2410c" font-family="var(--mono)" font-size="12.5" font-weight="700">✕ 不推荐 · 直接导出管理员密钥</text>
+        <text x="68" y="152" fill="var(--text-1)" font-family="var(--sans)" font-size="18" font-weight="700">Administrators API Key</text>
+        <text x="68" y="188" fill="var(--text-2)" font-family="var(--sans)" font-size="14">• 拥有租户全部权限（含管理 IAM）</text>
+        <text x="68" y="218" fill="var(--text-2)" font-family="var(--sans)" font-size="14">• 一旦私钥泄露可新增管理员接管账号</text>
+        <text x="68" y="248" fill="var(--text-2)" font-family="var(--sans)" font-size="14">• 日常抢机 / 运维完全不需要 IAM 写权限</text>
+        <rect x="68" y="278" width="356" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
+        <text x="84" y="303" fill="#c2410c" font-family="var(--mono)" font-size="12" font-weight="700">manage all-resources in tenancy</text>
+        <text x="84" y="324" fill="var(--text-3)" font-family="var(--sans)" font-size="12.5">爆炸半径过大，用完建议回官网删除</text>
+
+        <!-- Arrow -->
+        <line x1="456" y1="223" x2="504" y2="223" stroke="var(--brand)" stroke-width="3" marker-end="url(#dg-arrow-api-key-least-privilege-zh)"/>
+
+        <!-- Right: Recommended Scoped User -->
+        <rect x="512" y="88" width="404" height="270" rx="12" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.8"/>
+        <rect x="513" y="89" width="402" height="6" rx="2" fill="#2e7d52"/>
+        <text x="536" y="122" fill="#2e7d52" font-family="var(--mono)" font-size="12.5" font-weight="700">✓ 推荐 · 最小权限专用 API 用户</text>
+        <text x="536" y="152" fill="var(--text-1)" font-family="var(--sans)" font-size="18" font-weight="700">oci-ops-api → oci-ops-group</text>
+        <text x="536" y="188" fill="var(--text-2)" font-family="var(--mono)" font-size="12.5">+ manage instance-family</text>
+        <text x="536" y="214" fill="var(--text-2)" font-family="var(--mono)" font-size="12.5">+ manage virtual-network-family / volume</text>
+        <text x="536" y="240" fill="var(--text-2)" font-family="var(--mono)" font-size="12.5">+ read metrics / usage-reports</text>
+        <text x="536" y="266" fill="#c2410c" font-family="var(--mono)" font-size="12.5" font-weight="700">- NO manage users / groups / policies</text>
+        <rect x="536" y="284" width="356" height="52" rx="8" fill="var(--brand-soft)" stroke="var(--brand)"/>
+        <text x="552" y="315" fill="var(--brand)" font-family="var(--sans)" font-size="13.5" font-weight="700">OCI-Start 支持导入时一键自动生成受限 API 用户</text>
+
+        <!-- Bottom: 401 Troubleshooting Strip -->
+        <rect x="44" y="384" width="872" height="114" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="68" y="416" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">401 NOT AUTHENTICATED · 导入后一直报没权限？先查这两项</text>
+        <rect x="68" y="432" width="402" height="48" rx="7" fill="var(--bg-soft)"/>
+        <text x="84" y="461" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">1. 检查 .pem 私钥首尾完整 + fingerprint 一致</text>
+        <rect x="490" y="432" width="402" height="48" rx="7" fill="var(--bg-soft)"/>
+        <text x="506" y="461" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">2. 检查宿主机系统时间同步（timedatectl set-ntp true）</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">05</span>
+              <span class="guide-card-stage">安全与 API</span>
+            </div>
             <h2><a class="guide-card-link" href="./api-key-least-privilege.html">创建 OCI API 密钥与最小权限控制：别把最高权限私钥到处放</a></h2>
             <p>从零生成并获取完整的 OCI API config 配置，再用 IAM 策略把 API 权限收紧到只管实例和网络，顺带排查最常见的 401 报错。</p>
           </div>
@@ -197,11 +517,78 @@
         </article>
         <article class="guide-card" data-stage="security">
           <div class="guide-card-media">
-            <span class="guide-card-num">06</span>
-            <span class="guide-card-stage">安全与 API</span>
-            <img src="../assets/guides/domain-security-alerts.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI 身份域安全事件与实时告警链路">
+  <defs>
+    <pattern id="dg-grid-domain-security-alerts-zh" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-domain-security-alerts-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-domain-security-alerts-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-domain-security-alerts-zh)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">身份域安全通知链路</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">IDENTITY DOMAIN → AUDIT → NOTIFY</text>
+
+        <!-- Column 1: Triggers -->
+        <rect x="44" y="96" width="262" height="390" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="66" y="130" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">01 · 关键敏感动作</text>
+        
+          <rect x="64" y="152" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <circle cx="84" cy="181" r="5" fill="var(--accent)"/>
+          <text x="98" y="186" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">修改 / 重置密码</text>
+        
+          <rect x="64" y="230" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <circle cx="84" cy="259" r="5" fill="var(--accent)"/>
+          <text x="98" y="264" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">新增管理员用户</text>
+        
+          <rect x="64" y="308" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <circle cx="84" cy="337" r="5" fill="var(--accent)"/>
+          <text x="98" y="342" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">增删 MFA / 生成绕过码</text>
+        
+          <rect x="64" y="386" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <circle cx="84" cy="415" r="5" fill="var(--accent)"/>
+          <text x="98" y="420" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">异常登录账户锁定</text>
+        
+
+        <line x1="308" y1="290" x2="354" y2="290" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-domain-security-alerts-zh)"/>
+
+        <!-- Column 2: Default Domain Notifications -->
+        <rect x="358" y="144" width="244" height="292" rx="12" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.8"/>
+        <rect x="359" y="145" width="242" height="6" rx="2" fill="var(--accent)"/>
+        <text x="380" y="182" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">02 · DEFAULT DOMAIN</text>
+        <text x="380" y="212" fill="var(--text-1)" font-family="var(--sans)" font-size="18" font-weight="700">域设置 · 通知中心</text>
+        <text x="380" y="244" fill="var(--text-2)" font-family="var(--mono)" font-size="12">Domains → Default</text>
+        <text x="380" y="266" fill="var(--text-2)" font-family="var(--mono)" font-size="12">→ Settings → Notifications</text>
+        <rect x="380" y="294" width="200" height="52" rx="7" fill="var(--brand-soft)"/>
+        <text x="394" y="325" fill="var(--brand)" font-family="var(--sans)" font-size="13.5" font-weight="700">✓ 秒级触发安全邮件</text>
+        <rect x="380" y="360" width="200" height="52" rx="7" fill="var(--bg-soft)"/>
+        <text x="394" y="391" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">✓ 同步写入 Audit 日志</text>
+
+        <line x1="604" y1="240" x2="650" y2="200" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-domain-security-alerts-zh)"/>
+        <line x1="604" y1="340" x2="650" y2="380" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-domain-security-alerts-zh)"/>
+
+        <!-- Column 3: Outputs -->
+        <rect x="654" y="114" width="262" height="166" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="655" y="115" width="260" height="5" rx="2" fill="#2e7d52"/><text x="672" y="144" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03A · 第一时间感知</text><text x="672" y="170" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">管理员安全邮箱</text><text x="672" y="194" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">秒知密码、MFA 与权限改动</text>
+        <text x="672" y="246" fill="var(--text-2)" font-family="var(--mono)" font-size="12">→ 立刻回审计查来源 IP</text>
+
+        <rect x="654" y="306" width="262" height="180" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="655" y="307" width="260" height="5" rx="2" fill="var(--accent)"/><text x="672" y="336" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03B · OCI-START</text><text x="672" y="362" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">多租户集中监控告警</text><text x="672" y="386" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Cloud Guard + ONS + Events</text>
+        <text x="672" y="424" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• 异常登录直推 TG / Bark / 飞书</text>
+        <text x="672" y="452" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• 集中翻查各租户审计日志</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">06</span>
+              <span class="guide-card-stage">安全与 API</span>
+            </div>
             <h2><a class="guide-card-link" href="./domain-security-alerts.html">身份域安全通知怎么配？账号一有风吹草动第一时间收提醒</a></h2>
             <p>花三分钟把 Identity Domain 的关键事件通知和审计日志打通，有人改密码、加用户或改 MFA 时立刻能收到邮件。</p>
           </div>
@@ -212,11 +599,57 @@
         </article>
         <article class="guide-card" data-stage="ops">
           <div class="guide-card-media">
-            <span class="guide-card-num">07</span>
-            <span class="guide-card-stage">实例与网络</span>
-            <img src="../assets/guides/instance-init-checklist.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI 实例创建与初始化 5 分钟避坑流程">
+  <defs>
+    <pattern id="dg-grid-instance-init-checklist-zh" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-instance-init-checklist-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-instance-init-checklist-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-instance-init-checklist-zh)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">实例上线 5 分钟清单</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">ARM A1.FLEX / AMD E2.1.MICRO</text>
+
+        <!-- 4 sequential cards in 2x2 grid with arrows -->
+        <rect x="44" y="92" width="412" height="182" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="45" y="93" width="410" height="5" rx="2" fill="var(--accent)"/><text x="62" y="122" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">01 · CREATE INSTANCE</text><text x="62" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">开机页 3 项关键核对</text><text x="62" y="172" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">镜像架构 + SSH 公钥 + 引导卷配额</text>
+        <text x="64" y="206" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• ARM 必须选 aarch64（推荐 Debian 12 / Ubuntu）</text>
+        <text x="64" y="232" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 务必保存 SSH 私钥或粘贴 id_ed25519.pub</text>
+        <text x="64" y="258" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 按 200GB 总额度规划（单台留 50GB）</text>
+
+        <line x1="458" y1="183" x2="498" y2="183" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-instance-init-checklist-zh)"/>
+
+        <rect x="504" y="92" width="412" height="182" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="505" y="93" width="410" height="5" rx="2" fill="#2e7d52"/><text x="522" y="122" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">02 · NTP CLOCK SYNC</text><text x="522" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">首连 SSH 立刻校时 + 打补丁</text><text x="522" y="172" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">timedatectl set-ntp true</text>
+        <text x="524" y="206" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 避免系统时间偏差导致 TLS / OCI API 401</text>
+        <text x="524" y="232" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• apt update && apt upgrade 补齐安全更新</text>
+        <text x="524" y="258" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 保持密钥登录，改端口前先开第二会话实测</text>
+
+        <rect x="44" y="308" width="412" height="186" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="45" y="309" width="410" height="5" rx="2" fill="#d97706"/><text x="62" y="338" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03 · 1GB AMD ANTI-OOM</text><text x="62" y="364" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">1GB 小机必加 2GB Swap</text><text x="62" y="388" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">fallocate -l 2G /swapfile</text>
+        <text x="64" y="422" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• AMD 免费机仅 1GB 内存，升级软件易卡死</text>
+        <text x="64" y="448" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 写入 /etc/fstab 保证重启自动挂载</text>
+        <text x="64" y="474" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="600">chmod 600 /swapfile && swapon /swapfile</text>
+
+        <line x1="458" y1="401" x2="498" y2="401" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-instance-init-checklist-zh)"/>
+
+        <rect x="504" y="308" width="412" height="186" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="505" y="309" width="410" height="5" rx="2" fill="var(--accent)"/><text x="522" y="338" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">04 · 10TB EGRESS GUARD</text><text x="522" y="364" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">出站流量盯防与 OCI-Start 纳管</text><text x="522" y="388" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">每月 10TB 免费出站，防异常刷流量</text>
+        <text x="524" y="422" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• OCI-Start 可设月流量阈值自动关机</text>
+        <text x="524" y="448" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 一键开启 Cloud Agent 监控 + Web SSH</text>
+        <text x="524" y="474" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="600">✓ 从开机到日常监控一步到位</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">07</span>
+              <span class="guide-card-stage">实例与网络</span>
+            </div>
             <h2><a class="guide-card-link" href="./instance-init-checklist.html">实例刚开出来先做什么？这份初始化避坑清单直接照着走</a></h2>
             <p>从开机前的规格/硬盘规划，到连上 SSH 后的校时、系统更新、SSH 加固和月流量防超额，一次把基础打牢。</p>
           </div>
@@ -227,11 +660,86 @@
         </article>
         <article class="guide-card" data-stage="ops">
           <div class="guide-card-media">
-            <span class="guide-card-num">08</span>
-            <span class="guide-card-stage">实例与网络</span>
-            <img src="../assets/guides/vcn-firewall-ports.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI 双层防火墙结构：VCN 安全列表 + 实例内部 iptables">
+  <defs>
+    <pattern id="dg-grid-vcn-firewall-ports-zh" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-vcn-firewall-ports-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-vcn-firewall-ports-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-vcn-firewall-ports-zh)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">OCI 双层防火墙放行原理</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">CLOUD VCN + GUEST OS</text>
+
+        <!-- Client -->
+        <rect x="44" y="160" width="136" height="190" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="112" y="218" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">PUBLIC</text>
+        <text x="112" y="248" text-anchor="middle" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">公网访问</text>
+        <text x="112" y="276" text-anchor="middle" fill="var(--text-2)" font-family="var(--mono)" font-size="12">TCP 80 / 443</text>
+        <text x="112" y="298" text-anchor="middle" fill="var(--text-2)" font-family="var(--mono)" font-size="12">or 18423</text>
+
+        <line x1="180" y1="255" x2="226" y2="255" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-vcn-firewall-ports-zh)"/>
+
+        <!-- Gate 1: Cloud VCN Security List -->
+        <rect x="232" y="106" width="224" height="298" rx="12" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.8"/>
+        <rect x="233" y="107" width="222" height="6" rx="2" fill="var(--accent)"/>
+        <text x="252" y="140" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">GATE 01 · 云端</text>
+        <text x="252" y="168" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">VCN 安全列表 / NSG</text>
+        <text x="252" y="196" fill="var(--text-2)" font-family="var(--sans)" font-size="13">默认仅放行 TCP 22 & ICMP</text>
+
+        <rect x="252" y="220" width="184" height="66" rx="7" fill="var(--brand-soft)"/>
+        <text x="264" y="246" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">Ingress Rule</text>
+        <text x="264" y="268" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5">0.0.0.0/0 → TCP 80,443</text>
+
+        <text x="252" y="320" fill="var(--text-3)" font-family="var(--sans)" font-size="12.5">未放行结果：</text>
+        <text x="252" y="342" fill="#c2410c" font-family="var(--mono)" font-size="12.5" font-weight="700">✕ Connection timed out</text>
+        <text x="252" y="378" fill="var(--brand)" font-family="var(--sans)" font-size="12.5" font-weight="600">→ OCI-Start 可视化增删规则</text>
+
+        <line x1="456" y1="255" x2="502" y2="255" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-vcn-firewall-ports-zh)"/>
+
+        <!-- Gate 2: OS Firewall -->
+        <rect x="508" y="106" width="224" height="298" rx="12" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.8"/>
+        <rect x="509" y="107" width="222" height="6" rx="2" fill="#d97706"/>
+        <text x="528" y="140" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700">GATE 02 · 系统内部</text>
+        <text x="528" y="168" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">iptables / firewalld</text>
+        <text x="528" y="196" fill="var(--text-2)" font-family="var(--sans)" font-size="13">官方镜像自带靠前 REJECT 规则</text>
+
+        <rect x="528" y="220" width="184" height="66" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+        <text x="540" y="246" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5" font-weight="700">iptables -I INPUT 6</text>
+        <text x="540" y="268" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">--dports 80,443 ACCEPT</text>
+
+        <text x="528" y="320" fill="var(--text-3)" font-family="var(--sans)" font-size="12.5">漏配结果：</text>
+        <text x="528" y="342" fill="#d97706" font-family="var(--mono)" font-size="12.5" font-weight="700">✕ Port still unreachable</text>
+        <text x="528" y="378" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">netfilter-persistent save</text>
+
+        <line x1="732" y1="255" x2="778" y2="255" stroke="#2e7d52" stroke-width="2.5" marker-end="url(#dg-arrow-vcn-firewall-ports-zh)"/>
+
+        <!-- Service -->
+        <rect x="784" y="160" width="132" height="190" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.8"/>
+        <text x="850" y="218" text-anchor="middle" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700">REACHABLE</text>
+        <text x="850" y="248" text-anchor="middle" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">你的服务</text>
+        <text x="850" y="278" text-anchor="middle" fill="var(--text-2)" font-family="var(--mono)" font-size="12">Nginx / Web</text>
+        <text x="850" y="300" text-anchor="middle" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700">✓ 200 OK</text>
+
+        <!-- Bottom tip bar -->
+        <rect x="44" y="432" width="872" height="62" rx="10" fill="var(--bg-soft)" stroke="var(--divider)"/>
+        <text x="68" y="468" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">安全底线：两层都按需放行指定端口，切勿把 3306 / 5432 / 6379 等数据库端口暴露给 0.0.0.0/0</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">08</span>
+              <span class="guide-card-stage">实例与网络</span>
+            </div>
             <h2><a class="guide-card-link" href="./vcn-firewall-ports.html">服务跑起来却连不上？一文搞懂 OCI 安全列表与系统双层防火墙</a></h2>
             <p>为什么在网页配了安全规则还是访问不了 80 / 443？因为 OCI 机器外面有一层 VCN 安全列表，系统里还默认拦了一层 iptables。</p>
           </div>
@@ -242,11 +750,90 @@
         </article>
         <article class="guide-card" data-stage="ops">
           <div class="guide-card-media">
-            <span class="guide-card-num">09</span>
-            <span class="guide-card-stage">实例与网络</span>
-            <img src="../assets/guides/public-ip-ipv6.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI 公网 IPv4 更换与原生 IPv6 五级打通链路">
+  <defs>
+    <pattern id="dg-grid-public-ip-ipv6-zh" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-public-ip-ipv6-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-public-ip-ipv6-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-public-ip-ipv6-zh)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">IPV4 更换与 IPV6 五步打通</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">VCN → SUBNET → ROUTE → SL → VNIC</text>
+
+        <!-- Left: IPv4 Ephemeral Rotation -->
+        <rect x="44" y="90" width="332" height="408" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="68" y="124" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">PART 01 · EPHEMERAL IPV4</text>
+        <text x="68" y="152" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">30 秒免重启换公网 IPv4</text>
+
+        
+          <rect x="68" y="178" width="284" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <text x="84" y="207" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">01</text>
+          <text x="114" y="207" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">实例 → 附加的 VNIC → 主 VNIC</text>
+        
+          <rect x="68" y="242" width="284" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <text x="84" y="271" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">02</text>
+          <text x="114" y="271" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">IPv4 地址 → 右侧菜单「编辑」</text>
+        
+          <rect x="68" y="306" width="284" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <text x="84" y="335" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">03</text>
+          <text x="114" y="335" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">改为「无公共 IP」并保存释放</text>
+        
+          <rect x="68" y="370" width="284" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <text x="84" y="399" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">04</text>
+          <text x="114" y="399" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">再改回「临时公共 IP」领新 IP</text>
+        
+
+        <rect x="68" y="438" width="284" height="42" rx="7" fill="var(--brand-soft)"/>
+        <text x="82" y="464" fill="var(--brand)" font-family="var(--sans)" font-size="12.5" font-weight="700">✓ OCI-Start 支持按 CIDR 筛选换 IP</text>
+
+        <!-- Right: 5-Step IPv6 Stack -->
+        <rect x="404" y="90" width="512" height="408" rx="12" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.6"/>
+        <text x="428" y="124" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">PART 02 · NATIVE IPV6 (缺一不可)</text>
+        <text x="428" y="152" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">从 VCN 到网卡的 5 级打通顺序</text>
+
+        
+            <rect x="428" y="176" width="464" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+            <text x="444" y="205" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">01</text>
+            <text x="476" y="205" fill="var(--text-1)" font-family="var(--mono)" font-size="12.5" font-weight="700">VCN CIDR</text>
+            <text x="588" y="205" fill="var(--text-2)" font-family="var(--sans)" font-size="13">添加 Oracle 分配的 IPv6 /56 前缀</text>
+          
+            <rect x="428" y="238" width="464" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+            <text x="444" y="267" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">02</text>
+            <text x="476" y="267" fill="var(--text-1)" font-family="var(--mono)" font-size="12.5" font-weight="700">Subnet</text>
+            <text x="588" y="267" fill="var(--text-2)" font-family="var(--sans)" font-size="13">为子网分配 /64 前缀（如 01）</text>
+          
+            <rect x="428" y="300" width="464" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+            <text x="444" y="329" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">03</text>
+            <text x="476" y="329" fill="var(--text-1)" font-family="var(--mono)" font-size="12.5" font-weight="700">Route Table</text>
+            <text x="588" y="329" fill="var(--text-2)" font-family="var(--sans)" font-size="13">目标 ::/0 → 指向 Internet Gateway</text>
+          
+            <rect x="428" y="362" width="464" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+            <text x="444" y="391" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">04</text>
+            <text x="476" y="391" fill="var(--text-1)" font-family="var(--mono)" font-size="12.5" font-weight="700">Security List</text>
+            <text x="588" y="391" fill="var(--text-2)" font-family="var(--sans)" font-size="13">出站 ::/0 全放 + 入站 ::/0 按需放行</text>
+          
+            <rect x="428" y="424" width="464" height="48" rx="7" fill="var(--brand-soft)" stroke="var(--brand)"/>
+            <text x="444" y="453" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">05</text>
+            <text x="476" y="453" fill="var(--text-1)" font-family="var(--mono)" font-size="12.5" font-weight="700">Primary VNIC</text>
+            <text x="588" y="453" fill="var(--text-2)" font-family="var(--sans)" font-size="13">IPv6 地址 → 分配地址 + 机内 dhclient -6</text>
+          
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">09</span>
+              <span class="guide-card-stage">实例与网络</span>
+            </div>
             <h2><a class="guide-card-link" href="./public-ip-ipv6.html">更换公网 IPv4 与开启 IPv6 全流程：控制台一步步配通</a></h2>
             <p>公网 IP 路由不理想或需要重分地址怎么换？想给机器同时配上原生 IPv6 要改哪 5 个地方？按顺序配一遍不漏项。</p>
           </div>
@@ -257,11 +844,57 @@
         </article>
         <article class="guide-card" data-stage="ops">
           <div class="guide-card-media">
-            <span class="guide-card-num">10</span>
-            <span class="guide-card-stage">实例与网络</span>
-            <img src="../assets/guides/vnc-rescue-recovery.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI 故障实例双路径救砖方案：VNC 控制台与挂载引导卷">
+  <defs>
+    <pattern id="dg-grid-vnc-rescue-recovery-zh" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-vnc-rescue-recovery-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-vnc-rescue-recovery-zh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-vnc-rescue-recovery-zh)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">故障实例双路径救砖</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">VNC / SERIAL + BOOT VOLUME</text>
+
+        <!-- Path A: Soft lockout -->
+        <rect x="44" y="88" width="872" height="176" rx="12" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.6"/>
+        <text x="68" y="120" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">PATH A · 系统能启动，仅 SSH / 防火墙锁死（最轻量）</text>
+
+        <rect x="68" y="138" width="236" height="104" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="69" y="139" width="234" height="5" rx="2" fill="var(--divider)"/><text x="86" y="168" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">01</text><text x="86" y="194" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">控制台连接</text><text x="86" y="218" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Cloud Shell / VNC</text>
+        <line x1="306" y1="190" x2="344" y2="190" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-zh)"/>
+        <rect x="348" y="138" width="250" height="104" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="349" y="139" width="248" height="5" rx="2" fill="var(--divider)"/><text x="366" y="168" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">02</text><text x="366" y="194" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">直连串口或 GRUB</text><text x="366" y="218" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">按 e 进 init=/bin/bash</text>
+        <line x1="600" y1="190" x2="638" y2="190" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-zh)"/>
+        <rect x="642" y="138" width="250" height="104" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="643" y="139" width="248" height="5" rx="2" fill="#2e7d52"/><text x="660" y="168" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03</text><text x="660" y="194" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">恢复规则 / 重置密码</text><text x="660" y="218" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">无需拆盘，分钟级恢复</text>
+
+        <!-- Path B: Hard boot failure -->
+        <rect x="44" y="288" width="872" height="212" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="68" y="320" fill="#d97706" font-family="var(--mono)" font-size="12.5" font-weight="700">PATH B · 内核 / GRUB 损坏或重装失败 → 拆引导卷挂载救砖</text>
+
+        <rect x="68" y="340" width="184" height="136" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="69" y="341" width="182" height="5" rx="2" fill="#d97706"/><text x="86" y="370" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">01</text><text x="86" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">停止故障机</text><text x="86" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">保留 Boot Volume</text>
+        <line x1="254" y1="408" x2="282" y2="408" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-zh)"/>
+
+        <rect x="286" y="340" width="198" height="136" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="287" y="341" width="196" height="5" rx="2" fill="var(--divider)"/><text x="304" y="370" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">02 · SAME AD</text><text x="304" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">挂到同 AD 正常机</text><text x="304" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Paravirtualized</text>
+        <line x1="486" y1="408" x2="514" y2="408" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-zh)"/>
+
+        <rect x="518" y="340" width="184" height="136" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="519" y="341" width="182" height="5" rx="2" fill="var(--divider)"/><text x="536" y="370" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03</text><text x="536" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">挂载修文件</text><text x="536" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">mount /mnt/rescue</text>
+        <line x1="704" y1="408" x2="732" y2="408" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-zh)"/>
+
+        <rect x="736" y="340" width="156" height="136" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="737" y="341" width="154" height="5" rx="2" fill="#2e7d52"/><text x="754" y="370" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">04</text><text x="754" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">卸载并挂回</text><text x="754" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">顺手做快照备份</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">10</span>
+              <span class="guide-card-stage">实例与网络</span>
+            </div>
             <h2><a class="guide-card-link" href="./vnc-rescue-recovery.html">SSH 连不上、防火墙锁死或系统炸了？VNC 控制台与挂载引导卷救砖指南</a></h2>
             <p>改炸 `sshd_config`、防火墙把自己关外面、甚至 DD 重装卡住都不用慌：用官方控制台连接和引导卷挂载把机器拉回来。</p>
           </div>

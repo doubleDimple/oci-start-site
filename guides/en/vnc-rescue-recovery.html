@@ -24,17 +24,17 @@
   <meta property="og:title" content="Locked Out of SSH or Broken Boot? VNC Console &amp; Boot Volume Rescue Guide | OCI-Start">
   <meta property="og:description" content="Broke `sshd_config`, locked yourself out with iptables, or botched an OS reinstall? Recover via OCI Console Connections or by mounting the boot volume on a healthy VM.">
   <meta property="og:url" content="https://oci.objboy.com/guides/en/vnc-rescue-recovery.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/guides/vnc-rescue-recovery.webp">
+  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Locked Out of SSH or Broken Boot? VNC Console &amp; Boot Volume Rescue Guide | OCI-Start">
   <meta name="twitter:description" content="Broke `sshd_config`, locked yourself out with iptables, or botched an OS reinstall? Recover via OCI Console Connections or by mounting the boot volume on a healthy VM.">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/vnc-rescue-recovery.webp">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Locked Out of SSH or Broken Boot? VNC Console & Boot Volume Rescue Guide","description":"Broke `sshd_config`, locked yourself out with iptables, or botched an OS reinstall? Recover via OCI Console Connections or by mounting the boot volume on a healthy VM.","image":"https://oci.objboy.com/assets/guides/vnc-rescue-recovery.webp","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/vnc-rescue-recovery.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"VNC Console & Rescue","item":"https://oci.objboy.com/guides/en/vnc-rescue-recovery.html"}]}]</script>
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Locked Out of SSH or Broken Boot? VNC Console & Boot Volume Rescue Guide","description":"Broke `sshd_config`, locked yourself out with iptables, or botched an OS reinstall? Recover via OCI Console Connections or by mounting the boot volume on a healthy VM.","image":"https://oci.objboy.com/assets/shots/dashboard-en-small.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/vnc-rescue-recovery.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"VNC Console & Rescue","item":"https://oci.objboy.com/guides/en/vnc-rescue-recovery.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
   <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../guides.css?v=2">
+  <link rel="stylesheet" href="../guides.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -167,7 +167,51 @@
           <h1>Locked Out of SSH or Broken Boot? VNC Console &amp; Boot Volume Rescue Guide</h1>
           <p class="article-summary">Broke `sshd_config`, locked yourself out with iptables, or botched an OS reinstall? Recover via OCI Console Connections or by mounting the boot volume on a healthy VM.</p>
           <figure class="article-cover">
-            <img src="../../assets/guides/vnc-rescue-recovery.webp" width="1280" height="720" fetchpriority="high" alt="VNC Console &amp; Rescue">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Dual-Path Instance Recovery: VNC Console &amp; Boot Volume Mount">
+  <defs>
+    <pattern id="dg-grid-vnc-rescue-recovery-en" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-vnc-rescue-recovery-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-vnc-rescue-recovery-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-vnc-rescue-recovery-en)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">DUAL-PATH INSTANCE RESCUE</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">VNC / SERIAL + BOOT VOLUME</text>
+
+        <!-- Path A: Soft lockout -->
+        <rect x="44" y="88" width="872" height="176" rx="12" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.6"/>
+        <text x="68" y="120" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">PATH A · OS BOOTS, ONLY SSH / FIREWALL LOCKED (FASTEST)</text>
+
+        <rect x="68" y="138" width="236" height="104" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="69" y="139" width="234" height="5" rx="2" fill="var(--divider)"/><text x="86" y="168" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">01</text><text x="86" y="194" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Console Connection</text><text x="86" y="218" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Cloud Shell / VNC</text>
+        <line x1="306" y1="190" x2="344" y2="190" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-en)"/>
+        <rect x="348" y="138" width="250" height="104" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="349" y="139" width="248" height="5" rx="2" fill="var(--divider)"/><text x="366" y="168" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">02</text><text x="366" y="194" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Serial Login / GRUB</text><text x="366" y="218" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Single-user recovery</text>
+        <line x1="600" y1="190" x2="638" y2="190" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-en)"/>
+        <rect x="642" y="138" width="250" height="104" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="643" y="139" width="248" height="5" rx="2" fill="#2e7d52"/><text x="660" y="168" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03</text><text x="660" y="194" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Fix Config &amp; Reboot</text><text x="660" y="218" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">No disk detach needed</text>
+
+        <!-- Path B: Hard boot failure -->
+        <rect x="44" y="288" width="872" height="212" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="68" y="320" fill="#d97706" font-family="var(--mono)" font-size="12.5" font-weight="700">PATH B · BROKEN BOOT / REINSTALL FAILED → MOUNT BOOT VOLUME ON HEALTHY VM</text>
+
+        <rect x="68" y="340" width="184" height="136" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="69" y="341" width="182" height="5" rx="2" fill="#d97706"/><text x="86" y="370" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">01</text><text x="86" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Stop Broken VM</text><text x="86" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Keep Boot Volume</text>
+        <line x1="254" y1="408" x2="282" y2="408" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-en)"/>
+
+        <rect x="286" y="340" width="198" height="136" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="287" y="341" width="196" height="5" rx="2" fill="var(--divider)"/><text x="304" y="370" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">02 · SAME AD</text><text x="304" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Attach to Healthy VM</text><text x="304" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Paravirtualized</text>
+        <line x1="486" y1="408" x2="514" y2="408" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-en)"/>
+
+        <rect x="518" y="340" width="184" height="136" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="519" y="341" width="182" height="5" rx="2" fill="var(--divider)"/><text x="536" y="370" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03</text><text x="536" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Mount &amp; Repair</text><text x="536" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">mount /mnt/rescue</text>
+        <line x1="704" y1="408" x2="732" y2="408" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-en)"/>
+
+        <rect x="736" y="340" width="156" height="136" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="737" y="341" width="154" height="5" rx="2" fill="#2e7d52"/><text x="754" y="370" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">04</text><text x="754" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Reattach &amp; Boot</text><text x="754" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Snapshot after!</text>
+      
+</svg>
           </figure>
           <div class="author-note">
             <div class="author-note-label">Before we start</div>

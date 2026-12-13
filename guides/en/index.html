@@ -24,17 +24,17 @@
   <meta property="og:title" content="Oracle Cloud Console Field Guides | OCI-Start">
   <meta property="og:description" content="Ten original hands-on Oracle Cloud console guides covering Free Tier quotas, IAM, MFA, least-privilege API keys, VCN firewalls, native IPv6, and boot volume rescue.">
   <meta property="og:url" content="https://oci.objboy.com/guides/en/">
-  <meta property="og:image" content="https://oci.objboy.com/assets/guides/concepts-free-tier.webp">
+  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Oracle Cloud Console Field Guides | OCI-Start">
   <meta name="twitter:description" content="Ten original hands-on Oracle Cloud console guides covering Free Tier quotas, IAM, MFA, least-privilege API keys, VCN firewalls, native IPv6, and boot volume rescue.">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/concepts-free-tier.webp">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Oracle Cloud Console Field Guides","description":"Ten original hands-on Oracle Cloud console guides covering Free Tier quotas, IAM, MFA, least-privilege API keys, VCN firewalls, native IPv6, and boot volume rescue.","url":"https://oci.objboy.com/guides/en/","inLanguage":"en","hasPart":[{"@type":"TechArticle","headline":"Before Clicking Around in OCI: Core Terms, Account Tiers, and Free Tier Math","url":"https://oci.objboy.com/guides/en/concepts-free-tier.html"},{"@type":"TechArticle","headline":"Picking an OCI Home Region: Measure First, Follow Hype Last","url":"https://oci.objboy.com/guides/en/region-speed-test.html"},{"@type":"TechArticle","headline":"IAM Admin Setup & Fixing the 120-Day Password Expiry Trap","url":"https://oci.objboy.com/guides/en/iam-password-policy.html"},{"@type":"TechArticle","headline":"Bulletproof OCI MFA: TOTP App, Email Backup, and Bypass Codes","url":"https://oci.objboy.com/guides/en/mfa-bypass-code.html"},{"@type":"TechArticle","headline":"Creating OCI API Keys & Least-Privilege Policies (Stop Handing Out Root Keys)","url":"https://oci.objboy.com/guides/en/api-key-least-privilege.html"},{"@type":"TechArticle","headline":"Setting Up Identity Domain Security Alerts (Know Instantly When Anything Changes)","url":"https://oci.objboy.com/guides/en/domain-security-alerts.html"},{"@type":"TechArticle","headline":"First 5 Minutes After Launching an OCI Instance: A Practical Setup Checklist","url":"https://oci.objboy.com/guides/en/instance-init-checklist.html"},{"@type":"TechArticle","headline":"Service Running But Unreachable? Mastering OCI's Two-Layer Firewall","url":"https://oci.objboy.com/guides/en/vcn-firewall-ports.html"},{"@type":"TechArticle","headline":"Rotating Public IPv4 & Enabling Native IPv6 End-to-End in OCI","url":"https://oci.objboy.com/guides/en/public-ip-ipv6.html"},{"@type":"TechArticle","headline":"Locked Out of SSH or Broken Boot? VNC Console & Boot Volume Rescue Guide","url":"https://oci.objboy.com/guides/en/vnc-rescue-recovery.html"}]}</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
   <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../guides.css?v=2">
+  <link rel="stylesheet" href="../guides.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -122,11 +122,87 @@
       <div class="guides-grid" id="guidesGrid">
         <article class="guide-card" data-stage="basics">
           <div class="guide-card-media">
-            <span class="guide-card-num">01</span>
-            <span class="guide-card-stage">Basics</span>
-            <img src="../../assets/guides/concepts-free-tier.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Tenancy Hierarchy &amp; 200GB Always Free Quota Split">
+  <defs>
+    <pattern id="dg-grid-concepts-free-tier-en" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-concepts-free-tier-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-concepts-free-tier-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-concepts-free-tier-en)"/>
+  
+        <rect x="44" y="34" width="210" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="149" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">OCI STRUCTURE &amp; QUOTA</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">ALWAYS FREE · 200 GB TOTAL</text>
+
+        <!-- Top Tenancy Hierarchy -->
+        <rect x="44" y="84" width="872" height="148" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="68" y="114" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">TENANCY · ROOT ACCOUNT</text>
+        <rect x="68" y="130" width="252" height="82" rx="8" fill="var(--bg-soft)" stroke="var(--border)"/>
+        <text x="86" y="158" fill="var(--text-1)" font-family="var(--sans)" font-size="15" font-weight="700">Compartment</text>
+        <text x="86" y="182" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Group VMs, VCN & disks</text>
+        <text x="86" y="201" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ocid1.compartment.oc1..</text>
+
+        <line x1="320" y1="171" x2="352" y2="171" stroke="var(--brand)" stroke-width="2" marker-end="url(#dg-arrow-concepts-free-tier-en)"/>
+
+        <rect x="356" y="130" width="252" height="82" rx="8" fill="var(--bg-soft)" stroke="var(--border)"/>
+        <text x="374" y="158" fill="var(--text-1)" font-family="var(--sans)" font-size="15" font-weight="700">Home Region</text>
+        <text x="374" y="182" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Anchors IAM & Free Tier</text>
+        <text x="374" y="201" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">AD-1 / AD-2 / AD-3</text>
+
+        <line x1="608" y1="171" x2="640" y2="171" stroke="var(--brand)" stroke-width="2" marker-end="url(#dg-arrow-concepts-free-tier-en)"/>
+
+        <rect x="644" y="130" width="248" height="82" rx="8" fill="var(--brand-soft)" stroke="var(--brand)"/>
+        <text x="662" y="158" fill="var(--brand)" font-family="var(--sans)" font-size="15" font-weight="700">Account Tiers</text>
+        <text x="662" y="182" fill="var(--text-1)" font-family="var(--sans)" font-size="13">Free Trial / Always Free</text>
+        <text x="662" y="201" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">PAYG ($0 inside free caps)</text>
+
+        <!-- Bottom: 200GB Boot Volume Split Comparison -->
+        <rect x="44" y="258" width="872" height="244" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="68" y="290" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">200GB Always Free Boot Volume Pool: Two Clean Allocations (~47GB min each)</text>
+
+        <!-- Plan A: 4 VMs -->
+        <text x="68" y="324" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">PLAN A · 4 BALANCED VMS (200GB EXACT)</text>
+        <rect x="68" y="336" width="196" height="54" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
+        <text x="84" y="360" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #1 · 50GB</text>
+        <text x="84" y="379" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">E2.1.Micro · 1GB</text>
+
+        <rect x="276" y="336" width="196" height="54" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
+        <text x="292" y="360" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #2 · 50GB</text>
+        <text x="292" y="379" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">E2.1.Micro · 1GB</text>
+
+        <rect x="484" y="336" width="198" height="54" rx="7" fill="var(--brand-soft)" stroke="var(--brand)"/>
+        <text x="500" y="360" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">ARM #1 · 50GB</text>
+        <text x="500" y="379" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5">A1.Flex · 2C 12GB</text>
+
+        <rect x="694" y="336" width="198" height="54" rx="7" fill="var(--brand-soft)" stroke="var(--brand)"/>
+        <text x="710" y="360" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">ARM #2 · 50GB</text>
+        <text x="710" y="379" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5">A1.Flex · 2C 12GB</text>
+
+        <!-- Plan B: 3 VMs -->
+        <text x="68" y="422" fill="var(--text-2)" font-family="var(--mono)" font-size="12.5" font-weight="700">PLAN B · 3 VMS WITH FULL ARM (200GB EXACT)</text>
+        <rect x="68" y="434" width="196" height="50" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
+        <text x="84" y="464" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #1 · 50GB</text>
+
+        <rect x="276" y="434" width="196" height="50" rx="7" fill="var(--bg-soft)" stroke="var(--border)"/>
+        <text x="292" y="464" fill="var(--text-1)" font-family="var(--mono)" font-size="13" font-weight="700">AMD #2 · 50GB</text>
+
+        <rect x="484" y="434" width="408" height="50" rx="7" fill="var(--brand-soft)" stroke="var(--brand)"/>
+        <text x="504" y="464" fill="var(--brand)" font-family="var(--mono)" font-size="13.5" font-weight="700">ARM FULL · 4 OCPU · 24GB RAM · 100GB BOOT VOLUME</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">01</span>
+              <span class="guide-card-stage">Basics</span>
+            </div>
             <h2><a class="guide-card-link" href="./concepts-free-tier.html">Before Clicking Around in OCI: Core Terms, Account Tiers, and Free Tier Math</a></h2>
             <p>Get Tenancy, Compartments, ADs, OCIDs, and Always Free limits straight in 5 minutes—and avoid burning your entire 200GB disk budget on one VM.</p>
           </div>
@@ -137,11 +213,93 @@
         </article>
         <article class="guide-card" data-stage="basics">
           <div class="guide-card-media">
-            <span class="guide-card-num">02</span>
-            <span class="guide-card-stage">Basics</span>
-            <img src="../../assets/guides/region-speed-test.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Home Region Rules &amp; Latency Comparison">
+  <defs>
+    <pattern id="dg-grid-region-speed-test-en" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-region-speed-test-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-region-speed-test-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-region-speed-test-en)"/>
+  
+        <rect x="44" y="34" width="224" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="156" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">REGION SELECTION &amp; RTT</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">45+ COMMERCIAL REGIONS</text>
+
+        <!-- Left: Home Region vs Extra Region -->
+        <rect x="44" y="88" width="396" height="190" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="45" y="89" width="394" height="5" rx="2" fill="var(--accent)"/><text x="62" y="118" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">HOME REGION · PERMANENT</text><text x="62" y="144" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Primary Home Region</text><text x="62" y="168" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Owns IAM &amp; all Always Free compute quotas</text>
+        <text x="64" y="210" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Test both daytime & peak evening routing</text>
+        <text x="64" y="236" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 3-AD regions give more ARM capacity pools</text>
+        <text x="64" y="262" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="600">✓ Always Free compute only counts here</text>
+
+        <rect x="44" y="302" width="396" height="196" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="45" y="303" width="394" height="5" rx="2" fill="#d97706"/><text x="62" y="332" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">SUBSCRIBED REGIONS · IRREVERSIBLE</text><text x="62" y="358" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Extra Subscribed Regions</text><text x="62" y="382" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">PAYG only — cannot be unsubscribed once added</text>
+        <text x="64" y="424" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Instances launched here are billed normally</text>
+        <text x="64" y="450" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Keep single-region unless truly needed</text>
+        <text x="64" y="476" fill="#d97706" font-family="var(--mono)" font-size="12.5" font-weight="600">! Subscription cannot be reversed</text>
+
+        <!-- Right: Latency Bar Comparison Card -->
+        <rect x="468" y="88" width="448" height="410" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="494" y="122" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">OCI-START · IN-BROWSER REGION BENCHMARK</text>
+        <text x="494" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">Daytime vs. Peak Evening RTT (Example)</text>
+
+        <!-- Region rows -->
+        
+            <text x="494" y="191" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">Japan · Tokyo</text>
+            <text x="612" y="191" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ap-tokyo-1</text>
+            <rect x="494" y="199" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
+            <rect x="494" y="199" width="118" height="12" rx="6" fill="var(--accent)"/>
+            <text x="824" y="209" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">58 ms</text>
+            <text x="888" y="191" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
+          
+            <text x="494" y="241" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">Korea · Chuncheon</text>
+            <text x="612" y="241" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ap-chuncheon-1</text>
+            <rect x="494" y="249" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
+            <rect x="494" y="249" width="132" height="12" rx="6" fill="var(--accent)"/>
+            <text x="824" y="259" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">66 ms</text>
+            <text x="888" y="241" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
+          
+            <text x="494" y="291" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">Singapore</text>
+            <text x="612" y="291" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">ap-singapore-1</text>
+            <rect x="494" y="299" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
+            <rect x="494" y="299" width="162" height="12" rx="6" fill="var(--accent)"/>
+            <text x="824" y="309" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">84 ms</text>
+            <text x="888" y="291" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
+          
+            <text x="494" y="341" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">US West · San Jose</text>
+            <text x="612" y="341" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">us-sanjose-1</text>
+            <rect x="494" y="349" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
+            <rect x="494" y="349" width="238" height="12" rx="6" fill="#4c7c66"/>
+            <text x="824" y="359" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">148 ms</text>
+            <text x="888" y="341" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">1 AD</text>
+          
+            <text x="494" y="391" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">US West · Phoenix</text>
+            <text x="612" y="391" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">us-phoenix-1</text>
+            <rect x="494" y="399" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
+            <rect x="494" y="399" width="256" height="12" rx="6" fill="#4c7c66"/>
+            <text x="824" y="409" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">162 ms</text>
+            <text x="888" y="391" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">3 ADs</text>
+          
+            <text x="494" y="441" fill="var(--text-1)" font-family="var(--sans)" font-size="13" font-weight="650">EU · Frankfurt</text>
+            <text x="612" y="441" fill="var(--text-3)" font-family="var(--mono)" font-size="11.5">eu-frankfurt-1</text>
+            <rect x="494" y="449" width="320" height="12" rx="6" fill="var(--bg-soft)"/>
+            <rect x="494" y="449" width="292" height="12" rx="6" fill="#4c7c66"/>
+            <text x="824" y="459" fill="var(--text-1)" font-family="var(--mono)" font-size="12" font-weight="700">194 ms</text>
+            <text x="888" y="441" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="11">3 ADs</text>
+          
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">02</span>
+              <span class="guide-card-stage">Basics</span>
+            </div>
             <h2><a class="guide-card-link" href="./region-speed-test.html">Picking an OCI Home Region: Measure First, Follow Hype Last</a></h2>
             <p>Your Home Region is permanent and anchors your Always Free compute quota. Here is how to balance latency, ARM stock, and AD count before committing.</p>
           </div>
@@ -152,11 +310,66 @@
         </article>
         <article class="guide-card" data-stage="security">
           <div class="guide-card-media">
-            <span class="guide-card-num">03</span>
-            <span class="guide-card-stage">Security &amp; API</span>
-            <img src="../../assets/guides/iam-password-policy.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Identity Domain Admin Handover &amp; Password Expiry Policy">
+  <defs>
+    <pattern id="dg-grid-iam-password-policy-en" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-iam-password-policy-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-iam-password-policy-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-iam-password-policy-en)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">IDENTITY DOMAIN SETUP</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">DEFAULT DOMAIN · IAM</text>
+
+        <!-- Flow: 3 horizontal steps -->
+        <rect x="44" y="92" width="266" height="152" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="45" y="93" width="264" height="5" rx="2" fill="var(--accent)"/><text x="62" y="122" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">STEP 01</text><text x="62" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Create New Admin</text><text x="62" y="172" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Default Domain → Users</text>
+        <text x="62" y="198" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• Add to Administrators group</text>
+        <text x="62" y="222" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• Use your own recovery email</text>
+
+        <line x1="312" y1="168" x2="344" y2="168" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-iam-password-policy-en)"/>
+
+        <rect x="348" y="92" width="266" height="152" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="349" y="93" width="264" height="5" rx="2" fill="#2e7d52"/><text x="366" y="122" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">STEP 02 · VERIFY FIRST</text><text x="366" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Test New Admin Sign-in</text><text x="366" y="172" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Activate email &amp; enroll MFA</text>
+        <text x="366" y="198" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• Confirm IAM console access</text>
+        <text x="366" y="222" fill="#2e7d52" font-family="var(--sans)" font-size="13">• Never lock yourself out</text>
+
+        <line x1="616" y1="168" x2="648" y2="168" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-iam-password-policy-en)"/>
+
+        <rect x="652" y="92" width="264" height="152" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="653" y="93" width="262" height="5" rx="2" fill="var(--divider)"/><text x="670" y="122" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">STEP 03</text><text x="670" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Deactivate Legacy User</text><text x="670" y="172" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Revoke old keys → Deactivate</text>
+        <text x="670" y="198" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• Cannot delete current session</text>
+        <text x="670" y="222" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• Delete only after cooldown</text>
+
+        <!-- Bottom: Password Policy 120 -> 0 Highlight -->
+        <rect x="44" y="280" width="872" height="218" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="68" y="314" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">STANDARD PASSWORD POLICY · DISABLE 120-DAY EXPIRATION</text>
+        <text x="68" y="340" fill="var(--text-2)" font-family="var(--mono)" font-size="12.5">Identity & Security → Domains → Default → Security → Password policies → Edit</text>
+
+        <rect x="68" y="366" width="336" height="104" rx="10" fill="var(--bg-soft)" stroke="#d97706" stroke-width="1.5"/>
+        <text x="88" y="394" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700">DEFAULT SETTING (TRAP)</text>
+        <text x="88" y="424" fill="var(--text-1)" font-family="var(--mono)" font-size="22" font-weight="700">Expires after: 120 days</text>
+        <text x="88" y="452" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Idle accounts hit forced password reset</text>
+
+        <line x1="416" y1="418" x2="494" y2="418" stroke="var(--brand)" stroke-width="3" marker-end="url(#dg-arrow-iam-password-policy-en)"/>
+
+        <rect x="506" y="366" width="386" height="104" rx="10" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.8"/>
+        <text x="526" y="394" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">RECOMMENDED</text>
+        <text x="526" y="424" fill="var(--text-1)" font-family="var(--mono)" font-size="22" font-weight="700">Expires after: 0 (Never)</text>
+        <text x="526" y="452" fill="var(--text-1)" font-family="var(--sans)" font-size="13">Pair with strong password + MFA for zero lockouts</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">03</span>
+              <span class="guide-card-stage">Security &amp; API</span>
+            </div>
             <h2><a class="guide-card-link" href="./iam-password-policy.html">IAM Admin Setup &amp; Fixing the 120-Day Password Expiry Trap</a></h2>
             <p>Create a backup admin in your Identity Domain, disable the annoying 120-day forced password rotation, and understand why old users sometimes refuse to deactivate.</p>
           </div>
@@ -167,11 +380,62 @@
         </article>
         <article class="guide-card" data-stage="security">
           <div class="guide-card-media">
-            <span class="guide-card-num">04</span>
-            <span class="guide-card-stage">Security &amp; API</span>
-            <img src="../../assets/guides/mfa-bypass-code.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Three-Layer MFA Recovery Architecture">
+  <defs>
+    <pattern id="dg-grid-mfa-bypass-code-en" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-mfa-bypass-code-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-mfa-bypass-code-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-mfa-bypass-code-en)"/>
+  
+        <rect x="44" y="34" width="224" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="156" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">3-LAYER MFA SAFETY NET</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">NEVER GET LOCKED OUT</text>
+
+        <!-- Top center sign-in node -->
+        <rect x="300" y="84" width="360" height="72" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.8"/>
+        <text x="480" y="114" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">ORACLE CLOUD CONSOLE</text>
+        <text x="480" y="140" text-anchor="middle" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">2-Step Verification Sign-in Gate</text>
+
+        <!-- Connector lines -->
+        <path d="M 480 156 L 480 186 M 176 186 L 784 186 M 176 186 L 176 218 M 480 186 L 480 218 M 784 186 L 784 218" fill="none" stroke="var(--brand)" stroke-width="2" marker-end="url(#dg-arrow-mfa-bypass-code-en)"/>
+
+        <!-- 3 Layers -->
+        <rect x="44" y="224" width="264" height="270" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="45" y="225" width="262" height="5" rx="2" fill="var(--accent)"/><text x="62" y="254" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">LAYER 01 · PRIMARY</text><text x="62" y="280" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Standard TOTP App</text><text x="62" y="304" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Bitwarden / 1Password / 2FAS</text>
+        <text x="62" y="338" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• No proprietary app needed</text>
+        <text x="62" y="366" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Export raw Secret Key</text>
+        <text x="62" y="394" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Restore on new phone fast</text>
+        <rect x="62" y="424" width="228" height="46" rx="6" fill="var(--brand-soft)"/>
+        <text x="74" y="452" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">→ Sync in OCI-Start MFA Vault</text>
+
+        <rect x="348" y="224" width="264" height="270" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="349" y="225" width="262" height="5" rx="2" fill="#2e7d52"/><text x="366" y="254" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">LAYER 02 · BACKUP</text><text x="366" y="280" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Email Verification</text><text x="366" y="304" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">When phone is unavailable</text>
+        <text x="366" y="338" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Enable Email in Domain MFA</text>
+        <text x="366" y="366" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Default hides Email factor</text>
+        <text x="366" y="394" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Enroll inbox in My profile</text>
+        <rect x="366" y="424" width="228" height="46" rx="6" fill="var(--bg-soft)"/>
+        <text x="378" y="452" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700">✓ Configurable in OCI-Start</text>
+
+        <rect x="652" y="224" width="264" height="270" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="653" y="225" width="262" height="5" rx="2" fill="#d97706"/><text x="670" y="254" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">LAYER 03 · EMERGENCY</text><text x="670" y="280" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Offline Bypass Code</text><text x="670" y="304" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Bypass Code (User Security)</text>
+        <text x="670" y="338" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Users → Security → Bypass</text>
+        <text x="670" y="366" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Set uses & long validity</text>
+        <text x="670" y="394" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Store offline, rotate anytime</text>
+        <rect x="670" y="424" width="228" height="46" rx="6" fill="var(--bg-soft)"/>
+        <text x="682" y="452" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700">! Last-resort recovery ticket</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">04</span>
+              <span class="guide-card-stage">Security &amp; API</span>
+            </div>
             <h2><a class="guide-card-link" href="./mfa-bypass-code.html">Bulletproof OCI MFA: TOTP App, Email Backup, and Bypass Codes</a></h2>
             <p>Don't try to strip MFA off your account—set up a three-layer safety net (standard TOTP app, email factor, and bypass codes) so a lost phone never locks you out.</p>
           </div>
@@ -182,11 +446,67 @@
         </article>
         <article class="guide-card" data-stage="security">
           <div class="guide-card-media">
-            <span class="guide-card-num">05</span>
-            <span class="guide-card-stage">Security &amp; API</span>
-            <img src="../../assets/guides/api-key-least-privilege.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Admin API Key vs. Least-Privilege Scoped API User">
+  <defs>
+    <pattern id="dg-grid-api-key-least-privilege-en" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-api-key-least-privilege-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-api-key-least-privilege-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-api-key-least-privilege-en)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">LEAST-PRIVILEGE API KEY</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">IAM POLICY + 401 CHECK</text>
+
+        <!-- Left: Dangerous Admin Key -->
+        <rect x="44" y="88" width="404" height="270" rx="12" fill="var(--bg-elv)" stroke="#c2410c" stroke-width="1.6"/>
+        <rect x="45" y="89" width="402" height="6" rx="2" fill="#c2410c"/>
+        <text x="68" y="122" fill="#c2410c" font-family="var(--mono)" font-size="12.5" font-weight="700">✕ AVOID · EXPORTING ADMIN API KEY</text>
+        <text x="68" y="152" fill="var(--text-1)" font-family="var(--sans)" font-size="18" font-weight="700">Administrators API Key</text>
+        <text x="68" y="188" fill="var(--text-2)" font-family="var(--sans)" font-size="14">• Full tenancy control including IAM</text>
+        <text x="68" y="218" fill="var(--text-2)" font-family="var(--sans)" font-size="14">• Leaked .pem allows full account takeover</text>
+        <text x="68" y="248" fill="var(--text-2)" font-family="var(--sans)" font-size="14">• Compute & network ops never need IAM write</text>
+        <rect x="68" y="278" width="356" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
+        <text x="84" y="303" fill="#c2410c" font-family="var(--mono)" font-size="12" font-weight="700">manage all-resources in tenancy</text>
+        <text x="84" y="324" fill="var(--text-3)" font-family="var(--sans)" font-size="12.5">Huge blast radius — revoke after setup</text>
+
+        <!-- Arrow -->
+        <line x1="456" y1="223" x2="504" y2="223" stroke="var(--brand)" stroke-width="3" marker-end="url(#dg-arrow-api-key-least-privilege-en)"/>
+
+        <!-- Right: Recommended Scoped User -->
+        <rect x="512" y="88" width="404" height="270" rx="12" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.8"/>
+        <rect x="513" y="89" width="402" height="6" rx="2" fill="#2e7d52"/>
+        <text x="536" y="122" fill="#2e7d52" font-family="var(--mono)" font-size="12.5" font-weight="700">✓ RECOMMENDED · SCOPED API USER</text>
+        <text x="536" y="152" fill="var(--text-1)" font-family="var(--sans)" font-size="18" font-weight="700">oci-ops-api → oci-ops-group</text>
+        <text x="536" y="188" fill="var(--text-2)" font-family="var(--mono)" font-size="12.5">+ manage instance-family</text>
+        <text x="536" y="214" fill="var(--text-2)" font-family="var(--mono)" font-size="12.5">+ manage virtual-network-family / volume</text>
+        <text x="536" y="240" fill="var(--text-2)" font-family="var(--mono)" font-size="12.5">+ read metrics / usage-reports</text>
+        <text x="536" y="266" fill="#c2410c" font-family="var(--mono)" font-size="12.5" font-weight="700">- NO manage users / groups / policies</text>
+        <rect x="536" y="284" width="356" height="52" rx="8" fill="var(--brand-soft)" stroke="var(--brand)"/>
+        <text x="552" y="315" fill="var(--brand)" font-family="var(--sans)" font-size="13.5" font-weight="700">OCI-Start auto-creates this scoped user in 1 click</text>
+
+        <!-- Bottom: 401 Troubleshooting Strip -->
+        <rect x="44" y="384" width="872" height="114" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="68" y="416" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">401 NOT AUTHENTICATED · STUCK ON 401? CHECK THESE TWO FIRST</text>
+        <rect x="68" y="432" width="402" height="48" rx="7" fill="var(--bg-soft)"/>
+        <text x="84" y="461" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">1. Verify full .pem key + matching fingerprint</text>
+        <rect x="490" y="432" width="402" height="48" rx="7" fill="var(--bg-soft)"/>
+        <text x="506" y="461" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">2. Sync host clock (timedatectl set-ntp true)</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">05</span>
+              <span class="guide-card-stage">Security &amp; API</span>
+            </div>
             <h2><a class="guide-card-link" href="./api-key-least-privilege.html">Creating OCI API Keys &amp; Least-Privilege Policies (Stop Handing Out Root Keys)</a></h2>
             <p>Generate an OCI API key pair, grab the exact config block, lock API access down to compute/networking with an IAM policy, and fix the two most common 401 errors.</p>
           </div>
@@ -197,11 +517,78 @@
         </article>
         <article class="guide-card" data-stage="security">
           <div class="guide-card-media">
-            <span class="guide-card-num">06</span>
-            <span class="guide-card-stage">Security &amp; API</span>
-            <img src="../../assets/guides/domain-security-alerts.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Identity Domain Security Alerts Pipeline">
+  <defs>
+    <pattern id="dg-grid-domain-security-alerts-en" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-domain-security-alerts-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-domain-security-alerts-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-domain-security-alerts-en)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">DOMAIN ALERT PIPELINE</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">IDENTITY DOMAIN → AUDIT → NOTIFY</text>
+
+        <!-- Column 1: Triggers -->
+        <rect x="44" y="96" width="262" height="390" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="66" y="130" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">01 · SENSITIVE EVENTS</text>
+        
+          <rect x="64" y="152" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <circle cx="84" cy="181" r="5" fill="var(--accent)"/>
+          <text x="98" y="186" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">Password reset / change</text>
+        
+          <rect x="64" y="230" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <circle cx="84" cy="259" r="5" fill="var(--accent)"/>
+          <text x="98" y="264" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">New Administrators user</text>
+        
+          <rect x="64" y="308" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <circle cx="84" cy="337" r="5" fill="var(--accent)"/>
+          <text x="98" y="342" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">MFA edit / Bypass code</text>
+        
+          <rect x="64" y="386" width="222" height="58" rx="8" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <circle cx="84" cy="415" r="5" fill="var(--accent)"/>
+          <text x="98" y="420" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">Account lockout trigger</text>
+        
+
+        <line x1="308" y1="290" x2="354" y2="290" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-domain-security-alerts-en)"/>
+
+        <!-- Column 2: Default Domain Notifications -->
+        <rect x="358" y="144" width="244" height="292" rx="12" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.8"/>
+        <rect x="359" y="145" width="242" height="6" rx="2" fill="var(--accent)"/>
+        <text x="380" y="182" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">02 · DEFAULT DOMAIN</text>
+        <text x="380" y="212" fill="var(--text-1)" font-family="var(--sans)" font-size="18" font-weight="700">Domain Notifications</text>
+        <text x="380" y="244" fill="var(--text-2)" font-family="var(--mono)" font-size="12">Domains → Default</text>
+        <text x="380" y="266" fill="var(--text-2)" font-family="var(--mono)" font-size="12">→ Settings → Notifications</text>
+        <rect x="380" y="294" width="200" height="52" rx="7" fill="var(--brand-soft)"/>
+        <text x="394" y="325" fill="var(--brand)" font-family="var(--sans)" font-size="13.5" font-weight="700">✓ Instant security email</text>
+        <rect x="380" y="360" width="200" height="52" rx="7" fill="var(--bg-soft)"/>
+        <text x="394" y="391" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">✓ Recorded in Audit Log</text>
+
+        <line x1="604" y1="240" x2="650" y2="200" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-domain-security-alerts-en)"/>
+        <line x1="604" y1="340" x2="650" y2="380" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-domain-security-alerts-en)"/>
+
+        <!-- Column 3: Outputs -->
+        <rect x="654" y="114" width="262" height="166" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="655" y="115" width="260" height="5" rx="2" fill="#2e7d52"/><text x="672" y="144" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03A · IMMEDIATE ALERT</text><text x="672" y="170" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Admin Recovery Inbox</text><text x="672" y="194" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Immediate credential change alert</text>
+        <text x="672" y="246" fill="var(--text-2)" font-family="var(--mono)" font-size="12">→ Trace caller IP in Audit</text>
+
+        <rect x="654" y="306" width="262" height="180" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="655" y="307" width="260" height="5" rx="2" fill="var(--accent)"/><text x="672" y="336" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03B · OCI-START</text><text x="672" y="362" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Multi-Tenant Guard</text><text x="672" y="386" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Cloud Guard + ONS + Events</text>
+        <text x="672" y="424" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• Telegram / Bark / DingTalk</text>
+        <text x="672" y="452" fill="var(--text-2)" font-family="var(--sans)" font-size="13">• Centralized Audit Log view</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">06</span>
+              <span class="guide-card-stage">Security &amp; API</span>
+            </div>
             <h2><a class="guide-card-link" href="./domain-security-alerts.html">Setting Up Identity Domain Security Alerts (Know Instantly When Anything Changes)</a></h2>
             <p>Spend three minutes wiring up Identity Domain notifications so password changes, new admins, or MFA edits hit your inbox immediately.</p>
           </div>
@@ -212,11 +599,57 @@
         </article>
         <article class="guide-card" data-stage="ops">
           <div class="guide-card-media">
-            <span class="guide-card-num">07</span>
-            <span class="guide-card-stage">Compute &amp; Network</span>
-            <img src="../../assets/guides/instance-init-checklist.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Instance Launch &amp; First 5 Minutes Checklist">
+  <defs>
+    <pattern id="dg-grid-instance-init-checklist-en" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-instance-init-checklist-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-instance-init-checklist-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-instance-init-checklist-en)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">FIRST 5 MINUTES CHECKLIST</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">ARM A1.FLEX / AMD E2.1.MICRO</text>
+
+        <!-- 4 sequential cards in 2x2 grid with arrows -->
+        <rect x="44" y="92" width="412" height="182" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="45" y="93" width="410" height="5" rx="2" fill="var(--accent)"/><text x="62" y="122" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">01 · CREATE INSTANCE</text><text x="62" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">3 Checks Before Clicking Create</text><text x="62" y="172" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Image arch + SSH key + Boot Volume cap</text>
+        <text x="64" y="206" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• ARM requires aarch64 (Debian 12 / Ubuntu)</text>
+        <text x="64" y="232" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Save private key or paste id_ed25519.pub</text>
+        <text x="64" y="258" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Budget your 200GB pool (50GB per VM)</text>
+
+        <line x1="458" y1="183" x2="498" y2="183" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-instance-init-checklist-en)"/>
+
+        <rect x="504" y="92" width="412" height="182" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="505" y="93" width="410" height="5" rx="2" fill="#2e7d52"/><text x="522" y="122" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">02 · NTP CLOCK SYNC</text><text x="522" y="148" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Enable NTP Clock Sync &amp; Updates</text><text x="522" y="172" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">timedatectl set-ntp true</text>
+        <text x="524" y="206" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Prevents TLS failures & OCI API 401 errors</text>
+        <text x="524" y="232" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Run apt update && apt upgrade immediately</text>
+        <text x="524" y="258" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Keep key-only SSH; test port changes first</text>
+
+        <rect x="44" y="308" width="412" height="186" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="45" y="309" width="410" height="5" rx="2" fill="#d97706"/><text x="62" y="338" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03 · 1GB AMD ANTI-OOM</text><text x="62" y="364" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Add 2GB Swap on 1GB Micro VMs</text><text x="62" y="388" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">fallocate -l 2G /swapfile</text>
+        <text x="64" y="422" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 1GB RAM easily freezes during apt or builds</text>
+        <text x="64" y="448" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Persist in /etc/fstab across reboots</text>
+        <text x="64" y="474" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="600">chmod 600 /swapfile && swapon /swapfile</text>
+
+        <line x1="458" y1="401" x2="498" y2="401" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-instance-init-checklist-en)"/>
+
+        <rect x="504" y="308" width="412" height="186" rx="10" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.5"/><rect x="505" y="309" width="410" height="5" rx="2" fill="var(--accent)"/><text x="522" y="338" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">04 · 10TB EGRESS GUARD</text><text x="522" y="364" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">10TB Egress Guard &amp; OCI-Start</text><text x="522" y="388" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">10TB/mo free egress — guard PAYG bills</text>
+        <text x="524" y="422" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• Auto-shutdown at monthly traffic cap</text>
+        <text x="524" y="448" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">• 1-click Cloud Agent monitoring & Web SSH</text>
+        <text x="524" y="474" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="600">✓ Boot tasks, SSH & telemetry unified</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">07</span>
+              <span class="guide-card-stage">Compute &amp; Network</span>
+            </div>
             <h2><a class="guide-card-link" href="./instance-init-checklist.html">First 5 Minutes After Launching an OCI Instance: A Practical Setup Checklist</a></h2>
             <p>Key options not to miss on the Create Instance screen, plus NTP clock sync, swap for 1GB AMD VMs, SSH hygiene, and traffic guardrails.</p>
           </div>
@@ -227,11 +660,86 @@
         </article>
         <article class="guide-card" data-stage="ops">
           <div class="guide-card-media">
-            <span class="guide-card-num">08</span>
-            <span class="guide-card-stage">Compute &amp; Network</span>
-            <img src="../../assets/guides/vcn-firewall-ports.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Two-Layer Firewall: VCN Security List + Guest OS iptables">
+  <defs>
+    <pattern id="dg-grid-vcn-firewall-ports-en" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-vcn-firewall-ports-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-vcn-firewall-ports-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-vcn-firewall-ports-en)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">OCI TWO-LAYER FIREWALL</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">CLOUD VCN + GUEST OS</text>
+
+        <!-- Client -->
+        <rect x="44" y="160" width="136" height="190" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="112" y="218" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">PUBLIC</text>
+        <text x="112" y="248" text-anchor="middle" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">Client</text>
+        <text x="112" y="276" text-anchor="middle" fill="var(--text-2)" font-family="var(--mono)" font-size="12">TCP 80 / 443</text>
+        <text x="112" y="298" text-anchor="middle" fill="var(--text-2)" font-family="var(--mono)" font-size="12">or 18423</text>
+
+        <line x1="180" y1="255" x2="226" y2="255" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-vcn-firewall-ports-en)"/>
+
+        <!-- Gate 1: Cloud VCN Security List -->
+        <rect x="232" y="106" width="224" height="298" rx="12" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.8"/>
+        <rect x="233" y="107" width="222" height="6" rx="2" fill="var(--accent)"/>
+        <text x="252" y="140" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">GATE 01 · CLOUD</text>
+        <text x="252" y="168" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">VCN Security List</text>
+        <text x="252" y="196" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Defaults to TCP 22 & ICMP only</text>
+
+        <rect x="252" y="220" width="184" height="66" rx="7" fill="var(--brand-soft)"/>
+        <text x="264" y="246" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">Ingress Rule</text>
+        <text x="264" y="268" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5">0.0.0.0/0 → TCP 80,443</text>
+
+        <text x="252" y="320" fill="var(--text-3)" font-family="var(--sans)" font-size="12.5">If missing:</text>
+        <text x="252" y="342" fill="#c2410c" font-family="var(--mono)" font-size="12.5" font-weight="700">✕ Connection timed out</text>
+        <text x="252" y="378" fill="var(--brand)" font-family="var(--sans)" font-size="12.5" font-weight="600">→ Editable in OCI-Start VCN</text>
+
+        <line x1="456" y1="255" x2="502" y2="255" stroke="var(--brand)" stroke-width="2.5" marker-end="url(#dg-arrow-vcn-firewall-ports-en)"/>
+
+        <!-- Gate 2: OS Firewall -->
+        <rect x="508" y="106" width="224" height="298" rx="12" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.8"/>
+        <rect x="509" y="107" width="222" height="6" rx="2" fill="#d97706"/>
+        <text x="528" y="140" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700">GATE 02 · GUEST OS</text>
+        <text x="528" y="168" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">iptables / firewalld</text>
+        <text x="528" y="196" fill="var(--text-2)" font-family="var(--sans)" font-size="13">OCI images ship default REJECT</text>
+
+        <rect x="528" y="220" width="184" height="66" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+        <text x="540" y="246" fill="var(--text-1)" font-family="var(--mono)" font-size="11.5" font-weight="700">iptables -I INPUT 6</text>
+        <text x="540" y="268" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">--dports 80,443 ACCEPT</text>
+
+        <text x="528" y="320" fill="var(--text-3)" font-family="var(--sans)" font-size="12.5">If missed:</text>
+        <text x="528" y="342" fill="#d97706" font-family="var(--mono)" font-size="12.5" font-weight="700">✕ Port still unreachable</text>
+        <text x="528" y="378" fill="var(--text-2)" font-family="var(--mono)" font-size="11.5">netfilter-persistent save</text>
+
+        <line x1="732" y1="255" x2="778" y2="255" stroke="#2e7d52" stroke-width="2.5" marker-end="url(#dg-arrow-vcn-firewall-ports-en)"/>
+
+        <!-- Service -->
+        <rect x="784" y="160" width="132" height="190" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.8"/>
+        <text x="850" y="218" text-anchor="middle" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700">REACHABLE</text>
+        <text x="850" y="248" text-anchor="middle" fill="var(--text-1)" font-family="var(--sans)" font-size="16" font-weight="700">Your App</text>
+        <text x="850" y="278" text-anchor="middle" fill="var(--text-2)" font-family="var(--mono)" font-size="12">Nginx / Web</text>
+        <text x="850" y="300" text-anchor="middle" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700">✓ 200 OK</text>
+
+        <!-- Bottom tip bar -->
+        <rect x="44" y="432" width="872" height="62" rx="10" fill="var(--bg-soft)" stroke="var(--divider)"/>
+        <text x="68" y="468" fill="var(--text-1)" font-family="var(--sans)" font-size="14" font-weight="600">Security rule: open only required ports on both layers — never expose 3306 / 5432 / 6379 to 0.0.0.0/0</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">08</span>
+              <span class="guide-card-stage">Compute &amp; Network</span>
+            </div>
             <h2><a class="guide-card-link" href="./vcn-firewall-ports.html">Service Running But Unreachable? Mastering OCI's Two-Layer Firewall</a></h2>
             <p>Opened port 80/443 in the OCI console and still getting timeouts? Here is how VCN Security Lists and the guest OS iptables rules interact.</p>
           </div>
@@ -242,11 +750,90 @@
         </article>
         <article class="guide-card" data-stage="ops">
           <div class="guide-card-media">
-            <span class="guide-card-num">09</span>
-            <span class="guide-card-stage">Compute &amp; Network</span>
-            <img src="../../assets/guides/public-ip-ipv6.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Public IPv4 Rotation &amp; 5-Step Native IPv6 Stack">
+  <defs>
+    <pattern id="dg-grid-public-ip-ipv6-en" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-public-ip-ipv6-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-public-ip-ipv6-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-public-ip-ipv6-en)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">IPV4 ROTATION &amp; IPV6 STACK</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">VCN → SUBNET → ROUTE → SL → VNIC</text>
+
+        <!-- Left: IPv4 Ephemeral Rotation -->
+        <rect x="44" y="90" width="332" height="408" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="68" y="124" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">PART 01 · EPHEMERAL IPV4</text>
+        <text x="68" y="152" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Rotate IPv4 (No Reboot)</text>
+
+        
+          <rect x="68" y="178" width="284" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <text x="84" y="207" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">01</text>
+          <text x="114" y="207" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">Instance → Attached VNICs</text>
+        
+          <rect x="68" y="242" width="284" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <text x="84" y="271" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">02</text>
+          <text x="114" y="271" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">IPv4 Addresses → Edit</text>
+        
+          <rect x="68" y="306" width="284" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <text x="84" y="335" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">03</text>
+          <text x="114" y="335" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">Set No public IP → Save</text>
+        
+          <rect x="68" y="370" width="284" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <text x="84" y="399" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">04</text>
+          <text x="114" y="399" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">Set Ephemeral public IP</text>
+        
+
+        <rect x="68" y="438" width="284" height="42" rx="7" fill="var(--brand-soft)"/>
+        <text x="82" y="464" fill="var(--brand)" font-family="var(--sans)" font-size="12.5" font-weight="700">✓ OCI-Start CIDR-filtered IP swap</text>
+
+        <!-- Right: 5-Step IPv6 Stack -->
+        <rect x="404" y="90" width="512" height="408" rx="12" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.6"/>
+        <text x="428" y="124" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">PART 02 · NATIVE IPV6 (ALL 5 REQUIRED)</text>
+        <text x="428" y="152" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Top-Down 5-Layer IPv6 Configuration</text>
+
+        
+            <rect x="428" y="176" width="464" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+            <text x="444" y="205" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">01</text>
+            <text x="476" y="205" fill="var(--text-1)" font-family="var(--mono)" font-size="12.5" font-weight="700">VCN CIDR</text>
+            <text x="588" y="205" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Add Oracle-allocated /56 IPv6 prefix</text>
+          
+            <rect x="428" y="238" width="464" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+            <text x="444" y="267" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">02</text>
+            <text x="476" y="267" fill="var(--text-1)" font-family="var(--mono)" font-size="12.5" font-weight="700">Subnet</text>
+            <text x="588" y="267" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Assign /64 prefix to subnet (e.g. 01)</text>
+          
+            <rect x="428" y="300" width="464" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+            <text x="444" y="329" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">03</text>
+            <text x="476" y="329" fill="var(--text-1)" font-family="var(--mono)" font-size="12.5" font-weight="700">Route Table</text>
+            <text x="588" y="329" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Destination ::/0 → Internet Gateway</text>
+          
+            <rect x="428" y="362" width="464" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+            <text x="444" y="391" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">04</text>
+            <text x="476" y="391" fill="var(--text-1)" font-family="var(--mono)" font-size="12.5" font-weight="700">Security List</text>
+            <text x="588" y="391" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Egress ::/0 allow + needed Ingress ::/0</text>
+          
+            <rect x="428" y="424" width="464" height="48" rx="7" fill="var(--brand-soft)" stroke="var(--brand)"/>
+            <text x="444" y="453" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">05</text>
+            <text x="476" y="453" fill="var(--text-1)" font-family="var(--mono)" font-size="12.5" font-weight="700">Primary VNIC</text>
+            <text x="588" y="453" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Assign IPv6 address + verify ip -6 addr</text>
+          
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">09</span>
+              <span class="guide-card-stage">Compute &amp; Network</span>
+            </div>
             <h2><a class="guide-card-link" href="./public-ip-ipv6.html">Rotating Public IPv4 &amp; Enabling Native IPv6 End-to-End in OCI</a></h2>
             <p>Swap an instance's ephemeral public IPv4 in 30 seconds without rebooting, and wire up all 5 layers needed for working native IPv6.</p>
           </div>
@@ -257,11 +844,57 @@
         </article>
         <article class="guide-card" data-stage="ops">
           <div class="guide-card-media">
-            <span class="guide-card-num">10</span>
-            <span class="guide-card-stage">Compute &amp; Network</span>
-            <img src="../../assets/guides/vnc-rescue-recovery.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Dual-Path Instance Recovery: VNC Console &amp; Boot Volume Mount">
+  <defs>
+    <pattern id="dg-grid-vnc-rescue-recovery-en" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-vnc-rescue-recovery-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-vnc-rescue-recovery-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-vnc-rescue-recovery-en)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">DUAL-PATH INSTANCE RESCUE</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">VNC / SERIAL + BOOT VOLUME</text>
+
+        <!-- Path A: Soft lockout -->
+        <rect x="44" y="88" width="872" height="176" rx="12" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.6"/>
+        <text x="68" y="120" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">PATH A · OS BOOTS, ONLY SSH / FIREWALL LOCKED (FASTEST)</text>
+
+        <rect x="68" y="138" width="236" height="104" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="69" y="139" width="234" height="5" rx="2" fill="var(--divider)"/><text x="86" y="168" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">01</text><text x="86" y="194" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Console Connection</text><text x="86" y="218" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Cloud Shell / VNC</text>
+        <line x1="306" y1="190" x2="344" y2="190" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-en)"/>
+        <rect x="348" y="138" width="250" height="104" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="349" y="139" width="248" height="5" rx="2" fill="var(--divider)"/><text x="366" y="168" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">02</text><text x="366" y="194" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Serial Login / GRUB</text><text x="366" y="218" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Single-user recovery</text>
+        <line x1="600" y1="190" x2="638" y2="190" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-en)"/>
+        <rect x="642" y="138" width="250" height="104" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="643" y="139" width="248" height="5" rx="2" fill="#2e7d52"/><text x="660" y="168" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03</text><text x="660" y="194" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Fix Config &amp; Reboot</text><text x="660" y="218" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">No disk detach needed</text>
+
+        <!-- Path B: Hard boot failure -->
+        <rect x="44" y="288" width="872" height="212" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="68" y="320" fill="#d97706" font-family="var(--mono)" font-size="12.5" font-weight="700">PATH B · BROKEN BOOT / REINSTALL FAILED → MOUNT BOOT VOLUME ON HEALTHY VM</text>
+
+        <rect x="68" y="340" width="184" height="136" rx="10" fill="var(--bg-elv)" stroke="#d97706" stroke-width="1.5"/><rect x="69" y="341" width="182" height="5" rx="2" fill="#d97706"/><text x="86" y="370" fill="#d97706" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">01</text><text x="86" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Stop Broken VM</text><text x="86" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Keep Boot Volume</text>
+        <line x1="254" y1="408" x2="282" y2="408" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-en)"/>
+
+        <rect x="286" y="340" width="198" height="136" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="287" y="341" width="196" height="5" rx="2" fill="var(--divider)"/><text x="304" y="370" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">02 · SAME AD</text><text x="304" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Attach to Healthy VM</text><text x="304" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Paravirtualized</text>
+        <line x1="486" y1="408" x2="514" y2="408" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-en)"/>
+
+        <rect x="518" y="340" width="184" height="136" rx="10" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/><rect x="519" y="341" width="182" height="5" rx="2" fill="var(--divider)"/><text x="536" y="370" fill="var(--text-3)" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">03</text><text x="536" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Mount &amp; Repair</text><text x="536" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">mount /mnt/rescue</text>
+        <line x1="704" y1="408" x2="732" y2="408" stroke="var(--brand)" stroke-width="2.2" marker-end="url(#dg-arrow-vnc-rescue-recovery-en)"/>
+
+        <rect x="736" y="340" width="156" height="136" rx="10" fill="var(--bg-elv)" stroke="#2e7d52" stroke-width="1.5"/><rect x="737" y="341" width="154" height="5" rx="2" fill="#2e7d52"/><text x="754" y="370" fill="#2e7d52" font-family="var(--mono)" font-size="12" font-weight="700" letter-spacing="1">04</text><text x="754" y="396" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Reattach &amp; Boot</text><text x="754" y="420" fill="var(--text-2)" font-family="var(--sans)" font-size="13.5">Snapshot after!</text>
+      
+</svg>
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">10</span>
+              <span class="guide-card-stage">Compute &amp; Network</span>
+            </div>
             <h2><a class="guide-card-link" href="./vnc-rescue-recovery.html">Locked Out of SSH or Broken Boot? VNC Console &amp; Boot Volume Rescue Guide</a></h2>
             <p>Broke `sshd_config`, locked yourself out with iptables, or botched an OS reinstall? Recover via OCI Console Connections or by mounting the boot volume on a healthy VM.</p>
           </div>

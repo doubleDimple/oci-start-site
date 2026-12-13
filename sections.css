@@ -604,27 +604,17 @@
   position: relative;
   aspect-ratio: 16 / 9;
   border-block-end: 1px solid var(--divider);
-  background-color: #f8f8f5;
-  background-image: linear-gradient(to right, rgb(94 100 86 / .075) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgb(94 100 86 / .075) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background: var(--bg);
   overflow: clip;
 }
-[data-theme="dark"] .guide-preview-media {
-  background-color: #252824;
-  background-image: linear-gradient(to right, rgb(191 199 179 / .07) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgb(191 199 179 / .07) 1px, transparent 1px);
-}
-.guide-preview-media img {
+.guide-preview-media svg.oci-diagram {
   display: block;
   inline-size: 100%;
   block-size: 100%;
-  object-fit: cover;
-  mix-blend-mode: multiply;
 }
-[data-theme="dark"] .guide-preview-media img {
-  mix-blend-mode: normal;
-  opacity: .94;
+html[lang="en"] [data-diagram-lang="zh"],
+html[lang="zh-CN"] [data-diagram-lang="en"] {
+  display: none;
 }
 .guide-preview-num {
   position: absolute;

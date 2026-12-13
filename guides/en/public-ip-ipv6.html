@@ -24,17 +24,17 @@
   <meta property="og:title" content="Rotating Public IPv4 &amp; Enabling Native IPv6 End-to-End in OCI | OCI-Start">
   <meta property="og:description" content="Swap an instance's ephemeral public IPv4 in 30 seconds without rebooting, and wire up all 5 layers needed for working native IPv6.">
   <meta property="og:url" content="https://oci.objboy.com/guides/en/public-ip-ipv6.html">
-  <meta property="og:image" content="https://oci.objboy.com/assets/guides/public-ip-ipv6.webp">
+  <meta property="og:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Rotating Public IPv4 &amp; Enabling Native IPv6 End-to-End in OCI | OCI-Start">
   <meta name="twitter:description" content="Swap an instance's ephemeral public IPv4 in 30 seconds without rebooting, and wire up all 5 layers needed for working native IPv6.">
-  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/public-ip-ipv6.webp">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Rotating Public IPv4 & Enabling Native IPv6 End-to-End in OCI","description":"Swap an instance's ephemeral public IPv4 in 30 seconds without rebooting, and wire up all 5 layers needed for working native IPv6.","image":"https://oci.objboy.com/assets/guides/public-ip-ipv6.webp","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/public-ip-ipv6.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Public IPv4 & Native IPv6","item":"https://oci.objboy.com/guides/en/public-ip-ipv6.html"}]}]</script>
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/shots/dashboard-en-small.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Rotating Public IPv4 & Enabling Native IPv6 End-to-End in OCI","description":"Swap an instance's ephemeral public IPv4 in 30 seconds without rebooting, and wire up all 5 layers needed for working native IPv6.","image":"https://oci.objboy.com/assets/shots/dashboard-en-small.png","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/public-ip-ipv6.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Public IPv4 & Native IPv6","item":"https://oci.objboy.com/guides/en/public-ip-ipv6.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
   <link rel="stylesheet" href="../../styles.css?v=13">
-  <link rel="stylesheet" href="../guides.css?v=2">
+  <link rel="stylesheet" href="../guides.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -167,7 +167,84 @@
           <h1>Rotating Public IPv4 &amp; Enabling Native IPv6 End-to-End in OCI</h1>
           <p class="article-summary">Swap an instance's ephemeral public IPv4 in 30 seconds without rebooting, and wire up all 5 layers needed for working native IPv6.</p>
           <figure class="article-cover">
-            <img src="../../assets/guides/public-ip-ipv6.webp" width="1280" height="720" fetchpriority="high" alt="Public IPv4 &amp; Native IPv6">
+            <svg class="oci-diagram" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="OCI Public IPv4 Rotation &amp; 5-Step Native IPv6 Stack">
+  <defs>
+    <pattern id="dg-grid-public-ip-ipv6-en" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="var(--divider)" stroke-opacity=".45" stroke-width="1"/>
+    </pattern>
+    <marker id="dg-arrow-public-ip-ipv6-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--brand)"/>
+    </marker>
+    <marker id="dg-arrow-m-public-ip-ipv6-en" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--text-3)"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="var(--bg)"/>
+  <rect width="960" height="540" fill="url(#dg-grid-public-ip-ipv6-en)"/>
+  
+        <rect x="44" y="34" width="240" height="30" rx="15" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="1.2"/>
+  <text x="164" y="53.5" text-anchor="middle" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="650">IPV4 ROTATION &amp; IPV6 STACK</text>
+        <text x="916" y="54" text-anchor="end" fill="var(--text-3)" font-family="var(--mono)" font-size="13">VCN → SUBNET → ROUTE → SL → VNIC</text>
+
+        <!-- Left: IPv4 Ephemeral Rotation -->
+        <rect x="44" y="90" width="332" height="408" rx="12" fill="var(--bg-elv)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="68" y="124" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">PART 01 · EPHEMERAL IPV4</text>
+        <text x="68" y="152" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Rotate IPv4 (No Reboot)</text>
+
+        
+          <rect x="68" y="178" width="284" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <text x="84" y="207" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">01</text>
+          <text x="114" y="207" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">Instance → Attached VNICs</text>
+        
+          <rect x="68" y="242" width="284" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <text x="84" y="271" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">02</text>
+          <text x="114" y="271" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">IPv4 Addresses → Edit</text>
+        
+          <rect x="68" y="306" width="284" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <text x="84" y="335" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">03</text>
+          <text x="114" y="335" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">Set No public IP → Save</text>
+        
+          <rect x="68" y="370" width="284" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+          <text x="84" y="399" fill="var(--brand)" font-family="var(--mono)" font-size="13" font-weight="700">04</text>
+          <text x="114" y="399" fill="var(--text-1)" font-family="var(--sans)" font-size="13.5">Set Ephemeral public IP</text>
+        
+
+        <rect x="68" y="438" width="284" height="42" rx="7" fill="var(--brand-soft)"/>
+        <text x="82" y="464" fill="var(--brand)" font-family="var(--sans)" font-size="12.5" font-weight="700">✓ OCI-Start CIDR-filtered IP swap</text>
+
+        <!-- Right: 5-Step IPv6 Stack -->
+        <rect x="404" y="90" width="512" height="408" rx="12" fill="var(--bg-elv)" stroke="var(--brand)" stroke-width="1.6"/>
+        <text x="428" y="124" fill="var(--brand)" font-family="var(--mono)" font-size="12" font-weight="700">PART 02 · NATIVE IPV6 (ALL 5 REQUIRED)</text>
+        <text x="428" y="152" fill="var(--text-1)" font-family="var(--sans)" font-size="17" font-weight="700">Top-Down 5-Layer IPv6 Configuration</text>
+
+        
+            <rect x="428" y="176" width="464" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+            <text x="444" y="205" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">01</text>
+            <text x="476" y="205" fill="var(--text-1)" font-family="var(--mono)" font-size="12.5" font-weight="700">VCN CIDR</text>
+            <text x="588" y="205" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Add Oracle-allocated /56 IPv6 prefix</text>
+          
+            <rect x="428" y="238" width="464" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+            <text x="444" y="267" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">02</text>
+            <text x="476" y="267" fill="var(--text-1)" font-family="var(--mono)" font-size="12.5" font-weight="700">Subnet</text>
+            <text x="588" y="267" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Assign /64 prefix to subnet (e.g. 01)</text>
+          
+            <rect x="428" y="300" width="464" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+            <text x="444" y="329" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">03</text>
+            <text x="476" y="329" fill="var(--text-1)" font-family="var(--mono)" font-size="12.5" font-weight="700">Route Table</text>
+            <text x="588" y="329" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Destination ::/0 → Internet Gateway</text>
+          
+            <rect x="428" y="362" width="464" height="48" rx="7" fill="var(--bg-soft)" stroke="var(--divider)"/>
+            <text x="444" y="391" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">04</text>
+            <text x="476" y="391" fill="var(--text-1)" font-family="var(--mono)" font-size="12.5" font-weight="700">Security List</text>
+            <text x="588" y="391" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Egress ::/0 allow + needed Ingress ::/0</text>
+          
+            <rect x="428" y="424" width="464" height="48" rx="7" fill="var(--brand-soft)" stroke="var(--brand)"/>
+            <text x="444" y="453" fill="var(--brand)" font-family="var(--mono)" font-size="12.5" font-weight="700">05</text>
+            <text x="476" y="453" fill="var(--text-1)" font-family="var(--mono)" font-size="12.5" font-weight="700">Primary VNIC</text>
+            <text x="588" y="453" fill="var(--text-2)" font-family="var(--sans)" font-size="13">Assign IPv6 address + verify ip -6 addr</text>
+          
+      
+</svg>
           </figure>
           <div class="author-note">
             <div class="author-note-label">Before we start</div>

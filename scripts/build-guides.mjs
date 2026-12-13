@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { renderGuideDiagram } from "./guide-diagrams.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -142,7 +143,7 @@ function formatInline(str) {
 function renderShell({ lang, title, description, canonicalUrl, altZhUrl, altEnUrl, ogType, ogImage, jsonLd, altSwitchHref, mainHtml }) {
   const t = UI[lang];
   const rootPrefix = lang === "en" ? "../../" : "../";
-  const guidesCssHref = lang === "en" ? "../guides.css?v=2" : "./guides.css?v=2";
+  const guidesCssHref = lang === "en" ? "../guides.css?v=3" : "./guides.css?v=3";
   const guidesJsHref = lang === "en" ? "../guides.js?v=2" : "./guides.js?v=2";
   const homeHref = rootPrefix;
   const guidesIndexHref = "./";
@@ -272,13 +273,8 @@ function renderShell({ lang, title, description, canonicalUrl, altZhUrl, altEnUr
 `;
 }
 
-function imgRelPath(guide, lang) {
-  const filename = path.basename(guide.image);
-  return (lang === "en" ? "../../assets/guides/" : "../assets/guides/") + filename;
-}
-
-function imgAbsUrl(guide) {
-  return `${SITE_ORIGIN}/assets/guides/${path.basename(guide.image)}`;
+function ogShotUrl(lang) {
+  return `${SITE_ORIGIN}/assets/shots/dashboard-${lang}-small.png`;
 }
 
 function buildSidebar(lang, currentId) {
@@ -322,11 +318,13 @@ function generateIndexPage(lang) {
     const tags = d.tags.map((tag) => `<span>${esc(tag)}</span>`).join("");
     return `<article class="guide-card" data-stage="${g.stage}">
           <div class="guide-card-media">
-            <span class="guide-card-num">${esc(g.num)}</span>
-            <span class="guide-card-stage">${esc(t.stages[g.stage])}</span>
-            <img src="${esc(imgRelPath(g, lang))}" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            ${renderGuideDiagram(g.id, lang)}
           </div>
           <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">${esc(g.num)}</span>
+              <span class="guide-card-stage">${esc(t.stages[g.stage])}</span>
+            </div>
             <h2><a class="guide-card-link" href="./${esc(g.id)}.html">${esc(d.title)}</a></h2>
             <p>${esc(d.summary)}</p>
           </div>
@@ -386,7 +384,7 @@ function generateIndexPage(lang) {
     altZhUrl,
     altEnUrl,
     ogType: "website",
-    ogImage: imgAbsUrl(GUIDES[0]),
+    ogImage: ogShotUrl(lang),
     jsonLd,
     altSwitchHref,
     mainHtml,
@@ -494,7 +492,7 @@ function generateArticlePage(guide, idx, lang) {
           <h1>${esc(d.title)}</h1>
           <p class="article-summary">${esc(d.summary)}</p>
           <figure class="article-cover">
-            <img src="${esc(imgRelPath(guide, lang))}" width="1280" height="720" fetchpriority="high" alt="${esc(d.shortTitle)}">
+            ${renderGuideDiagram(guide.id, lang)}
           </figure>
           <div class="author-note">
             <div class="author-note-label">${esc(t.authorNote)}</div>
@@ -523,7 +521,7 @@ function generateArticlePage(guide, idx, lang) {
       "@type": "TechArticle",
       headline: d.title,
       description: d.summary,
-      image: imgAbsUrl(guide),
+      image: ogShotUrl(lang),
       inLanguage: t.htmlLang,
       datePublished: LASTMOD,
       dateModified: LASTMOD,
@@ -550,7 +548,7 @@ function generateArticlePage(guide, idx, lang) {
     altZhUrl,
     altEnUrl,
     ogType: "article",
-    ogImage: imgAbsUrl(guide),
+    ogImage: ogShotUrl(lang),
     jsonLd,
     altSwitchHref,
     mainHtml,
@@ -601,4 +599,23 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
 `;
 fs.writeFileSync(path.join(ROOT, "robots.txt"), robotsTxt);
 
-console.log(`Generated ${GUIDES.length * 2 + 2} static HTML pages + sitemap.xml + robots.txt`);
+// Sync the 3 featured bilingual OCI schematic diagrams into homepage index.html
+const homePath = path.join(ROOT, "index.html");
+let homeHtml = fs.readFileSync(homePath, "utf8");
+for (const slug of ["concepts-free-tier", "api-key-least-privilege", "vcn-firewall-ports"]) {
+  const start = `<!-- GUIDE_DIAGRAM_START:${slug} -->`;
+  const end = `<!-- GUIDE_DIAGRAM_END:${slug} -->`;
+  const re = new RegExp(`${start}[\\s\\S]*?${end}`);
+  if (re.test(homeHtml)) {
+    const dualSvg = [
+      start,
+      renderGuideDiagram(slug, "en", ' data-diagram-lang="en"'),
+      renderGuideDiagram(slug, "zh", ' data-diagram-lang="zh"'),
+      end,
+    ].join("\n              ");
+    homeHtml = homeHtml.replace(re, dualSvg);
+  }
+}
+fs.writeFileSync(homePath, homeHtml);
+
+console.log(`Generated ${GUIDES.length * 2 + 2} static HTML pages + homepage diagrams + sitemap.xml + robots.txt`);
