@@ -48,7 +48,7 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
   <link rel="stylesheet" href="./styles.css?v=12">
-  <link rel="stylesheet" href="./sections.css?v=13">
+  <link rel="stylesheet" href="./sections.css?v=14">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -61,6 +61,7 @@
         <a href="#features" data-i18n="nav.features">Features</a>
         <a href="#screenshots" data-i18n="nav.shots">Platforms</a>
         <a href="#quick-start" data-i18n="nav.start">Get Started</a>
+        <a href="#all-features" data-i18n="nav.all">All Features</a>
         <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" data-href-en="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" data-href-zh="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.docs">Docs</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
       </nav>
       <div class="nav-tools">
@@ -426,79 +427,219 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
         <div class="section-head">
           <div class="chapter-heading"><span class="eyebrow" lang="en">FEATURE INDEX</span>
           <h2 id="all-title" data-i18n="all.title">Everything it can do</h2></div>
-          <p data-i18n="all.lead">Implemented features, grouped by panel menu.</p>
+          <p data-i18n="all.lead">Every shipped module across Oracle Cloud operations, cloud governance, multi-cloud monitoring, and security hardening.</p>
         </div>
 
-        <div class="feature-list">
-          <div class="feature-index-column">
-            <details class="fl-group">
-            <summary><h3 data-i18n="all.g1">Tenants and accounts</h3></summary>
-            <ul>
-              <li data-i18n="all.g1i1">Quick import from a pasted config, with optional least-privilege API users</li>
-              <li data-i18n="all.g1i2">Batch health checks that detect Free Tier, trial and PAYG accounts</li>
-              <li data-i18n="all.g1i3">IAM users, password policy and email MFA</li>
-              <li data-i18n="all.g1i4">Region subscriptions, quotas, billing and audit logs</li>
-              <li data-i18n="all.g1i5">Monthly traffic alerts with auto-shutdown at a threshold</li>
-              <li data-i18n="all.g1i6">Tenant backup export protected by a verification code</li>
-            </ul>
-            </details>
-            <details class="fl-group">
-            <summary><h3 data-i18n="all.g2">Boot tasks</h3></summary>
-            <ul>
-              <li data-i18n="all.g2i1">Quick boot and custom configuration modes</li>
-              <li data-i18n="all.g2i2">ARM and AMD shape templates, including paid shapes</li>
-              <li data-i18n="all.g2i3">Images loaded per region and architecture</li>
-              <li data-i18n="all.g2i4">Instance count, retry interval and daily time window</li>
-              <li data-i18n="all.g2i5">Hourly and monthly cost estimates from regional prices</li>
-              <li data-i18n="all.g2i6">Live task logs and history</li>
-            </ul>
-            </details>
-            <details class="fl-group">
-            <summary><h3 data-i18n="all.g3">Instance operations</h3></summary>
-            <ul>
-              <li data-i18n="all.g3i1">Start, stop, terminate (optionally keep boot volume), rename</li>
-              <li data-i18n="all.g3i2">Online CPU and memory resize, one-click DD reinstall</li>
-              <li data-i18n="all.g3i3">Boot volume resize with VPUs from 0 to 120</li>
-              <li data-i18n="all.g3i4">Public IPv4 rotation with CIDR filtering</li>
-              <li data-i18n="all.g3i5">Batch IPv6 and secondary VNIC management</li>
-              <li data-i18n="all.g3i6">Web SSH, SFTP and VNC console</li>
-            </ul>
-            </details>
+        <div class="feature-toolbar">
+          <div class="feature-filters" id="featureFilters" role="group" aria-label="Filter feature modules" data-i18n-aria="all.filterLabel">
+            <button type="button" class="feature-filter" data-filter="all" aria-pressed="true"><span data-i18n="all.fAll">All modules</span> <span class="filter-badge">8</span></button>
+            <button type="button" class="feature-filter" data-filter="core" aria-pressed="false"><span data-i18n="all.fCore">OCI core</span> <span class="filter-badge">3</span></button>
+            <button type="button" class="feature-filter" data-filter="cloud" aria-pressed="false"><span data-i18n="all.fCloud">Governance &amp; cloud</span> <span class="filter-badge">3</span></button>
+            <button type="button" class="feature-filter" data-filter="platform" aria-pressed="false"><span data-i18n="all.fPlatform">Multi-cloud &amp; security</span> <span class="filter-badge">2</span></button>
           </div>
-          <div class="feature-index-column">
-            <details class="fl-group">
-            <summary><h3 data-i18n="all.g4">Cloud services and tools</h3></summary>
+          <p class="feature-count" id="featureCount" aria-live="polite">8 / 8 modules</p>
+        </div>
+
+        <div class="feature-grid" id="featureGrid">
+          <article class="feature-card" data-category="core">
+            <header>
+              <div class="feature-meta">
+                <span class="feature-num">01</span>
+                <span class="feature-kicker" lang="en">TENANCY &amp; IAM</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3 data-i18n="all.m1Title">Tenants and IAM</h3>
+              <p data-i18n="all.m1Lead">Unified multi-tenant workspace for credentials, identity, regions and audit visibility.</p>
+            </header>
             <ul>
-              <li data-i18n="all.g4i1">Map of 45+ commercial regions with boot history</li>
-              <li data-i18n="all.g4i2">In-browser latency tests to each region</li>
-              <li data-i18n="all.g4i3">Object Storage buckets: browse, upload, download</li>
-              <li data-i18n="all.g4i4">OCI Email Delivery setup and sending</li>
-              <li data-i18n="all.g4i5">VCN security list rules</li>
-              <li data-i18n="all.g4i6">GCP instance listing and management</li>
+              <li data-i18n="all.m1i1">Paste-config quick import with optional least-privilege dedicated API users</li>
+              <li data-i18n="all.m1i2">Batch account health checks detecting Free Tier, trial and PAYG upgrades</li>
+              <li data-i18n="all.m1i3">IAM user management, API key rotation, password policies and email MFA</li>
+              <li data-i18n="all.m1i4">Region subscriptions, service quotas and limit increase requests</li>
+              <li data-i18n="all.m1i5">Tenant workbench with audit logs and verification-protected backup export</li>
+              <li data-i18n="all.m1i6">Fine-grained per-tenant permission checks before cloud API calls</li>
             </ul>
-            </details>
-            <details class="fl-group">
-            <summary><h3 data-i18n="all.g5">DNS and monitoring</h3></summary>
+            <footer>
+              <span data-i18n="all.m1t1">Least-privilege API</span>
+              <span data-i18n="all.m1t2">Account health</span>
+              <span data-i18n="all.m1t3">IAM &amp; MFA</span>
+            </footer>
+          </article>
+
+          <article class="feature-card" data-category="core">
+            <header>
+              <div class="feature-meta">
+                <span class="feature-num">02</span>
+                <span class="feature-kicker" lang="en">COMPUTE &amp; BOOT</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M20 9h3m-3 6h3M1 9h3M1 15h3"/></svg>
+              </div>
+              <h3 data-i18n="all.m2Title">Boot tasks and compute</h3>
+              <p data-i18n="all.m2Lead">Concurrent instance provisioning, full lifecycle control and browser-based remote operations.</p>
+            </header>
             <ul>
-              <li data-i18n="all.g5i1">Cloudflare record sync and editing</li>
-              <li data-i18n="all.g5i2">Tencent EdgeOne records and acceleration domains</li>
-              <li data-i18n="all.g5i3">VPS from any provider in one list</li>
-              <li data-i18n="all.g5i4">One-click probes for CPU, memory, disk and traffic</li>
-              <li data-i18n="all.g5i5">Latency and loss for the three major China carriers</li>
+              <li data-i18n="all.m2i1">Quick boot and custom modes for ARM / AMD shapes with custom CPU and memory</li>
+              <li data-i18n="all.m2i2">Instance count, retry interval, daily time window, cost estimates and live logs</li>
+              <li data-i18n="all.m2i3">Start, stop, rename, terminate (optionally keep boot volume) and online resize</li>
+              <li data-i18n="all.m2i4">One-click DD reinstall, system rescue, cloud Run Command and Cloud Agent monitoring toggle</li>
+              <li data-i18n="all.m2i5">Built-in Web SSH terminal, SFTP file management and VNC remote console</li>
+              <li data-i18n="all.m2i6">Monthly egress traffic alerts with automatic shutdown at your threshold</li>
             </ul>
-            </details>
-            <details class="fl-group">
-            <summary><h3 data-i18n="all.g6">System and security</h3></summary>
+            <footer>
+              <span data-i18n="all.m2t1">ARM / AMD boot</span>
+              <span data-i18n="all.m2t2">Run Command</span>
+              <span data-i18n="all.m2t3">SSH / SFTP / VNC</span>
+            </footer>
+          </article>
+
+          <article class="feature-card" data-category="core">
+            <header>
+              <div class="feature-meta">
+                <span class="feature-num">03</span>
+                <span class="feature-kicker" lang="en">NETWORK &amp; STORAGE</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+              </div>
+              <h3 data-i18n="all.m3Title">Networking, LB and storage</h3>
+              <p data-i18n="all.m3Lead">Visual VCN topology, load balancing, block snapshots, object buckets and container images.</p>
+            </header>
             <ul>
-              <li data-i18n="all.g6i1">HTTP proxy pool with per-tenant binding</li>
-              <li data-i18n="all.g6i2">Telegram, Bark, DingTalk and Feishu alerts with daily checks</li>
-              <li data-i18n="all.g6i3">GitHub / Google login, Turnstile and TOTP</li>
-              <li data-i18n="all.g6i4">MFA code backup, notes and encrypted data migration</li>
-              <li data-i18n="all.g6i5">System logs, host monitoring and developer API tokens</li>
-              <li data-i18n="all.g6i6">Desktop and mobile browser layouts, native macOS client, English and Chinese</li>
+              <li data-i18n="all.m3i1">Visual VCN, subnet, gateway, route table and security list rule management</li>
+              <li data-i18n="all.m3i2">Public IPv4 rotation with CIDR filtering, batch IPv6 and secondary VNICs</li>
+              <li data-i18n="all.m3i3">Network Load Balancer (NLB) and Load Balancer backend pool management</li>
+              <li data-i18n="all.m3i4">Block volumes, boot volume resize (VPU 0–120), backups and snapshots</li>
+              <li data-i18n="all.m3i5">Object Storage buckets: browse, upload, download and manage objects</li>
+              <li data-i18n="all.m3i6">Container Registry (OCIR) repositories and image tag management</li>
             </ul>
-            </details>
-          </div>
+            <footer>
+              <span data-i18n="all.m3t1">VCN &amp; NLB</span>
+              <span data-i18n="all.m3t2">Snapshots &amp; VPU</span>
+              <span data-i18n="all.m3t3">Object &amp; OCIR</span>
+            </footer>
+          </article>
+
+          <article class="feature-card" data-category="cloud">
+            <header>
+              <div class="feature-meta">
+                <span class="feature-num">04</span>
+                <span class="feature-kicker" lang="en">GOVERNANCE &amp; COST</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              </div>
+              <h3 data-i18n="all.m4Title">Health guard, budgets and billing</h3>
+              <p data-i18n="all.m4Lead">Stay ahead of spend, idle assets, billing records and official OCI service notices.</p>
+            </header>
+            <ul>
+              <li data-i18n="all.m4i1">Tenant health audits that detect idle, orphaned and underused resources</li>
+              <li data-i18n="all.m4i2">Monthly budgets with actual vs. forecast spend and custom alert rules</li>
+              <li data-i18n="all.m4i3">Cloud Advisor cost, performance and security recommendations</li>
+              <li data-i18n="all.m4i4">Cost analysis, payment invoices and credit balance tracking</li>
+              <li data-i18n="all.m4i5">Cross-region OCI resource search across resource types</li>
+              <li data-i18n="all.m4i6">Centralized OCI announcements and maintenance notice feed</li>
+            </ul>
+            <footer>
+              <span data-i18n="all.m4t1">Budgets &amp; alerts</span>
+              <span data-i18n="all.m4t2">Cloud Advisor</span>
+              <span data-i18n="all.m4t3">Invoices &amp; credits</span>
+            </footer>
+          </article>
+
+          <article class="feature-card" data-category="cloud">
+            <header>
+              <div class="feature-meta">
+                <span class="feature-num">05</span>
+                <span class="feature-kicker" lang="en">SECURITY EVENTS &amp; OPS</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3 data-i18n="all.m5Title">Security events and cloud ops</h3>
+              <p data-i18n="all.m5Lead">Automate OCI event responses, scheduled actions, network diagnostics and support tickets.</p>
+            </header>
+            <ul>
+              <li data-i18n="all.m5i1">Cloud Guard problem inspection and status remediation</li>
+              <li data-i18n="all.m5i2">ONS notification topics, subscriptions and message publishing</li>
+              <li data-i18n="all.m5i3">OCI Events rule creation, templates and enable/disable controls</li>
+              <li data-i18n="all.m5i4">Resource Scheduler for automated start/stop schedules</li>
+              <li data-i18n="all.m5i5">Network Path Analyzer for hop-by-hop reachability diagnostics</li>
+              <li data-i18n="all.m5i6">Official OCI support incident tickets and Email Delivery (SMTP / HTTP)</li>
+            </ul>
+            <footer>
+              <span data-i18n="all.m5t1">Cloud Guard</span>
+              <span data-i18n="all.m5t2">ONS &amp; Events</span>
+              <span data-i18n="all.m5t3">Path Analyzer</span>
+            </footer>
+          </article>
+
+          <article class="feature-card" data-category="cloud">
+            <header>
+              <div class="feature-meta">
+                <span class="feature-num">06</span>
+                <span class="feature-kicker" lang="en">CLOUD SERVICES &amp; AI</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>
+              </div>
+              <h3 data-i18n="all.m6Title">Database, DNS, regions and AI</h3>
+              <p data-i18n="all.m6Lead">Extended OCI managed services paired with global region insights and built-in AI tools.</p>
+            </header>
+            <ul>
+              <li data-i18n="all.m6i1">Autonomous Database (ADB): create, start, stop, restart and delete</li>
+              <li data-i18n="all.m6i2">OCI DNS zone creation and record management</li>
+              <li data-i18n="all.m6i3">Interactive map of 45+ commercial OCI regions with boot history</li>
+              <li data-i18n="all.m6i4">In-browser latency benchmarks directly to each OCI region</li>
+              <li data-i18n="all.m6i5">OCI AI model management and built-in AI chat workspace</li>
+              <li data-i18n="all.m6i6">Telegram bot assistant integration for mobile AI and ops queries</li>
+            </ul>
+            <footer>
+              <span data-i18n="all.m6t1">Autonomous DB</span>
+              <span data-i18n="all.m6t2">45+ regions</span>
+              <span data-i18n="all.m6t3">OCI AI &amp; Bot</span>
+            </footer>
+          </article>
+
+          <article class="feature-card" data-category="platform">
+            <header>
+              <div class="feature-meta">
+                <span class="feature-num">07</span>
+                <span class="feature-kicker" lang="en">MULTI-CLOUD &amp; MONITORING</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <h3 data-i18n="all.m7Title">Multi-cloud, Nginx and probes</h3>
+              <p data-i18n="all.m7Lead">Manage DNS, reverse proxies, GCP instances and third-party VPS telemetry from one panel.</p>
+            </header>
+            <ul>
+              <li data-i18n="all.m7i1">Cloudflare DNS record sync and Tencent EdgeOne domains &amp; acceleration</li>
+              <li data-i18n="all.m7i2">Built-in Nginx management: sites, SSL certificates, TCP/UDP streams and config</li>
+              <li data-i18n="all.m7i3">GCP service account import with instance listing and provisioning</li>
+              <li data-i18n="all.m7i4">Unified inventory for VPS from any provider with one-click metric probes</li>
+              <li data-i18n="all.m7i5">Real-time CPU, memory, disk, traffic and China 3-carrier latency &amp; loss tracking</li>
+              <li data-i18n="all.m7i6">Native OCI Cloud Monitoring metrics, alarms and dashboard overview</li>
+            </ul>
+            <footer>
+              <span data-i18n="all.m7t1">CF / EdgeOne</span>
+              <span data-i18n="all.m7t2">Nginx &amp; SSL</span>
+              <span data-i18n="all.m7t3">VPS &amp; GCP</span>
+            </footer>
+          </article>
+
+          <article class="feature-card" data-category="platform">
+            <header>
+              <div class="feature-meta">
+                <span class="feature-num">08</span>
+                <span class="feature-kicker" lang="en">SECURITY &amp; CLIENTS</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <h3 data-i18n="all.m8Title">Security hardening and clients</h3>
+              <p data-i18n="all.m8Lead">Defense-in-depth login protection, encrypted storage, alerting channels and native desktop apps.</p>
+            </header>
+            <ul>
+              <li data-i18n="all.m8i1">Local H2 database with Data Vault encryption and encrypted data migration</li>
+              <li data-i18n="all.m8i2">Tenancy login gate, configurable brute-force limits and custom security question unlock</li>
+              <li data-i18n="all.m8i3">Stealth IP whitelist, IP ban management, Telegram self-unban and WS/VNC auth</li>
+              <li data-i18n="all.m8i4">GitHub / Google SSO, Turnstile, TOTP 2FA, audit logs, API tokens and built-in API docs</li>
+              <li data-i18n="all.m8i5">Telegram, Bark, DingTalk &amp; Feishu alerts, HTTP proxy pool, MFA backup and ops notes</li>
+              <li data-i18n="all.m8i6">Desktop &amp; mobile web console plus native macOS and Windows clients (EN / ZH)</li>
+            </ul>
+            <footer>
+              <span data-i18n="all.m8t1">Login guard &amp; Vault</span>
+              <span data-i18n="all.m8t2">IP whitelist</span>
+              <span data-i18n="all.m8t3">Web / macOS / Win</span>
+            </footer>
+          </article>
         </div>
       </div>
     </section>
@@ -628,6 +769,6 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
     </div>
   </footer>
 
-  <script src="./app.js?v=15" defer></script>
+  <script src="./app.js?v=16" defer></script>
 </body>
 </html>
