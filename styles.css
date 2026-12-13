@@ -61,8 +61,8 @@ body:has(dialog[open]) { overflow: hidden; }
 .nav-inner, .nav-logo, .nav-links, .nav-tools, .tool-btn, .gh-btn { display: flex; align-items: center; }
 .nav-inner { height: var(--header); justify-content: space-between; gap: 24px; }
 .nav-logo { gap: 10px; flex: none; font-size: 24px; line-height: 1; font-weight: 705; letter-spacing: -.065em; }
-.nav-links { gap: clamp(18px, 2.5vw, 40px); scroll-target-group: auto; }
-.nav-links a { display: inline-flex; align-items: center; gap: 3px; min-height: 44px; font-size: .84rem; font-weight: 540; color: var(--text-2); }
+.nav-links { gap: clamp(14px, 2.2vw, 34px); scroll-target-group: auto; }
+.nav-links a { display: inline-flex; align-items: center; gap: 3px; min-height: 44px; white-space: nowrap; font-size: .84rem; font-weight: 540; color: var(--text-2); }
 .nav-links a:hover, .nav-links a[aria-current] { color: var(--brand); }
 .nav-links a svg { color: var(--text-3); }
 .nav-tools { gap: 2px; }
