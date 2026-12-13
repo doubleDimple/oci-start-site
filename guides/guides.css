@@ -387,7 +387,7 @@
   color: var(--text-3);
   font-size: .76rem;
 }
-.guide-credit a, .article-section p a, .guide-docs a:hover, .guide-connect:hover {
+.guide-credit a, .article-section :is(p, li) a, .guide-docs a:hover, .guide-connect:hover {
   text-decoration: underline;
   text-underline-offset: .2em;
 }

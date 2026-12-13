@@ -5,6 +5,7 @@ window.OCI_GUIDES.push(
   {
     id: "domain-security-alerts",
     num: "06",
+    published: "2026-12-13",
     stage: "security",
     readMin: 3,
     docs: [
@@ -160,6 +161,7 @@ window.OCI_GUIDES.push(
   {
     id: "instance-init-checklist",
     num: "07",
+    published: "2026-12-13",
     stage: "ops",
     readMin: 4,
     docs: [
@@ -332,6 +334,7 @@ df -h /`
   {
     id: "vcn-firewall-ports",
     num: "08",
+    published: "2026-12-13",
     stage: "ops",
     readMin: 5,
     docs: [
@@ -498,6 +501,7 @@ sudo firewall-cmd --zone=public --add-service=http --timeout=10m`
   {
     id: "public-ip-ipv6",
     num: "09",
+    published: "2026-12-13",
     stage: "ops",
     readMin: 5,
     docs: [
@@ -659,6 +663,7 @@ curl -6 -I --connect-timeout 5 https://www.cloudflare.com/`
   {
     id: "vnc-rescue-recovery",
     num: "10",
+    published: "2026-12-13",
     stage: "ops",
     readMin: 6,
     docs: [

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？ | 甲骨文云 OCI | OCI-Start</title>
+  <meta name="description" content="确认占满的是哪块盘，备份后在控制台扩大引导卷，最后在 Oracle Linux 中核对磁盘、分区和文件系统。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://oci.objboy.com/guides/expand-boot-volume.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/expand-boot-volume.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/expand-boot-volume.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/expand-boot-volume.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？ | 甲骨文云 OCI | OCI-Start">
+  <meta property="og:description" content="确认占满的是哪块盘，备份后在控制台扩大引导卷，最后在 Oracle Linux 中核对磁盘、分区和文件系统。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/expand-boot-volume.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/expand-boot-volume-instance.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？ | 甲骨文云 OCI | OCI-Start">
+  <meta name="twitter:description" content="确认占满的是哪块盘，备份后在控制台扩大引导卷，最后在 Oracle Linux 中核对磁盘、分区和文件系统。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/expand-boot-volume-instance.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？","description":"确认占满的是哪块盘，备份后在控制台扩大引导卷，最后在 Oracle Linux 中核对磁盘、分区和文件系统。","url":"https://oci.objboy.com/guides/expand-boot-volume.html","articleSection":"创建与扩容","image":["https://oci.objboy.com/assets/guides/expand-boot-volume-instance.png","https://oci.objboy.com/assets/guides/expand-boot-volume-menu.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-bv-boot-volume-backup.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm","https://docs.oracle.com/en-us/iaas/oracle-linux/oci/oci-utilities-reference.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/expand-boot-volume.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"扩容引导卷","item":"https://oci.objboy.com/guides/expand-boot-volume.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=13">
+  <link rel="stylesheet" href="../sections.css?v=18">
+  <link rel="stylesheet" href="./guides.css?v=5">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/expand-boot-volume.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html" aria-current="page"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>切换章节（13 / 20）</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← 返回教程目录</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html" aria-current="page"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">创建与扩容</span>
+            <span>13 / 20</span>
+            <span>约 5 分钟阅读</span>
+            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+          </div>
+          <h1>引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？</h1>
+          <p class="article-summary">确认占满的是哪块盘，备份后在控制台扩大引导卷，最后在 Oracle Linux 中核对磁盘、分区和文件系统。</p>
+          <div class="author-note">
+            <div class="author-note-label">开始前</div>
+            <p>控制台显示的是云盘总容量，df 显示的是文件系统容量。两边中间还隔着分区，有时也有逻辑卷。先确认空间卡在哪一层，能避免给同一块盘重复加容量。</p>
+          </div>
+          <section class="article-section" id="locate" tabindex="-1">
+          <h2>把写满的目录对到具体设备上</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例名称</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">引导卷</span></div>
+          <p>从实例列表点进目标机器，在存储页记下引导卷的名称、OCID 和可用性域。登录 Linux，先查根目录和实际报错的目录。这里用 <code>/var/log</code> 举例。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/expand-boot-volume-instance.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/expand-boot-volume-instance.png" width="1138" height="504" loading="lazy" decoding="async" alt="先点目标实例的蓝色名称，进入它的存储页。多台同名机器要再核对区域、区间和 OCID。">
+            </a>
+            <figcaption><span>先点目标实例的蓝色名称，进入它的存储页。多台同名机器要再核对区域、区间和 OCID。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-fast-track/create-block-volume/images/block-volume-compute-5.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/expand-boot-volume-instance.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <div class="guide-code"><div class="guide-code-head"><span>只读检查，记录扩容前的输出</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-12-0" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-12-0">df -hT / /var/log
+findmnt -T /var/log
+lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT</code></pre></div>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">先看挂载点</p><p>如果日志目录在独立数据盘上，扩大引导卷不会增加它的可用空间。如果整盘已经是 80 GB，根文件系统还是旧大小，确认有可用备份后直接检查分区和文件系统。</p></aside>
+          </section>
+          <section class="article-section" id="backup" tabindex="-1">
+          <h2>备份完成后再改容量</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">块存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">引导卷</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">目标卷</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">备份</span></div>
+          <ol class="article-steps"><li>核对源卷 OCID。暂停需要保持一致的写入，数据库另做应用级备份。进入 Backups，点 Create boot volume backup。第一次操作可以对照<a href="./boot-volume-backup.html">引导卷备份与还原</a>。</li><li>起一个含日期的名称，按需选择备份类型和保留时间，核对费用再创建。等备份状态为 Available，记录备份 OCID，确认有恢复权限。</li><li>确认新增容量和备份占用都符合预算。原卷只能往大调，无法通过编辑把 80 GB 改回 50 GB。</li></ol>
+          </section>
+          <section class="article-section" id="resize" tabindex="-1">
+          <h2>在引导卷菜单选 Edit，输入新的总容量</h2>
+          <p>回到 Boot volumes 列表，核对目标卷的 Size。在行尾「⋯」菜单选 <strong>Edit</strong>。例如要从 50 GB 扩到 80 GB，Volume size (in GB) 填 <code>80</code>，其余性能设置保持原样。</p>
+          <ol class="article-steps"><li>点 Save changes。如果弹出 Linux 磁盘重扫提示，先复制下来。等卷更新完成，确认控制台显示新容量。</li><li>重新执行 <code>lsblk</code>。若 TYPE 为 disk 的整盘仍是旧大小，先核对设备路径，再按本次控制台提示重扫对应磁盘。等整盘识别到新容量后再继续。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/expand-boot-volume-menu.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/expand-boot-volume-menu.png" width="1218" height="255" loading="lazy" decoding="async" alt="选菜单第二项 Edit。图中鼠标停在下一项 Create instance，那会另建实例。示例卷当前容量是 47 GB。">
+            </a>
+            <figcaption><span>选菜单第二项 Edit。图中鼠标停在下一项 Create instance，那会另建实例。示例卷当前容量是 47 GB。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/ha-using-lb/images/create-instance-from-boot-volume.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/expand-boot-volume-menu.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="growfs" tabindex="-1">
+          <h2>让 Oracle Linux 根文件系统使用新增空间</h2>
+          <p>以下操作适用于安装了 OCI Utilities、根文件系统为 XFS 或 ext4 的受支持 Oracle Linux 实例。先用 <code>findmnt /</code> 和 <code>lsblk</code> 核对根设备。如果根文件系统已随磁盘扩大，可以跳过此步。</p>
+          <p>使用自定义分区、加密卷或其他发行版时，按对应系统和存储布局的文档操作。没有找到工具或无法确认它识别的目标时，请停止。</p>
+          <div class="guide-code"><div class="guide-code-head"><span>核对交互提示里的目标后，再确认执行</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-12-3" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-12-3">sudo /usr/libexec/oci-growfs</code></pre></div>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">用同一组命令验收</p><p>再运行 <code>lsblk</code> 和 <code>df -hT / /var/log</code>，比较目标挂载点的 Size 和 Avail。引导分区和其他逻辑卷也会占空间，根目录显示的总量通常小于 80 GB。确认应用能正常写入后再恢复业务。</p></aside>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>从 OCI-Start 提交引导卷扩容</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 实例列表</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">扩容引导卷</span></div>
+          <p>完成备份和设备核对后，也可以从实例操作菜单打开「扩容引导卷」。确认当前容量，在「新容量（GB）」里填目标总量，点「确认扩容」。旁边的「调整 VPU」管的是性能。</p>
+          <p>已经在控制台扩过的卷无须再次提交。等卷更新完成，到「租户区域列表」对目标区域点「同步」，再刷新实例列表核对容量。Linux 里仍要按前面的方法检查整盘和文件系统。</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-bv-boot-volume-backup.htm" target="_blank" rel="noopener noreferrer">创建引导卷备份 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/update-online-resize-block-boot-volume.htm" target="_blank" rel="noopener noreferrer">在线扩容引导卷 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/oracle-linux/oci/oci-utilities-reference.htm" target="_blank" rel="noopener noreferrer">Oracle Linux 的 oci-growfs 工具 ↗</a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./resize-instance-shape.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">12 · 调整 CPU 与内存</span></a>
+          <a class="pager-card pager-next" href="./boot-volume-backup.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">14 · 引导卷备份与还原</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title">本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#locate">把写满的目录对到具体设备上</a>
+            <a href="#backup">备份完成后再改容量</a>
+            <a href="#resize">在引导卷菜单选 Edit，输入新的总容量</a>
+            <a href="#growfs">让 Oracle Linux 根文件系统使用新增空间</a>
+            <a href="#oci-start">从 OCI-Start 提交引导卷扩容</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=3" defer></script>
+</body>
+</html>

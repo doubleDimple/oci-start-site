@@ -15,25 +15,28 @@
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
   <title>甲骨文云控制台实战指南 | OCI-Start</title>
-  <meta name="description" content="从甲骨文云控制台生成 API 密钥、下载私钥和复制配置，再导入 OCI-Start。附免费额度、MFA、实例网络和引导卷恢复图文步骤。">
+  <meta name="description" content="甲骨文云 OCI 控制台图文教程，从生成 API 密钥、导入 OCI-Start 到创建 Linux 实例、扩容引导卷、配置 VCN、迁移公网 IP 和设置费用预警。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="zh_CN">
   <link rel="canonical" href="https://oci.objboy.com/guides/">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="甲骨文云控制台实战指南 | OCI-Start">
-  <meta property="og:description" content="从甲骨文云控制台生成 API 密钥、下载私钥和复制配置，再导入 OCI-Start。附免费额度、MFA、实例网络和引导卷恢复图文步骤。">
+  <meta property="og:description" content="甲骨文云 OCI 控制台图文教程，从生成 API 密钥、导入 OCI-Start 到创建 Linux 实例、扩容引导卷、配置 VCN、迁移公网 IP 和设置费用预警。">
   <meta property="og:url" content="https://oci.objboy.com/guides/">
   <meta property="og:image" content="https://oci.objboy.com/assets/guides/api-config-file-preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="甲骨文云控制台实战指南 | OCI-Start">
-  <meta name="twitter:description" content="从甲骨文云控制台生成 API 密钥、下载私钥和复制配置，再导入 OCI-Start。附免费额度、MFA、实例网络和引导卷恢复图文步骤。">
+  <meta name="twitter:description" content="甲骨文云 OCI 控制台图文教程，从生成 API 密钥、导入 OCI-Start 到创建 Linux 实例、扩容引导卷、配置 VCN、迁移公网 IP 和设置费用预警。">
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/api-config-file-preview.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"甲骨文云控制台实战指南","description":"从甲骨文云控制台生成 API 密钥、下载私钥和复制配置，再导入 OCI-Start。附免费额度、MFA、实例网络和引导卷恢复图文步骤。","url":"https://oci.objboy.com/guides/","inLanguage":"zh-CN","hasPart":[{"@type":"TechArticle","headline":"从甲骨文云控制台获取 API 配置和私钥","url":"https://oci.objboy.com/guides/api-key-least-privilege.html"},{"@type":"TechArticle","headline":"再开一台免费实例，A1 和磁盘额度还够吗？","url":"https://oci.objboy.com/guides/concepts-free-tier.html"},{"@type":"TechArticle","headline":"在哪看 OCI 主区域？怎么测不同区域的延迟？","url":"https://oci.objboy.com/guides/region-speed-test.html"},{"@type":"TechArticle","headline":"OCI 密码为什么 120 天就到期？查清账号用的是哪条策略","url":"https://oci.objboy.com/guides/iam-password-policy.html"},{"@type":"TechArticle","headline":"换手机前，给 OCI 登录留一个 MFA 绕过码","url":"https://oci.objboy.com/guides/mfa-bypass-code.html"},{"@type":"TechArticle","headline":"OCI 改了密码却没收到邮件？检查身份域通知","url":"https://oci.objboy.com/guides/domain-security-alerts.html"},{"@type":"TechArticle","headline":"新建 Linux 实例后，第一次 SSH 怎么连？","url":"https://oci.objboy.com/guides/instance-init-checklist.html"},{"@type":"TechArticle","headline":"网站在实例里能打开，公网却超时，怎么查？","url":"https://oci.objboy.com/guides/vcn-firewall-ports.html"},{"@type":"TechArticle","headline":"给实例换临时公网 IPv4，或保留原地址加 IPv6","url":"https://oci.objboy.com/guides/public-ip-ipv6.html"},{"@type":"TechArticle","headline":"SSH 失联后，怎样看启动画面、从引导卷找回文件？","url":"https://oci.objboy.com/guides/vnc-rescue-recovery.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"甲骨文云控制台实战指南","description":"甲骨文云 OCI 控制台图文教程，从生成 API 密钥、导入 OCI-Start 到创建 Linux 实例、扩容引导卷、配置 VCN、迁移公网 IP 和设置费用预警。","url":"https://oci.objboy.com/guides/","inLanguage":"zh-CN","hasPart":[{"@type":"Article","headline":"从甲骨文云控制台获取 API 配置和私钥","url":"https://oci.objboy.com/guides/api-key-least-privilege.html"},{"@type":"Article","headline":"再开一台免费实例，A1 和磁盘额度还够吗？","url":"https://oci.objboy.com/guides/concepts-free-tier.html"},{"@type":"Article","headline":"在哪看 OCI 主区域？怎么测不同区域的延迟？","url":"https://oci.objboy.com/guides/region-speed-test.html"},{"@type":"Article","headline":"OCI 密码为什么 120 天就到期？查清账号用的是哪条策略","url":"https://oci.objboy.com/guides/iam-password-policy.html"},{"@type":"Article","headline":"换手机前，给 OCI 登录留一个 MFA 绕过码","url":"https://oci.objboy.com/guides/mfa-bypass-code.html"},{"@type":"Article","headline":"OCI 改了密码却没收到邮件？检查身份域通知","url":"https://oci.objboy.com/guides/domain-security-alerts.html"},{"@type":"Article","headline":"新建 Linux 实例后，第一次 SSH 怎么连？","url":"https://oci.objboy.com/guides/instance-init-checklist.html"},{"@type":"Article","headline":"网站在实例里能打开，公网却超时，怎么查？","url":"https://oci.objboy.com/guides/vcn-firewall-ports.html"},{"@type":"Article","headline":"给实例换临时公网 IPv4，或保留原地址加 IPv6","url":"https://oci.objboy.com/guides/public-ip-ipv6.html"},{"@type":"Article","headline":"SSH 失联后，怎样看启动画面、从引导卷找回文件？","url":"https://oci.objboy.com/guides/vnc-rescue-recovery.html"},{"@type":"Article","headline":"在 OCI 创建 Linux 实例并核对预估费用","url":"https://oci.objboy.com/guides/create-linux-instance.html"},{"@type":"Article","headline":"如何调整 OCI 实例的 CPU 和内存？","url":"https://oci.objboy.com/guides/resize-instance-shape.html"},{"@type":"Article","headline":"引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？","url":"https://oci.objboy.com/guides/expand-boot-volume.html"},{"@type":"Article","headline":"升级前备份 OCI 引导卷，如何还原到新盘？","url":"https://oci.objboy.com/guides/boot-volume-backup.html"},{"@type":"Article","headline":"给 Linux 实例附加一块 50 GB 数据盘","url":"https://oci.objboy.com/guides/attach-data-volume.html"},{"@type":"Article","headline":"用 OCI 对象存储创建私有桶，上传并验证文件","url":"https://oci.objboy.com/guides/private-bucket.html"},{"@type":"Article","headline":"用 OCI VCN 向导创建公共和私有子网，核对出站路由","url":"https://oci.objboy.com/guides/vcn-wizard.html"},{"@type":"Article","headline":"换实例也能保留原地址？申请和迁移 OCI 保留公网 IP","url":"https://oci.objboy.com/guides/reserved-public-ip.html"},{"@type":"Article","headline":"OCI 实例已删除，怎么查哪些资源还在计费？","url":"https://oci.objboy.com/guides/cost-analysis.html"},{"@type":"Article","headline":"如何设置 OCI 月度预算和邮件预警？","url":"https://oci.objboy.com/guides/budget-alerts.html"}]}</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="../sections.css?v=17">
-  <link rel="stylesheet" href="./guides.css?v=4">
+  <link rel="stylesheet" href="../sections.css?v=18">
+  <link rel="stylesheet" href="./guides.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -104,24 +107,28 @@
           <p>先在控制台完成操作，再用 OCI-Start 管理租户。第一次接入请从第 01 篇开始。</p>
         </div>
         <div class="guides-hero-meta">
-          <span class="guides-stat-chip"><b>10</b> 篇图文教程</span>
-          <span class="guides-stat-chip">3 个主题</span>
+          <span class="guides-stat-chip"><b>20</b> 篇图文教程</span>
+          <span class="guides-stat-chip">7 个主题</span>
           <span class="guides-stat-chip">中英双语</span>
         </div>
       </header>
       <div class="guides-toolbar">
-        <div class="guides-filters" id="stageFilters" role="group" aria-label="按阶段筛选教程">
-          <button type="button" class="guides-filter-btn" data-stage="all" aria-pressed="true"><span>全部篇章</span><span class="filter-badge">10</span></button>
+        <div class="guides-filters" id="stageFilters" role="group" aria-label="按主题筛选教程">
+          <button type="button" class="guides-filter-btn" data-stage="all" aria-pressed="true"><span>全部篇章</span><span class="filter-badge">20</span></button>
           <button type="button" class="guides-filter-btn" data-stage="basics" aria-pressed="false"><span>入门基础</span><span class="filter-badge">3</span></button>
           <button type="button" class="guides-filter-btn" data-stage="security" aria-pressed="false"><span>账号安全</span><span class="filter-badge">3</span></button>
-          <button type="button" class="guides-filter-btn" data-stage="ops" aria-pressed="false"><span>实例与网络</span><span class="filter-badge">4</span></button>
+          <button type="button" class="guides-filter-btn" data-stage="ops" aria-pressed="false"><span>连接与排错</span><span class="filter-badge">4</span></button>
+          <button type="button" class="guides-filter-btn" data-stage="compute" aria-pressed="false"><span>创建与扩容</span><span class="filter-badge">3</span></button>
+          <button type="button" class="guides-filter-btn" data-stage="storage" aria-pressed="false"><span>存储与备份</span><span class="filter-badge">3</span></button>
+          <button type="button" class="guides-filter-btn" data-stage="network" aria-pressed="false"><span>云网络</span><span class="filter-badge">2</span></button>
+          <button type="button" class="guides-filter-btn" data-stage="billing" aria-pressed="false"><span>费用与预算</span><span class="filter-badge">2</span></button>
         </div>
-        <p class="guides-count" id="guidesCount" data-tpl="共 {n} / {total} 篇" aria-live="polite">共 10 / 10 篇</p>
+        <p class="guides-count" id="guidesCount" data-tpl="共 {n} / {total} 篇" aria-live="polite">共 20 / 20 篇</p>
       </div>
       <div class="guides-grid" id="guidesGrid">
         <article class="guide-card" data-stage="basics">
           <div class="guide-card-media">
-            <img src="../assets/guides/api-config-file-preview.png" alt="" loading="lazy" decoding="async">
+            <img src="../assets/guides/api-config-file-preview.png" alt="" loading="eager" decoding="async">
           </div>
           <div class="guide-card-body">
             <div class="guide-card-meta">
@@ -138,7 +145,7 @@
         </article>
         <article class="guide-card" data-stage="basics">
           <div class="guide-card-media">
-            <img src="../assets/guides/concepts-free-tier-instances.png" alt="" loading="lazy" decoding="async">
+            <img src="../assets/guides/concepts-free-tier-instances.png" alt="" loading="eager" decoding="async">
           </div>
           <div class="guide-card-body">
             <div class="guide-card-meta">
@@ -228,7 +235,7 @@
           <div class="guide-card-body">
             <div class="guide-card-meta">
               <span class="guide-card-num">07</span>
-              <span class="guide-card-stage">实例与网络</span>
+              <span class="guide-card-stage">连接与排错</span>
             </div>
             <h2><a class="guide-card-link" href="./instance-init-checklist.html">新建 Linux 实例后，第一次 SSH 怎么连？</a></h2>
             <p>在创建页保存 SSH 私钥，从主网卡找到公网地址。用一条命令登录，分清连接超时和密钥被拒。</p>
@@ -245,7 +252,7 @@
           <div class="guide-card-body">
             <div class="guide-card-meta">
               <span class="guide-card-num">08</span>
-              <span class="guide-card-stage">实例与网络</span>
+              <span class="guide-card-stage">连接与排错</span>
             </div>
             <h2><a class="guide-card-link" href="./vcn-firewall-ports.html">网站在实例里能打开，公网却超时，怎么查？</a></h2>
             <p>以 HTTP 的 80 端口为例，查清服务监听在哪个地址、子网用了哪张安全列表，以及系统防火墙是否允许访问。</p>
@@ -262,7 +269,7 @@
           <div class="guide-card-body">
             <div class="guide-card-meta">
               <span class="guide-card-num">09</span>
-              <span class="guide-card-stage">实例与网络</span>
+              <span class="guide-card-stage">连接与排错</span>
             </div>
             <h2><a class="guide-card-link" href="./public-ip-ipv6.html">给实例换临时公网 IPv4，或保留原地址加 IPv6</a></h2>
             <p>从主网卡编辑临时公网 IP。要让同一台机器支持双栈，还要检查 IPv6 前缀、路由和系统拿到的地址。</p>
@@ -279,13 +286,183 @@
           <div class="guide-card-body">
             <div class="guide-card-meta">
               <span class="guide-card-num">10</span>
-              <span class="guide-card-stage">实例与网络</span>
+              <span class="guide-card-stage">连接与排错</span>
             </div>
             <h2><a class="guide-card-link" href="./vnc-rescue-recovery.html">SSH 失联后，怎样看启动画面、从引导卷找回文件？</a></h2>
             <p>从串口或 VNC 观察启动过程。系统无法启动时，克隆引导卷，挂到另一台 Linux 实例上读取文件。</p>
           </div>
           <footer>
             <div class="guide-tags"><span>串口</span><span>VNC</span><span>引导卷</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="compute">
+          <div class="guide-card-media">
+            <img src="../assets/guides/create-linux-instance-image.png" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">11</span>
+              <span class="guide-card-stage">创建与扩容</span>
+            </div>
+            <h2><a class="guide-card-link" href="./create-linux-instance.html">在 OCI 创建 Linux 实例并核对预估费用</a></h2>
+            <p>从一台能通过公网 SSH 登录的虚拟机开始。选好镜像和规格，配好主网卡，再逐项核对费用。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>Linux</span><span>实例规格</span><span>费用预估</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="compute">
+          <div class="guide-card-media">
+            <img src="../assets/guides/resize-instance-shape-summary.png" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">12</span>
+              <span class="guide-card-stage">创建与扩容</span>
+            </div>
+            <h2><a class="guide-card-link" href="./resize-instance-shape.html">如何调整 OCI 实例的 CPU 和内存？</a></h2>
+            <p>看懂 Flex 规格的可调范围，安排一次重启，在原实例上改配置，再对照 Linux 和控制台的读数。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>Flex</span><span>OCPU</span><span>内存</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="compute">
+          <div class="guide-card-media">
+            <img src="../assets/guides/expand-boot-volume-instance.png" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">13</span>
+              <span class="guide-card-stage">创建与扩容</span>
+            </div>
+            <h2><a class="guide-card-link" href="./expand-boot-volume.html">引导卷扩容到 80 GB，为什么 Linux 还显示原来的大小？</a></h2>
+            <p>确认占满的是哪块盘，备份后在控制台扩大引导卷，最后在 Oracle Linux 中核对磁盘、分区和文件系统。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>引导卷</span><span>备份</span><span>Oracle Linux</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="storage">
+          <div class="guide-card-media">
+            <img src="../assets/guides/boot-volume-backup-storage.png" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">14</span>
+              <span class="guide-card-stage">存储与备份</span>
+            </div>
+            <h2><a class="guide-card-link" href="./boot-volume-backup.html">升级前备份 OCI 引导卷，如何还原到新盘？</a></h2>
+            <p>给系统盘留一个恢复点，选定备份时间还原出独立引导卷。原实例继续使用原来的系统盘。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>引导卷</span><span>备份</span><span>还原</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="storage">
+          <div class="guide-card-media">
+            <img src="../assets/guides/attach-data-volume-create.png" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">15</span>
+              <span class="guide-card-stage">存储与备份</span>
+            </div>
+            <h2><a class="guide-card-link" href="./attach-data-volume.html">给 Linux 实例附加一块 50 GB 数据盘</a></h2>
+            <p>按实例所在的可用性域创建块存储卷，用半虚拟化方式附加，再到系统里确认新设备。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>块存储卷</span><span>半虚拟化</span><span>lsblk</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="storage">
+          <div class="guide-card-media">
+            <img src="../assets/guides/private-bucket-create.png" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">16</span>
+              <span class="guide-card-stage">存储与备份</span>
+            </div>
+            <h2><a class="guide-card-link" href="./private-bucket.html">用 OCI 对象存储创建私有桶，上传并验证文件</a></h2>
+            <p>建一个标准层的私有桶，确认可见性，上传一份小文件并下载验证。全程无需开放公共读取。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>对象存储</span><span>私有桶</span><span>上传下载</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="network">
+          <div class="guide-card-media">
+            <img src="../assets/guides/vcn-wizard-start.png" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">17</span>
+              <span class="guide-card-stage">云网络</span>
+            </div>
+            <h2><a class="guide-card-link" href="./vcn-wizard.html">用 OCI VCN 向导创建公共和私有子网，核对出站路由</a></h2>
+            <p>给网站和后台任务各留一个子网。用向导创建 VCN，沿着两张路由表检查互联网网关、NAT 网关和服务网关。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>VCN</span><span>子网</span><span>路由表</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="network">
+          <div class="guide-card-media">
+            <img src="../assets/guides/reserved-public-ip-create.png" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">18</span>
+              <span class="guide-card-stage">云网络</span>
+            </div>
+            <h2><a class="guide-card-link" href="./reserved-public-ip.html">换实例也能保留原地址？申请和迁移 OCI 保留公网 IP</a></h2>
+            <p>给网站申请固定的公网 IPv4，绑定到网卡上的私有 IP。迁移时在新实例上接过同一地址，再核对服务是否切换成功。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>公网 IPv4</span><span>VNIC</span><span>迁移</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="billing">
+          <div class="guide-card-media">
+            <img src="../assets/guides/cost-analysis-chart.png" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">19</span>
+              <span class="guide-card-stage">费用与预算</span>
+            </div>
+            <h2><a class="guide-card-link" href="./cost-analysis.html">OCI 实例已删除，怎么查哪些资源还在计费？</a></h2>
+            <p>从每天的费用里找出仍在计费的服务，再按资源 OCID 分组，核对留下来的引导卷、数据盘或备份。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>成本分析</span><span>资源 OCID</span><span>账单</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="billing">
+          <div class="guide-card-media">
+            <img src="../assets/guides/budget-alerts-rules.png" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="guide-card-body">
+            <div class="guide-card-meta">
+              <span class="guide-card-num">20</span>
+              <span class="guide-card-stage">费用与预算</span>
+            </div>
+            <h2><a class="guide-card-link" href="./budget-alerts.html">如何设置 OCI 月度预算和邮件预警？</a></h2>
+            <p>以每月 20 美元为例，把预警设在实际支出达到 15 美元时。核对目标区间、统计周期和收件地址，了解邮件为什么可能延迟。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>预算</span><span>实际支出</span><span>邮件预警</span></div>
             <span class="guide-read-cta">开始阅读 →</span>
           </footer>
         </article>
@@ -309,6 +486,6 @@
     </div>
   </footer>
 
-  <script src="./guides.js?v=2" defer></script>
+  <script src="./guides.js?v=3" defer></script>
 </body>
 </html>

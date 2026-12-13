@@ -12,6 +12,7 @@ See UPL-1.0.txt in this directory.
 https://github.com/oracle-livelabs/oci-core
 https://github.com/oracle-livelabs/common
 https://github.com/oracle-livelabs/oci
+https://github.com/oracle-livelabs/multicloud
 
 Oracle documentation
 Oracle screenshots are copyright Oracle and/or its affiliates.

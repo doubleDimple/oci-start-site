@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>OCI 实例已删除，怎么查哪些资源还在计费？ | OCI-Start</title>
+  <meta name="description" content="从每天的费用里找出仍在计费的服务，再按资源 OCID 分组，核对留下来的引导卷、数据盘或备份。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://oci.objboy.com/guides/cost-analysis.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/cost-analysis.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/cost-analysis.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/cost-analysis.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OCI 实例已删除，怎么查哪些资源还在计费？ | OCI-Start">
+  <meta property="og:description" content="从每天的费用里找出仍在计费的服务，再按资源 OCID 分组，核对留下来的引导卷、数据盘或备份。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/cost-analysis.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/cost-analysis-chart.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OCI 实例已删除，怎么查哪些资源还在计费？ | OCI-Start">
+  <meta name="twitter:description" content="从每天的费用里找出仍在计费的服务，再按资源 OCID 分组，核对留下来的引导卷、数据盘或备份。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/cost-analysis-chart.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"OCI 实例已删除，怎么查哪些资源还在计费？","description":"从每天的费用里找出仍在计费的服务，再按资源 OCID 分组，核对留下来的引导卷、数据盘或备份。","url":"https://oci.objboy.com/guides/cost-analysis.html","articleSection":"费用与预算","image":["https://oci.objboy.com/assets/guides/cost-analysis-chart.png","https://oci.objboy.com/assets/guides/cost-analysis-menu.png","https://oci.objboy.com/assets/guides/cost-analysis-filters.png","https://oci.objboy.com/assets/guides/cost-analysis-group.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/download-cost-usage-report.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/cost-analysis.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"按资源追查费用","item":"https://oci.objboy.com/guides/cost-analysis.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=13">
+  <link rel="stylesheet" href="../sections.css?v=18">
+  <link rel="stylesheet" href="./guides.css?v=5">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/cost-analysis.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html" aria-current="page"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>切换章节（19 / 20）</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← 返回教程目录</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html" aria-current="page"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">费用与预算</span>
+            <span>19 / 20</span>
+            <span>约 4 分钟阅读</span>
+            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+          </div>
+          <h1>OCI 实例已删除，怎么查哪些资源还在计费？</h1>
+          <p class="article-summary">从每天的费用里找出仍在计费的服务，再按资源 OCID 分组，核对留下来的引导卷、数据盘或备份。</p>
+          <div class="author-note">
+            <div class="author-note-label">开始前</div>
+            <p>先记下终止实例的时间，换算成 UTC。北京时间周一早上 7 点对应 UTC 周日晚上 11 点，查周一的报表就会漏掉操作当天。</p>
+          </div>
+          <section class="article-section" id="open-report" tabindex="-1">
+          <h2>打开按服务统计的报表</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">账单和成本管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">成本管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">成本分析</span></div>
+          <p>打开控制台左上角菜单，选「账单和成本管理」（Billing &amp; Cost Management）。在右侧点 <strong>Cost Analysis</strong>，报表选 <strong>Costs by Service</strong>。</p>
+          <p>如果看不到费用数据，先核对当前租户和查看成本的权限。能操作实例的账号未必能读取整个租户的账单。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/cost-analysis-menu.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/cost-analysis-menu.png" width="1280" height="515" loading="lazy" decoding="async" alt="点红框内的 Cost Analysis。下一行 Cost and Usage Reports 提供可下载的明细文件。">
+            </a>
+            <figcaption><span>点红框内的 Cost Analysis。下一行 Cost and Usage Reports 提供可下载的明细文件。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/costanalysis_1.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/cost-analysis-menu.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="daily-cost" tabindex="-1">
+          <h2>让删除前后的费用出现在同一张图上</h2>
+          <ol class="article-steps"><li>日期选到能覆盖终止实例前后几天的范围。先把粒度（Granularity）设为 Daily，显示内容（Show）选 Cost。</li><li>取消 Show Forecast，清除上次留下的筛选条件。分组维度（Grouping dimensions）选 Service，点 Apply。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/cost-analysis-filters.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/cost-analysis-filters.png" width="1103" height="289" loading="lazy" decoding="async" alt="图中 1 是 UTC 日期，2 和 3 决定按天看金额。先保留 6 的 Service，等找到服务再用 5 缩小范围。">
+            </a>
+            <figcaption><span>图中 1 是 UTC 日期，2 和 3 决定按天看金额。先保留 6 的 Service，等找到服务再用 5 缩小范围。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/costanalysis_3.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/cost-analysis-filters.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="daily-chart" tabindex="-1">
+          <h2>对比完整的两天，找出没降的那一项</h2>
+          <p>图表选 Bars，关闭 Cumulative（累计）。把鼠标移到操作前后两个完整日期的柱子上，再看下方明细表里每项服务的日费用。</p>
+          <p>举个例子，删除前一天计算费用 0.60 美元、存储 0.12 美元。两天后计算已经归零，存储仍是 0.12 美元。下一步就查这笔存储费用。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/cost-analysis-chart.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/cost-analysis-chart.png" width="1280" height="627" loading="lazy" decoding="async" alt="右侧图例把每天的一根柱子拆成多项服务。最后一天的柱子较短，先检查当天数据是否已经齐全。">
+            </a>
+            <figcaption><span>右侧图例把每天的一根柱子拆成多项服务。最后一天的柱子较短，先检查当天数据是否已经齐全。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/cost-chart.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/cost-analysis-chart.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">刚删完，图上还有费用</p><p>成本分析里的数据最多可能延迟 48 小时。按用量发生的日期核对，等相应日期的数据到齐再判断。</p></aside>
+          </section>
+          <section class="article-section" id="resource" tabindex="-1">
+          <h2>从服务名查到具体的卷</h2>
+          <ul class="article-bullets"><li>遇到 no value，说明这部分记录缺少该分组字段。改按 SKU 或区间分组，再下载成本报告核对用量时间和产品描述。</li><li>有些卷是终止实例时特意留下的唯一数据副本。先确认恢复需要，并<a href="./boot-volume-backup.html">验证引导卷备份</a>是否可用。</li></ul>
+          <ol class="article-steps"><li>点 Add filter，选 Service，勾选上一步查到的服务。日期范围保持不变。</li><li>把分组切到 <strong>Resource OCID</strong>，点 Apply。在明细表里找出删除之后仍有用量费用的那一行，记下资源 ID。</li><li>到对应区域的「存储 → 块存储」，分别打开引导卷、块存储卷和备份，按 OCID 核对。检查卷的挂载状态和备份用途，再决定是否保留。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/cost-analysis-group.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/cost-analysis-group.png" width="251" height="427" loading="lazy" decoding="async" alt="同一菜单里可以按 Compartment 查区间。要定位单个资源，选择 Region 下面的 Resource OCID。">
+            </a>
+            <figcaption><span>同一菜单里可以按 Compartment 查区间。要定位单个资源，选择 Region 下面的 Resource OCID。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/Step4.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/cost-analysis-group.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>在 OCI-Start 里逐个租户核账</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI 租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">费用查询</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">费用统计</span></div>
+          <p>从目标租户的操作菜单打开「费用查询」，时间范围选「自定义」，填入同一段 UTC 日期，点「查询费用」。在「每日费用趋势」里只保留计算和存储两条线，看看它们分别在哪天变化。</p>
+          <p>在「费用明细」打开「仅显示费用大于 0 的记录」，核对产品、SKU 和资源 ID。这个开关只筛选明细表，总费用和趋势图仍按全部记录计算。页面提示「未返回费用记录」时，回到官方报表核实金额。</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm" target="_blank" rel="noopener noreferrer">成本分析、筛选和分组 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/download-cost-usage-report.htm" target="_blank" rel="noopener noreferrer">下载成本报告 ↗</a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./reserved-public-ip.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">18 · 保留公网 IP 与迁移</span></a>
+          <a class="pager-card pager-next" href="./budget-alerts.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">20 · 月度预算与邮件预警</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title">本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#open-report">打开按服务统计的报表</a>
+            <a href="#daily-cost">让删除前后的费用出现在同一张图上</a>
+            <a href="#daily-chart">对比完整的两天，找出没降的那一项</a>
+            <a href="#resource">从服务名查到具体的卷</a>
+            <a href="#oci-start">在 OCI-Start 里逐个租户核账</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=3" defer></script>
+</body>
+</html>

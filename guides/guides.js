@@ -67,6 +67,13 @@
     });
   }
 
+  /* Keep the selected guide visible without moving the article. */
+  var sidebar = document.querySelector(".reader-sidebar");
+  var activeGuide = sidebar && sidebar.querySelector('[aria-current="page"]');
+  if (activeGuide && activeGuide.offsetTop + activeGuide.offsetHeight > sidebar.clientHeight) {
+    sidebar.scrollTop = activeGuide.offsetTop - sidebar.clientHeight / 2;
+  }
+
   /* ---------- Stage filter on Guides index ---------- */
   var stageFilters = document.getElementById("stageFilters");
   var guidesGrid = document.getElementById("guidesGrid");

@@ -11,22 +11,41 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_ORIGIN = "https://oci.objboy.com";
-const LASTMOD = new Date().toISOString().slice(0, 10);
 
-const p1 = fs.readFileSync(path.join(ROOT, "guides/guides-data-part1.js"), "utf8");
-const p2 = fs.readFileSync(path.join(ROOT, "guides/guides-data-part2.js"), "utf8");
+const dataDir = path.join(ROOT, "guides");
 const sandbox = {};
-new Function("window", `${p1}\n${p2}`)(sandbox);
-const GUIDES = sandbox.OCI_GUIDES || [];
-
+const parts = fs.readdirSync(dataDir)
+  .filter((file) => /^guides-data-part\d+\.js$/.test(file))
+  .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+for (const file of parts) {
+  new Function("window", fs.readFileSync(path.join(dataDir, file), "utf8"))(sandbox);
+}
+const GUIDES = sandbox.OCI_GUIDES;
+const STAGES = [...new Set(GUIDES.map((guide) => guide.stage))];
+const latestUpdate = GUIDES.map((guide) => guide.updated || guide.published).sort().at(-1);
 const SHOTS = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/guide-shots.json"), "utf8"));
-const STAGES = ["basics", "security", "ops"];
 const API_GUIDE = "api-key-least-privilege";
 
+function validDate(value) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))
+    && new Date(value).toISOString().slice(0, 10) === value;
+}
+
 // Fail before writing pages when a screenshot or its attribution is missing.
-for (const guide of GUIDES) {
+const slugs = new Set();
+for (const [index, guide] of GUIDES.entries()) {
+  if (!/^[a-z0-9-]+$/.test(guide.id) || slugs.has(guide.id) || guide.num !== String(index + 1).padStart(2, "0")) {
+    throw new Error(`Invalid guide slug or sequence at ${guide.id}`);
+  }
+  slugs.add(guide.id);
+  if (!validDate(guide.published) || (guide.updated !== undefined && (!validDate(guide.updated) || guide.updated < guide.published))) {
+    throw new Error(`Invalid publication dates for ${guide.id}`);
+  }
   for (const lang of ["zh", "en"]) {
     const { sections } = guide[lang];
+    if (new Set(sections.map((s) => s.id)).size !== sections.length) {
+      throw new Error(`Duplicate section ID in ${guide.id} (${lang})`);
+    }
     const panel = sections.findIndex((sec) => sec.id === "oci-start");
     if (panel <= 0 || !sections.slice(0, panel).some((sec) => sec.shot)) {
       throw new Error(`${guide.id} (${lang}) needs an illustrated console walkthrough before OCI-Start`);
@@ -46,7 +65,7 @@ const UI = {
   zh: {
     htmlLang: "zh-CN",
     indexTitle: "甲骨文云控制台实战指南 | OCI-Start",
-    indexDesc: "从甲骨文云控制台生成 API 密钥、下载私钥和复制配置，再导入 OCI-Start。附免费额度、MFA、实例网络和引导卷恢复图文步骤。",
+    indexDesc: "甲骨文云 OCI 控制台图文教程，从生成 API 密钥、导入 OCI-Start 到创建 Linux 实例、扩容引导卷、配置 VCN、迁移公网 IP 和设置费用预警。",
     skip: "跳到主要内容",
     homeAria: "OCI-Start 首页",
     navAria: "主导航",
@@ -73,11 +92,12 @@ const UI = {
     heroTitle: "甲骨文云控制台实战指南",
     heroLead: "先在控制台完成操作，再用 OCI-Start 管理租户。第一次接入请从第 01 篇开始。",
     stat1: "篇图文教程",
-    stat2: "3 个主题",
+    stat2: `${STAGES.length} 个主题`,
+    updated: "更新于",
     stat3: "中英双语",
-    filterLabel: "按阶段筛选教程",
+    filterLabel: "按主题筛选教程",
     filterAll: "全部篇章",
-    stages: { basics: "入门基础", security: "账号安全", ops: "实例与网络" },
+    stages: { basics: "入门基础", security: "账号安全", ops: "连接与排错", compute: "创建与扩容", storage: "存储与备份", network: "云网络", billing: "费用与预算" },
     countTpl: "共 {n} / {total} 篇",
     readTime: "约 {m} 分钟阅读",
     readCta: "开始阅读 →",
@@ -102,7 +122,7 @@ const UI = {
   en: {
     htmlLang: "en",
     indexTitle: "Oracle Cloud Console Field Guides | OCI-Start",
-    indexDesc: "Learn to get an API signing key from the Oracle Cloud Console, import it into OCI-Start, review Free Tier usage, set up MFA and troubleshoot instances.",
+    indexDesc: "Oracle Cloud Console walkthroughs for API keys, OCI-Start, Free Tier, Linux VMs, boot volume backups, VCN routing, reserved public IPs and spending alerts.",
     skip: "Skip to main content",
     homeAria: "OCI-Start home",
     navAria: "Main",
@@ -129,11 +149,12 @@ const UI = {
     heroTitle: "Oracle Cloud Console Field Guides",
     heroLead: "Start with guide 01 to connect your first tenancy. Each guide walks through the Oracle Cloud Console first, then shows where to manage the same resources in OCI-Start.",
     stat1: "guides",
-    stat2: "3 topics",
+    stat2: `${STAGES.length} topics`,
+    updated: "Updated",
     stat3: "English / 中文",
-    filterLabel: "Filter guides by stage",
+    filterLabel: "Filter guides by topic",
     filterAll: "All guides",
-    stages: { basics: "Basics", security: "Account security", ops: "Compute & Network" },
+    stages: { basics: "Basics", security: "Account security", ops: "Troubleshooting", compute: "Compute", storage: "Storage", network: "Networking", billing: "Costs" },
     countTpl: "Showing {n} / {total} guides",
     readTime: "{m} min read",
     readCta: "Read guide →",
@@ -169,15 +190,15 @@ function formatInline(str) {
   let safe = esc(str);
   safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
   safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-  safe = safe.replace(/\[([^\]]+)\]\((#[a-z0-9-]+)\)/g, '<a href="$2">$1</a>');
+  safe = safe.replace(/\[([^\]]+)\]\((#[a-z0-9-]+|\.\/[a-z0-9-]+\.html)\)/g, '<a href="$2">$1</a>');
   return safe.replace(/\[([^\]]+)\]\((https:\/\/cloud\.oracle\.com\/)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
 }
 
 function renderShell({ lang, title, description, canonicalUrl, altZhUrl, altEnUrl, ogType, ogImage, jsonLd, altSwitchHref, mainHtml }) {
   const t = UI[lang];
   const rootPrefix = lang === "en" ? "../../" : "../";
-  const guidesCssHref = lang === "en" ? "../guides.css?v=4" : "./guides.css?v=4";
-  const guidesJsHref = lang === "en" ? "../guides.js?v=2" : "./guides.js?v=2";
+  const guidesCssHref = lang === "en" ? "../guides.css?v=5" : "./guides.css?v=5";
+  const guidesJsHref = lang === "en" ? "../guides.js?v=3" : "./guides.js?v=3";
   const homeHref = rootPrefix;
   const guidesIndexHref = "./";
 
@@ -199,6 +220,9 @@ function renderShell({ lang, title, description, canonicalUrl, altZhUrl, altEnUr
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="${lang === "zh" ? "zh_CN" : "en_US"}">
   <link rel="canonical" href="${esc(canonicalUrl)}">
   <link rel="alternate" hreflang="zh-CN" href="${esc(altZhUrl)}">
   <link rel="alternate" hreflang="en" href="${esc(altEnUrl)}">
@@ -215,7 +239,7 @@ function renderShell({ lang, title, description, canonicalUrl, altZhUrl, altEnUr
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <link rel="icon" type="image/svg+xml" href="${rootPrefix}favicon.svg?v=2">
   <link rel="stylesheet" href="${rootPrefix}styles.css?v=13">
-  <link rel="stylesheet" href="${rootPrefix}sections.css?v=17">
+  <link rel="stylesheet" href="${rootPrefix}sections.css?v=18">
   <link rel="stylesheet" href="${guidesCssHref}">
 </head>
 <body>
@@ -328,6 +352,14 @@ function renderScreenshot({ file, caption }, lang) {
           </figure>`;
 }
 
+function articleImages(guide, lang) {
+  const files = new Set([coverFile(guide, lang)]);
+  for (const { shot } of guide[lang].sections) {
+    if (shot) files.add(shot.file);
+  }
+  return Array.from(files, (file) => `${SITE_ORIGIN}/assets/guides/${file}`);
+}
+
 function ogShotUrl(guide, lang) {
   return `${SITE_ORIGIN}/assets/guides/${coverFile(guide, lang)}`;
 }
@@ -353,14 +385,11 @@ function buildSidebar(lang, currentId) {
 
 function generateIndexPage(lang) {
   const t = UI[lang];
-  const counts = { all: GUIDES.length, basics: 0, security: 0, ops: 0 };
-  GUIDES.forEach((g) => { counts[g.stage] += 1; });
+  const counts = Object.fromEntries(STAGES.map((stage) => [stage, GUIDES.filter((g) => g.stage === stage).length]));
 
   const filters = [
-    { id: "all", label: t.filterAll, count: counts.all },
-    { id: "basics", label: t.stages.basics, count: counts.basics },
-    { id: "security", label: t.stages.security, count: counts.security },
-    { id: "ops", label: t.stages.ops, count: counts.ops },
+    { id: "all", label: t.filterAll, count: GUIDES.length },
+    ...STAGES.map((id) => ({ id, label: t.stages[id], count: counts[id] })),
   ]
     .map(
       (f) =>
@@ -368,12 +397,12 @@ function generateIndexPage(lang) {
     )
     .join("\n          ");
 
-  const cards = GUIDES.map((g) => {
+  const cards = GUIDES.map((g, index) => {
     const d = g[lang];
     const tags = d.tags.map((tag) => `<span>${esc(tag)}</span>`).join("");
     return `<article class="guide-card" data-stage="${g.stage}">
           <div class="guide-card-media">
-            <img src="${lang === "en" ? "../../" : "../"}assets/guides/${esc(coverFile(g, lang))}" alt="" loading="lazy" decoding="async">
+            <img src="${lang === "en" ? "../../" : "../"}assets/guides/${esc(coverFile(g, lang))}" alt="" loading="${index < 2 ? "eager" : "lazy"}" decoding="async">
           </div>
           <div class="guide-card-body">
             <div class="guide-card-meta">
@@ -425,7 +454,7 @@ function generateIndexPage(lang) {
     url: canonicalUrl,
     inLanguage: t.htmlLang,
     hasPart: GUIDES.map((g) => ({
-      "@type": "TechArticle",
+      "@type": "Article",
       headline: g[lang].title,
       url: `${canonicalUrl}${g.id}.html`,
     })),
@@ -449,6 +478,7 @@ function generateIndexPage(lang) {
 function generateArticlePage(guide, idx, lang) {
   const t = UI[lang];
   const d = guide[lang];
+  const modified = guide.updated || guide.published;
   const sidebarHtml = buildSidebar(lang, guide.id);
   const tocHtml = d.sections
     .map((sec) => `<a href="#${esc(sec.id)}">${esc(sec.heading)}</a>`)
@@ -553,6 +583,7 @@ function generateArticlePage(guide, idx, lang) {
             <span class="article-stage-pill">${esc(t.stages[guide.stage])}</span>
             <span>${esc(guide.num)} / ${GUIDES.length}</span>
             <span>${esc(readTimeText)}</span>
+            <span>${esc(t.updated)} <time datetime="${modified}">${modified}</time></span>
           </div>
           <h1>${esc(d.title)}</h1>
           <p class="article-summary">${esc(d.summary)}</p>
@@ -584,13 +615,16 @@ function generateArticlePage(guide, idx, lang) {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "TechArticle",
+      "@type": "Article",
       headline: d.title,
       description: d.summary,
-      image: ogShotUrl(guide, lang),
+      url: canonicalUrl,
+      articleSection: t.stages[guide.stage],
+      image: articleImages(guide, lang),
+      citation: guide.docs.map((doc) => doc.url),
       inLanguage: t.htmlLang,
-      datePublished: LASTMOD,
-      dateModified: LASTMOD,
+      datePublished: guide.published,
+      dateModified: modified,
       author: { "@type": "Person", name: "doubleDimple", url: "https://github.com/doubleDimple" },
       publisher: { "@type": "Organization", name: "OCI-Start", url: `${SITE_ORIGIN}/` },
       mainEntityOfPage: canonicalUrl,
@@ -608,7 +642,7 @@ function generateArticlePage(guide, idx, lang) {
 
   return renderShell({
     lang,
-    title: `${d.title} | OCI-Start`,
+    title: [d.title, /\bOCI\b|Oracle Cloud|甲骨文云/i.test(d.title) ? "" : lang === "zh" ? "甲骨文云 OCI" : "Oracle Cloud", "OCI-Start"].filter(Boolean).join(" | "),
     description: d.summary,
     canonicalUrl,
     altZhUrl,
@@ -631,28 +665,41 @@ GUIDES.forEach((guide, idx) => {
   fs.writeFileSync(path.join(ROOT, `guides/en/${guide.id}.html`), generateArticlePage(guide, idx, "en"));
 });
 
-// Generate sitemap.xml with hreflang alternates
-function urlEntry(loc, zhHref, enHref, priority) {
-  const alts = zhHref && enHref
-    ? `\n    <xhtml:link rel="alternate" hreflang="zh-CN" href="${zhHref}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${enHref}"/>`
-    : "";
-  return `  <url>\n    <loc>${loc}</loc>${alts}\n    <lastmod>${LASTMOD}</lastmod>\n    <priority>${priority}</priority>\n  </url>`;
+// Include both translations and the full-size images visible in each article.
+function urlEntry(loc, zh, en, modified = latestUpdate, images = []) {
+  const lines = [`    <loc>${esc(loc)}</loc>`, `    <lastmod>${modified}</lastmod>`];
+  if (zh && en) {
+    for (const [lang, href] of [["zh-CN", zh], ["en", en], ["x-default", zh]]) {
+      lines.push(`    <xhtml:link rel="alternate" hreflang="${lang}" href="${esc(href)}"/>`);
+    }
+  }
+  for (const image of images) {
+    lines.push(`    <image:image><image:loc>${esc(image)}</image:loc></image:image>`);
+  }
+  return `  <url>\n${lines.join("\n")}\n  </url>`;
 }
 
+const zhHub = `${SITE_ORIGIN}/guides/`;
+const enHub = `${zhHub}en/`;
 const sitemapEntries = [
-  urlEntry(`${SITE_ORIGIN}/`, null, null, "1.0"),
-  urlEntry(`${SITE_ORIGIN}/guides/`, `${SITE_ORIGIN}/guides/`, `${SITE_ORIGIN}/guides/en/`, "0.9"),
-  urlEntry(`${SITE_ORIGIN}/guides/en/`, `${SITE_ORIGIN}/guides/`, `${SITE_ORIGIN}/guides/en/`, "0.9"),
+  urlEntry(`${SITE_ORIGIN}/`),
+  urlEntry(zhHub, zhHub, enHub),
+  urlEntry(enHub, zhHub, enHub),
   ...GUIDES.flatMap((g) => {
-    const zh = `${SITE_ORIGIN}/guides/${g.id}.html`;
-    const en = `${SITE_ORIGIN}/guides/en/${g.id}.html`;
-    return [urlEntry(zh, zh, en, "0.8"), urlEntry(en, zh, en, "0.8")];
+    const zh = `${zhHub}${g.id}.html`;
+    const en = `${enHub}${g.id}.html`;
+    const modified = g.updated || g.published;
+    return [
+      urlEntry(zh, zh, en, modified, articleImages(g, "zh")),
+      urlEntry(en, zh, en, modified, articleImages(g, "en")),
+    ];
   }),
 ];
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${sitemapEntries.join("\n")}
 </urlset>
 `;
@@ -675,7 +722,7 @@ function bilingual(zh, en) {
   return `<span lang="en">${esc(en)}</span><span lang="zh-CN">${esc(zh)}</span>`;
 }
 
-const featured = [API_GUIDE, "mfa-bypass-code", "vcn-firewall-ports"].map((id) => {
+const featured = [API_GUIDE, "create-linux-instance", "cost-analysis"].map((id) => {
   const g = GUIDES.find((guide) => guide.id === id);
   return `<article class="guide-preview-card">
             <div class="guide-preview-media">

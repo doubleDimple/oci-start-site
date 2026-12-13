@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>用 OCI VCN 向导创建公共和私有子网，核对出站路由 | OCI-Start</title>
+  <meta name="description" content="给网站和后台任务各留一个子网。用向导创建 VCN，沿着两张路由表检查互联网网关、NAT 网关和服务网关。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://oci.objboy.com/guides/vcn-wizard.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/vcn-wizard.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/vcn-wizard.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/vcn-wizard.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="用 OCI VCN 向导创建公共和私有子网，核对出站路由 | OCI-Start">
+  <meta property="og:description" content="给网站和后台任务各留一个子网。用向导创建 VCN，沿着两张路由表检查互联网网关、NAT 网关和服务网关。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/vcn-wizard.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/vcn-wizard-start.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="用 OCI VCN 向导创建公共和私有子网，核对出站路由 | OCI-Start">
+  <meta name="twitter:description" content="给网站和后台任务各留一个子网。用向导创建 VCN，沿着两张路由表检查互联网网关、NAT 网关和服务网关。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/vcn-wizard-start.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"用 OCI VCN 向导创建公共和私有子网，核对出站路由","description":"给网站和后台任务各留一个子网。用向导创建 VCN，沿着两张路由表检查互联网网关、NAT 网关和服务网关。","url":"https://oci.objboy.com/guides/vcn-wizard.html","articleSection":"云网络","image":["https://oci.objboy.com/assets/guides/vcn-wizard-start.png","https://oci.objboy.com/assets/guides/vcn-wizard-cidr.png","https://oci.objboy.com/assets/guides/vcn-wizard-route.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/quickstartnetworking.htm","https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/Overview_of_VCNs_and_Subnets.htm","https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingroutetables.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/vcn-wizard.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"VCN 向导与子网路由","item":"https://oci.objboy.com/guides/vcn-wizard.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=13">
+  <link rel="stylesheet" href="../sections.css?v=18">
+  <link rel="stylesheet" href="./guides.css?v=5">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/vcn-wizard.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html" aria-current="page"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>切换章节（17 / 20）</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← 返回教程目录</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html" aria-current="page"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">云网络</span>
+            <span>17 / 20</span>
+            <span>约 4 分钟阅读</span>
+            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+          </div>
+          <h1>用 OCI VCN 向导创建公共和私有子网，核对出站路由</h1>
+          <p class="article-summary">给网站和后台任务各留一个子网。用向导创建 VCN，沿着两张路由表检查互联网网关、NAT 网关和服务网关。</p>
+          <div class="author-note">
+            <div class="author-note-label">开始前</div>
+            <p>假设网站需要直接接收访客请求，后台任务只需定时下载更新。网站实例放在公有子网，分配公网 IP。后台实例放在私有子网，借 NAT 网关主动访问互联网。下面先把网络搭好，无需创建实例。</p>
+          </div>
+          <section class="article-section" id="start-wizard" tabindex="-1">
+          <h2>选创建新网络的向导</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">虚拟云网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">启动 VCN 向导</span></div>
+          <ol class="article-steps"><li>在控制台顶栏切到准备运行实例的区域。打开「网络 → 虚拟云网络」，点「操作」（Actions）里的「启动 VCN 向导」。有些布局直接显示这个按钮。</li><li>选左边的 Create VCN with Internet Connectivity，再点右下角的 Start VCN Wizard。右边的选项用于把站点到站点 VPN 接入已有网络。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/vcn-wizard-start.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/vcn-wizard-start.png" width="1280" height="756" loading="lazy" decoding="async" alt="左侧方案会一起创建公有和私有子网。图里的 IG、NAT 和 SG 分别代表互联网网关、NAT 网关和服务网关。">
+            </a>
+            <figcaption><span>左侧方案会一起创建公有和私有子网。图里的 IG、NAT 和 SG 分别代表互联网网关、NAT 网关和服务网关。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/virtual-cloud-networks/vcn/images/start-wizard.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/vcn-wizard-start.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="cidr-plan" tabindex="-1">
+          <h2>填好三个网段，确认子网没有重叠</h2>
+          <p>填入 VCN 名称，选择资源所在区间。下面按截图配置 IPv4。将来要与办公室或其他 VCN 互通，先核对对端网段，避开已经占用的地址范围。</p>
+          <ul class="article-bullets"><li>VCN 的 IPv4 CIDR 填 <code>10.0.0.0/16</code>，这是整个网络的地址范围。</li><li>公有子网填 <code>10.0.2.0/24</code>，留给需要直接分配公网 IPv4 的实例。</li><li>私有子网填 <code>10.0.1.0/24</code>。它和公有子网都落在上面的 /16 内，两个 /24 彼此独立。</li></ul>
+          <ol class="article-steps"><li>保留图中的 DNS 主机名选项，点「下一步」。在预览中逐项核对区间、两个子网的类型和网段，再点「创建」。</li><li>等待任务结束，进入新建的 VCN。在「子网」中确认两行都显示 Available，各自的访问类型与网段一致。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/vcn-wizard-cidr.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/vcn-wizard-cidr.png" width="1280" height="948" loading="lazy" decoding="async" alt="最上方填 VCN 网段。下面先填公有子网 10.0.2.0/24，再填私有子网 10.0.1.0/24。Demo 是示例区间。">
+            </a>
+            <figcaption><span>最上方填 VCN 网段。下面先填公有子网 10.0.2.0/24，再填私有子网 10.0.1.0/24。Demo 是示例区间。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/virtual-cloud-networks/vcn/images/vcn-configuration.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/vcn-wizard-cidr.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="verify-routes" tabindex="-1">
+          <h2>同样是 0.0.0.0/0，下一跳应该不同</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">VCN 详情</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">路由</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">路由表名称</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">路由规则</span></div>
+          <p>先点开两个子网，分别记下关联的路由表。回到 VCN 的「路由」（Routing）页，按名称打开正确的表，在「路由规则」里对照目标地址和目标类型。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/vcn-wizard-route.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/vcn-wizard-route.png" width="1280" height="425" loading="lazy" decoding="async" alt="这张公有路由表示例中，Destination 是 0.0.0.0/0，Target Type 是 Internet Gateway。网关名称由各自环境决定。">
+            </a>
+            <figcaption><span>这张公有路由表示例中，Destination 是 0.0.0.0/0，Target Type 是 Internet Gateway。网关名称由各自环境决定。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/virtual-cloud-networks/vcn/images/route-rules-1.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/vcn-wizard-route.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <ul class="article-bullets"><li>公有子网的 <code>0.0.0.0/0</code> 应指向 Internet Gateway。再到「网关」页确认这个互联网网关已启用。</li><li>私有子网的 <code>0.0.0.0/0</code> 应指向 NAT Gateway。访问受支持的 Oracle 服务另有一条更具体的规则，指向 Service Gateway。</li></ul>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">网站仍然打不开时</p><p>路由表只决定转发路径。确认实例有公网 IPv4，再<a href="./vcn-firewall-ports.html">逐层排查端口是否放行</a>，核对服务是否在监听。检查向导生成的 SSH 规则，把来源限制到自己的管理地址。</p></aside>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>在 OCI-Start 从子网跳转到关联路由表</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start · Redwood</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">网络管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">虚拟云网络 (VCN)</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">子网</span></div>
+          <ol class="article-steps"><li>在 Redwood 顶栏选中已导入的租户和区域，打开「网络管理」。按名称或网段搜索 VCN，点进详情。</li><li>用「公有子网」和「私有子网」分别筛选，点每行「关联路由表」下的链接，直接查看对应的默认路由。切到「网关」可核对目标资源。</li></ol>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">已有网络直接查，避免重复创建</p><p>面板「创建 VCN」里的「一键初始化」会配置公有子网、互联网网关和默认路由。要获得本文这一对公私子网及 NAT、服务网关，可先用官方向导建好，再回面板管理。</p></aside>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/quickstartnetworking.htm" target="_blank" rel="noopener noreferrer">虚拟网络向导 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/Overview_of_VCNs_and_Subnets.htm" target="_blank" rel="noopener noreferrer">VCN 与子网 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/managingroutetables.htm" target="_blank" rel="noopener noreferrer">VCN 路由表 ↗</a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./private-bucket.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">16 · 私有桶与文件传输</span></a>
+          <a class="pager-card pager-next" href="./reserved-public-ip.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">18 · 保留公网 IP 与迁移</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title">本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#start-wizard">选创建新网络的向导</a>
+            <a href="#cidr-plan">填好三个网段，确认子网没有重叠</a>
+            <a href="#verify-routes">同样是 0.0.0.0/0，下一跳应该不同</a>
+            <a href="#oci-start">在 OCI-Start 从子网跳转到关联路由表</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=3" defer></script>
+</body>
+</html>

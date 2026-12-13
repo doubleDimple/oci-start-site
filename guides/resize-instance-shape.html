@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>如何调整 OCI 实例的 CPU 和内存？ | OCI-Start</title>
+  <meta name="description" content="看懂 Flex 规格的可调范围，安排一次重启，在原实例上改配置，再对照 Linux 和控制台的读数。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://oci.objboy.com/guides/resize-instance-shape.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/resize-instance-shape.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/resize-instance-shape.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/resize-instance-shape.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="如何调整 OCI 实例的 CPU 和内存？ | OCI-Start">
+  <meta property="og:description" content="看懂 Flex 规格的可调范围，安排一次重启，在原实例上改配置，再对照 Linux 和控制台的读数。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/resize-instance-shape.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/resize-instance-shape-summary.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="如何调整 OCI 实例的 CPU 和内存？ | OCI-Start">
+  <meta name="twitter:description" content="看懂 Flex 规格的可调范围，安排一次重启，在原实例上改配置，再对照 Linux 和控制台的读数。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/resize-instance-shape-summary.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"如何调整 OCI 实例的 CPU 和内存？","description":"看懂 Flex 规格的可调范围，安排一次重启，在原实例上改配置，再对照 Linux 和控制台的读数。","url":"https://oci.objboy.com/guides/resize-instance-shape.html","articleSection":"创建与扩容","image":["https://oci.objboy.com/assets/guides/resize-instance-shape-summary.png","https://oci.objboy.com/assets/guides/resize-instance-shape-flex.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resizinginstances.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/resize-instance-shape.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"调整 CPU 与内存","item":"https://oci.objboy.com/guides/resize-instance-shape.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=13">
+  <link rel="stylesheet" href="../sections.css?v=18">
+  <link rel="stylesheet" href="./guides.css?v=5">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/resize-instance-shape.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html" aria-current="page"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>切换章节（12 / 20）</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← 返回教程目录</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html" aria-current="page"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">创建与扩容</span>
+            <span>12 / 20</span>
+            <span>约 4 分钟阅读</span>
+            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+          </div>
+          <h1>如何调整 OCI 实例的 CPU 和内存？</h1>
+          <p class="article-summary">看懂 Flex 规格的可调范围，安排一次重启，在原实例上改配置，再对照 Linux 和控制台的读数。</p>
+          <div class="author-note">
+            <div class="author-note-label">开始前</div>
+            <p>一台 1 OCPU、4 GB 内存的机器，编译时内存吃紧，CPU 却很空闲。可以先看当前 Flex 规格能否只把内存调到 8 GB。下面以只挂引导卷、使用主网卡的普通虚拟机为例。</p>
+          </div>
+          <section class="article-section" id="maintenance" tabindex="-1">
+          <h2>记下当前配置，留出重启时间</h2>
+          <p>打开实例详情，记录实例 OCID、规格全名、OCPU、内存和 IP。查看高峰期的内存用量，特别是打算缩减内存时。调整规格可能同时改变网络带宽和可用网卡数，目标规格的费用也要重新核算。</p>
+          <div class="guide-code"><div class="guide-code-head"><span>变更前在 Linux 里留一份对照记录</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-11-0" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-11-0">uname -m
+lscpu
+free -h</code></pre></div>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">运行中的实例会重启</p><p>先备份关键数据。需要保留系统盘时，参照<a href="./boot-volume-backup.html">引导卷备份与还原</a>。停止写入，正常关闭需要较长退出时间的应用。若挂了多块数据卷，先查文末的官方限制，按维护计划处理挂载关系。运行中的服务会中断，请在维护窗口操作。</p></aside>
+          </section>
+          <section class="article-section" id="edit-shape" tabindex="-1">
+          <h2>找到规格摘要里的编辑入口</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例名称</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">更多操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">编辑</span></div>
+          <p>有些界面直接显示 More actions。进入 Edit instance，找到 Shape summary，点 Edit shape。若需要保持平台不变，先在当前 Flex 系列内调整。固定规格没有独立的 CPU 和内存输入框，只能在兼容列表里另选规格。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/resize-instance-shape-summary.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/resize-instance-shape-summary.png" width="1280" height="448" loading="lazy" decoding="async" alt="示例机器的当前配置是 E4.Flex、1 OCPU、16 GB。编辑入口在 Shape summary 右上角。">
+            </a>
+            <figcaption><span>示例机器的当前配置是 E4.Flex、1 OCPU、16 GB。编辑入口在 Shape summary 右上角。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/multicloud/blob/9262b8cde8c0f60b3647d83c6759a613f64a8dfe/weblogic-to-oci/scale-wls/images/scale-compute-edit-shape.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/resize-instance-shape-summary.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="target" tabindex="-1">
+          <h2>填目标总量，保存前再看一遍规格名</h2>
+          <ol class="article-steps"><li>展开要用的规格。只加内存时先保留原来的 OCPU，检查 Amount of memory 的范围是否覆盖目标值。</li><li>例如从 4 GB 调到 8 GB，内存框填 <code>8</code>。若上限不够，重新比较增加 OCPU 和换兼容规格的成本。目标组合还受区域容量和服务限额影响。</li><li>对照保存前后的差异，点 Save changes，按提示确认重启。状态变化期间避免重复提交。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/resize-instance-shape-flex.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/resize-instance-shape-flex.png" width="1280" height="936" loading="lazy" decoding="async" alt="这里展开的是 E5.Flex，两个输入框分别是 OCPU 和内存。只想调整原规格时，请保持自己的规格行选中。">
+            </a>
+            <figcaption><span>这里展开的是 E5.Flex，两个输入框分别是 OCPU 和内存。只想调整原规格时，请保持自己的规格行选中。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/multicloud/blob/9262b8cde8c0f60b3647d83c6759a613f64a8dfe/weblogic-to-oci/scale-wls/images/scale-compute-edit-shape2.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/resize-instance-shape-flex.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="verify" tabindex="-1">
+          <h2>为什么选了 2 OCPU，系统里却看到 4 个 CPU？</h2>
+          <p>实例回到 Running 后，先核对控制台中的规格和内存，再重新登录，运行前面的三条命令。x86 上 1 OCPU 通常对应 2 个逻辑 CPU，Ampere A1 上则对应 1 个。Linux 可用内存也可能略低于标称值。</p>
+          <p>检查原 IP、磁盘挂载和应用健康状态。若申请失败，先核对当前实际配置与工作请求的错误信息。若系统无法启动，检查控制台输出并评估能否恢复原规格。</p>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>在 OCI-Start 修改同一台机器的配置</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 实例列表</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">操作</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">调整 CPU / 内存</span></div>
+          <p>按租户和区域找到实例，打开「调整 CPU / 内存」。页面会带出当前数字，改成目标总量。只打算在本次维护窗口执行时，保持「后台轮询扩容」关闭，点「保存」。</p>
+          <p>开启轮询后，面板会按指定间隔和时段重试，实例可能在稍后重启。等变更完成，再登录系统核对。</p>
+          <p>如果已在官网调整过，无须重复提交。到「租户区域列表」找到目标区域，点「同步」。等同步完成，再刷新实例列表，核对 CPU 和内存。</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resizinginstances.htm" target="_blank" rel="noopener noreferrer">更改实例规格 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm" target="_blank" rel="noopener noreferrer">灵活规格与 OCPU ↗</a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./create-linux-instance.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">11 · 创建 Linux 实例</span></a>
+          <a class="pager-card pager-next" href="./expand-boot-volume.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">13 · 扩容引导卷</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title">本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#maintenance">记下当前配置，留出重启时间</a>
+            <a href="#edit-shape">找到规格摘要里的编辑入口</a>
+            <a href="#target">填目标总量，保存前再看一遍规格名</a>
+            <a href="#verify">为什么选了 2 OCPU，系统里却看到 4 个 CPU？</a>
+            <a href="#oci-start">在 OCI-Start 修改同一台机器的配置</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=3" defer></script>
+</body>
+</html>

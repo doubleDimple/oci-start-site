@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="text-scale" content="scale">
   <meta name="color-scheme" content="light dark">
   <script>
@@ -48,7 +49,7 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
   <link rel="stylesheet" href="./styles.css?v=13">
-  <link rel="stylesheet" href="./sections.css?v=17">
+  <link rel="stylesheet" href="./sections.css?v=18">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -655,7 +656,10 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
           <h2 id="guides-title" data-i18n="guides.title">OCI console field guides</h2></div>
           <div class="guides-head-side">
             <p data-i18n="guides.lead">Get your API key from the Oracle Cloud Console and connect your first tenancy. Each guide starts in OCI and ends with the tools available in OCI-Start.</p>
-            <a class="text-link guides-all-link" href="./guides/en/" data-href-en="./guides/en/" data-href-zh="./guides/"><span data-i18n="guides.viewAll">Browse all 10 guides</span> <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+            <div class="guides-directory-links">
+              <a class="text-link guides-all-link" href="./guides/en/" data-href-en="./guides/en/" data-href-zh="./guides/"><span data-i18n="guides.viewAll">Browse all guides</span> <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+              <a class="text-link" href="./guides/" data-href-en="./guides/" data-href-zh="./guides/en/" data-i18n="guides.otherLanguage">中文教程</a>
+            </div>
           </div>
         </div>
 
@@ -676,27 +680,27 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
           </article>
           <article class="guide-preview-card">
             <div class="guide-preview-media">
-              <img src="./assets/guides/mfa-bypass-code-enroll.png" alt="" loading="lazy" decoding="async">
+              <img src="./assets/guides/create-linux-instance-image.png" alt="" loading="lazy" decoding="async">
             </div>
             <div class="guide-preview-body">
-              <h3><a class="guide-preview-link" href="./guides/en/mfa-bypass-code.html" data-href-en="./guides/en/mfa-bypass-code.html" data-href-zh="./guides/mfa-bypass-code.html"><span lang="en">Save an OCI MFA bypass code before changing phones</span><span lang="zh-CN">换手机前，给 OCI 登录留一个 MFA 绕过码</span></a></h3>
-              <p><span lang="en">Generate a single-use code while your old phone still works. Test the new device before removing the old one.</span><span lang="zh-CN">趁旧手机还能验证，生成一次性绕过码。换机时先验证新设备，再移除旧设备。</span></p>
+              <h3><a class="guide-preview-link" href="./guides/en/create-linux-instance.html" data-href-en="./guides/en/create-linux-instance.html" data-href-zh="./guides/create-linux-instance.html"><span lang="en">Create your first Linux VM in OCI and check its estimated cost</span><span lang="zh-CN">在 OCI 创建 Linux 实例并核对预估费用</span></a></h3>
+              <p><span lang="en">Choose an image and shape, set up a primary VNIC for public SSH and review the estimate before launching.</span><span lang="zh-CN">从一台能通过公网 SSH 登录的虚拟机开始。选好镜像和规格，配好主网卡，再逐项核对费用。</span></p>
             </div>
             <footer>
-              <span>05 · <span lang="en">Account security</span><span lang="zh-CN">账号安全</span></span>
+              <span>11 · <span lang="en">Compute</span><span lang="zh-CN">创建与扩容</span></span>
               <span class="guide-preview-arrow" aria-hidden="true">→</span>
             </footer>
           </article>
           <article class="guide-preview-card">
             <div class="guide-preview-media">
-              <img src="./assets/guides/vcn-firewall-ports-subnet.png" alt="" loading="lazy" decoding="async">
+              <img src="./assets/guides/cost-analysis-chart.png" alt="" loading="lazy" decoding="async">
             </div>
             <div class="guide-preview-body">
-              <h3><a class="guide-preview-link" href="./guides/en/vcn-firewall-ports.html" data-href-en="./guides/en/vcn-firewall-ports.html" data-href-zh="./guides/vcn-firewall-ports.html"><span lang="en">Why does my site work on the VM but time out in a browser?</span><span lang="zh-CN">网站在实例里能打开，公网却超时，怎么查？</span></a></h3>
-              <p><span lang="en">Trace HTTP on port 80 from the listening process through the subnet’s security list and the host firewall.</span><span lang="zh-CN">以 HTTP 的 80 端口为例，查清服务监听在哪个地址、子网用了哪张安全列表，以及系统防火墙是否允许访问。</span></p>
+              <h3><a class="guide-preview-link" href="./guides/en/cost-analysis.html" data-href-en="./guides/en/cost-analysis.html" data-href-zh="./guides/cost-analysis.html"><span lang="en">Track down OCI charges after terminating an instance</span><span lang="zh-CN">OCI 实例已删除，怎么查哪些资源还在计费？</span></a></h3>
+              <p><span lang="en">Compare daily charges by service, then group the remaining charges by resource OCID to find a retained boot volume, data disk or backup.</span><span lang="zh-CN">从每天的费用里找出仍在计费的服务，再按资源 OCID 分组，核对留下来的引导卷、数据盘或备份。</span></p>
             </div>
             <footer>
-              <span>08 · <span lang="en">Compute &amp; Network</span><span lang="zh-CN">实例与网络</span></span>
+              <span>19 · <span lang="en">Costs</span><span lang="zh-CN">费用与预算</span></span>
               <span class="guide-preview-arrow" aria-hidden="true">→</span>
             </footer>
           </article>
@@ -719,12 +723,42 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
             </ol>
           </div>
           <div class="syllabus-col">
-            <h3><span lang="en">Compute &amp; Network</span><span lang="zh-CN">实例与网络</span></h3>
+            <h3><span lang="en">Troubleshooting</span><span lang="zh-CN">连接与排错</span></h3>
             <ol>
               <li><a href="./guides/en/instance-init-checklist.html" data-href-en="./guides/en/instance-init-checklist.html" data-href-zh="./guides/instance-init-checklist.html"><span>07</span><span lang="en">First SSH login</span><span lang="zh-CN">第一次 SSH 登录</span></a></li>
               <li><a href="./guides/en/vcn-firewall-ports.html" data-href-en="./guides/en/vcn-firewall-ports.html" data-href-zh="./guides/vcn-firewall-ports.html"><span>08</span><span lang="en">Security lists and web ports</span><span lang="zh-CN">安全列表与端口放行</span></a></li>
               <li><a href="./guides/en/public-ip-ipv6.html" data-href-en="./guides/en/public-ip-ipv6.html" data-href-zh="./guides/public-ip-ipv6.html"><span>09</span><span lang="en">Public IPv4 and IPv6</span><span lang="zh-CN">公网 IPv4 与 IPv6</span></a></li>
               <li><a href="./guides/en/vnc-rescue-recovery.html" data-href-en="./guides/en/vnc-rescue-recovery.html" data-href-zh="./guides/vnc-rescue-recovery.html"><span>10</span><span lang="en">Serial console, VNC and recovery</span><span lang="zh-CN">串口、VNC 与引导卷恢复</span></a></li>
+            </ol>
+          </div>
+          <div class="syllabus-col">
+            <h3><span lang="en">Compute</span><span lang="zh-CN">创建与扩容</span></h3>
+            <ol>
+              <li><a href="./guides/en/create-linux-instance.html" data-href-en="./guides/en/create-linux-instance.html" data-href-zh="./guides/create-linux-instance.html"><span>11</span><span lang="en">Create a Linux VM</span><span lang="zh-CN">创建 Linux 实例</span></a></li>
+              <li><a href="./guides/en/resize-instance-shape.html" data-href-en="./guides/en/resize-instance-shape.html" data-href-zh="./guides/resize-instance-shape.html"><span>12</span><span lang="en">Adjust CPU and memory</span><span lang="zh-CN">调整 CPU 与内存</span></a></li>
+              <li><a href="./guides/en/expand-boot-volume.html" data-href-en="./guides/en/expand-boot-volume.html" data-href-zh="./guides/expand-boot-volume.html"><span>13</span><span lang="en">Expand a boot volume</span><span lang="zh-CN">扩容引导卷</span></a></li>
+            </ol>
+          </div>
+          <div class="syllabus-col">
+            <h3><span lang="en">Storage</span><span lang="zh-CN">存储与备份</span></h3>
+            <ol>
+              <li><a href="./guides/en/boot-volume-backup.html" data-href-en="./guides/en/boot-volume-backup.html" data-href-zh="./guides/boot-volume-backup.html"><span>14</span><span lang="en">Boot volume recovery</span><span lang="zh-CN">引导卷备份与还原</span></a></li>
+              <li><a href="./guides/en/attach-data-volume.html" data-href-en="./guides/en/attach-data-volume.html" data-href-zh="./guides/attach-data-volume.html"><span>15</span><span lang="en">Attach a data volume</span><span lang="zh-CN">创建并附加数据盘</span></a></li>
+              <li><a href="./guides/en/private-bucket.html" data-href-en="./guides/en/private-bucket.html" data-href-zh="./guides/private-bucket.html"><span>16</span><span lang="en">Private bucket transfers</span><span lang="zh-CN">私有桶与文件传输</span></a></li>
+            </ol>
+          </div>
+          <div class="syllabus-col">
+            <h3><span lang="en">Networking</span><span lang="zh-CN">云网络</span></h3>
+            <ol>
+              <li><a href="./guides/en/vcn-wizard.html" data-href-en="./guides/en/vcn-wizard.html" data-href-zh="./guides/vcn-wizard.html"><span>17</span><span lang="en">VCN wizard and subnet routes</span><span lang="zh-CN">VCN 向导与子网路由</span></a></li>
+              <li><a href="./guides/en/reserved-public-ip.html" data-href-en="./guides/en/reserved-public-ip.html" data-href-zh="./guides/reserved-public-ip.html"><span>18</span><span lang="en">Moving a reserved public IP</span><span lang="zh-CN">保留公网 IP 与迁移</span></a></li>
+            </ol>
+          </div>
+          <div class="syllabus-col">
+            <h3><span lang="en">Costs</span><span lang="zh-CN">费用与预算</span></h3>
+            <ol>
+              <li><a href="./guides/en/cost-analysis.html" data-href-en="./guides/en/cost-analysis.html" data-href-zh="./guides/cost-analysis.html"><span>19</span><span lang="en">Trace costs to a resource</span><span lang="zh-CN">按资源追查费用</span></a></li>
+              <li><a href="./guides/en/budget-alerts.html" data-href-en="./guides/en/budget-alerts.html" data-href-zh="./guides/budget-alerts.html"><span>20</span><span lang="en">Monthly budgets and email alerts</span><span lang="zh-CN">月度预算与邮件预警</span></a></li>
             </ol>
           </div>
         </div>
@@ -859,6 +893,6 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
     </div>
   </footer>
 
-  <script src="./app.js?v=18" defer></script>
+  <script src="./app.js?v=19" defer></script>
 </body>
 </html>

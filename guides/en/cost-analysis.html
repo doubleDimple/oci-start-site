@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>Track down OCI charges after terminating an instance | OCI-Start</title>
+  <meta name="description" content="Compare daily charges by service, then group the remaining charges by resource OCID to find a retained boot volume, data disk or backup.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://oci.objboy.com/guides/en/cost-analysis.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/cost-analysis.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/cost-analysis.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/cost-analysis.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Track down OCI charges after terminating an instance | OCI-Start">
+  <meta property="og:description" content="Compare daily charges by service, then group the remaining charges by resource OCID to find a retained boot volume, data disk or backup.">
+  <meta property="og:url" content="https://oci.objboy.com/guides/en/cost-analysis.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/cost-analysis-chart.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Track down OCI charges after terminating an instance | OCI-Start">
+  <meta name="twitter:description" content="Compare daily charges by service, then group the remaining charges by resource OCID to find a retained boot volume, data disk or backup.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/cost-analysis-chart.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Track down OCI charges after terminating an instance","description":"Compare daily charges by service, then group the remaining charges by resource OCID to find a retained boot volume, data disk or backup.","url":"https://oci.objboy.com/guides/en/cost-analysis.html","articleSection":"Costs","image":["https://oci.objboy.com/assets/guides/cost-analysis-chart.png","https://oci.objboy.com/assets/guides/cost-analysis-menu.png","https://oci.objboy.com/assets/guides/cost-analysis-filters.png","https://oci.objboy.com/assets/guides/cost-analysis-group.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/download-cost-usage-report.htm"],"inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/cost-analysis.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Trace costs to a resource","item":"https://oci.objboy.com/guides/en/cost-analysis.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+  <link rel="stylesheet" href="../../styles.css?v=13">
+  <link rel="stylesheet" href="../../sections.css?v=18">
+  <link rel="stylesheet" href="../guides.css?v=5">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../../" aria-label="OCI-Start home">
+        <img src="../../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../#features">Features</a>
+        <a href="../../#screenshots">Platforms</a>
+        <a href="../../#quick-start">Get Started</a>
+        <a href="../../#all-features">All Features</a>
+        <a href="./" aria-current="page">Guides</a>
+        <a href="../../#faq">FAQ</a>
+        <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer"><span>Docs</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="../cost-analysis.html" data-target-lang="zh" lang="zh-CN" aria-label="切换为中文">中文</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">Switch to dark theme</span>
+          <span class="sr-only label-to-light">Switch to light theme</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="Navigation menu">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="Close navigation menu" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../../#features">Features</a></li>
+          <li><a href="../../#screenshots">Platforms</a></li>
+          <li><a href="../../#quick-start">Get Started</a></li>
+          <li><a href="../../#all-features">All Features</a></li>
+          <li><a href="./">Guides</a></li>
+          <li><a href="../../#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="Guides">
+          <a class="sidebar-back" href="./">← All guides</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Account security</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Troubleshooting</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>Create a Linux VM</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>Adjust CPU and memory</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>Expand a boot volume</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Storage</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>Boot volume recovery</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>Attach a data volume</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>Private bucket transfers</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Networking</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN wizard and subnet routes</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>Moving a reserved public IP</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Costs</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html" aria-current="page"><span class="s-num">19</span><span>Trace costs to a resource</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>Monthly budgets and email alerts</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>Switch guide (19 / 20)</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← All guides</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Account security</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Troubleshooting</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>Create a Linux VM</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>Adjust CPU and memory</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>Expand a boot volume</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Storage</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>Boot volume recovery</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>Attach a data volume</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>Private bucket transfers</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Networking</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN wizard and subnet routes</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>Moving a reserved public IP</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Costs</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html" aria-current="page"><span class="s-num">19</span><span>Trace costs to a resource</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>Monthly budgets and email alerts</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">Costs</span>
+            <span>19 / 20</span>
+            <span>4 min read</span>
+            <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
+          </div>
+          <h1>Track down OCI charges after terminating an instance</h1>
+          <p class="article-summary">Compare daily charges by service, then group the remaining charges by resource OCID to find a retained boot volume, data disk or backup.</p>
+          <div class="author-note">
+            <div class="author-note-label">Before you begin</div>
+            <p>Convert the termination time to UTC before picking a date range. Monday at 7 a.m. in Shanghai is Sunday at 11 p.m. UTC. A report starting Monday would miss the event.</p>
+          </div>
+          <section class="article-section" id="open-report" tabindex="-1">
+          <h2>Open the service report</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Billing &amp; Cost Management</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Cost Management</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Cost Analysis</span></div>
+          <p>Open the navigation menu and choose <strong>Cost Analysis</strong> under Billing &amp; Cost Management. Select <strong>Costs by Service</strong> from Reports.</p>
+          <p>If you cannot see cost data, verify the tenancy and your billing permissions. Access to a VM alone may not let you read tenancy costs.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/cost-analysis-menu.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/cost-analysis-menu.png" width="1280" height="515" loading="lazy" decoding="async" alt="Select Cost Analysis. The next entry, Cost and Usage Reports, provides downloadable files.">
+            </a>
+            <figcaption><span>Select Cost Analysis. The next entry, Cost and Usage Reports, provides downloadable files. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/costanalysis_1.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/cost-analysis-menu.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="daily-cost" tabindex="-1">
+          <h2>Include days on both sides of the change</h2>
+          <ol class="article-steps"><li>Choose a date range covering several days before and after termination. Set Granularity to Daily and Show to Cost.</li><li>Clear Show Forecast and remove any old filters. Set Grouping dimensions to Service and select Apply.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/cost-analysis-filters.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/cost-analysis-filters.png" width="1103" height="289" loading="lazy" decoding="async" alt="Control 1 sets the UTC dates. Use 2 and 3 for daily costs, keep Service in 6 and return to 5 once you have identified the service.">
+            </a>
+            <figcaption><span>Control 1 sets the UTC dates. Use 2 and 3 for daily costs, keep Service in 6 and return to 5 once you have identified the service. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/costanalysis_3.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/cost-analysis-filters.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="daily-chart" tabindex="-1">
+          <h2>Compare two complete days</h2>
+          <p>Choose Bars and clear Cumulative. Hover over a day before termination and a full day afterwards. Compare the services in the table beneath the chart.</p>
+          <p>For example, suppose compute cost $0.60 and storage cost $0.12 the day before termination. Two days later compute drops to zero while storage still costs $0.12. Follow the storage charge.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/cost-analysis-chart.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/cost-analysis-chart.png" width="1280" height="627" loading="lazy" decoding="async" alt="The legend identifies services within each bar. Check whether the last day is complete before interpreting that shorter bar.">
+            </a>
+            <figcaption><span>The legend identifies services within each bar. Check whether the last day is complete before interpreting that shorter bar. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/cost-chart.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/cost-analysis-chart.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">Allow for reporting delays</p><p>Data can take up to 48 hours to appear in Cost Analysis. Compare usage dates after the relevant days have been processed.</p></aside>
+          </section>
+          <section class="article-section" id="resource" tabindex="-1">
+          <h2>Identify the volume by its OCID</h2>
+          <ul class="article-bullets"><li>A no value entry means the grouping field is missing for those records. Try SKU or compartment and download the cost report to inspect usage dates and product descriptions.</li><li>A retained volume may be the only copy of the original data. Before removing it, make sure you can <a href="./boot-volume-backup.html">restore a boot volume from backup</a>.</li></ul>
+          <ol class="article-steps"><li>Choose Add filter, select Service and pick the service you just identified. Keep the dates unchanged.</li><li>Change the grouping to <strong>Resource OCID</strong> and select Apply. Find a row that still has charges after termination and record its resource ID.</li><li>In the relevant region, open Storage and check boot volumes, block volumes and backups. Match the OCID and check attachments and recovery needs before deciding what to keep.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/cost-analysis-group.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/cost-analysis-group.png" width="251" height="427" loading="lazy" decoding="async" alt="Compartment groups costs by scope. For individual resources choose Resource OCID just below Region.">
+            </a>
+            <figcaption><span>Compartment groups costs by scope. For individual resources choose Resource OCID just below Region. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/cost-analysis/images/Step4.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/cost-analysis-group.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
+          <h2>Check each tenancy in OCI-Start</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Tenant list</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Cost explorer</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Cost statistics</span></div>
+          <p>Open Cost explorer from the tenant actions. Choose Custom, enter the same UTC dates and select Query costs. In Daily cost trend, leave Compute and Storage visible to compare when each changed.</p>
+          <p>In Cost details, choose Show only costs greater than 0. Match the product, SKU and resource ID. This filter affects only the table. The totals and trend still include all rows. When no cost records are returned, confirm the amount in the OCI Console.</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm" target="_blank" rel="noopener noreferrer">Cost Analysis ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/download-cost-usage-report.htm" target="_blank" rel="noopener noreferrer">Downloading a Cost Report ↗</a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./reserved-public-ip.html"><span class="pager-dir">← Previous</span><span class="pager-title">18 · Moving a reserved public IP</span></a>
+          <a class="pager-card pager-next" href="./budget-alerts.html"><span class="pager-dir">Next →</span><span class="pager-title">20 · Monthly budgets and email alerts</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="On this page">
+          <p class="reader-toc-title">On this page</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#open-report">Open the service report</a>
+            <a href="#daily-cost">Include days on both sides of the change</a>
+            <a href="#daily-chart">Compare two complete days</a>
+            <a href="#resource">Identify the volume by its OCID</a>
+            <a href="#oci-start">Check each tenancy in OCI-Start</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../../">Home</a>
+          <a href="../../assets/guides/NOTICE.txt">Console screenshots and licenses</a>
+          <a href="./">Guides</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>Released under the Apache-2.0 License · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="../guides.js?v=3" defer></script>
+</body>
+</html>

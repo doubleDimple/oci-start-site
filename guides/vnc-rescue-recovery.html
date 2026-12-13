@@ -14,26 +14,29 @@
   </script>
   <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
   <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
-  <title>SSH 失联后，怎样看启动画面、从引导卷找回文件？ | OCI-Start</title>
+  <title>SSH 失联后，怎样看启动画面、从引导卷找回文件？ | 甲骨文云 OCI | OCI-Start</title>
   <meta name="description" content="从串口或 VNC 观察启动过程。系统无法启动时，克隆引导卷，挂到另一台 Linux 实例上读取文件。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="zh_CN">
   <link rel="canonical" href="https://oci.objboy.com/guides/vnc-rescue-recovery.html">
   <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/vnc-rescue-recovery.html">
   <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/vnc-rescue-recovery.html">
   <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/vnc-rescue-recovery.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="SSH 失联后，怎样看启动画面、从引导卷找回文件？ | OCI-Start">
+  <meta property="og:title" content="SSH 失联后，怎样看启动画面、从引导卷找回文件？ | 甲骨文云 OCI | OCI-Start">
   <meta property="og:description" content="从串口或 VNC 观察启动过程。系统无法启动时，克隆引导卷，挂到另一台 Linux 实例上读取文件。">
   <meta property="og:url" content="https://oci.objboy.com/guides/vnc-rescue-recovery.html">
   <meta property="og:image" content="https://oci.objboy.com/assets/guides/vnc-rescue-recovery-clone.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SSH 失联后，怎样看启动画面、从引导卷找回文件？ | OCI-Start">
+  <meta name="twitter:title" content="SSH 失联后，怎样看启动画面、从引导卷找回文件？ | 甲骨文云 OCI | OCI-Start">
   <meta name="twitter:description" content="从串口或 VNC 观察启动过程。系统无法启动时，克隆引导卷，挂到另一台 Linux 实例上读取文件。">
   <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/vnc-rescue-recovery-clone.png">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"SSH 失联后，怎样看启动画面、从引导卷找回文件？","description":"从串口或 VNC 观察启动过程。系统无法启动时，克隆引导卷，挂到另一台 Linux 实例上读取文件。","image":"https://oci.objboy.com/assets/guides/vnc-rescue-recovery-clone.png","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/vnc-rescue-recovery.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"串口、VNC 与引导卷恢复","item":"https://oci.objboy.com/guides/vnc-rescue-recovery.html"}]}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"SSH 失联后，怎样看启动画面、从引导卷找回文件？","description":"从串口或 VNC 观察启动过程。系统无法启动时，克隆引导卷，挂到另一台 Linux 实例上读取文件。","url":"https://oci.objboy.com/guides/vnc-rescue-recovery.html","articleSection":"连接与排错","image":["https://oci.objboy.com/assets/guides/vnc-rescue-recovery-clone.png","https://oci.objboy.com/assets/guides/vnc-rescue-recovery-attach.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Compute/References/serialconsole.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-clone-bv-boot-volume.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/attach-compute-volume-attachment.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/vnc-rescue-recovery.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"串口、VNC 与引导卷恢复","item":"https://oci.objboy.com/guides/vnc-rescue-recovery.html"}]}]</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=13">
-  <link rel="stylesheet" href="../sections.css?v=17">
-  <link rel="stylesheet" href="./guides.css?v=4">
+  <link rel="stylesheet" href="../sections.css?v=18">
+  <link rel="stylesheet" href="./guides.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -117,7 +120,7 @@
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">实例与网络</p>
+          <p class="sidebar-group-title">连接与排错</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
             <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
@@ -125,10 +128,40 @@
             <li><a class="sidebar-link" href="./vnc-rescue-recovery.html" aria-current="page"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
           </ul>
         </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
         </aside>
         <article class="reader-article">
           <details class="mobile-chapters">
-            <summary><span>切换章节（10 / 10）</span><span aria-hidden="true">▾</span></summary>
+            <summary><span>切换章节（10 / 20）</span><span aria-hidden="true">▾</span></summary>
             <div class="mobile-chapters-body">
               <a class="sidebar-back" href="./">← 返回教程目录</a>
               <div class="sidebar-group">
@@ -148,7 +181,7 @@
           </ul>
         </div>
         <div class="sidebar-group">
-          <p class="sidebar-group-title">实例与网络</p>
+          <p class="sidebar-group-title">连接与排错</p>
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
             <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
@@ -156,12 +189,43 @@
             <li><a class="sidebar-link" href="./vnc-rescue-recovery.html" aria-current="page"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
           </ul>
         </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
             </div>
           </details>
           <div class="article-meta-bar">
-            <span class="article-stage-pill">实例与网络</span>
-            <span>10 / 10</span>
+            <span class="article-stage-pill">连接与排错</span>
+            <span>10 / 20</span>
             <span>约 6 分钟阅读</span>
+            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
           </div>
           <h1>SSH 失联后，怎样看启动画面、从引导卷找回文件？</h1>
           <p class="article-summary">从串口或 VNC 观察启动过程。系统无法启动时，克隆引导卷，挂到另一台 Linux 实例上读取文件。</p>
@@ -228,6 +292,7 @@ findmnt /mnt/rescue</code></pre></div>
           </aside>
           <nav class="article-pager" aria-label="Guide pagination">
           <a class="pager-card pager-prev" href="./public-ip-ipv6.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">09 · 公网 IPv4 与 IPv6</span></a>
+          <a class="pager-card pager-next" href="./create-linux-instance.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">11 · 创建 Linux 实例</span></a>
           </nav>
         </article>
         <aside class="reader-toc" aria-label="本篇目录">
@@ -261,6 +326,6 @@ findmnt /mnt/rescue</code></pre></div>
     </div>
   </footer>
 
-  <script src="./guides.js?v=2" defer></script>
+  <script src="./guides.js?v=3" defer></script>
 </body>
 </html>

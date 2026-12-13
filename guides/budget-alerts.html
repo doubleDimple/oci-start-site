@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>如何设置 OCI 月度预算和邮件预警？ | OCI-Start</title>
+  <meta name="description" content="以每月 20 美元为例，把预警设在实际支出达到 15 美元时。核对目标区间、统计周期和收件地址，了解邮件为什么可能延迟。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://oci.objboy.com/guides/budget-alerts.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/budget-alerts.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/budget-alerts.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/budget-alerts.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="如何设置 OCI 月度预算和邮件预警？ | OCI-Start">
+  <meta property="og:description" content="以每月 20 美元为例，把预警设在实际支出达到 15 美元时。核对目标区间、统计周期和收件地址，了解邮件为什么可能延迟。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/budget-alerts.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/budget-alerts-rules.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="如何设置 OCI 月度预算和邮件预警？ | OCI-Start">
+  <meta name="twitter:description" content="以每月 20 美元为例，把预警设在实际支出达到 15 美元时。核对目标区间、统计周期和收件地址，了解邮件为什么可能延迟。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/budget-alerts-rules.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"如何设置 OCI 月度预算和邮件预警？","description":"以每月 20 美元为例，把预警设在实际支出达到 15 美元时。核对目标区间、统计周期和收件地址，了解邮件为什么可能延迟。","url":"https://oci.objboy.com/guides/budget-alerts.html","articleSection":"费用与预算","image":["https://oci.objboy.com/assets/guides/budget-alerts-rules.png","https://oci.objboy.com/assets/guides/budget-alerts-budgets.png","https://oci.objboy.com/assets/guides/budget-alerts-target.png","https://oci.objboy.com/assets/guides/budget-alerts-schedule.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-budget.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-alert-rule.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/budget-alerts.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"月度预算与邮件预警","item":"https://oci.objboy.com/guides/budget-alerts.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=13">
+  <link rel="stylesheet" href="../sections.css?v=18">
+  <link rel="stylesheet" href="./guides.css?v=5">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/budget-alerts.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html" aria-current="page"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>切换章节（20 / 20）</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← 返回教程目录</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html" aria-current="page"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">费用与预算</span>
+            <span>20 / 20</span>
+            <span>约 4 分钟阅读</span>
+            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+          </div>
+          <h1>如何设置 OCI 月度预算和邮件预警？</h1>
+          <p class="article-summary">以每月 20 美元为例，把预警设在实际支出达到 15 美元时。核对目标区间、统计周期和收件地址，了解邮件为什么可能延迟。</p>
+          <div class="author-note">
+            <div class="author-note-label">开始前</div>
+            <p>预算只负责提醒。即使支出超过设定金额，实例和存储仍会继续计费。Oracle 通常每 24 小时评估一次预警，收到邮件时实际支出可能已经更高。</p>
+          </div>
+          <section class="article-section" id="existing" tabindex="-1">
+          <h2>先看目标区间有没有预算</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">账单和成本管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">成本管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">预算</span></div>
+          <p>在控制台打开 <strong>Budgets</strong>，先看 Target（目标）列。一个区间只能有一份预算。如果你的区间已经在列表里，点预算名称，直接去<a href="#alert">添加预警规则</a>。</p>
+          <p>列表中没有目标区间，点 Create Budget。即使只给一个子区间设预算，也需要根区间的预算管理权限。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/budget-alerts-budgets.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/budget-alerts-budgets.png" width="1280" height="340" loading="lazy" decoding="async" alt="看 Budget Scope 和 Target 两列。示例的第二行已经覆盖根区间，想再加一位收件人时可以直接打开它。">
+            </a>
+            <figcaption><span>看 Budget Scope 和 Target 两列。示例的第二行已经覆盖根区间，想再加一位收件人时可以直接打开它。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/budget/images/budget_2.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/budget-alerts-budgets.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="target" tabindex="-1">
+          <h2>决定这笔预算要管哪些资源</h2>
+          <p>在 Budget Scope 选 <strong>Compartment</strong>。如果想看当前租户的总体开销，Target Compartment 就选带 <code>(root)</code> 的根区间。只管一个项目时，选项目所在的区间。</p>
+          <p>名称可以填 <code>lab-monthly</code>。需要把不同区间的项目分开看时，名称里带上项目名，收到邮件时容易分辨。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/budget-alerts-target.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/budget-alerts-target.png" width="857" height="239" loading="lazy" decoding="async" alt="当前选的是一个具体区间。只改预算名称不会改变统计范围，还得核对下面的 Target Compartment。">
+            </a>
+            <figcaption><span>当前选的是一个具体区间。只改预算名称不会改变统计范围，还得核对下面的 Target Compartment。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/budget/images/budget_4.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/budget-alerts-target.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="schedule" tabindex="-1">
+          <h2>按自然月统计，起始日填 1</h2>
+          <ol class="article-steps"><li>在 Schedule 里选 Monthly。先看 Budget Amount 标注的币种。本例假设是美元，希望当月花到 15 美元时收到提醒，预算填 <code>20</code>。</li><li>把每月开始处理预算的日期设为 <code>1</code>。检查下方预览里的起止时间是否覆盖你想统计的月份，时间按 UTC 显示。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/budget-alerts-schedule.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/budget-alerts-schedule.png" width="1280" height="573" loading="lazy" decoding="async" alt="图里 1000 是演示租户的金额。下面的 1 表示每月 1 日开始统计，和金额无关。">
+            </a>
+            <figcaption><span>图里 1000 是演示租户的金额。下面的 1 表示每月 1 日开始统计，和金额无关。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/budget/images/budget_5.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/budget-alerts-schedule.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="alert" tabindex="-1">
+          <h2>给实际支出加一条 75% 的规则</h2>
+          <p>新建预算时展开 Budget Alert Rule。已有预算就进入详情页的 <strong>Budget Alert Rules</strong>，点 Create Budget Alert Rule。</p>
+          <ol class="article-steps"><li>Threshold Metric 选 Actual Spend（实际支出），Threshold Type 选 Percentage of Budget（预算百分比），阈值填 <code>75</code>。按这份预算计算，<code>20 × 75% = 15</code> 美元。</li><li>在 Email Recipients 填能收到信的地址。多个地址用逗号分隔。可以在邮件正文里写上收到提醒后要核对的项目。</li><li>点 Create。重新打开预算详情，核对状态、统计周期和目标区间，再到规则列表确认 75% 和 Actual Spend 都在。通过行末菜单查看收件人。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/budget-alerts-rules.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/budget-alerts-rules.png" width="1280" height="457" loading="lazy" decoding="async" alt="这里显示的是实际支出达到 75% 的规则。若希望提前获知本月预计超支，可以另加一条 Forecast Spend 规则。">
+            </a>
+            <figcaption><span>这里显示的是实际支出达到 75% 的规则。若希望提前获知本月预计超支，可以另加一条 Forecast Spend 规则。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/budget-cost-analysis/budget/images/alert-rules.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/budget-alerts-rules.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">预算显示 Active，为什么还没收到邮件？</p><p>先确认规则确实已保存、收件人拼写正确。对照当前周期的 Spent 和阈值，再检查垃圾邮件。刚创建的规则要等评估，不必为了测试去开付费资源。</p></aside>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>在 OCI-Start 检查哪些租户还缺提醒</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI 体检与预算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">预算与预警</span></div>
+          <p>在面板选好租户，查看每条预算的目标范围、周期、实际支出和预警规则。已有预算但规则为空，点「新增规则」，填入触发依据、阈值和收件邮箱。</p>
+          <p>需要给整个租户新建月度预算时，点「新建预算」，勾选「同时创建首条邮箱预警规则」。当前面板默认针对根区间。要精确选子区间时，使用上面的控制台步骤。</p>
+          <p>保存后重新打开列表。若提示预算已创建、规则添加失败，只补规则即可，避免重复创建预算。</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm" target="_blank" rel="noopener noreferrer">预算评估与通知 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-budget.htm" target="_blank" rel="noopener noreferrer">创建预算 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/create-alert-rule.htm" target="_blank" rel="noopener noreferrer">创建预算预警规则 ↗</a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./cost-analysis.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">19 · 按资源追查费用</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title">本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#existing">先看目标区间有没有预算</a>
+            <a href="#target">决定这笔预算要管哪些资源</a>
+            <a href="#schedule">按自然月统计，起始日填 1</a>
+            <a href="#alert">给实际支出加一条 75% 的规则</a>
+            <a href="#oci-start">在 OCI-Start 检查哪些租户还缺提醒</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=3" defer></script>
+</body>
+</html>

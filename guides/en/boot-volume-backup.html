@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>Back up an OCI boot volume and restore it to a new disk | OCI-Start</title>
+  <meta name="description" content="Capture a recovery point and restore a separate boot volume while your original instance keeps its existing disk.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://oci.objboy.com/guides/en/boot-volume-backup.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/boot-volume-backup.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/boot-volume-backup.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/boot-volume-backup.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Back up an OCI boot volume and restore it to a new disk | OCI-Start">
+  <meta property="og:description" content="Capture a recovery point and restore a separate boot volume while your original instance keeps its existing disk.">
+  <meta property="og:url" content="https://oci.objboy.com/guides/en/boot-volume-backup.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/boot-volume-backup-storage.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Back up an OCI boot volume and restore it to a new disk | OCI-Start">
+  <meta name="twitter:description" content="Capture a recovery point and restore a separate boot volume while your original instance keeps its existing disk.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/boot-volume-backup-storage.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Back up an OCI boot volume and restore it to a new disk","description":"Capture a recovery point and restore a separate boot volume while your original instance keeps its existing disk.","url":"https://oci.objboy.com/guides/en/boot-volume-backup.html","articleSection":"Storage","image":["https://oci.objboy.com/assets/guides/boot-volume-backup-storage.png","https://oci.objboy.com/assets/guides/boot-volume-backup-volumes.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-bv-boot-volume-backup.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/list-bv-boot-volume-backup.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-restore-bv-boot-volume-backup.htm"],"inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/boot-volume-backup.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Boot volume recovery","item":"https://oci.objboy.com/guides/en/boot-volume-backup.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+  <link rel="stylesheet" href="../../styles.css?v=13">
+  <link rel="stylesheet" href="../../sections.css?v=18">
+  <link rel="stylesheet" href="../guides.css?v=5">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../../" aria-label="OCI-Start home">
+        <img src="../../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../#features">Features</a>
+        <a href="../../#screenshots">Platforms</a>
+        <a href="../../#quick-start">Get Started</a>
+        <a href="../../#all-features">All Features</a>
+        <a href="./" aria-current="page">Guides</a>
+        <a href="../../#faq">FAQ</a>
+        <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer"><span>Docs</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="../boot-volume-backup.html" data-target-lang="zh" lang="zh-CN" aria-label="切换为中文">中文</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">Switch to dark theme</span>
+          <span class="sr-only label-to-light">Switch to light theme</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="Navigation menu">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="Close navigation menu" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../../#features">Features</a></li>
+          <li><a href="../../#screenshots">Platforms</a></li>
+          <li><a href="../../#quick-start">Get Started</a></li>
+          <li><a href="../../#all-features">All Features</a></li>
+          <li><a href="./">Guides</a></li>
+          <li><a href="../../#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="Guides">
+          <a class="sidebar-back" href="./">← All guides</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Account security</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Troubleshooting</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>Create a Linux VM</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>Adjust CPU and memory</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>Expand a boot volume</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Storage</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html" aria-current="page"><span class="s-num">14</span><span>Boot volume recovery</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>Attach a data volume</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>Private bucket transfers</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Networking</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN wizard and subnet routes</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>Moving a reserved public IP</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Costs</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>Trace costs to a resource</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>Monthly budgets and email alerts</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>Switch guide (14 / 20)</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← All guides</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>Home region and latency</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Account security</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Identity domain email</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Troubleshooting</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>Serial console, VNC and recovery</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">11</span><span>Create a Linux VM</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>Adjust CPU and memory</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>Expand a boot volume</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Storage</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html" aria-current="page"><span class="s-num">14</span><span>Boot volume recovery</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>Attach a data volume</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>Private bucket transfers</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Networking</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN wizard and subnet routes</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>Moving a reserved public IP</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Costs</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>Trace costs to a resource</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>Monthly budgets and email alerts</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">Storage</span>
+            <span>14 / 20</span>
+            <span>4 min read</span>
+            <span>Updated <time datetime="2026-12-13">2026-12-13</time></span>
+          </div>
+          <h1>Back up an OCI boot volume and restore it to a new disk</h1>
+          <p class="article-summary">Capture a recovery point and restore a separate boot volume while your original instance keeps its existing disk.</p>
+          <div class="author-note">
+            <div class="author-note-label">Before you begin</div>
+            <p>Suppose you want a copy of your configuration files before tonight’s upgrade. Check which disks hold the files and application data. A boot volume backup covers that system disk alone. Back up any separate data volumes as well.</p>
+          </div>
+          <section class="article-section" id="source-volume" tabindex="-1">
+          <h2>Identify the right system disk</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Storage</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Block Volumes</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Boot Volumes</span></div>
+          <ol class="article-steps"><li>Go to Compute → Instances and open Storage on the target instance. Record the boot volume’s name, OCID and availability domain. Use the volume OCID to distinguish similar names.</li><li>In the same region, open Storage → Block Volumes and select Boot Volumes in the sidebar. Choose the volume’s compartment and open the matching disk.</li></ol>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/boot-volume-backup-storage.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/boot-volume-backup-storage.png" width="1280" height="1056" loading="lazy" decoding="async" alt="Open the highlighted Block Volumes link first, then choose Boot Volumes in the sidebar. Block Volume Backups leads to backups of data disks.">
+            </a>
+            <figcaption><span>Open the highlighted Block Volumes link first, then choose Boot Volumes in the sidebar. Block Volume Backups leads to backups of data disks. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/create-bv/bv/images/storage-block-storage.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/boot-volume-backup-storage.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="create-backup" tabindex="-1">
+          <h2>Capture the pre-upgrade state</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Boot volume details</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Backups</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Create Boot Volume Backup</span></div>
+          <p>A live backup captures a crash-consistent disk state, similar to what you would get after a power failure. For databases and other active writers, follow the application’s backup procedure or pause writes during a maintenance window.</p>
+          <ol class="article-steps"><li>Select Create Boot Volume Backup. Use a name such as <code>web-before-upgrade</code> and select Full. Later incremental backups can also restore an entire volume at their respective points in time.</li><li>Choose a retention period. For a test, decide when you will clean up first. Enabling a retention lock prevents you from shortening the period.</li><li>Submit the backup and open Boot Volume Backups. Match the source volume and creation time. Wait for Available before starting the upgrade.</li></ol>
+          </section>
+          <section class="article-section" id="restore" tabindex="-1">
+          <h2>Restore the chosen recovery point</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Boot Volume Backups</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Backup row …</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Restore Boot Volume</span></div>
+          <ol class="article-steps"><li>Find the backup by name and time. Select Restore Boot Volume from its row menu. Give the new volume a distinct name such as <code>web-restore-test</code>.</li><li>Choose an availability domain. If you plan to attach the disk to a different instance to recover files, use that instance’s availability domain. Keep the original size or increase it.</li><li>Check the storage usage and cost of the extra disk, then select Restore Boot Volume. Return to Boot Volumes, wait for Available and verify that the new and original disks have different OCIDs.</li></ol>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">Why is the original instance unchanged?</p><p>Restoring creates a separate disk. To verify files, attach the new disk to a different test instance in the same availability domain. Mount it read-only using the procedure for its file system and check your pre-upgrade configuration. Keep the original disk and backup until verification is complete.</p></aside>
+          </section>
+          <section class="article-section" id="test-boot" tabindex="-1">
+          <h2>Optionally test whether the restored volume boots</h2>
+          <p>Open the new volume’s row menu and select Create instance. Choose a shape compatible with the original system architecture and an isolated test network so the old services cannot reach production systems. Check compute charges before submitting. Sign in to verify the OS version and key services.</p>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/boot-volume-backup-volumes.png" target="_blank" rel="noopener">
+              <img src="../../assets/guides/boot-volume-backup-volumes.png" width="940" height="259" loading="lazy" decoding="async" alt="This example shows the menu for a cloned volume. A restored boot volume offers the same Create instance action. Skip this step if you only need files.">
+            </a>
+            <figcaption><span>This example shows the menu for a cloned volume. A restored boot volume offers the same Create instance action. Skip this step if you only need files. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/ha-using-lb/images/create-instance-from-cloned-boot-volume.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/boot-volume-backup-volumes.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
+          <h2>Create and review boot volume snapshots in OCI-Start</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start (Redwood)</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Block Storage &amp; Snapshots</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Boot Volumes</span></div>
+          <p>Select the tenant and region in the top bar. Open Boot Volume Backups to check the source volume, backup type and state. Choose Refresh to see the backup you just created in the Console.</p>
+          <p>For your next maintenance window, users with management access can select Snapshot under Boot Volumes, enter a name and choose Incremental or Full. To restore a system disk, use Boot Volume Backups in the OCI Console. The Restore action under Block Volume Backups in OCI-Start applies to data disks only.</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-bv-boot-volume-backup.htm" target="_blank" rel="noopener noreferrer">Creating a Boot Volume Backup ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/list-bv-boot-volume-backup.htm" target="_blank" rel="noopener noreferrer">Listing Boot Volume Backups ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-restore-bv-boot-volume-backup.htm" target="_blank" rel="noopener noreferrer">Restoring a Boot Volume ↗</a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./expand-boot-volume.html"><span class="pager-dir">← Previous</span><span class="pager-title">13 · Expand a boot volume</span></a>
+          <a class="pager-card pager-next" href="./attach-data-volume.html"><span class="pager-dir">Next →</span><span class="pager-title">15 · Attach a data volume</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="On this page">
+          <p class="reader-toc-title">On this page</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#source-volume">Identify the right system disk</a>
+            <a href="#create-backup">Capture the pre-upgrade state</a>
+            <a href="#restore">Restore the chosen recovery point</a>
+            <a href="#test-boot">Optionally test whether the restored volume boots</a>
+            <a href="#oci-start">Create and review boot volume snapshots in OCI-Start</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../../">Home</a>
+          <a href="../../assets/guides/NOTICE.txt">Console screenshots and licenses</a>
+          <a href="./">Guides</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>Released under the Apache-2.0 License · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="../guides.js?v=3" defer></script>
+</body>
+</html>

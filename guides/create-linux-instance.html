@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>在 OCI 创建 Linux 实例并核对预估费用 | OCI-Start</title>
+  <meta name="description" content="从一台能通过公网 SSH 登录的虚拟机开始。选好镜像和规格，配好主网卡，再逐项核对费用。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://oci.objboy.com/guides/create-linux-instance.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/create-linux-instance.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/create-linux-instance.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/create-linux-instance.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="在 OCI 创建 Linux 实例并核对预估费用 | OCI-Start">
+  <meta property="og:description" content="从一台能通过公网 SSH 登录的虚拟机开始。选好镜像和规格，配好主网卡，再逐项核对费用。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/create-linux-instance.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/create-linux-instance-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="在 OCI 创建 Linux 实例并核对预估费用 | OCI-Start">
+  <meta name="twitter:description" content="从一台能通过公网 SSH 登录的虚拟机开始。选好镜像和规格，配好主网卡，再逐项核对费用。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/create-linux-instance-image.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"在 OCI 创建 Linux 实例并核对预估费用","description":"从一台能通过公网 SSH 登录的虚拟机开始。选好镜像和规格，配好主网卡，再逐项核对费用。","url":"https://oci.objboy.com/guides/create-linux-instance.html","articleSection":"创建与扩容","image":["https://oci.objboy.com/assets/guides/create-linux-instance-image.png","https://oci.objboy.com/assets/guides/create-linux-instance-shape.png","https://oci.objboy.com/assets/guides/create-linux-instance-network.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/launchinginstance.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm","https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/create-linux-instance.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"创建 Linux 实例","item":"https://oci.objboy.com/guides/create-linux-instance.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=13">
+  <link rel="stylesheet" href="../sections.css?v=18">
+  <link rel="stylesheet" href="./guides.css?v=5">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/create-linux-instance.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./">← 返回教程目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html" aria-current="page"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>切换章节（11 / 20）</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← 返回教程目录</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">01</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">02</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">03</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">04</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">05</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>串口、VNC 与引导卷恢复</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html" aria-current="page"><span class="s-num">11</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">12</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">13</span><span>扩容引导卷</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">14</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">15</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">16</span><span>私有桶与文件传输</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">17</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">18</span><span>保留公网 IP 与迁移</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">19</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">20</span><span>月度预算与邮件预警</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">创建与扩容</span>
+            <span>11 / 20</span>
+            <span>约 5 分钟阅读</span>
+            <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
+          </div>
+          <h1>在 OCI 创建 Linux 实例并核对预估费用</h1>
+          <p class="article-summary">从一台能通过公网 SSH 登录的虚拟机开始。选好镜像和规格，配好主网卡，再逐项核对费用。</p>
+          <div class="author-note">
+            <div class="author-note-label">开始前</div>
+            <p>假设你要装的软件只提供 x86_64 安装包。即使控制台能选到 Arm 机器，装软件时也可能卡住。把软件支持的架构、需要的内存和能接受的月费先写下来，选规格就有了依据。</p>
+          </div>
+          <section class="article-section" id="image" tabindex="-1">
+          <h2>选区域、区间和系统镜像</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">创建实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">基本信息</span></div>
+          <ol class="article-steps"><li>看右上角区域和实例列表的区间筛选，切到准备放机器的位置，点 Create instance。给实例起名，例如 <code>web-test-01</code>，再核对创建区间。</li><li>在「放置」里选可用性域。需要长期运行时，检查容量类型，抢占式实例可能被回收。</li><li>在 Image 下点 Change image，选 Oracle Linux 或 Ubuntu 的官方平台镜像，检查发行版本和架构。已有部署脚本时，先看脚本支持哪个系统版本。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/create-linux-instance-image.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/create-linux-instance-image.png" width="1280" height="620" loading="lazy" decoding="async" alt="图中选中了 Oracle Linux，右边是 Ubuntu。选定系统后，还要在镜像列表中确认具体版本。">
+            </a>
+            <figcaption><span>图中选中了 Oracle Linux，右边是 Ubuntu。选定系统后，还要在镜像列表中确认具体版本。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-image-os.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/create-linux-instance-image.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="shape" tabindex="-1">
+          <h2>根据软件选处理器，再分配内存</h2>
+          <p>点 Change shape，实例类型选 Virtual machine。运行 x86_64 软件时看 AMD 或 Intel。若应用和依赖都有 arm64 版本，也可以看 Ampere。换过架构后再核对一次镜像。</p>
+          <figure class="guide-shot">
+            <a href="../assets/guides/create-linux-instance-shape.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/create-linux-instance-shape.png" width="1280" height="565" loading="lazy" decoding="async" alt="上排选虚拟机，下排选处理器系列。继续向下才能看到各个规格的完整名称和配置。">
+            </a>
+            <figcaption><span>上排选虚拟机，下排选处理器系列。继续向下才能看到各个规格的完整名称和配置。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-shape.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/create-linux-instance-shape.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <ul class="article-bullets"><li>选中 Flex 规格，填需要的 OCPU 数和内存。控制台会显示当前组合能选的范围。保存后回到摘要，检查两个数字是否都对。</li><li>希望用免费资源时，先<a href="./concepts-free-tier.html">核对主区域和剩余额度</a>，再查目标规格是否符合条件。图里的 AMD 是处理器分类，同一分类下也有收费规格。</li></ul>
+          </section>
+          <section class="article-section" id="network" tabindex="-1">
+          <h2>让主网卡有一条能从家里连进来的路径</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">主 VNIC</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">公共 IPv4 地址分配</span></div>
+          <p>本例从自己的电脑经公网直连。如果这台机器只供内网使用，选择私有子网并保留私网访问方式即可。</p>
+          <ol class="article-steps"><li>有现成网络时，选择虚拟云网络（VCN）和公共子网。第一次创建可用表单里的新建选项。如果还要给后台服务单独留一个私有子网，可以先<a href="./vcn-wizard.html">用 VCN 向导创建两个子网</a>。</li><li>私网 IPv4 选自动分配。继续往下，打开「自动分配公共 IPv4 地址」。如果开关不可用，检查选中的子网是否允许公网地址。</li><li>核对子网到互联网网关的默认路由。检查安全列表和网络安全组，将 SSH 入站来源限定为自己的公网出口地址加 <code>/32</code>，目标端口为 TCP 22。已有宽泛规则时，另加一条窄规则不会缩小访问范围。</li><li>在「添加 SSH 密钥」上传自己的公钥，或生成密钥对并当场下载私钥。提交前确认文件已保存在本机。</li></ol>
+          <figure class="guide-shot">
+            <a href="../assets/guides/create-linux-instance-network.png" target="_blank" rel="noopener">
+              <img src="../assets/guides/create-linux-instance-network.png" width="997" height="1280" loading="lazy" decoding="async" alt="上半页选已有 VCN 和公共子网。私网地址和公网地址分开设置，公网分配开关在图的最下方。">
+            </a>
+            <figcaption><span>上半页选已有 VCN 和公共子网。私网地址和公网地址分开设置，公网分配开关在图的最下方。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/instance-networking.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/create-linux-instance-network.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="review" tabindex="-1">
+          <h2>核对预估月费，创建后再看一次实例详情</h2>
+          <p>到「存储」核对引导卷大小和性能。练习机没有额外数据盘需求时，先保留默认大小。进入「复查」，把规格、镜像、引导卷这三项和预估费用逐一对上。网络流量等用量还会单独计费。</p>
+          <ol class="article-steps"><li>确认费用在预算内，点一次「创建」。页面超时时先回实例列表按名称查找，避免重复创建。</li><li>等状态变成 Running，核对实例详情里的镜像、OCPU、内存和引导卷。在 Networking 页检查主网卡有没有公网 IPv4。</li><li>从自己的电脑<a href="./instance-init-checklist.html">用保存的 SSH 私钥登录</a>。看到终端提示符后，执行 <code>uname -m</code>，确认输出与软件要求的 <code>x86_64</code> 或 <code>aarch64</code> 一致。</li></ol>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>把已创建的实例同步到 OCI-Start</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">租户区域列表</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">同步</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例列表</span></div>
+          <p>已经在官网建好机器时，找到对应租户和区域，点「同步」。完成后从该区域的「实例列表」按名称和公网 IP 核对这台机器。</p>
+          <p>下次需要新机器时，才用「添加开机 → 自定义配置」。选模板、镜像和规格，核对引导卷、目标数量及实例预估价格。点「创建开机任务」会提交新的创建请求，可在「查看开机任务」里跟踪进度。</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs">
+            <h2>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/launchinginstance.htm" target="_blank" rel="noopener noreferrer">创建实例 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm" target="_blank" rel="noopener noreferrer">计算实例规格 ↗</a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm" target="_blank" rel="noopener noreferrer">预估每月费用 ↗</a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./vnc-rescue-recovery.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">10 · 串口、VNC 与引导卷恢复</span></a>
+          <a class="pager-card pager-next" href="./resize-instance-shape.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">12 · 调整 CPU 与内存</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title">本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#image">选区域、区间和系统镜像</a>
+            <a href="#shape">根据软件选处理器，再分配内存</a>
+            <a href="#network">让主网卡有一条能从家里连进来的路径</a>
+            <a href="#review">核对预估月费，创建后再看一次实例详情</a>
+            <a href="#oci-start">把已创建的实例同步到 OCI-Start</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=3" defer></script>
+</body>
+</html>
