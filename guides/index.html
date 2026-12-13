@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>甲骨文云控制台实战指南 | OCI-Start</title>
+  <meta name="description" content="面向甲骨文云用户的 10 篇原创避坑实战教程：覆盖免费额度规划、IAM 与 120 天密码策略、MFA 与绕过码、最小权限 API 密钥、VCN 安全列表、IPv6 与 VNC 救砖排错。">
+  <link rel="canonical" href="https://oci.objboy.com/guides/">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="甲骨文云控制台实战指南 | OCI-Start">
+  <meta property="og:description" content="面向甲骨文云用户的 10 篇原创避坑实战教程：覆盖免费额度规划、IAM 与 120 天密码策略、MFA 与绕过码、最小权限 API 密钥、VCN 安全列表、IPv6 与 VNC 救砖排错。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/concepts-free-tier.webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="甲骨文云控制台实战指南 | OCI-Start">
+  <meta name="twitter:description" content="面向甲骨文云用户的 10 篇原创避坑实战教程：覆盖免费额度规划、IAM 与 120 天密码策略、MFA 与绕过码、最小权限 API 密钥、VCN 安全列表、IPv6 与 VNC 救砖排错。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/concepts-free-tier.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"甲骨文云控制台实战指南","description":"面向甲骨文云用户的 10 篇原创避坑实战教程：覆盖免费额度规划、IAM 与 120 天密码策略、MFA 与绕过码、最小权限 API 密钥、VCN 安全列表、IPv6 与 VNC 救砖排错。","url":"https://oci.objboy.com/guides/","inLanguage":"zh-CN","hasPart":[{"@type":"TechArticle","headline":"刚拿到甲骨文号别乱点：核心概念、账号类型与免费额度怎么算","url":"https://oci.objboy.com/guides/concepts-free-tier.html"},{"@type":"TechArticle","headline":"主区域怎么挑？别盲跟风，先测延迟再看订阅规则","url":"https://oci.objboy.com/guides/region-speed-test.html"},{"@type":"TechArticle","headline":"IAM 管理员接管与 120 天密码过期：新号到手先做这两件事","url":"https://oci.objboy.com/guides/iam-password-policy.html"},{"@type":"TechArticle","headline":"MFA 两步验证防锁号指南：TOTP、邮箱验证与绕过码三保险","url":"https://oci.objboy.com/guides/mfa-bypass-code.html"},{"@type":"TechArticle","headline":"创建 OCI API 密钥与最小权限控制：别把最高权限私钥到处放","url":"https://oci.objboy.com/guides/api-key-least-privilege.html"},{"@type":"TechArticle","headline":"身份域安全通知怎么配？账号一有风吹草动第一时间收提醒","url":"https://oci.objboy.com/guides/domain-security-alerts.html"},{"@type":"TechArticle","headline":"实例刚开出来先做什么？这份初始化避坑清单直接照着走","url":"https://oci.objboy.com/guides/instance-init-checklist.html"},{"@type":"TechArticle","headline":"服务跑起来却连不上？一文搞懂 OCI 安全列表与系统双层防火墙","url":"https://oci.objboy.com/guides/vcn-firewall-ports.html"},{"@type":"TechArticle","headline":"更换公网 IPv4 与开启 IPv6 全流程：控制台一步步配通","url":"https://oci.objboy.com/guides/public-ip-ipv6.html"},{"@type":"TechArticle","headline":"SSH 连不上、防火墙锁死或系统炸了？VNC 控制台与挂载引导卷救砖指南","url":"https://oci.objboy.com/guides/vnc-rescue-recovery.html"}]}</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=13">
+  <link rel="stylesheet" href="./guides.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <header class="guides-hero">
+        <div class="guides-hero-copy">
+          <span class="eyebrow" lang="en">OCI FIELD GUIDES</span>
+          <h1>甲骨文云控制台实战指南</h1>
+          <p>按日常上手顺序手写的 10 篇原创避坑笔记：不讲空话，只写控制台里最容易踩坑、也最常用的实战步骤，并顺带标出哪些操作在 OCI-Start 里可以直接一步省事搞定。</p>
+        </div>
+        <div class="guides-hero-meta">
+          <span class="guides-stat-chip"><b>10</b> 篇原创实战</span>
+          <span class="guides-stat-chip">3 个进阶阶段</span>
+          <span class="guides-stat-chip">独立静态页 · 中英双语</span>
+        </div>
+      </header>
+      <div class="guides-toolbar">
+        <div class="guides-filters" id="stageFilters" role="group" aria-label="按阶段筛选教程">
+          <button type="button" class="guides-filter-btn" data-stage="all" aria-pressed="true"><span>全部篇章</span><span class="filter-badge">10</span></button>
+          <button type="button" class="guides-filter-btn" data-stage="basics" aria-pressed="false"><span>入门基础</span><span class="filter-badge">2</span></button>
+          <button type="button" class="guides-filter-btn" data-stage="security" aria-pressed="false"><span>安全与 API</span><span class="filter-badge">4</span></button>
+          <button type="button" class="guides-filter-btn" data-stage="ops" aria-pressed="false"><span>实例与网络</span><span class="filter-badge">4</span></button>
+        </div>
+        <p class="guides-count" id="guidesCount" data-tpl="共 {n} / {total} 篇" aria-live="polite">共 10 / 10 篇</p>
+      </div>
+      <div class="guides-grid" id="guidesGrid">
+        <article class="guide-card" data-stage="basics">
+          <div class="guide-card-media">
+            <span class="guide-card-num">01</span>
+            <span class="guide-card-stage">入门基础</span>
+            <img src="../assets/guides/concepts-free-tier.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./concepts-free-tier.html">刚拿到甲骨文号别乱点：核心概念、账号类型与免费额度怎么算</a></h2>
+            <p>把租户、区间、可用性域、OCID 和永久免费额度一次讲透，避免刚上手就把 200GB 启动盘一口气分完。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>Free Tier</span><span>200GB 额度</span><span>基础概念</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="basics">
+          <div class="guide-card-media">
+            <span class="guide-card-num">02</span>
+            <span class="guide-card-stage">入门基础</span>
+            <img src="../assets/guides/region-speed-test.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./region-speed-test.html">主区域怎么挑？别盲跟风，先测延迟再看订阅规则</a></h2>
+            <p>Home Region 选定后不能改，本文讲清楚选区时的线路、库存和免费额度权衡，以及怎么提前实测各区延迟。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>Home Region</span><span>区域测速</span><span>区域订阅</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="security">
+          <div class="guide-card-media">
+            <span class="guide-card-num">03</span>
+            <span class="guide-card-stage">安全与 API</span>
+            <img src="../assets/guides/iam-password-policy.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./iam-password-policy.html">IAM 管理员接管与 120 天密码过期：新号到手先做这两件事</a></h2>
+            <p>手把手在身份域里新建备用管理员、调掉烦人的 120 天密码过期限制，顺带解决删不掉/停用不了旧用户的问题。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>Identity Domain</span><span>密码永不过期</span><span>管理员权限</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="security">
+          <div class="guide-card-media">
+            <span class="guide-card-num">04</span>
+            <span class="guide-card-stage">安全与 API</span>
+            <img src="../assets/guides/mfa-bypass-code.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./mfa-bypass-code.html">MFA 两步验证防锁号指南：TOTP、邮箱验证与绕过码三保险</a></h2>
+            <p>千万别一烦就把 MFA 关了！教你同时配上移动 App、电子邮件验证和备用绕过码，换手机或丢设备也能稳稳进控制台。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>TOTP</span><span>邮箱 MFA</span><span>绕过码</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="security">
+          <div class="guide-card-media">
+            <span class="guide-card-num">05</span>
+            <span class="guide-card-stage">安全与 API</span>
+            <img src="../assets/guides/api-key-least-privilege.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./api-key-least-privilege.html">创建 OCI API 密钥与最小权限控制：别把最高权限私钥到处放</a></h2>
+            <p>从零生成并获取完整的 OCI API config 配置，再用 IAM 策略把 API 权限收紧到只管实例和网络，顺带排查最常见的 401 报错。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>API Key</span><span>最小权限</span><span>IAM Policy</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="security">
+          <div class="guide-card-media">
+            <span class="guide-card-num">06</span>
+            <span class="guide-card-stage">安全与 API</span>
+            <img src="../assets/guides/domain-security-alerts.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./domain-security-alerts.html">身份域安全通知怎么配？账号一有风吹草动第一时间收提醒</a></h2>
+            <p>花三分钟把 Identity Domain 的关键事件通知和审计日志打通，有人改密码、加用户或改 MFA 时立刻能收到邮件。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>域通知</span><span>审计日志</span><span>异常告警</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="ops">
+          <div class="guide-card-media">
+            <span class="guide-card-num">07</span>
+            <span class="guide-card-stage">实例与网络</span>
+            <img src="../assets/guides/instance-init-checklist.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./instance-init-checklist.html">实例刚开出来先做什么？这份初始化避坑清单直接照着走</a></h2>
+            <p>从开机前的规格/硬盘规划，到连上 SSH 后的校时、系统更新、SSH 加固和月流量防超额，一次把基础打牢。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>初始化</span><span>SSH 安全</span><span>系统校时</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="ops">
+          <div class="guide-card-media">
+            <span class="guide-card-num">08</span>
+            <span class="guide-card-stage">实例与网络</span>
+            <img src="../assets/guides/vcn-firewall-ports.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./vcn-firewall-ports.html">服务跑起来却连不上？一文搞懂 OCI 安全列表与系统双层防火墙</a></h2>
+            <p>为什么在网页配了安全规则还是访问不了 80 / 443？因为 OCI 机器外面有一层 VCN 安全列表，系统里还默认拦了一层 iptables。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>VCN 安全列表</span><span>iptables</span><span>端口放行</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="ops">
+          <div class="guide-card-media">
+            <span class="guide-card-num">09</span>
+            <span class="guide-card-stage">实例与网络</span>
+            <img src="../assets/guides/public-ip-ipv6.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./public-ip-ipv6.html">更换公网 IPv4 与开启 IPv6 全流程：控制台一步步配通</a></h2>
+            <p>公网 IP 路由不理想或需要重分地址怎么换？想给机器同时配上原生 IPv6 要改哪 5 个地方？按顺序配一遍不漏项。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>公网 IPv4</span><span>原生 IPv6</span><span>VNIC</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="ops">
+          <div class="guide-card-media">
+            <span class="guide-card-num">10</span>
+            <span class="guide-card-stage">实例与网络</span>
+            <img src="../assets/guides/vnc-rescue-recovery.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./vnc-rescue-recovery.html">SSH 连不上、防火墙锁死或系统炸了？VNC 控制台与挂载引导卷救砖指南</a></h2>
+            <p>改炸 `sshd_config`、防火墙把自己关外面、甚至 DD 重装卡住都不用慌：用官方控制台连接和引导卷挂载把机器拉回来。</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>VNC 控制台</span><span>挂载救砖</span><span>引导卷</span></div>
+            <span class="guide-read-cta">开始阅读 →</span>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=2" defer></script>
+</body>
+</html>

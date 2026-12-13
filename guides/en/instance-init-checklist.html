@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>First 5 Minutes After Launching an OCI Instance: A Practical Setup Checklist | OCI-Start</title>
+  <meta name="description" content="Key options not to miss on the Create Instance screen, plus NTP clock sync, swap for 1GB AMD VMs, SSH hygiene, and traffic guardrails.">
+  <link rel="canonical" href="https://oci.objboy.com/guides/en/instance-init-checklist.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/instance-init-checklist.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/instance-init-checklist.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/instance-init-checklist.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="First 5 Minutes After Launching an OCI Instance: A Practical Setup Checklist | OCI-Start">
+  <meta property="og:description" content="Key options not to miss on the Create Instance screen, plus NTP clock sync, swap for 1GB AMD VMs, SSH hygiene, and traffic guardrails.">
+  <meta property="og:url" content="https://oci.objboy.com/guides/en/instance-init-checklist.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/instance-init-checklist.webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="First 5 Minutes After Launching an OCI Instance: A Practical Setup Checklist | OCI-Start">
+  <meta name="twitter:description" content="Key options not to miss on the Create Instance screen, plus NTP clock sync, swap for 1GB AMD VMs, SSH hygiene, and traffic guardrails.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/instance-init-checklist.webp">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"First 5 Minutes After Launching an OCI Instance: A Practical Setup Checklist","description":"Key options not to miss on the Create Instance screen, plus NTP clock sync, swap for 1GB AMD VMs, SSH hygiene, and traffic guardrails.","image":"https://oci.objboy.com/assets/guides/instance-init-checklist.webp","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/instance-init-checklist.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Instance Init Checklist","item":"https://oci.objboy.com/guides/en/instance-init-checklist.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+  <link rel="stylesheet" href="../../styles.css?v=13">
+  <link rel="stylesheet" href="../guides.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../../" aria-label="OCI-Start home">
+        <img src="../../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../#features">Features</a>
+        <a href="../../#screenshots">Platforms</a>
+        <a href="../../#quick-start">Get Started</a>
+        <a href="../../#all-features">All Features</a>
+        <a href="./" aria-current="page">Guides</a>
+        <a href="../../#faq">FAQ</a>
+        <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer"><span>Docs</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="../instance-init-checklist.html" data-target-lang="zh" lang="zh-CN" aria-label="切换为中文">中文</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">Switch to dark theme</span>
+          <span class="sr-only label-to-light">Switch to light theme</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="Navigation menu">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="Close navigation menu" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../../#features">Features</a></li>
+          <li><a href="../../#screenshots">Platforms</a></li>
+          <li><a href="../../#quick-start">Get Started</a></li>
+          <li><a href="../../#all-features">All Features</a></li>
+          <li><a href="./">Guides</a></li>
+          <li><a href="../../#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="Guides">
+          <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Security &amp; API</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute &amp; Network</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html" aria-current="page"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>Switch guide (7 / 10)</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Security &amp; API</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute &amp; Network</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html" aria-current="page"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">Compute &amp; Network</span>
+            <span>07 / 10</span>
+            <span>6 min read</span>
+          </div>
+          <h1>First 5 Minutes After Launching an OCI Instance: A Practical Setup Checklist</h1>
+          <p class="article-summary">Key options not to miss on the Create Instance screen, plus NTP clock sync, swap for 1GB AMD VMs, SSH hygiene, and traffic guardrails.</p>
+          <figure class="article-cover">
+            <img src="../../assets/guides/instance-init-checklist.webp" width="1280" height="720" fetchpriority="high" alt="Instance Init Checklist">
+          </figure>
+          <div class="author-note">
+            <div class="author-note-label">Before we start</div>
+            <p>Once your ARM or AMD instance finally provisions, spend five minutes locking down the basics before deploying workloads. Fixing NTP drift, adding swap on 1GB micro VMs, and setting traffic alerts early saves hours of debugging later.</p>
+          </div>
+          <section class="article-section" id="before-create" tabindex="-1">
+          <h2>Three Settings to Double-Check Before Clicking Create</h2>
+          <p>Under Compute → Instances → Create instance, slow down on these three fields:</p>
+          <ul class="article-bullets"><li>Image &amp; architecture: Debian 12 or Ubuntu 22.04/24.04 Minimal are lean and predictable. For ARM (A1.Flex), make sure you select an <code>aarch64</code> image.</li><li>SSH keys: Paste your own <code>~/.ssh/id_ed25519.pub</code> public key or download the generated private key—OCI images disable password SSH by default.</li><li>Boot volume size: Keep your 200GB free-tier pool in mind (e.g., 50GB per VM) instead of giving one VM the whole quota.</li></ul>
+          </section>
+          <section class="article-section" id="first-ssh" tabindex="-1">
+          <h2>Four Quick Tasks on Your First SSH Login</h2>
+          <p>Sign in as <code>ubuntu</code> (Ubuntu) or <code>opc</code>/<code>debian</code> (Oracle Linux / Debian), then run through these steps:</p>
+          <ol class="article-steps"><li>Verify NTP time sync immediately—clock drift breaks TLS checks and OCI API signatures (401 errors).</li><li>Apply OS security updates.</li><li>Keep SSH key-only authentication enabled (if you change the SSH port, test a second session before closing the first).</li><li>On 1GB RAM AMD micro VMs, add a 2GB swap file so package upgrades or containers don't OOM-freeze the host.</li></ol>
+          <div class="guide-code"><div class="guide-code-head"><span>Baseline checks &amp; swap setup (Debian / Ubuntu)</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-6-1" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-6-1"># 1. Enable and verify NTP clock sync
+sudo timedatectl set-ntp true
+timedatectl status
+
+# 2. Update packages
+sudo apt update &amp;&amp; sudo apt upgrade -y
+
+# 3. Optional for 1GB AMD VMs: add 2GB swap
+sudo fallocate -l 2G /swapfile &amp;&amp; sudo chmod 600 /swapfile
+sudo mkswap /swapfile &amp;&amp; sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab</code></pre></div>
+          </section>
+          <section class="article-section" id="bandwidth-and-idle" tabindex="-1">
+          <h2>Guard Your Monthly Egress Allowance</h2>
+          <p>OCI includes 10 TB/month of outbound data transfer per tenancy—plenty for personal services—but runaway traffic on a PAYG account can still generate charges if left unwatched.</p>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">All-in-one instance ops in OCI-Start</p><p>Use OCI-Start for ARM/AMD boot tasks, built-in Web SSH/SFTP, one-click Cloud Agent monitoring toggles, and monthly traffic alerts with automatic shutdown.</p></aside>
+          </section>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./domain-security-alerts.html"><span class="pager-dir">← Previous</span><span class="pager-title">06 · Domain Security Notifications</span></a>
+          <a class="pager-card pager-next" href="./vcn-firewall-ports.html"><span class="pager-dir">Next →</span><span class="pager-title">08 · VCN Security Lists &amp; Ports</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="On this page">
+          <p class="reader-toc-title">On this page</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#before-create">Three Settings to Double-Check Before Clicking Create</a>
+            <a href="#first-ssh">Four Quick Tasks on Your First SSH Login</a>
+            <a href="#bandwidth-and-idle">Guard Your Monthly Egress Allowance</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../../">Home</a>
+          <a href="./">Guides</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>Released under the Apache-2.0 License · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="../guides.js?v=2" defer></script>
+</body>
+</html>

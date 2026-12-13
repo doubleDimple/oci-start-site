@@ -48,7 +48,7 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
   <link rel="stylesheet" href="./styles.css?v=13">
-  <link rel="stylesheet" href="./sections.css?v=14">
+  <link rel="stylesheet" href="./sections.css?v=15">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -62,6 +62,7 @@
         <a href="#screenshots" data-i18n="nav.shots">Platforms</a>
         <a href="#quick-start" data-i18n="nav.start">Get Started</a>
         <a href="#all-features" data-i18n="nav.all">All Features</a>
+        <a href="#guides" data-i18n="nav.guides">Guides</a>
         <a href="#faq" data-i18n="nav.faq">FAQ</a>
         <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" data-href-en="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" data-href-zh="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span data-i18n="nav.docs">Docs</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
       </nav>
@@ -97,6 +98,7 @@
           <li><a href="#screenshots" data-i18n="nav.shots">Platforms</a></li>
           <li><a href="#quick-start" data-i18n="nav.start">Get Started</a></li>
           <li><a href="#all-features" data-i18n="nav.all">All Features</a></li>
+          <li><a href="./guides/en/" data-href-en="./guides/en/" data-href-zh="./guides/" data-i18n="nav.guides">Guides</a></li>
           <li><a href="#community" data-i18n="com.title">Community</a></li>
           <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
         </ul>
@@ -645,8 +647,97 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
       </div>
     </section>
 
+    <!-- ========== OCI Console Field Guides ========== -->
+    <section class="section" id="guides" tabindex="-1" aria-labelledby="guides-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="chapter-heading"><span class="eyebrow" lang="en">FIELD GUIDES</span>
+          <h2 id="guides-title" data-i18n="guides.title">OCI console field guides</h2></div>
+          <div class="guides-head-side">
+            <p data-i18n="guides.lead">Ten original, zero-fluff walkthroughs covering the real Oracle Cloud console pitfalls—from Free Tier quotas and MFA to API keys, firewalls, IPv6, and boot volume rescue.</p>
+            <a class="text-link guides-all-link" href="./guides/en/" data-href-en="./guides/en/" data-href-zh="./guides/"><span data-i18n="guides.viewAll">Browse all 10 guides</span> <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+          </div>
+        </div>
+
+        <div class="guides-featured">
+          <article class="guide-preview-card">
+            <div class="guide-preview-media">
+              <span class="guide-preview-num">01</span>
+              <img src="./assets/guides/concepts-free-tier.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="guide-preview-body">
+              <h3><a class="guide-preview-link" href="./guides/en/concepts-free-tier.html" data-href-en="./guides/en/concepts-free-tier.html" data-href-zh="./guides/concepts-free-tier.html" data-i18n="guides.f1Title">Core concepts &amp; Free Tier math</a></h3>
+              <p data-i18n="guides.f1Desc">Tenancy, compartments, ADs, PAYG vs. Free Tier, and how to split your 200GB boot volume budget cleanly.</p>
+            </div>
+            <footer>
+              <span data-i18n="guides.sBasics">Basics</span>
+              <span class="guide-preview-arrow" aria-hidden="true">→</span>
+            </footer>
+          </article>
+
+          <article class="guide-preview-card">
+            <div class="guide-preview-media">
+              <span class="guide-preview-num">05</span>
+              <img src="./assets/guides/api-key-least-privilege.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="guide-preview-body">
+              <h3><a class="guide-preview-link" href="./guides/en/api-key-least-privilege.html" data-href-en="./guides/en/api-key-least-privilege.html" data-href-zh="./guides/api-key-least-privilege.html" data-i18n="guides.f2Title">API keys &amp; least-privilege policies</a></h3>
+              <p data-i18n="guides.f2Desc">Generate API keys, lock permissions down with IAM policies, and fix the two most common 401 auth errors.</p>
+            </div>
+            <footer>
+              <span data-i18n="guides.sSecurity">Security &amp; API</span>
+              <span class="guide-preview-arrow" aria-hidden="true">→</span>
+            </footer>
+          </article>
+
+          <article class="guide-preview-card">
+            <div class="guide-preview-media">
+              <span class="guide-preview-num">08</span>
+              <img src="./assets/guides/vcn-firewall-ports.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="guide-preview-body">
+              <h3><a class="guide-preview-link" href="./guides/en/vcn-firewall-ports.html" data-href-en="./guides/en/vcn-firewall-ports.html" data-href-zh="./guides/vcn-firewall-ports.html" data-i18n="guides.f3Title">VCN security lists &amp; guest firewall</a></h3>
+              <p data-i18n="guides.f3Desc">Why open VCN ports still time out—how cloud Security Lists and OS iptables rules work together.</p>
+            </div>
+            <footer>
+              <span data-i18n="guides.sOps">Compute &amp; Network</span>
+              <span class="guide-preview-arrow" aria-hidden="true">→</span>
+            </footer>
+          </article>
+        </div>
+
+        <div class="guides-syllabus">
+          <div class="syllabus-col">
+            <h3 data-i18n="guides.col1">Stage 1 · Basics</h3>
+            <ol>
+              <li><a href="./guides/en/concepts-free-tier.html" data-href-en="./guides/en/concepts-free-tier.html" data-href-zh="./guides/concepts-free-tier.html"><span>01</span><span data-i18n="guides.g01">Core concepts, tiers &amp; 200GB quota math</span></a></li>
+              <li><a href="./guides/en/region-speed-test.html" data-href-en="./guides/en/region-speed-test.html" data-href-zh="./guides/region-speed-test.html"><span>02</span><span data-i18n="guides.g02">Picking a Home Region &amp; latency testing</span></a></li>
+            </ol>
+          </div>
+          <div class="syllabus-col">
+            <h3 data-i18n="guides.col2">Stage 2 · Security &amp; API</h3>
+            <ol>
+              <li><a href="./guides/en/iam-password-policy.html" data-href-en="./guides/en/iam-password-policy.html" data-href-zh="./guides/iam-password-policy.html"><span>03</span><span data-i18n="guides.g03">IAM admins &amp; 120-day password expiry</span></a></li>
+              <li><a href="./guides/en/mfa-bypass-code.html" data-href-en="./guides/en/mfa-bypass-code.html" data-href-zh="./guides/mfa-bypass-code.html"><span>04</span><span data-i18n="guides.g04">TOTP, email MFA &amp; offline bypass codes</span></a></li>
+              <li><a href="./guides/en/api-key-least-privilege.html" data-href-en="./guides/en/api-key-least-privilege.html" data-href-zh="./guides/api-key-least-privilege.html"><span>05</span><span data-i18n="guides.g05">API keys, least privilege &amp; 401 fixes</span></a></li>
+              <li><a href="./guides/en/domain-security-alerts.html" data-href-en="./guides/en/domain-security-alerts.html" data-href-zh="./guides/domain-security-alerts.html"><span>06</span><span data-i18n="guides.g06">Identity Domain security notifications</span></a></li>
+            </ol>
+          </div>
+          <div class="syllabus-col">
+            <h3 data-i18n="guides.col3">Stage 3 · Compute &amp; Network</h3>
+            <ol>
+              <li><a href="./guides/en/instance-init-checklist.html" data-href-en="./guides/en/instance-init-checklist.html" data-href-zh="./guides/instance-init-checklist.html"><span>07</span><span data-i18n="guides.g07">First 5 minutes after launching an instance</span></a></li>
+              <li><a href="./guides/en/vcn-firewall-ports.html" data-href-en="./guides/en/vcn-firewall-ports.html" data-href-zh="./guides/vcn-firewall-ports.html"><span>08</span><span data-i18n="guides.g08">VCN Security Lists &amp; OS firewall ports</span></a></li>
+              <li><a href="./guides/en/public-ip-ipv6.html" data-href-en="./guides/en/public-ip-ipv6.html" data-href-zh="./guides/public-ip-ipv6.html"><span>09</span><span data-i18n="guides.g09">Rotating public IPv4 &amp; native IPv6 setup</span></a></li>
+              <li><a href="./guides/en/vnc-rescue-recovery.html" data-href-en="./guides/en/vnc-rescue-recovery.html" data-href-zh="./guides/vnc-rescue-recovery.html"><span>10</span><span data-i18n="guides.g10">VNC console &amp; boot volume rescue</span></a></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ========== Community ========== -->
-    <section class="section" id="community" tabindex="-1" aria-labelledby="community-title">
+    <section class="section section-alt" id="community" tabindex="-1" aria-labelledby="community-title">
       <div class="container">
         <div class="section-head">
           <div class="chapter-heading"><span class="eyebrow" lang="en">OPEN SOURCE</span>
@@ -687,7 +778,7 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
     </section>
 
     <!-- ========== FAQ ========== -->
-    <section class="section section-alt" id="faq" tabindex="-1" aria-labelledby="faq-title">
+    <section class="section" id="faq" tabindex="-1" aria-labelledby="faq-title">
       <div class="container">
         <div class="section-head">
           <div class="chapter-heading"><span class="eyebrow" lang="en">FAQ</span>
@@ -758,6 +849,7 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
       <div class="footer-mast">
         <a class="footer-logo" href="#top" aria-label="OCI-Start home" data-i18n-aria="aria.home"><img src="./assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
       <p class="footer-links">
+        <a href="./guides/en/" data-href-en="./guides/en/" data-href-zh="./guides/" data-i18n="nav.guides">Guides</a>
         <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/doubleDimple/oci-start/releases" target="_blank" rel="noopener noreferrer" data-i18n="nav.releases">Changelog</a>
         <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer" data-i18n="foot.issues">Issues</a>
@@ -770,6 +862,6 @@ docker logs -f oci-start   <span class="c">#</span> <span class="c" data-i18n="c
     </div>
   </footer>
 
-  <script src="./app.js?v=16" defer></script>
+  <script src="./app.js?v=17" defer></script>
 </body>
 </html>

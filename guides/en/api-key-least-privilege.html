@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>Creating OCI API Keys &amp; Least-Privilege Policies (Stop Handing Out Root Keys) | OCI-Start</title>
+  <meta name="description" content="Generate an OCI API key pair, grab the exact config block, lock API access down to compute/networking with an IAM policy, and fix the two most common 401 errors.">
+  <link rel="canonical" href="https://oci.objboy.com/guides/en/api-key-least-privilege.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/api-key-least-privilege.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/api-key-least-privilege.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/api-key-least-privilege.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Creating OCI API Keys &amp; Least-Privilege Policies (Stop Handing Out Root Keys) | OCI-Start">
+  <meta property="og:description" content="Generate an OCI API key pair, grab the exact config block, lock API access down to compute/networking with an IAM policy, and fix the two most common 401 errors.">
+  <meta property="og:url" content="https://oci.objboy.com/guides/en/api-key-least-privilege.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/api-key-least-privilege.webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Creating OCI API Keys &amp; Least-Privilege Policies (Stop Handing Out Root Keys) | OCI-Start">
+  <meta name="twitter:description" content="Generate an OCI API key pair, grab the exact config block, lock API access down to compute/networking with an IAM policy, and fix the two most common 401 errors.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/api-key-least-privilege.webp">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Creating OCI API Keys & Least-Privilege Policies (Stop Handing Out Root Keys)","description":"Generate an OCI API key pair, grab the exact config block, lock API access down to compute/networking with an IAM policy, and fix the two most common 401 errors.","image":"https://oci.objboy.com/assets/guides/api-key-least-privilege.webp","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/api-key-least-privilege.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"API Keys & Least Privilege","item":"https://oci.objboy.com/guides/en/api-key-least-privilege.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+  <link rel="stylesheet" href="../../styles.css?v=13">
+  <link rel="stylesheet" href="../guides.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../../" aria-label="OCI-Start home">
+        <img src="../../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../#features">Features</a>
+        <a href="../../#screenshots">Platforms</a>
+        <a href="../../#quick-start">Get Started</a>
+        <a href="../../#all-features">All Features</a>
+        <a href="./" aria-current="page">Guides</a>
+        <a href="../../#faq">FAQ</a>
+        <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer"><span>Docs</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="../api-key-least-privilege.html" data-target-lang="zh" lang="zh-CN" aria-label="切换为中文">中文</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">Switch to dark theme</span>
+          <span class="sr-only label-to-light">Switch to light theme</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="Navigation menu">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="Close navigation menu" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../../#features">Features</a></li>
+          <li><a href="../../#screenshots">Platforms</a></li>
+          <li><a href="../../#quick-start">Get Started</a></li>
+          <li><a href="../../#all-features">All Features</a></li>
+          <li><a href="./">Guides</a></li>
+          <li><a href="../../#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="Guides">
+          <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Security &amp; API</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html" aria-current="page"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute &amp; Network</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>Switch guide (5 / 10)</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Security &amp; API</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html" aria-current="page"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute &amp; Network</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">Security &amp; API</span>
+            <span>05 / 10</span>
+            <span>7 min read</span>
+          </div>
+          <h1>Creating OCI API Keys &amp; Least-Privilege Policies (Stop Handing Out Root Keys)</h1>
+          <p class="article-summary">Generate an OCI API key pair, grab the exact config block, lock API access down to compute/networking with an IAM policy, and fix the two most common 401 errors.</p>
+          <figure class="article-cover">
+            <img src="../../assets/guides/api-key-least-privilege.webp" width="1280" height="720" fetchpriority="high" alt="API Keys &amp; Least Privilege">
+          </figure>
+          <div class="author-note">
+            <div class="author-note-label">Before we start</div>
+            <p>Any automation tool needs an OCI API key—but exporting an Administrator API key means anyone who steals that file owns your whole tenancy. Scoping a dedicated least-privilege API user takes five minutes and eliminates that blast radius.</p>
+          </div>
+          <section class="article-section" id="generate-key" tabindex="-1">
+          <h2>Step 1: Generate an API Key Pair in the Console</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Profile Avatar</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">User settings</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">API keys</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Add API key</span></div>
+          <p>Follow the path above (or go through Identity &amp; Security → Domains → Users → select your user → API keys):</p>
+          <ol class="article-steps"><li>Choose Generate API key pair and click Download private key to save the <code>.pem</code> file (you cannot download it again later).</li><li>Click Add. Copy the entire Configuration file preview shown in the dialog.</li><li>Double-check that you have all five essentials: <code>user</code>, <code>fingerprint</code>, <code>tenancy</code>, <code>region</code>, and the full private key text.</li></ol>
+          <div class="guide-code"><div class="guide-code-head"><span>Sample OCI API Config Block</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-4-0" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-4-0">[DEFAULT]
+user=ocid1.user.oc1..aaaaaaaa...
+fingerprint=aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99
+tenancy=ocid1.tenancy.oc1..aaaaaaaa...
+region=ap-tokyo-1
+key_file=~/.oci/oci_api_key.pem</code></pre></div>
+          </section>
+          <section class="article-section" id="least-privilege" tabindex="-1">
+          <h2>Step 2: Scope a Dedicated Least-Privilege API User</h2>
+          <p>An admin API key can reset passwords and create new admins; everyday instance management, IP swaps, and metrics never need IAM write access. Lock it down in three steps:</p>
+          <ol class="article-steps"><li>Create a standard user in the Default domain (for example <code>oci-ops-api</code>) and keep it OUT of the Administrators group.</li><li>Create a group (such as <code>oci-ops-group</code>) and add that user to it.</li><li>Under Identity &amp; Security → Policies (in the root compartment), attach statements only for compute, networking, volumes, and read-only telemetry—never <code>manage users</code> or <code>manage groups</code>.</li></ol>
+          <div class="guide-code"><div class="guide-code-head"><span>Sample Scoped IAM Policy</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-4-1" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-4-1">Allow group oci-ops-group to manage instance-family in tenancy
+Allow group oci-ops-group to manage virtual-network-family in tenancy
+Allow group oci-ops-group to manage volume-family in tenancy
+Allow group oci-ops-group to read metrics in tenancy
+Allow group oci-ops-group to read usage-reports in tenancy</code></pre></div>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">One-click scoped API user in OCI-Start</p><p>OCI-Start can create a dedicated least-privilege API user, group, and IAM policy for you automatically during or after tenant import—then you can safely delete the administrator's API key in the OCI console.</p></aside>
+          </section>
+          <section class="article-section" id="fix-401" tabindex="-1">
+          <h2>Stuck on 401 / Unauthorized After Importing?</h2>
+          <p>Nine times out of ten, it is one of these two culprits:</p>
+          <ul class="article-bullets"><li>Mismatched or truncated key: Make sure both <code>-----BEGIN PRIVATE KEY-----</code> and <code>-----END PRIVATE KEY-----</code> lines are intact and that the <code>fingerprint</code> matches the public key uploaded in OCI.</li><li>Server clock skew: OCI signs every request with a timestamp. If your host clock drifts by more than a few minutes, OCI rejects every call with 401. Check <code>timedatectl status</code> and enable NTP (<code>timedatectl set-ntp true</code>).</li></ul>
+          </section>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./mfa-bypass-code.html"><span class="pager-dir">← Previous</span><span class="pager-title">04 · MFA &amp; Bypass Codes</span></a>
+          <a class="pager-card pager-next" href="./domain-security-alerts.html"><span class="pager-dir">Next →</span><span class="pager-title">06 · Domain Security Notifications</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="On this page">
+          <p class="reader-toc-title">On this page</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#generate-key">Step 1: Generate an API Key Pair in the Console</a>
+            <a href="#least-privilege">Step 2: Scope a Dedicated Least-Privilege API User</a>
+            <a href="#fix-401">Stuck on 401 / Unauthorized After Importing?</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../../">Home</a>
+          <a href="./">Guides</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>Released under the Apache-2.0 License · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="../guides.js?v=2" defer></script>
+</body>
+</html>

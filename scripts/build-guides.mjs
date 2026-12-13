@@ -1,0 +1,604 @@
+#!/usr/bin/env node
+/**
+ * Static SEO HTML generator for OCI-Start Field Guides.
+ * Generates standalone crawlable HTML pages for both ZH (/guides/*.html)
+ * and EN (/guides/en/*.html), plus /sitemap.xml and /robots.txt.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const SITE_ORIGIN = "https://oci.objboy.com";
+const LASTMOD = new Date().toISOString().slice(0, 10);
+
+const p1 = fs.readFileSync(path.join(ROOT, "guides/guides-data-part1.js"), "utf8");
+const p2 = fs.readFileSync(path.join(ROOT, "guides/guides-data-part2.js"), "utf8");
+const sandbox = {};
+new Function("window", `${p1}\n${p2}`)(sandbox);
+const GUIDES = sandbox.OCI_GUIDES || [];
+
+const STAGES = ["basics", "security", "ops"];
+
+const UI = {
+  zh: {
+    htmlLang: "zh-CN",
+    indexTitle: "甲骨文云控制台实战指南 | OCI-Start",
+    indexDesc: "面向甲骨文云用户的 10 篇原创避坑实战教程：覆盖免费额度规划、IAM 与 120 天密码策略、MFA 与绕过码、最小权限 API 密钥、VCN 安全列表、IPv6 与 VNC 救砖排错。",
+    skip: "跳到主要内容",
+    homeAria: "OCI-Start 首页",
+    navAria: "主导航",
+    drawerAria: "导航菜单",
+    mobileNavAria: "移动导航",
+    openMenuAria: "打开导航菜单",
+    closeMenuAria: "关闭导航菜单",
+    navFeatures: "功能概览",
+    navShots: "使用平台",
+    navStart: "快速开始",
+    navAll: "功能清单",
+    navGuides: "实战教程",
+    navFaq: "常见问题",
+    navDocs: "文档",
+    docsHref: "https://github.com/doubleDimple/oci-start#readme",
+    toDark: "切换到深色主题",
+    toLight: "切换到浅色主题",
+    switchLangLabel: "EN",
+    switchLangAria: "Switch to English",
+    switchLangCode: "en",
+    footHome: "返回首页",
+    footCopy: "基于 Apache-2.0 协议发布 · Copyright © 2024–present",
+    heroEyebrow: "OCI FIELD GUIDES",
+    heroTitle: "甲骨文云控制台实战指南",
+    heroLead: "按日常上手顺序手写的 10 篇原创避坑笔记：不讲空话，只写控制台里最容易踩坑、也最常用的实战步骤，并顺带标出哪些操作在 OCI-Start 里可以直接一步省事搞定。",
+    stat1: "篇原创实战",
+    stat2: "3 个进阶阶段",
+    stat3: "独立静态页 · 中英双语",
+    filterLabel: "按阶段筛选教程",
+    filterAll: "全部篇章",
+    stages: { basics: "入门基础", security: "安全与 API", ops: "实例与网络" },
+    countTpl: "共 {n} / {total} 篇",
+    readTime: "约 {m} 分钟阅读",
+    readCta: "开始阅读 →",
+    backToAll: "← 返回全部 10 篇目录",
+    chaptersTpl: "切换章节（{n} / {total}）",
+    authorNote: "写在前面",
+    tocTitle: "本篇目录",
+    prevLabel: "← 上一篇",
+    nextLabel: "下一篇 →",
+    copyBtn: "复制",
+    copyOk: "已复制",
+    copyFail: "复制失败",
+    crumbHome: "首页",
+    crumbGuides: "实战教程",
+  },
+  en: {
+    htmlLang: "en",
+    indexTitle: "Oracle Cloud Console Field Guides | OCI-Start",
+    indexDesc: "Ten original hands-on Oracle Cloud console guides covering Free Tier quotas, IAM, MFA, least-privilege API keys, VCN firewalls, native IPv6, and boot volume rescue.",
+    skip: "Skip to main content",
+    homeAria: "OCI-Start home",
+    navAria: "Main",
+    drawerAria: "Navigation menu",
+    mobileNavAria: "Mobile navigation",
+    openMenuAria: "Open navigation menu",
+    closeMenuAria: "Close navigation menu",
+    navFeatures: "Features",
+    navShots: "Platforms",
+    navStart: "Get Started",
+    navAll: "All Features",
+    navGuides: "Guides",
+    navFaq: "FAQ",
+    navDocs: "Docs",
+    docsHref: "https://github.com/doubleDimple/oci-start/blob/master/README.en.md",
+    toDark: "Switch to dark theme",
+    toLight: "Switch to light theme",
+    switchLangLabel: "中文",
+    switchLangAria: "切换为中文",
+    switchLangCode: "zh",
+    footHome: "Home",
+    footCopy: "Released under the Apache-2.0 License · Copyright © 2024–present",
+    heroEyebrow: "OCI FIELD GUIDES",
+    heroTitle: "Oracle Cloud Console Field Guides",
+    heroLead: "Ten original, zero-fluff walkthroughs ordered the way you actually set up a tenancy—covering the real gotchas inside the OCI console and where OCI-Start saves you clicks.",
+    stat1: "original guides",
+    stat2: "3 clear stages",
+    stat3: "Standalone pages · EN / ZH",
+    filterLabel: "Filter guides by stage",
+    filterAll: "All guides",
+    stages: { basics: "Basics", security: "Security & API", ops: "Compute & Network" },
+    countTpl: "Showing {n} / {total} guides",
+    readTime: "{m} min read",
+    readCta: "Read guide →",
+    backToAll: "← Back to all 10 guides",
+    chaptersTpl: "Switch guide ({n} / {total})",
+    authorNote: "Before we start",
+    tocTitle: "On this page",
+    prevLabel: "← Previous",
+    nextLabel: "Next →",
+    copyBtn: "Copy",
+    copyOk: "Copied",
+    copyFail: "Failed",
+    crumbHome: "Home",
+    crumbGuides: "Guides",
+  },
+};
+
+function esc(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function formatInline(str) {
+  let safe = esc(str);
+  safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+  safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  return safe;
+}
+
+function renderShell({ lang, title, description, canonicalUrl, altZhUrl, altEnUrl, ogType, ogImage, jsonLd, altSwitchHref, mainHtml }) {
+  const t = UI[lang];
+  const rootPrefix = lang === "en" ? "../../" : "../";
+  const guidesCssHref = lang === "en" ? "../guides.css?v=2" : "./guides.css?v=2";
+  const guidesJsHref = lang === "en" ? "../guides.js?v=2" : "./guides.js?v=2";
+  const homeHref = rootPrefix;
+  const guidesIndexHref = "./";
+
+  return `<!DOCTYPE html>
+<html lang="${t.htmlLang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${esc(canonicalUrl)}">
+  <link rel="alternate" hreflang="zh-CN" href="${esc(altZhUrl)}">
+  <link rel="alternate" hreflang="en" href="${esc(altEnUrl)}">
+  <link rel="alternate" hreflang="x-default" href="${esc(altZhUrl)}">
+  <meta property="og:type" content="${esc(ogType)}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${esc(canonicalUrl)}">
+  <meta property="og:image" content="${esc(ogImage)}">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${esc(ogImage)}">
+  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+  <link rel="icon" type="image/svg+xml" href="${rootPrefix}favicon.svg?v=2">
+  <link rel="stylesheet" href="${rootPrefix}styles.css?v=13">
+  <link rel="stylesheet" href="${guidesCssHref}">
+</head>
+<body>
+  <a class="skip-link" href="#main">${esc(t.skip)}</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="${homeHref}" aria-label="${esc(t.homeAria)}">
+        <img src="${rootPrefix}assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="${esc(t.navAria)}">
+        <a href="${homeHref}#features">${esc(t.navFeatures)}</a>
+        <a href="${homeHref}#screenshots">${esc(t.navShots)}</a>
+        <a href="${homeHref}#quick-start">${esc(t.navStart)}</a>
+        <a href="${homeHref}#all-features">${esc(t.navAll)}</a>
+        <a href="${guidesIndexHref}" aria-current="page">${esc(t.navGuides)}</a>
+        <a href="${homeHref}#faq">${esc(t.navFaq)}</a>
+        <a href="${t.docsHref}" target="_blank" rel="noopener noreferrer"><span>${esc(t.navDocs)}</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="${esc(altSwitchHref)}" data-target-lang="${t.switchLangCode}" lang="${t.switchLangCode === "zh" ? "zh-CN" : "en"}" aria-label="${esc(t.switchLangAria)}">${esc(t.switchLangLabel)}</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">${esc(t.toDark)}</span>
+          <span class="sr-only label-to-light">${esc(t.toLight)}</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="${esc(t.openMenuAria)}" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="${esc(t.drawerAria)}">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="${esc(t.mobileNavAria)}">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="${rootPrefix}assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="${esc(t.closeMenuAria)}" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="${homeHref}#features">${esc(t.navFeatures)}</a></li>
+          <li><a href="${homeHref}#screenshots">${esc(t.navShots)}</a></li>
+          <li><a href="${homeHref}#quick-start">${esc(t.navStart)}</a></li>
+          <li><a href="${homeHref}#all-features">${esc(t.navAll)}</a></li>
+          <li><a href="${guidesIndexHref}">${esc(t.navGuides)}</a></li>
+          <li><a href="${homeHref}#faq">${esc(t.navFaq)}</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="${t.docsHref}" target="_blank" rel="noopener noreferrer">${esc(t.navDocs)}</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      ${mainHtml}
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="${homeHref}" aria-label="${esc(t.homeAria)}"><img src="${rootPrefix}assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="${homeHref}">${esc(t.footHome)}</a>
+          <a href="${guidesIndexHref}">${esc(t.navGuides)}</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>${esc(t.footCopy)}</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="${guidesJsHref}" defer></script>
+</body>
+</html>
+`;
+}
+
+function imgRelPath(guide, lang) {
+  const filename = path.basename(guide.image);
+  return (lang === "en" ? "../../assets/guides/" : "../assets/guides/") + filename;
+}
+
+function imgAbsUrl(guide) {
+  return `${SITE_ORIGIN}/assets/guides/${path.basename(guide.image)}`;
+}
+
+function buildSidebar(lang, currentId) {
+  const t = UI[lang];
+  return STAGES.map((st) => {
+    const items = GUIDES.filter((g) => g.stage === st)
+      .map((g) => {
+        const d = g[lang];
+        const currentAttr = g.id === currentId ? ' aria-current="page"' : "";
+        return `<li><a class="sidebar-link" href="./${esc(g.id)}.html"${currentAttr}><span class="s-num">${esc(g.num)}</span><span>${esc(d.shortTitle)}</span></a></li>`;
+      })
+      .join("\n            ");
+    return `<div class="sidebar-group">
+          <p class="sidebar-group-title">${esc(t.stages[st])}</p>
+          <ul class="sidebar-list">
+            ${items}
+          </ul>
+        </div>`;
+  }).join("\n        ");
+}
+
+function generateIndexPage(lang) {
+  const t = UI[lang];
+  const counts = { all: GUIDES.length, basics: 0, security: 0, ops: 0 };
+  GUIDES.forEach((g) => { counts[g.stage] += 1; });
+
+  const filters = [
+    { id: "all", label: t.filterAll, count: counts.all },
+    { id: "basics", label: t.stages.basics, count: counts.basics },
+    { id: "security", label: t.stages.security, count: counts.security },
+    { id: "ops", label: t.stages.ops, count: counts.ops },
+  ]
+    .map(
+      (f) =>
+        `<button type="button" class="guides-filter-btn" data-stage="${f.id}" aria-pressed="${f.id === "all" ? "true" : "false"}"><span>${esc(f.label)}</span><span class="filter-badge">${f.count}</span></button>`
+    )
+    .join("\n          ");
+
+  const cards = GUIDES.map((g) => {
+    const d = g[lang];
+    const tags = d.tags.map((tag) => `<span>${esc(tag)}</span>`).join("");
+    return `<article class="guide-card" data-stage="${g.stage}">
+          <div class="guide-card-media">
+            <span class="guide-card-num">${esc(g.num)}</span>
+            <span class="guide-card-stage">${esc(t.stages[g.stage])}</span>
+            <img src="${esc(imgRelPath(g, lang))}" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./${esc(g.id)}.html">${esc(d.title)}</a></h2>
+            <p>${esc(d.summary)}</p>
+          </div>
+          <footer>
+            <div class="guide-tags">${tags}</div>
+            <span class="guide-read-cta">${esc(t.readCta)}</span>
+          </footer>
+        </article>`;
+  }).join("\n        ");
+
+  const countText = t.countTpl.replace("{n}", String(GUIDES.length)).replace("{total}", String(GUIDES.length));
+  const mainHtml = `<header class="guides-hero">
+        <div class="guides-hero-copy">
+          <span class="eyebrow" lang="en">${esc(t.heroEyebrow)}</span>
+          <h1>${esc(t.heroTitle)}</h1>
+          <p>${esc(t.heroLead)}</p>
+        </div>
+        <div class="guides-hero-meta">
+          <span class="guides-stat-chip"><b>${GUIDES.length}</b> ${esc(t.stat1)}</span>
+          <span class="guides-stat-chip">${esc(t.stat2)}</span>
+          <span class="guides-stat-chip">${esc(t.stat3)}</span>
+        </div>
+      </header>
+      <div class="guides-toolbar">
+        <div class="guides-filters" id="stageFilters" role="group" aria-label="${esc(t.filterLabel)}">
+          ${filters}
+        </div>
+        <p class="guides-count" id="guidesCount" data-tpl="${esc(t.countTpl)}" aria-live="polite">${esc(countText)}</p>
+      </div>
+      <div class="guides-grid" id="guidesGrid">
+        ${cards}
+      </div>`;
+
+  const altZhUrl = `${SITE_ORIGIN}/guides/`;
+  const altEnUrl = `${SITE_ORIGIN}/guides/en/`;
+  const canonicalUrl = lang === "zh" ? altZhUrl : altEnUrl;
+  const altSwitchHref = lang === "zh" ? "./en/" : "../";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: t.heroTitle,
+    description: t.indexDesc,
+    url: canonicalUrl,
+    inLanguage: t.htmlLang,
+    hasPart: GUIDES.map((g) => ({
+      "@type": "TechArticle",
+      headline: g[lang].title,
+      url: `${canonicalUrl}${g.id}.html`,
+    })),
+  };
+
+  return renderShell({
+    lang,
+    title: t.indexTitle,
+    description: t.indexDesc,
+    canonicalUrl,
+    altZhUrl,
+    altEnUrl,
+    ogType: "website",
+    ogImage: imgAbsUrl(GUIDES[0]),
+    jsonLd,
+    altSwitchHref,
+    mainHtml,
+  });
+}
+
+function generateArticlePage(guide, idx, lang) {
+  const t = UI[lang];
+  const d = guide[lang];
+  const sidebarHtml = buildSidebar(lang, guide.id);
+  const tocHtml = d.sections
+    .map((sec) => `<a href="#${esc(sec.id)}">${esc(sec.heading)}</a>`)
+    .join("\n            ");
+
+  const sectionsHtml = d.sections
+    .map((sec, sIdx) => {
+      const parts = [`<section class="article-section" id="${esc(sec.id)}" tabindex="-1">`];
+      parts.push(`<h2>${esc(sec.heading)}</h2>`);
+      if (sec.consolePath && sec.consolePath.length) {
+        const crumbs = sec.consolePath
+          .map((step) => `<span class="console-path-step">${esc(step)}</span>`)
+          .join('<span class="console-path-sep" aria-hidden="true">→</span>');
+        parts.push(`<div class="console-path" aria-label="Console path">${crumbs}</div>`);
+      }
+      (sec.paragraphs || []).forEach((p) => {
+        parts.push(`<p>${formatInline(p)}</p>`);
+      });
+      if (sec.list && sec.list.length) {
+        parts.push(
+          `<ul class="article-bullets">${sec.list.map((item) => `<li>${formatInline(item)}</li>`).join("")}</ul>`
+        );
+      }
+      if (sec.steps && sec.steps.length) {
+        parts.push(
+          `<ol class="article-steps">${sec.steps.map((step) => `<li>${formatInline(step)}</li>`).join("")}</ol>`
+        );
+      }
+      if (sec.code) {
+        const codeId = `guide-code-${idx}-${sIdx}`;
+        parts.push(
+          `<div class="guide-code">` +
+            `<div class="guide-code-head">` +
+              `<span>${esc(sec.code.label || "bash")}</span>` +
+              `<button type="button" class="guide-copy-btn" data-copy-target="${codeId}" data-label-copy="${esc(t.copyBtn)}" data-label-ok="${esc(t.copyOk)}" data-label-fail="${esc(t.copyFail)}">${esc(t.copyBtn)}</button>` +
+            `</div>` +
+            `<pre><code id="${codeId}">${esc(sec.code.content)}</code></pre>` +
+          `</div>`
+        );
+      }
+      if (sec.callout) {
+        parts.push(
+          `<aside class="guide-callout" data-type="${esc(sec.callout.type || "tip")}">` +
+            `<p class="guide-callout-title">${esc(sec.callout.title)}</p>` +
+            `<p>${formatInline(sec.callout.text)}</p>` +
+          `</aside>`
+        );
+      }
+      parts.push("</section>");
+      return parts.join("\n          ");
+    })
+    .join("\n          ");
+
+  const prev = idx > 0 ? GUIDES[idx - 1] : null;
+  const next = idx < GUIDES.length - 1 ? GUIDES[idx + 1] : null;
+  const pagerParts = ['<nav class="article-pager" aria-label="Guide pagination">'];
+  if (prev) {
+    pagerParts.push(
+      `<a class="pager-card pager-prev" href="./${esc(prev.id)}.html">` +
+        `<span class="pager-dir">${esc(t.prevLabel)}</span>` +
+        `<span class="pager-title">${esc(`${prev.num} · ${prev[lang].shortTitle}`)}</span>` +
+      `</a>`
+    );
+  }
+  if (next) {
+    pagerParts.push(
+      `<a class="pager-card pager-next" href="./${esc(next.id)}.html">` +
+        `<span class="pager-dir">${esc(t.nextLabel)}</span>` +
+        `<span class="pager-title">${esc(`${next.num} · ${next[lang].shortTitle}`)}</span>` +
+      `</a>`
+    );
+  }
+  pagerParts.push("</nav>");
+
+  const chaptersText = t.chaptersTpl.replace("{n}", String(idx + 1)).replace("{total}", String(GUIDES.length));
+  const readTimeText = t.readTime.replace("{m}", String(guide.readMin));
+
+  const mainHtml = `<div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="${esc(t.navGuides)}">
+          <a class="sidebar-back" href="./">${esc(t.backToAll)}</a>
+          ${sidebarHtml}
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>${esc(chaptersText)}</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">${esc(t.backToAll)}</a>
+              ${sidebarHtml}
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">${esc(t.stages[guide.stage])}</span>
+            <span>${esc(guide.num)} / ${GUIDES.length}</span>
+            <span>${esc(readTimeText)}</span>
+          </div>
+          <h1>${esc(d.title)}</h1>
+          <p class="article-summary">${esc(d.summary)}</p>
+          <figure class="article-cover">
+            <img src="${esc(imgRelPath(guide, lang))}" width="1280" height="720" fetchpriority="high" alt="${esc(d.shortTitle)}">
+          </figure>
+          <div class="author-note">
+            <div class="author-note-label">${esc(t.authorNote)}</div>
+            <p>${formatInline(d.note)}</p>
+          </div>
+          ${sectionsHtml}
+          ${pagerParts.join("\n          ")}
+        </article>
+        <aside class="reader-toc" aria-label="${esc(t.tocTitle)}">
+          <p class="reader-toc-title">${esc(t.tocTitle)}</p>
+          <nav class="toc-nav" id="articleToc">
+            ${tocHtml}
+          </nav>
+        </aside>
+      </div>`;
+
+  const altZhUrl = `${SITE_ORIGIN}/guides/${guide.id}.html`;
+  const altEnUrl = `${SITE_ORIGIN}/guides/en/${guide.id}.html`;
+  const canonicalUrl = lang === "zh" ? altZhUrl : altEnUrl;
+  const altSwitchHref = lang === "zh" ? `./en/${guide.id}.html` : `../${guide.id}.html`;
+  const guidesHubUrl = lang === "zh" ? `${SITE_ORIGIN}/guides/` : `${SITE_ORIGIN}/guides/en/`;
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: d.title,
+      description: d.summary,
+      image: imgAbsUrl(guide),
+      inLanguage: t.htmlLang,
+      datePublished: LASTMOD,
+      dateModified: LASTMOD,
+      author: { "@type": "Person", name: "doubleDimple", url: "https://github.com/doubleDimple" },
+      publisher: { "@type": "Organization", name: "OCI-Start", url: `${SITE_ORIGIN}/` },
+      mainEntityOfPage: canonicalUrl,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: t.crumbHome, item: `${SITE_ORIGIN}/` },
+        { "@type": "ListItem", position: 2, name: t.crumbGuides, item: guidesHubUrl },
+        { "@type": "ListItem", position: 3, name: d.shortTitle, item: canonicalUrl },
+      ],
+    },
+  ];
+
+  return renderShell({
+    lang,
+    title: `${d.title} | OCI-Start`,
+    description: d.summary,
+    canonicalUrl,
+    altZhUrl,
+    altEnUrl,
+    ogType: "article",
+    ogImage: imgAbsUrl(guide),
+    jsonLd,
+    altSwitchHref,
+    mainHtml,
+  });
+}
+
+// Write ZH & EN directories
+fs.mkdirSync(path.join(ROOT, "guides/en"), { recursive: true });
+fs.writeFileSync(path.join(ROOT, "guides/index.html"), generateIndexPage("zh"));
+fs.writeFileSync(path.join(ROOT, "guides/en/index.html"), generateIndexPage("en"));
+
+GUIDES.forEach((guide, idx) => {
+  fs.writeFileSync(path.join(ROOT, `guides/${guide.id}.html`), generateArticlePage(guide, idx, "zh"));
+  fs.writeFileSync(path.join(ROOT, `guides/en/${guide.id}.html`), generateArticlePage(guide, idx, "en"));
+});
+
+// Generate sitemap.xml with hreflang alternates
+function urlEntry(loc, zhHref, enHref, priority) {
+  const alts = zhHref && enHref
+    ? `\n    <xhtml:link rel="alternate" hreflang="zh-CN" href="${zhHref}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${enHref}"/>`
+    : "";
+  return `  <url>\n    <loc>${loc}</loc>${alts}\n    <lastmod>${LASTMOD}</lastmod>\n    <priority>${priority}</priority>\n  </url>`;
+}
+
+const sitemapEntries = [
+  urlEntry(`${SITE_ORIGIN}/`, null, null, "1.0"),
+  urlEntry(`${SITE_ORIGIN}/guides/`, `${SITE_ORIGIN}/guides/`, `${SITE_ORIGIN}/guides/en/`, "0.9"),
+  urlEntry(`${SITE_ORIGIN}/guides/en/`, `${SITE_ORIGIN}/guides/`, `${SITE_ORIGIN}/guides/en/`, "0.9"),
+  ...GUIDES.flatMap((g) => {
+    const zh = `${SITE_ORIGIN}/guides/${g.id}.html`;
+    const en = `${SITE_ORIGIN}/guides/en/${g.id}.html`;
+    return [urlEntry(zh, zh, en, "0.8"), urlEntry(en, zh, en, "0.8")];
+  }),
+];
+
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${sitemapEntries.join("\n")}
+</urlset>
+`;
+fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemapXml);
+
+const robotsTxt = `User-agent: *
+Allow: /
+
+Sitemap: ${SITE_ORIGIN}/sitemap.xml
+`;
+fs.writeFileSync(path.join(ROOT, "robots.txt"), robotsTxt);
+
+console.log(`Generated ${GUIDES.length * 2 + 2} static HTML pages + sitemap.xml + robots.txt`);

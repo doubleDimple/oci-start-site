@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>Oracle Cloud Console Field Guides | OCI-Start</title>
+  <meta name="description" content="Ten original hands-on Oracle Cloud console guides covering Free Tier quotas, IAM, MFA, least-privilege API keys, VCN firewalls, native IPv6, and boot volume rescue.">
+  <link rel="canonical" href="https://oci.objboy.com/guides/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Oracle Cloud Console Field Guides | OCI-Start">
+  <meta property="og:description" content="Ten original hands-on Oracle Cloud console guides covering Free Tier quotas, IAM, MFA, least-privilege API keys, VCN firewalls, native IPv6, and boot volume rescue.">
+  <meta property="og:url" content="https://oci.objboy.com/guides/en/">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/concepts-free-tier.webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Oracle Cloud Console Field Guides | OCI-Start">
+  <meta name="twitter:description" content="Ten original hands-on Oracle Cloud console guides covering Free Tier quotas, IAM, MFA, least-privilege API keys, VCN firewalls, native IPv6, and boot volume rescue.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/concepts-free-tier.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Oracle Cloud Console Field Guides","description":"Ten original hands-on Oracle Cloud console guides covering Free Tier quotas, IAM, MFA, least-privilege API keys, VCN firewalls, native IPv6, and boot volume rescue.","url":"https://oci.objboy.com/guides/en/","inLanguage":"en","hasPart":[{"@type":"TechArticle","headline":"Before Clicking Around in OCI: Core Terms, Account Tiers, and Free Tier Math","url":"https://oci.objboy.com/guides/en/concepts-free-tier.html"},{"@type":"TechArticle","headline":"Picking an OCI Home Region: Measure First, Follow Hype Last","url":"https://oci.objboy.com/guides/en/region-speed-test.html"},{"@type":"TechArticle","headline":"IAM Admin Setup & Fixing the 120-Day Password Expiry Trap","url":"https://oci.objboy.com/guides/en/iam-password-policy.html"},{"@type":"TechArticle","headline":"Bulletproof OCI MFA: TOTP App, Email Backup, and Bypass Codes","url":"https://oci.objboy.com/guides/en/mfa-bypass-code.html"},{"@type":"TechArticle","headline":"Creating OCI API Keys & Least-Privilege Policies (Stop Handing Out Root Keys)","url":"https://oci.objboy.com/guides/en/api-key-least-privilege.html"},{"@type":"TechArticle","headline":"Setting Up Identity Domain Security Alerts (Know Instantly When Anything Changes)","url":"https://oci.objboy.com/guides/en/domain-security-alerts.html"},{"@type":"TechArticle","headline":"First 5 Minutes After Launching an OCI Instance: A Practical Setup Checklist","url":"https://oci.objboy.com/guides/en/instance-init-checklist.html"},{"@type":"TechArticle","headline":"Service Running But Unreachable? Mastering OCI's Two-Layer Firewall","url":"https://oci.objboy.com/guides/en/vcn-firewall-ports.html"},{"@type":"TechArticle","headline":"Rotating Public IPv4 & Enabling Native IPv6 End-to-End in OCI","url":"https://oci.objboy.com/guides/en/public-ip-ipv6.html"},{"@type":"TechArticle","headline":"Locked Out of SSH or Broken Boot? VNC Console & Boot Volume Rescue Guide","url":"https://oci.objboy.com/guides/en/vnc-rescue-recovery.html"}]}</script>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+  <link rel="stylesheet" href="../../styles.css?v=13">
+  <link rel="stylesheet" href="../guides.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../../" aria-label="OCI-Start home">
+        <img src="../../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../#features">Features</a>
+        <a href="../../#screenshots">Platforms</a>
+        <a href="../../#quick-start">Get Started</a>
+        <a href="../../#all-features">All Features</a>
+        <a href="./" aria-current="page">Guides</a>
+        <a href="../../#faq">FAQ</a>
+        <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer"><span>Docs</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="../" data-target-lang="zh" lang="zh-CN" aria-label="切换为中文">中文</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">Switch to dark theme</span>
+          <span class="sr-only label-to-light">Switch to light theme</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="Navigation menu">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="Close navigation menu" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../../#features">Features</a></li>
+          <li><a href="../../#screenshots">Platforms</a></li>
+          <li><a href="../../#quick-start">Get Started</a></li>
+          <li><a href="../../#all-features">All Features</a></li>
+          <li><a href="./">Guides</a></li>
+          <li><a href="../../#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <header class="guides-hero">
+        <div class="guides-hero-copy">
+          <span class="eyebrow" lang="en">OCI FIELD GUIDES</span>
+          <h1>Oracle Cloud Console Field Guides</h1>
+          <p>Ten original, zero-fluff walkthroughs ordered the way you actually set up a tenancy—covering the real gotchas inside the OCI console and where OCI-Start saves you clicks.</p>
+        </div>
+        <div class="guides-hero-meta">
+          <span class="guides-stat-chip"><b>10</b> original guides</span>
+          <span class="guides-stat-chip">3 clear stages</span>
+          <span class="guides-stat-chip">Standalone pages · EN / ZH</span>
+        </div>
+      </header>
+      <div class="guides-toolbar">
+        <div class="guides-filters" id="stageFilters" role="group" aria-label="Filter guides by stage">
+          <button type="button" class="guides-filter-btn" data-stage="all" aria-pressed="true"><span>All guides</span><span class="filter-badge">10</span></button>
+          <button type="button" class="guides-filter-btn" data-stage="basics" aria-pressed="false"><span>Basics</span><span class="filter-badge">2</span></button>
+          <button type="button" class="guides-filter-btn" data-stage="security" aria-pressed="false"><span>Security &amp; API</span><span class="filter-badge">4</span></button>
+          <button type="button" class="guides-filter-btn" data-stage="ops" aria-pressed="false"><span>Compute &amp; Network</span><span class="filter-badge">4</span></button>
+        </div>
+        <p class="guides-count" id="guidesCount" data-tpl="Showing {n} / {total} guides" aria-live="polite">Showing 10 / 10 guides</p>
+      </div>
+      <div class="guides-grid" id="guidesGrid">
+        <article class="guide-card" data-stage="basics">
+          <div class="guide-card-media">
+            <span class="guide-card-num">01</span>
+            <span class="guide-card-stage">Basics</span>
+            <img src="../../assets/guides/concepts-free-tier.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./concepts-free-tier.html">Before Clicking Around in OCI: Core Terms, Account Tiers, and Free Tier Math</a></h2>
+            <p>Get Tenancy, Compartments, ADs, OCIDs, and Always Free limits straight in 5 minutes—and avoid burning your entire 200GB disk budget on one VM.</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>Free Tier</span><span>200GB Quota</span><span>Fundamentals</span></div>
+            <span class="guide-read-cta">Read guide →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="basics">
+          <div class="guide-card-media">
+            <span class="guide-card-num">02</span>
+            <span class="guide-card-stage">Basics</span>
+            <img src="../../assets/guides/region-speed-test.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./region-speed-test.html">Picking an OCI Home Region: Measure First, Follow Hype Last</a></h2>
+            <p>Your Home Region is permanent and anchors your Always Free compute quota. Here is how to balance latency, ARM stock, and AD count before committing.</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>Home Region</span><span>Latency Test</span><span>Subscriptions</span></div>
+            <span class="guide-read-cta">Read guide →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="security">
+          <div class="guide-card-media">
+            <span class="guide-card-num">03</span>
+            <span class="guide-card-stage">Security &amp; API</span>
+            <img src="../../assets/guides/iam-password-policy.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./iam-password-policy.html">IAM Admin Setup &amp; Fixing the 120-Day Password Expiry Trap</a></h2>
+            <p>Create a backup admin in your Identity Domain, disable the annoying 120-day forced password rotation, and understand why old users sometimes refuse to deactivate.</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>Identity Domain</span><span>No Expiry</span><span>IAM Admin</span></div>
+            <span class="guide-read-cta">Read guide →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="security">
+          <div class="guide-card-media">
+            <span class="guide-card-num">04</span>
+            <span class="guide-card-stage">Security &amp; API</span>
+            <img src="../../assets/guides/mfa-bypass-code.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./mfa-bypass-code.html">Bulletproof OCI MFA: TOTP App, Email Backup, and Bypass Codes</a></h2>
+            <p>Don't try to strip MFA off your account—set up a three-layer safety net (standard TOTP app, email factor, and bypass codes) so a lost phone never locks you out.</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>TOTP</span><span>Email MFA</span><span>Bypass Code</span></div>
+            <span class="guide-read-cta">Read guide →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="security">
+          <div class="guide-card-media">
+            <span class="guide-card-num">05</span>
+            <span class="guide-card-stage">Security &amp; API</span>
+            <img src="../../assets/guides/api-key-least-privilege.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./api-key-least-privilege.html">Creating OCI API Keys &amp; Least-Privilege Policies (Stop Handing Out Root Keys)</a></h2>
+            <p>Generate an OCI API key pair, grab the exact config block, lock API access down to compute/networking with an IAM policy, and fix the two most common 401 errors.</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>API Key</span><span>Least Privilege</span><span>IAM Policy</span></div>
+            <span class="guide-read-cta">Read guide →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="security">
+          <div class="guide-card-media">
+            <span class="guide-card-num">06</span>
+            <span class="guide-card-stage">Security &amp; API</span>
+            <img src="../../assets/guides/domain-security-alerts.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./domain-security-alerts.html">Setting Up Identity Domain Security Alerts (Know Instantly When Anything Changes)</a></h2>
+            <p>Spend three minutes wiring up Identity Domain notifications so password changes, new admins, or MFA edits hit your inbox immediately.</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>Domain Alerts</span><span>Audit Logs</span><span>Security</span></div>
+            <span class="guide-read-cta">Read guide →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="ops">
+          <div class="guide-card-media">
+            <span class="guide-card-num">07</span>
+            <span class="guide-card-stage">Compute &amp; Network</span>
+            <img src="../../assets/guides/instance-init-checklist.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./instance-init-checklist.html">First 5 Minutes After Launching an OCI Instance: A Practical Setup Checklist</a></h2>
+            <p>Key options not to miss on the Create Instance screen, plus NTP clock sync, swap for 1GB AMD VMs, SSH hygiene, and traffic guardrails.</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>Setup</span><span>SSH Hygiene</span><span>NTP Sync</span></div>
+            <span class="guide-read-cta">Read guide →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="ops">
+          <div class="guide-card-media">
+            <span class="guide-card-num">08</span>
+            <span class="guide-card-stage">Compute &amp; Network</span>
+            <img src="../../assets/guides/vcn-firewall-ports.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./vcn-firewall-ports.html">Service Running But Unreachable? Mastering OCI's Two-Layer Firewall</a></h2>
+            <p>Opened port 80/443 in the OCI console and still getting timeouts? Here is how VCN Security Lists and the guest OS iptables rules interact.</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>Security Lists</span><span>iptables</span><span>Firewall</span></div>
+            <span class="guide-read-cta">Read guide →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="ops">
+          <div class="guide-card-media">
+            <span class="guide-card-num">09</span>
+            <span class="guide-card-stage">Compute &amp; Network</span>
+            <img src="../../assets/guides/public-ip-ipv6.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./public-ip-ipv6.html">Rotating Public IPv4 &amp; Enabling Native IPv6 End-to-End in OCI</a></h2>
+            <p>Swap an instance's ephemeral public IPv4 in 30 seconds without rebooting, and wire up all 5 layers needed for working native IPv6.</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>Public IPv4</span><span>Native IPv6</span><span>VNIC</span></div>
+            <span class="guide-read-cta">Read guide →</span>
+          </footer>
+        </article>
+        <article class="guide-card" data-stage="ops">
+          <div class="guide-card-media">
+            <span class="guide-card-num">10</span>
+            <span class="guide-card-stage">Compute &amp; Network</span>
+            <img src="../../assets/guides/vnc-rescue-recovery.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="guide-card-body">
+            <h2><a class="guide-card-link" href="./vnc-rescue-recovery.html">Locked Out of SSH or Broken Boot? VNC Console &amp; Boot Volume Rescue Guide</a></h2>
+            <p>Broke `sshd_config`, locked yourself out with iptables, or botched an OS reinstall? Recover via OCI Console Connections or by mounting the boot volume on a healthy VM.</p>
+          </div>
+          <footer>
+            <div class="guide-tags"><span>VNC Console</span><span>Boot Volume Rescue</span><span>Recovery</span></div>
+            <span class="guide-read-cta">Read guide →</span>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../../">Home</a>
+          <a href="./">Guides</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>Released under the Apache-2.0 License · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="../guides.js?v=2" defer></script>
+</body>
+</html>

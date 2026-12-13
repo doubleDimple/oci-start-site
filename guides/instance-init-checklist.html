@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>实例刚开出来先做什么？这份初始化避坑清单直接照着走 | OCI-Start</title>
+  <meta name="description" content="从开机前的规格/硬盘规划，到连上 SSH 后的校时、系统更新、SSH 加固和月流量防超额，一次把基础打牢。">
+  <link rel="canonical" href="https://oci.objboy.com/guides/instance-init-checklist.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/instance-init-checklist.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/instance-init-checklist.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/instance-init-checklist.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="实例刚开出来先做什么？这份初始化避坑清单直接照着走 | OCI-Start">
+  <meta property="og:description" content="从开机前的规格/硬盘规划，到连上 SSH 后的校时、系统更新、SSH 加固和月流量防超额，一次把基础打牢。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/instance-init-checklist.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/instance-init-checklist.webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="实例刚开出来先做什么？这份初始化避坑清单直接照着走 | OCI-Start">
+  <meta name="twitter:description" content="从开机前的规格/硬盘规划，到连上 SSH 后的校时、系统更新、SSH 加固和月流量防超额，一次把基础打牢。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/instance-init-checklist.webp">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"实例刚开出来先做什么？这份初始化避坑清单直接照着走","description":"从开机前的规格/硬盘规划，到连上 SSH 后的校时、系统更新、SSH 加固和月流量防超额，一次把基础打牢。","image":"https://oci.objboy.com/assets/guides/instance-init-checklist.webp","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/instance-init-checklist.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"开机规划与初始化清单","item":"https://oci.objboy.com/guides/instance-init-checklist.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=13">
+  <link rel="stylesheet" href="./guides.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/instance-init-checklist.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">安全与 API</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">实例与网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html" aria-current="page"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>切换章节（7 / 10）</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">安全与 API</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">实例与网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html" aria-current="page"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">实例与网络</span>
+            <span>07 / 10</span>
+            <span>约 6 分钟阅读</span>
+          </div>
+          <h1>实例刚开出来先做什么？这份初始化避坑清单直接照着走</h1>
+          <p class="article-summary">从开机前的规格/硬盘规划，到连上 SSH 后的校时、系统更新、SSH 加固和月流量防超额，一次把基础打牢。</p>
+          <figure class="article-cover">
+            <img src="../assets/guides/instance-init-checklist.webp" width="1280" height="720" fetchpriority="high" alt="开机规划与初始化清单">
+          </figure>
+          <div class="author-note">
+            <div class="author-note-label">写在前面</div>
+            <p>好不容易抢到一台 ARM，千万别连上去就开始狂装业务。花 5 分钟把下面几步初始化做完，后面机器稳如老狗，也不会因为系统时间不准、SSH 被爆破或流量跑飞翻车。</p>
+          </div>
+          <section class="article-section" id="before-create" tabindex="-1">
+          <h2>开机页面上最容易漏看的 3 个选项</h2>
+          <p>在控制台点「计算 → 实例 → 创建实例」时，别一路默认点到底，重点核对这三项：</p>
+          <ul class="article-bullets"><li>系统镜像：推荐 Debian 12 或 Ubuntu 22.04 / 24.04 Minimal，内存占用低、社区脚本兼容性最好；注意 ARM（A1.Flex）必须选标注 <code>aarch64</code> 的镜像。</li><li>SSH 密钥：务必下载控制台生成的 <code>.key</code> 私钥，或者直接粘贴你自己的 <code>~/.ssh/id_ed25519.pub</code> 公钥——OCI 默认镜像不允许直接用密码登录。</li><li>引导卷大小：按第 01 篇的 200GB 总额度提前规划好（比如每台留 50GB），别把第一台直接拉满。</li></ul>
+          </section>
+          <section class="article-section" id="first-ssh" tabindex="-1">
+          <h2>连上 SSH 后优先执行的 4 件基础事</h2>
+          <p>Ubuntu 镜像默认用户名是 <code>ubuntu</code>，Debian / Oracle Linux 常见是 <code>opc</code> 或 <code>debian</code>。登录进去后按顺序走一遍：</p>
+          <ol class="article-steps"><li>校准系统时间与时区：系统时间漂移会导致证书校验和 OCI API 签名直接报错 401，先确认 NTP 开启。</li><li>更新系统安全补丁，并顺手安装常用基础工具（<code>curl</code>、<code>htop</code>、<code>vim</code>）。</li><li>如果你打算用自己的高强度 SSH 密钥并顺手把 22 端口换成冷门端口，先测试新端口能连上再关闭旧会话，千万别直接断网把自己关在外面。</li><li>AMD 1GB 内存机器强烈建议加一个 1~2GB 的 Swap 交换文件，不然跑个 <code>apt upgrade</code> 或编译任务很容易 OOM 卡死。</li></ol>
+          <div class="guide-code"><div class="guide-code-head"><span>初始化基础检查与校时命令（Debian / Ubuntu）</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-6-1" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-6-1"># 1. 检查并开启 NTP 自动校时
+sudo timedatectl set-ntp true
+timedatectl status
+
+# 2. 更新软件源与安全补丁
+sudo apt update &amp;&amp; sudo apt upgrade -y
+
+# 3. 1GB 内存小机可选：创建 2GB Swap 防止 OOM
+sudo fallocate -l 2G /swapfile &amp;&amp; sudo chmod 600 /swapfile
+sudo mkswap /swapfile &amp;&amp; sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab</code></pre></div>
+          </section>
+          <section class="article-section" id="bandwidth-and-idle" tabindex="-1">
+          <h2>顺手做好流量监控与合理使用</h2>
+          <p>OCI 免费账号每月提供 10TB 出站流量，日常建站、自托管面板、备份完全绰绰有余。但也别忘了开启流量盯防，防止服务被刷流量导致意外账单（尤其是 PAYG 账号）。</p>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">用 OCI-Start 一键管齐开机、终端和流量保护</p><p>在 OCI-Start 里可以直接配好 ARM/AMD 开机任务和费用估算；开机后自带 Web SSH / SFTP，还能给每个实例设置月度流量预警阈值，超线自动关机，也支持一键开启 Cloud Agent 监控。</p></aside>
+          </section>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./domain-security-alerts.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">06 · 身份域安全通知设置</span></a>
+          <a class="pager-card pager-next" href="./vcn-firewall-ports.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">08 · VCN 安全列表与端口放行</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title">本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#before-create">开机页面上最容易漏看的 3 个选项</a>
+            <a href="#first-ssh">连上 SSH 后优先执行的 4 件基础事</a>
+            <a href="#bandwidth-and-idle">顺手做好流量监控与合理使用</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>Bulletproof OCI MFA: TOTP App, Email Backup, and Bypass Codes | OCI-Start</title>
+  <meta name="description" content="Don't try to strip MFA off your account—set up a three-layer safety net (standard TOTP app, email factor, and bypass codes) so a lost phone never locks you out.">
+  <link rel="canonical" href="https://oci.objboy.com/guides/en/mfa-bypass-code.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/mfa-bypass-code.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/mfa-bypass-code.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/mfa-bypass-code.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Bulletproof OCI MFA: TOTP App, Email Backup, and Bypass Codes | OCI-Start">
+  <meta property="og:description" content="Don't try to strip MFA off your account—set up a three-layer safety net (standard TOTP app, email factor, and bypass codes) so a lost phone never locks you out.">
+  <meta property="og:url" content="https://oci.objboy.com/guides/en/mfa-bypass-code.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/mfa-bypass-code.webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bulletproof OCI MFA: TOTP App, Email Backup, and Bypass Codes | OCI-Start">
+  <meta name="twitter:description" content="Don't try to strip MFA off your account—set up a three-layer safety net (standard TOTP app, email factor, and bypass codes) so a lost phone never locks you out.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/mfa-bypass-code.webp">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Bulletproof OCI MFA: TOTP App, Email Backup, and Bypass Codes","description":"Don't try to strip MFA off your account—set up a three-layer safety net (standard TOTP app, email factor, and bypass codes) so a lost phone never locks you out.","image":"https://oci.objboy.com/assets/guides/mfa-bypass-code.webp","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/mfa-bypass-code.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"MFA & Bypass Codes","item":"https://oci.objboy.com/guides/en/mfa-bypass-code.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+  <link rel="stylesheet" href="../../styles.css?v=13">
+  <link rel="stylesheet" href="../guides.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../../" aria-label="OCI-Start home">
+        <img src="../../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../#features">Features</a>
+        <a href="../../#screenshots">Platforms</a>
+        <a href="../../#quick-start">Get Started</a>
+        <a href="../../#all-features">All Features</a>
+        <a href="./" aria-current="page">Guides</a>
+        <a href="../../#faq">FAQ</a>
+        <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer"><span>Docs</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="../mfa-bypass-code.html" data-target-lang="zh" lang="zh-CN" aria-label="切换为中文">中文</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">Switch to dark theme</span>
+          <span class="sr-only label-to-light">Switch to light theme</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="Navigation menu">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="Close navigation menu" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../../#features">Features</a></li>
+          <li><a href="../../#screenshots">Platforms</a></li>
+          <li><a href="../../#quick-start">Get Started</a></li>
+          <li><a href="../../#all-features">All Features</a></li>
+          <li><a href="./">Guides</a></li>
+          <li><a href="../../#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="Guides">
+          <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Security &amp; API</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html" aria-current="page"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute &amp; Network</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>Switch guide (4 / 10)</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Security &amp; API</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html" aria-current="page"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute &amp; Network</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">Security &amp; API</span>
+            <span>04 / 10</span>
+            <span>6 min read</span>
+          </div>
+          <h1>Bulletproof OCI MFA: TOTP App, Email Backup, and Bypass Codes</h1>
+          <p class="article-summary">Don't try to strip MFA off your account—set up a three-layer safety net (standard TOTP app, email factor, and bypass codes) so a lost phone never locks you out.</p>
+          <figure class="article-cover">
+            <img src="../../assets/guides/mfa-bypass-code.webp" width="1280" height="720" fetchpriority="high" alt="MFA &amp; Bypass Codes">
+          </figure>
+          <div class="author-note">
+            <div class="author-note-label">Before we start</div>
+            <p>Too many people get locked out of OCI when they wipe a phone without exporting their authenticator. The fix isn't turning MFA off—it's setting up a clean backup path before you ever need it.</p>
+          </div>
+          <section class="article-section" id="why-not-disable" tabindex="-1">
+          <h2>Don't Turn MFA Off—Make It Resilient Instead</h2>
+          <p>OCI's default Identity Domain sign-on policies enforce MFA by default, and running a cloud root account without it is asking for trouble. Pair a portable TOTP secret with Email MFA and a stored bypass code so everyday login stays fast while recovery stays painless.</p>
+          </section>
+          <section class="article-section" id="totp-app" tabindex="-1">
+          <h2>Layer 1: Standard TOTP App (With Exportable Secret)</h2>
+          <p>You do not have to use Oracle's proprietary authenticator app—standard TOTP apps like Bitwarden, 1Password, 2FAS, or Ente Auth work seamlessly.</p>
+          <ol class="article-steps"><li>Click your profile avatar (top right) → My profile → Security → 2-Step Verification.</li><li>Click Enable / Add and choose Mobile App.</li><li>Scan the QR code AND save the raw secret key into your password manager (or OCI-Start's MFA Backup) so switching phones later takes seconds.</li></ol>
+          </section>
+          <section class="article-section" id="email-mfa" tabindex="-1">
+          <h2>Layer 2: Enable Email as a Secondary MFA Factor</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Identity &amp; Security</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Domains</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Default</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Security</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">MFA</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Email</span></div>
+          <p>Email verification is often hidden until you allow it at the domain level:</p>
+          <ol class="article-steps"><li>Go to Identity &amp; Security → Domains → Default → Security → MFA.</li><li>Check Email as an allowed factor and save.</li><li>Return to My profile → Security → 2-Step Verification and enroll your email address. Now you can verify via email whenever your phone isn't handy.</li></ol>
+          </section>
+          <section class="article-section" id="bypass-code" tabindex="-1">
+          <h2>Layer 3: Generate an Offline Bypass Code</h2>
+          <p>Think of a bypass code as your physical spare key if both phone and inbox are temporarily unavailable:</p>
+          <ol class="article-steps"><li>Open Identity &amp; Security → Domains → Default → Users and click your user record.</li><li>Open the Security tab → Bypass code → Generate.</li><li>Choose a small usage count and desired expiration window, then store the generated code offline in an encrypted vault.</li></ol>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">Store TOTP secrets safely in OCI-Start</p><p>OCI-Start includes an MFA Backup tool that generates live 6-digit TOTP codes locally, protected by Data Vault encryption and encrypted migration backups.</p></aside>
+          </section>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./iam-password-policy.html"><span class="pager-dir">← Previous</span><span class="pager-title">03 · IAM Admins &amp; Password Policy</span></a>
+          <a class="pager-card pager-next" href="./api-key-least-privilege.html"><span class="pager-dir">Next →</span><span class="pager-title">05 · API Keys &amp; Least Privilege</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="On this page">
+          <p class="reader-toc-title">On this page</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#why-not-disable">Don't Turn MFA Off—Make It Resilient Instead</a>
+            <a href="#totp-app">Layer 1: Standard TOTP App (With Exportable Secret)</a>
+            <a href="#email-mfa">Layer 2: Enable Email as a Secondary MFA Factor</a>
+            <a href="#bypass-code">Layer 3: Generate an Offline Bypass Code</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../../">Home</a>
+          <a href="./">Guides</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>Released under the Apache-2.0 License · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="../guides.js?v=2" defer></script>
+</body>
+</html>

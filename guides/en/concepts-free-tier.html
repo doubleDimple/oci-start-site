@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>Before Clicking Around in OCI: Core Terms, Account Tiers, and Free Tier Math | OCI-Start</title>
+  <meta name="description" content="Get Tenancy, Compartments, ADs, OCIDs, and Always Free limits straight in 5 minutes—and avoid burning your entire 200GB disk budget on one VM.">
+  <link rel="canonical" href="https://oci.objboy.com/guides/en/concepts-free-tier.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/concepts-free-tier.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/concepts-free-tier.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/concepts-free-tier.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Before Clicking Around in OCI: Core Terms, Account Tiers, and Free Tier Math | OCI-Start">
+  <meta property="og:description" content="Get Tenancy, Compartments, ADs, OCIDs, and Always Free limits straight in 5 minutes—and avoid burning your entire 200GB disk budget on one VM.">
+  <meta property="og:url" content="https://oci.objboy.com/guides/en/concepts-free-tier.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/concepts-free-tier.webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Before Clicking Around in OCI: Core Terms, Account Tiers, and Free Tier Math | OCI-Start">
+  <meta name="twitter:description" content="Get Tenancy, Compartments, ADs, OCIDs, and Always Free limits straight in 5 minutes—and avoid burning your entire 200GB disk budget on one VM.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/concepts-free-tier.webp">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"Before Clicking Around in OCI: Core Terms, Account Tiers, and Free Tier Math","description":"Get Tenancy, Compartments, ADs, OCIDs, and Always Free limits straight in 5 minutes—and avoid burning your entire 200GB disk budget on one VM.","image":"https://oci.objboy.com/assets/guides/concepts-free-tier.webp","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/concepts-free-tier.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Core Concepts & Free Tier","item":"https://oci.objboy.com/guides/en/concepts-free-tier.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+  <link rel="stylesheet" href="../../styles.css?v=13">
+  <link rel="stylesheet" href="../guides.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../../" aria-label="OCI-Start home">
+        <img src="../../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../#features">Features</a>
+        <a href="../../#screenshots">Platforms</a>
+        <a href="../../#quick-start">Get Started</a>
+        <a href="../../#all-features">All Features</a>
+        <a href="./" aria-current="page">Guides</a>
+        <a href="../../#faq">FAQ</a>
+        <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer"><span>Docs</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="../concepts-free-tier.html" data-target-lang="zh" lang="zh-CN" aria-label="切换为中文">中文</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">Switch to dark theme</span>
+          <span class="sr-only label-to-light">Switch to light theme</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="Navigation menu">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="Close navigation menu" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../../#features">Features</a></li>
+          <li><a href="../../#screenshots">Platforms</a></li>
+          <li><a href="../../#quick-start">Get Started</a></li>
+          <li><a href="../../#all-features">All Features</a></li>
+          <li><a href="./">Guides</a></li>
+          <li><a href="../../#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="Guides">
+          <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./concepts-free-tier.html" aria-current="page"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Security &amp; API</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute &amp; Network</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>Switch guide (1 / 10)</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← Back to all 10 guides</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./concepts-free-tier.html" aria-current="page"><span class="s-num">01</span><span>Core Concepts &amp; Free Tier</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>Regions &amp; Latency Testing</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Security &amp; API</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM Admins &amp; Password Policy</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA &amp; Bypass Codes</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API Keys &amp; Least Privilege</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>Domain Security Notifications</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute &amp; Network</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>Instance Init Checklist</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN Security Lists &amp; Ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>Public IPv4 &amp; Native IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC Console &amp; Rescue</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">Basics</span>
+            <span>01 / 10</span>
+            <span>5 min read</span>
+          </div>
+          <h1>Before Clicking Around in OCI: Core Terms, Account Tiers, and Free Tier Math</h1>
+          <p class="article-summary">Get Tenancy, Compartments, ADs, OCIDs, and Always Free limits straight in 5 minutes—and avoid burning your entire 200GB disk budget on one VM.</p>
+          <figure class="article-cover">
+            <img src="../../assets/guides/concepts-free-tier.webp" width="1280" height="720" fetchpriority="high" alt="Core Concepts &amp; Free Tier">
+          </figure>
+          <div class="author-note">
+            <div class="author-note-label">Before we start</div>
+            <p>When I first opened the Oracle Cloud console, terms like Tenancy, Compartment, and OCID felt unnecessarily cryptic. In practice, you only need five or six concepts for day-to-day work. Nail these down once and everything else clicks.</p>
+          </div>
+          <section class="article-section" id="core-terms" tabindex="-1">
+          <h2>The 5 Console Terms You Actually Need</h2>
+          <p>Oracle Cloud uses slightly different vocabulary from AWS or GCP. Here is the plain-English cheat sheet:</p>
+          <ul class="article-bullets"><li>Tenancy: The root account container—the Cloud Account Name you type on the first sign-in screen.</li><li>Compartment: Think of it as a folder inside your tenancy for grouping VMs, networks, and disks. For personal setups, keeping everything in the default root compartment is totally fine.</li><li>Region &amp; Availability Domain (AD): A Region is a geographic location (Tokyo, Singapore, San Jose, etc.); AD-1/AD-2/AD-3 are isolated data centers inside it. When ARM stock is tight, trying another AD often works.</li><li>Shape: The CPU/RAM profile. The Always Free staples are AMD (VM.Standard.E2.1.Micro) and flexible ARM (VM.Standard.A1.Flex).</li><li>OCID: Every OCI object's unique ID (looks like ocid1.tenancy.oc1..xxxx). You will copy Tenancy and User OCIDs when wiring up API keys.</li></ul>
+          </section>
+          <section class="article-section" id="account-types" tabindex="-1">
+          <h2>Free Trial vs. Always Free vs. PAYG</h2>
+          <p>People often see trial credits during the first 30 days and worry their servers will vanish afterward. Here is what each state really means:</p>
+          <ul class="article-bullets"><li>30-Day Free Trial: Comes with $300 in trial credits to test paid services alongside Always Free shapes. Just clean up any paid volumes or load balancers before day 30 so nothing stalls.</li><li>Always Free: Once trial credits expire, your account settles here. Anything inside Always Free limits runs indefinitely at $0, though popular regions frequently report Out of capacity for ARM.</li><li>Pay-As-You-Go (PAYG): Upgrading removes Free Tier throttling and makes ARM provisioning dramatically easier. As long as your usage stays inside Always Free caps, your monthly bill is still $0.</li></ul>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Watch out after upgrading to PAYG</p><p>PAYG lifts safety rails too. Extra boot volume GBs, paid shapes, or egress above 10 TB/month are billed for real. Set a $1 budget alert immediately after upgrading so there are no surprises.</p></aside>
+          </section>
+          <section class="article-section" id="quota-math" tabindex="-1">
+          <h2>Splitting Always Free Quotas Without Painting Yourself Into a Corner</h2>
+          <p>Always Free gives you 2 AMD micro VMs (1/8 OCPU, 1GB RAM each), a shared pool of 4 OCPU + 24GB RAM for ARM (split across 1–4 VMs), and 200GB total block/boot volume storage.</p>
+          <p>Here is the trap: every VM's boot volume starts at ~47GB (usually rounded to 50GB). Do the math before clicking Create:</p>
+          <ul class="article-bullets"><li>Balanced 4-VM split (200GB exact): 2× AMD (50GB each) + 2× ARM (2C/12G, 50GB each) = 4 machines using all 200GB cleanly.</li><li>Heavy-duty 3-VM split: 2× AMD (50GB each) + 1× full ARM (4C/24G, 100GB) = great for Docker stacks or memory-hungry workloads.</li><li>What not to do: Giving your first ARM instance all 200GB—you will hit the free storage ceiling the moment you try to launch a second VM.</li></ul>
+          </section>
+          <section class="article-section" id="oci-start-tip" tabindex="-1">
+          <h2>Checking Account Status Across Tenancies</h2>
+          <p>Logging in and out of the web console just to check tiers and quotas gets old fast.</p>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">Faster in OCI-Start</p><p>Import your tenancies into OCI-Start and run batch health checks to spot Free Tier, Trial, and PAYG accounts at a glance—and turn on budget alerts plus automatic traffic-cap shutdowns from one screen.</p></aside>
+          </section>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-next" href="./region-speed-test.html"><span class="pager-dir">Next →</span><span class="pager-title">02 · Regions &amp; Latency Testing</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="On this page">
+          <p class="reader-toc-title">On this page</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#core-terms">The 5 Console Terms You Actually Need</a>
+            <a href="#account-types">Free Trial vs. Always Free vs. PAYG</a>
+            <a href="#quota-math">Splitting Always Free Quotas Without Painting Yourself Into a Corner</a>
+            <a href="#oci-start-tip">Checking Account Status Across Tenancies</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../../">Home</a>
+          <a href="./">Guides</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>Released under the Apache-2.0 License · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="../guides.js?v=2" defer></script>
+</body>
+</html>

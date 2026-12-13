@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>主区域怎么挑？别盲跟风，先测延迟再看订阅规则 | OCI-Start</title>
+  <meta name="description" content="Home Region 选定后不能改，本文讲清楚选区时的线路、库存和免费额度权衡，以及怎么提前实测各区延迟。">
+  <link rel="canonical" href="https://oci.objboy.com/guides/region-speed-test.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/region-speed-test.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/region-speed-test.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/region-speed-test.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="主区域怎么挑？别盲跟风，先测延迟再看订阅规则 | OCI-Start">
+  <meta property="og:description" content="Home Region 选定后不能改，本文讲清楚选区时的线路、库存和免费额度权衡，以及怎么提前实测各区延迟。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/region-speed-test.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/region-speed-test.webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="主区域怎么挑？别盲跟风，先测延迟再看订阅规则 | OCI-Start">
+  <meta name="twitter:description" content="Home Region 选定后不能改，本文讲清楚选区时的线路、库存和免费额度权衡，以及怎么提前实测各区延迟。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/region-speed-test.webp">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"主区域怎么挑？别盲跟风，先测延迟再看订阅规则","description":"Home Region 选定后不能改，本文讲清楚选区时的线路、库存和免费额度权衡，以及怎么提前实测各区延迟。","image":"https://oci.objboy.com/assets/guides/region-speed-test.webp","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/region-speed-test.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"区域选择与延迟测速","item":"https://oci.objboy.com/guides/region-speed-test.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=13">
+  <link rel="stylesheet" href="./guides.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/region-speed-test.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html" aria-current="page"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">安全与 API</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">实例与网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>切换章节（2 / 10）</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html" aria-current="page"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">安全与 API</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">实例与网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">入门基础</span>
+            <span>02 / 10</span>
+            <span>约 4 分钟阅读</span>
+          </div>
+          <h1>主区域怎么挑？别盲跟风，先测延迟再看订阅规则</h1>
+          <p class="article-summary">Home Region 选定后不能改，本文讲清楚选区时的线路、库存和免费额度权衡，以及怎么提前实测各区延迟。</p>
+          <figure class="article-cover">
+            <img src="../assets/guides/region-speed-test.webp" width="1280" height="720" fetchpriority="high" alt="区域选择与延迟测速">
+          </figure>
+          <div class="author-note">
+            <div class="author-note-label">写在前面</div>
+            <p>选区是注册甲骨文唯一“不可逆”的决定——Home Region 定了就改不了。很多人听别人说某个区好就闭眼选，结果自己本地宽带绕路延迟 300ms，或者热门区常年没货。</p>
+          </div>
+          <section class="article-section" id="home-region-rule" tabindex="-1">
+          <h2>先搞明白：主区域（Home Region）和订阅区域的关系</h2>
+          <p>你注册账号时选的那个区域就是 Home Region。所有 IAM 用户、权限策略都在主区域管理，而 Always Free 的免费计算资源也只绑定在主区域生效。</p>
+          <p>升级 PAYG 后虽然可以订阅其他商业区域（Region Subscription），但在非主区域开出来的机器是按量计费的，不走永久免费额度。所以哪怕以后打算升级，主区域也一定要认真挑。</p>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">别随便点订阅一堆新区域</p><p>在 OCI 控制台的「区域管理」里，订阅一个新区域操作是不可撤销的（无法退订）。没实际跨区部署需求的话，保持默认主区域最干净。</p></aside>
+          </section>
+          <section class="article-section" id="how-to-choose" tabindex="-1">
+          <h2>挑区域看这 3 个维度，不要只看网上的“神区”</h2>
+          <p>不同运营商（电信 / 联通 / 移动）和不同地区访问同一个 OCI 机房，体验差别可能非常大：</p>
+          <ul class="article-bullets"><li>看你自己的实测延迟与丢包：日本（东京 / 大阪）、韩国（春川 / 首尔）、新加坡物理距离近，但晚高峰部分线路可能拥堵；美西（圣何塞 / 凤凰城）跨洋延迟高一点，但很多时候更稳、机器库存也更宽松。</li><li>看 ARM 库存压力：越多人扎堆的热门区（尤其是新加坡、东京、春川），免费号抢 ARM 的排队时间越长；相对冷门的欧美或中东/南美区库存宽裕，但要先测清楚你的业务能不能接受那个延迟。</li><li>看是否需要多 AD：部分大型区域（如凤凰城、阿什本、法兰克福、伦敦）有 3 个可用性域（AD-1~3），调度和抢机时的回旋余地比单 AD 区域更大。</li></ul>
+          </section>
+          <section class="article-section" id="speed-test-steps" tabindex="-1">
+          <h2>怎么在开机器前就把延迟摸清楚</h2>
+          <p>不用到处找来路不明的测速 IP，OCI 每个商业区域都有公开的对象存储端点，直接在浏览器发探测请求就能看到大致 RTT 排序。</p>
+          <p>测试的时候建议挑两个时间点：工作日白天测一次，晚上 20:00–23:00 再测一次，晚高峰不炸线的区域才是真稳。</p>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">用 OCI-Start 直接浏览器测 45+ 区域</p><p>在 OCI-Start 左侧打开「区域延迟测试」，不用配任何密钥就能一键并发测遍全球 45+ 个 OCI 商业区域；已经开了机器的话，还能在「VPS 监控」里挂探针持续盯电信 / 联通 / 移动三网丢包。</p></aside>
+          </section>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./concepts-free-tier.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">01 · 核心概念与免费额度</span></a>
+          <a class="pager-card pager-next" href="./iam-password-policy.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">03 · IAM 管理员与密码策略</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title">本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#home-region-rule">先搞明白：主区域（Home Region）和订阅区域的关系</a>
+            <a href="#how-to-choose">挑区域看这 3 个维度，不要只看网上的“神区”</a>
+            <a href="#speed-test-steps">怎么在开机器前就把延迟摸清楚</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=2" defer></script>
+</body>
+</html>

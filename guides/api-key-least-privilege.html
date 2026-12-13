@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>创建 OCI API 密钥与最小权限控制：别把最高权限私钥到处放 | OCI-Start</title>
+  <meta name="description" content="从零生成并获取完整的 OCI API config 配置，再用 IAM 策略把 API 权限收紧到只管实例和网络，顺带排查最常见的 401 报错。">
+  <link rel="canonical" href="https://oci.objboy.com/guides/api-key-least-privilege.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/api-key-least-privilege.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/api-key-least-privilege.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/api-key-least-privilege.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="创建 OCI API 密钥与最小权限控制：别把最高权限私钥到处放 | OCI-Start">
+  <meta property="og:description" content="从零生成并获取完整的 OCI API config 配置，再用 IAM 策略把 API 权限收紧到只管实例和网络，顺带排查最常见的 401 报错。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/api-key-least-privilege.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/api-key-least-privilege.webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="创建 OCI API 密钥与最小权限控制：别把最高权限私钥到处放 | OCI-Start">
+  <meta name="twitter:description" content="从零生成并获取完整的 OCI API config 配置，再用 IAM 策略把 API 权限收紧到只管实例和网络，顺带排查最常见的 401 报错。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/api-key-least-privilege.webp">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TechArticle","headline":"创建 OCI API 密钥与最小权限控制：别把最高权限私钥到处放","description":"从零生成并获取完整的 OCI API config 配置，再用 IAM 策略把 API 权限收紧到只管实例和网络，顺带排查最常见的 401 报错。","image":"https://oci.objboy.com/assets/guides/api-key-least-privilege.webp","inLanguage":"zh-CN","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/api-key-least-privilege.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"API 密钥与最小权限","item":"https://oci.objboy.com/guides/api-key-least-privilege.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=13">
+  <link rel="stylesheet" href="./guides.css?v=2">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/api-key-least-privilege.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">安全与 API</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html" aria-current="page"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">实例与网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <details class="mobile-chapters">
+            <summary><span>切换章节（5 / 10）</span><span aria-hidden="true">▾</span></summary>
+            <div class="mobile-chapters-body">
+              <a class="sidebar-back" href="./">← 返回全部 10 篇目录</a>
+              <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">01</span><span>核心概念与免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">02</span><span>区域选择与延迟测速</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">安全与 API</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">03</span><span>IAM 管理员与密码策略</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">04</span><span>MFA 与绕过码防锁号</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html" aria-current="page"><span class="s-num">05</span><span>API 密钥与最小权限</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">06</span><span>身份域安全通知设置</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">实例与网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">07</span><span>开机规划与初始化清单</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">08</span><span>VCN 安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">09</span><span>换公网 IPv4 与开 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">10</span><span>VNC 控制台与救砖排错</span></a></li>
+          </ul>
+        </div>
+            </div>
+          </details>
+          <div class="article-meta-bar">
+            <span class="article-stage-pill">安全与 API</span>
+            <span>05 / 10</span>
+            <span>约 7 分钟阅读</span>
+          </div>
+          <h1>创建 OCI API 密钥与最小权限控制：别把最高权限私钥到处放</h1>
+          <p class="article-summary">从零生成并获取完整的 OCI API config 配置，再用 IAM 策略把 API 权限收紧到只管实例和网络，顺带排查最常见的 401 报错。</p>
+          <figure class="article-cover">
+            <img src="../assets/guides/api-key-least-privilege.webp" width="1280" height="720" fetchpriority="high" alt="API 密钥与最小权限">
+          </figure>
+          <div class="author-note">
+            <div class="author-note-label">写在前面</div>
+            <p>平时用管理工具或抢机，大家都离不开 API 密钥。但直接把管理员账号的 API 私钥导出去风险其实不小——万一私钥泄露，别人能把你整个租户连人带号接管。正确做法是给 API 单独建受限用户。</p>
+          </div>
+          <section class="article-section" id="generate-key" tabindex="-1">
+          <h2>第一步：在控制台生成 API 密钥并拿齐配置段</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">右上角头像</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">用户设置</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">API 密钥</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">添加 API 密钥</span></div>
+          <p>按上面的控制台路径点进去，也可以从「身份与安全 → 域 → 用户」点进对应账号再进左侧「API 密钥」：</p>
+          <ol class="article-steps"><li>选「生成 API 密钥对（Generate API key pair）」，点「下载私有密钥（Download private key）」把 <code>.pem</code> 文件存好（页面关了就再也下不到）。</li><li>点「添加（Add）」，弹窗会直接给你一段完整的配置文件预览，把整段复制出来保存好。</li><li>核对这 5 个关键字段一个都不能少：<code>user</code>、<code>fingerprint</code>、<code>tenancy</code>、<code>region</code>，以及刚才下载的私钥全文。</li></ol>
+          <div class="guide-code"><div class="guide-code-head"><span>OCI API Config 示例（复制整段即可导入 OCI-Start）</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-4-0" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-4-0">[DEFAULT]
+user=ocid1.user.oc1..aaaaaaaa...
+fingerprint=aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99
+tenancy=ocid1.tenancy.oc1..aaaaaaaa...
+region=ap-tokyo-1
+key_file=~/.oci/oci_api_key.pem</code></pre></div>
+          </section>
+          <section class="article-section" id="least-privilege" tabindex="-1">
+          <h2>第二步：为什么建议用“最小权限专用 API 用户”？</h2>
+          <p>管理员的 API 密钥可以改密码、删用户、建新管理员；而日常抢机、启停实例、换 IP、看账单其实根本不需要动 IAM。收紧权限只需要 3 步：</p>
+          <ol class="article-steps"><li>在 Default 域里新建一个普通用户（比如 <code>oci-ops-api</code>），不要把它拉进 Administrators 组。</li><li>新建一个组（比如 <code>oci-ops-group</code>），把这个专用用户加进去。</li><li>去「身份与安全 → 策略（Policies）」在 root 区间新建一条 Policy，只授予这个组操作实例、网络、卷和只读监控的语句，绝不授予 <code>manage users</code> 或 <code>manage groups</code>。</li></ol>
+          <div class="guide-code"><div class="guide-code-head"><span>示例 IAM 最小权限策略（按需删减）</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-4-1" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-4-1">Allow group oci-ops-group to manage instance-family in tenancy
+Allow group oci-ops-group to manage virtual-network-family in tenancy
+Allow group oci-ops-group to manage volume-family in tenancy
+Allow group oci-ops-group to read metrics in tenancy
+Allow group oci-ops-group to read usage-reports in tenancy</code></pre></div>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">懒得手动写策略？OCI-Start 支持一键创建受限 API 用户</p><p>在 OCI-Start 的「租户导入」和「租户管理」里，内置了“创建最小权限专用 API 用户”功能：你用管理员配置导入后，勾选需要的业务模块权限，面板会自动帮你建组、写 Policy、换上新私钥，同时你可以回官网把管理员那把旧 API 密钥直接删掉。</p></aside>
+          </section>
+          <section class="article-section" id="fix-401" tabindex="-1">
+          <h2>导入后一直报 401 / 没权限？先查这两点</h2>
+          <p>90% 的鉴权失败不是代码问题，而是下面两个小坑：</p>
+          <ul class="article-bullets"><li>密钥对不匹配或私钥不完整：检查 <code>.pem</code> 开头结尾的 <code>-----BEGIN PRIVATE KEY-----</code> / <code>-----END PRIVATE KEY-----</code> 有没有漏复制，以及控制台里的 <code>fingerprint</code> 和导入配置是否一致。</li><li>部署服务器系统时间漂移：OCI 每次 API 请求都要校验时间戳，服务器时间差超过几分钟就会直接 401 NotAuthenticated。在服务器上跑 <code>timedatectl status</code> 看一下，不同步就开启 <code>timedatectl set-ntp true</code>。</li></ul>
+          </section>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./mfa-bypass-code.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">04 · MFA 与绕过码防锁号</span></a>
+          <a class="pager-card pager-next" href="./domain-security-alerts.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">06 · 身份域安全通知设置</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title">本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#generate-key">第一步：在控制台生成 API 密钥并拿齐配置段</a>
+            <a href="#least-privilege">第二步：为什么建议用“最小权限专用 API 用户”？</a>
+            <a href="#fix-401">导入后一直报 401 / 没权限？先查这两点</a>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=2" defer></script>
+</body>
+</html>
