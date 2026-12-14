@@ -81,14 +81,7 @@
 }
 .platform-intro a { color: var(--brand); font-weight: 600; }
 .platform-intro a:hover { text-decoration: underline; }
-.platform-gallery {
-  display: grid;
-  gap: clamp(18px, 2.7vw, 38px);
-  padding: clamp(16px, 3.5vw, 46px);
-  padding-inline: max(clamp(16px, 3.5vw, 46px), (100% - 1640px) / 2);
-  border: 1px solid var(--border);
-  background: var(--bg-alt);
-}
+.platform-gallery { display: grid; }
 .platform-example { min-width: 0; }
 .platform-shot {
   display: block;
@@ -121,11 +114,24 @@
 .platform-example figcaption { padding-top: 13px; }
 .platform-example h3 { color: var(--text-1); font-size: 1.02rem; line-height: 1.35; }
 .platform-example p { margin-top: 4px; color: var(--text-2); font-size: .85rem; line-height: 1.55; }
-.mobile-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mobile-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.7vw, 38px);
+  padding: clamp(16px, 3.5vw, 46px);
+  padding-inline: max(clamp(16px, 3.5vw, 46px), (100% - 1640px) / 2);
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+}
 .mobile-gallery .platform-example { width: 100%; max-width: clamp(250px, 16vw, 310px); justify-self: center; }
 .mobile-gallery .platform-shot { border: 3px solid #333632; border-radius: 14px; }
-.mac-gallery { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; }
-.mac-gallery .platform-example:first-child { grid-row: span 2; position: sticky; top: calc(var(--header) + 18px); }
+.mac-gallery {
+  /* Allow for the extra caption and gap in the two-image column. */
+  grid-template-columns: minmax(0, 1fr) calc(100% / 3 - 2.5rem);
+  align-items: start;
+  gap: clamp(12px, 1.1vw, 18px);
+}
+.mac-gallery .platform-example:first-child { grid-row: span 2; }
+.mac-gallery figcaption { padding-top: 9px; }
 .shot-dialog[data-platform="mobile"] { width: min(96vw, 500px); }
 .shot-dialog[data-platform="mobile"] .shot-dialog-body img {
   width: 100%;
@@ -136,9 +142,13 @@
   object-fit: contain;
 }
 .shot-dialog[data-platform="mobile"] .shot-dialog-body { background: var(--bg-alt); }
+@media (max-width: 1024px) {
+  .mac-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mac-gallery .platform-example:first-child { grid-row: auto; grid-column: 1 / -1; }
+}
 @media (max-width: 700px) {
   .platform-switch { width: 100%; gap: 0; }
-  .platform-switch button { flex: 1; min-width: 0; gap: 5px; padding: 6px 3px; font-size: .85rem; }
+  .platform-switch button { flex: auto; min-width: 0; gap: 5px; padding: 6px 3px; font-size: .85rem; }
   .platform-switch svg { width: 16px; height: 16px; }
   .mobile-gallery {
     display: flex;
@@ -150,8 +160,10 @@
   }
   .mobile-gallery .platform-example { flex: 0 0 min(77%, 260px); scroll-snap-align: start; }
   .mac-gallery { grid-template-columns: minmax(0, 1fr); }
-  .mac-gallery .platform-example:first-child { grid-row: auto; position: static; }
   .platform-example figcaption { padding-top: 9px; }
+}
+@media (max-width: 380px) {
+  .platform-switch svg { display: none; }
 }
 
 /* The interface examples share a single frame and a horizontally scrollable tab bar. */
@@ -188,21 +200,6 @@
   font-weight: 650;
 }
 :is(#shotTabs, #installTabs) button:focus-visible { outline-offset: -4px; }
-.gallery-mat {
-  padding: clamp(10px, 3.6vw, 50px) clamp(10px, 4.3vw, 62px);
-  background-color: var(--bg-alt);
-  background-image: radial-gradient(var(--border) .7px, transparent .8px);
-  background-size: 7px 7px;
-}
-#screenshots .browser {
-  max-width: clamp(1140px, 130vh, 1500px);
-  margin-inline: auto;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: white;
-  box-shadow: 0 8px 25px rgb(20 24 20 / .09);
-}
 .browser-bar {
   display: flex;
   align-items: center;
@@ -230,17 +227,11 @@
   cursor: zoom-in;
 }
 .browser-zoom-btn:hover { color: #ffac7a; }
-:is(#screenshots, #quick-start) .panels { display: grid; min-width: 0; }
-:is(#screenshots, #quick-start) .panels > [role="tabpanel"] { grid-area: 1 / 1; min-width: 0; }
-#screenshots .panels { aspect-ratio: 1.9; background: #f5f6f8; }
-#screenshots .panels > [role="tabpanel"]:not([hidden]) { display: grid; align-items: center; }
+/* Keep the active image in normal flow so hidden tabs cannot cover its click target. */
 #screenshots .panels img {
   display: block;
   width: 100%;
-  height: 100%;
-  max-height: 100%;
-  min-height: 0;
-  object-fit: contain;
+  height: auto;
   cursor: zoom-in;
 }
 .browser-foot { padding: 14px clamp(14px, 2vw, 26px); border-top: 1px solid var(--divider); }
@@ -331,7 +322,8 @@
   color: #fff;
   box-shadow: inset 0 -3px #fc8253;
 }
-#quick-start .code-tabs .panels { background: #1c211e; color: #f2f3ee; }
+#quick-start .code-tabs .panels { display: grid; min-width: 0; background: #1c211e; color: #f2f3ee; }
+#quick-start .panels > [role="tabpanel"] { grid-area: 1 / 1; min-width: 0; }
 .code-block { margin-inline: clamp(14px, 2vw, 30px); padding: 7px 0 18px; }
 .code-head {
   display: flex;
@@ -848,7 +840,6 @@ html[lang="zh-CN"] :is(.guides-featured, .guides-syllabus) [lang="en"] {
   .community .card { gap: 10px; }
   .community .history-img { max-height: 175px; }
   .sponsors { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .gallery-mat { padding: 6px; }
   .browser-bar .dots { display: none; }
   .footer-mast { flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 12px; }
   .footer-links { gap: 0 18px; }
