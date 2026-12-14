@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>How much OCI access does a launch task need? | OCI-Start</title>
+  <meta name="description" content="Set up a dedicated user that can list instances in one compartment. Then decide what a launch task needs and switch an existing tenant off admin credentials.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://oci.objboy.com/guides/en/restrict-api-access.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/restrict-api-access.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/restrict-api-access.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/restrict-api-access.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How much OCI access does a launch task need? | OCI-Start">
+  <meta property="og:description" content="Set up a dedicated user that can list instances in one compartment. Then decide what a launch task needs and switch an existing tenant off admin credentials.">
+  <meta property="og:url" content="https://oci.objboy.com/guides/en/restrict-api-access.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/api-limited-user.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How much OCI access does a launch task need? | OCI-Start">
+  <meta name="twitter:description" content="Set up a dedicated user that can list instances in one compartment. Then decide what a launch task needs and switch an existing tenant off admin credentials.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/api-limited-user.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"How much OCI access does a launch task need?","description":"Set up a dedicated user that can list instances in one compartment. Then decide what a launch task needs and switch an existing tenant off admin credentials.","url":"https://oci.objboy.com/guides/en/restrict-api-access.html","articleSection":"Account security","image":["https://oci.objboy.com/assets/guides/api-limited-user.png","https://oci.objboy.com/assets/guides/api-limited-group.png","https://oci.objboy.com/assets/guides/api-limited-policies.png","https://oci.objboy.com/assets/guides/api-limited-editor.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Identity/groups/create-groups.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/users/create-user-accounts.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/policymgmt/managingpolicies_topic-To_create_a_policy.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/policiescommon/commonpolicies.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/Reference/corepolicyreference.htm","https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/compute/instance/list.html"],"inLanguage":"en","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/restrict-api-access.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Restrict API access","item":"https://oci.objboy.com/guides/en/restrict-api-access.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+  <link rel="stylesheet" href="../../styles.css?v=14">
+  <link rel="stylesheet" href="../../sections.css?v=19">
+  <link rel="stylesheet" href="../guides.css?v=10">
+</head>
+<body class="reader-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../../" aria-label="OCI-Start home">
+        <img src="../../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../#features">Features</a>
+        <a href="../../#screenshots">Platforms</a>
+        <a href="../../#quick-start">Get Started</a>
+        <a href="../../#all-features">All Features</a>
+        <a href="./" aria-current="page">Guides</a>
+        <a href="../../#faq">FAQ</a>
+        <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer"><span>Docs</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="../restrict-api-access.html" data-target-lang="zh" lang="zh-CN" aria-label="切换为中文">中文</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">Switch to dark theme</span>
+          <span class="sr-only label-to-light">Switch to light theme</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="Navigation menu">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="Close navigation menu" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../../#features">Features</a></li>
+          <li><a href="../../#screenshots">Platforms</a></li>
+          <li><a href="../../#quick-start">Get Started</a></li>
+          <li><a href="../../#all-features">All Features</a></li>
+          <li><a href="./">Guides</a></li>
+          <li><a href="../../#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="Guides">
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>Home region and latency</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Account security</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>Identity domain email</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html" aria-current="page"><span class="s-num">22</span><span>Restrict API access</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>Lost phone and MFA recovery</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>Administrator handover</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>Console sign-in problems</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>Email MFA and recovery email</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Troubleshooting</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>Serial console, VNC and recovery</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>Idle notices and metrics</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>Create a Linux VM</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>Adjust CPU and memory</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>Expand a boot volume</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>Arm launch errors</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Storage</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>Boot volume recovery</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>Attach a data volume</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>Private bucket transfers</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>Mount a data volume at boot</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Networking</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN wizard and subnet routes</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>Moving a reserved public IP</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>Test AMD Micro bandwidth</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Costs</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>Internet egress and alerts</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>All guides<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a><div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>Home region and latency</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Account security</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>Identity domain email</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html" aria-current="page"><span class="s-num">22</span><span>Restrict API access</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>Lost phone and MFA recovery</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>Administrator handover</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>Console sign-in problems</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>Email MFA and recovery email</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Troubleshooting</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>Serial console, VNC and recovery</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>Idle notices and metrics</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>Create a Linux VM</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>Adjust CPU and memory</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>Expand a boot volume</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>Arm launch errors</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Storage</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>Boot volume recovery</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>Attach a data volume</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>Private bucket transfers</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>Mount a data volume at boot</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Networking</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN wizard and subnet routes</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>Moving a reserved public IP</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>Test AMD Micro bandwidth</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Costs</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>Internet egress and alerts</span></a></li>
+          </ul>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="On this page"><a href="#scope">Choose a known instance for the test</a>
+            <a href="#group">Create a group for the new identity</a>
+            <a href="#user">Add a dedicated user to that group</a>
+            <a href="#policy">Grant access to instances in Lab</a>
+            <a href="#statement">Enter one statement in the manual editor</a>
+            <a href="#check">Verify which user made the request</a>
+            <a href="#launch">What does a launch need beyond read access?</a>
+            <a href="#oci-start">Switch an existing tenant in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">Account security</span>
+                <span>22 / 31</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>8 min read</span>
+                <span>Updated <time datetime="2026-12-14">2026-12-14</time></span>
+              </div>
+              <h1>How much OCI access does a launch task need?</h1>
+              <p class="article-summary">Set up a dedicated user that can list instances in one compartment. Then decide what a launch task needs and switch an existing tenant off admin credentials.</p>
+            </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>Before you begin</div>
+              <p>A second signing key on the administrator account still acts as that administrator. OCI checks the signature to identify the user, then evaluates the grants that apply to that user. Start with a separate identity for everyday work.</p>
+            </div>
+          </header>
+          <section class="article-section" id="scope" tabindex="-1">
+          <h2>Choose a known instance for the test</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Compute</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instances</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instance details</span></div>
+          <p>Suppose the top-level compartment <code>Lab</code> contains a VM called <code>web-01</code>. A compartment groups resources for access control. Open the VM, note its region and compartment, then open Identity &amp; Security → Compartments. Copy the <strong>Lab compartment OCID</strong>, starting with <code>ocid1.compartment.</code>.</p>
+          <p>This example uses the Default identity domain. The first test is to list that VM. To switch an existing tenant automatically, review the permissions table and <a href="#oci-start">skip to the switch</a>. You only need one provisioning method.</p>
+          </section>
+          <section class="article-section" id="group" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>Create a group for the new identity</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Identity &amp; Security</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Domains</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Default</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">User management</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Groups</span></div>
+          <p>Use an account allowed to manage users, groups and policies. In the Groups table choose <strong>Create group</strong>. Name it <code>LabReaders</code>, describe its purpose and leave the members empty. Select Create. Older domains show Groups in the left navigation.</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/api-limited-group.png" target="_blank" rel="noopener" title="Enlarge screenshot">
+              <img src="../../assets/guides/api-limited-group.png" width="1280" height="725" loading="lazy" decoding="async" alt="The lab uses oci-group. Enter LabReaders instead and leave Users empty for now.">
+            </a>
+            <figcaption><span>The lab uses oci-group. Enter LabReaders instead and leave Users empty for now. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/identity-access-management/iam/images/id-domains-create-group.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/api-limited-group.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="user" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>Add a dedicated user to that group</h2>
+          <p>In the Users table on the same page select <strong>Create</strong>. Enter the required names and an email address you control. To use <code>lab-reader</code> as the username, clear Use the email address as the username and fill in both fields.</p>
+          <p>Search Groups for <code>LabReaders</code>, select that row only and create the user. Reopen the user to check memberships. Grants from different groups add up. Joining a read-only group leaves an administrator’s existing privileges intact.</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/api-limited-user.png" target="_blank" rel="noopener" title="Enlarge screenshot">
+              <img src="../../assets/guides/api-limited-user.png" width="1280" height="735" loading="lazy" decoding="async" alt="In Groups, the example selects an application group and leaves Administrators unchecked.">
+            </a>
+            <figcaption><span>In Groups, the example selects an application group and leaves Administrators unchecked. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/identity-access-management/iam/images/id-domains-create-user.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/api-limited-user.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="policy" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>Grant access to instances in Lab</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Identity &amp; Security</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Policies</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Create policy</span></div>
+          <p>Under Identity &amp; Security open Policies under Identity. Select the root compartment for the policy, choose Create policy, name it <code>ReadLabInstances</code> and describe its purpose.</p>
+          <p>The compartment picker controls where the policy lives. The words <code>in compartment Lab</code> set its scope. This example assumes Lab is a direct child of root. The grant also applies to its descendants.</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/api-limited-policies.png" target="_blank" rel="noopener" title="Enlarge screenshot">
+              <img src="../../assets/guides/api-limited-policies.png" width="1280" height="569" loading="lazy" decoding="async" alt="Open Policies under Identity. Password policies inside a domain govern sign-in passwords.">
+            </a>
+            <figcaption><span>Open Policies under Identity. Password policies inside a domain govern sign-in passwords. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/identity-access-management/iam/images/iam-policies.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/api-limited-policies.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="statement" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>Enter one statement in the manual editor</h2>
+          <p>Turn on Show manual editor. Substitute your group and compartment names in the line below and select Create. <code>read instances</code> includes user-supplied instance metadata. Keep secrets out of metadata.</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/api-limited-editor.png" target="_blank" rel="noopener" title="Enlarge screenshot">
+              <img src="../../assets/guides/api-limited-editor.png" width="1280" height="643" loading="lazy" decoding="async" alt="The box marks the manual editor. The original shows a service grant. Use the group statement below for this exercise."><svg class="guide-shot-marks" viewBox="0 0 1280 643" aria-hidden="true" focusable="false"><rect x="166" y="334" width="171" height="31" rx="3"/></svg>
+            </a>
+            <figcaption><span>The box marks the manual editor. The original shows a service grant. Use the group statement below for this exercise. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/host-ha-website-oci-services/os-management/images/osm-create-policy2.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/api-limited-editor.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <div class="guide-code"><div class="guide-code-head"><span>Default domain · read-only example</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-21-4" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-21-4">Allow group LabReaders to read instances in compartment Lab</code></pre></div>
+          </section>
+          <section class="article-section" id="check" tabindex="-1">
+          <h2>Verify which user made the request</h2>
+          <p>Follow <a href="./api-key-least-privilege.html">the signing key guide</a> for the dedicated user. An administrator working on its behalf should open that user from the Users list. Match <code>user</code> and the fingerprint to the dedicated identity before testing.</p>
+          <p>If you have the Oracle Cloud command line interface (OCI CLI), append the new profile to <code>~/.oci/config</code>. Change the new section header from <code>[DEFAULT]</code> to <code>[LAB_READER]</code> and set the local path to the dedicated user’s private key. Keep existing profiles intact.</p>
+          <p>Replace <code>&lt;region&gt;</code> with the VM’s region identifier, such as <code>ap-tokyo-1</code>, and <code>&lt;compartment-ocid&gt;</code> with the OCID of Lab. Remove the angle brackets. Look for <code>web-01</code>. Check the region and compartment for an empty result. For an authorization error, review membership and policy and allow a few minutes for propagation.</p>
+          <div class="guide-code"><div class="guide-code-head"><span>On your computer</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-21-5" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-21-5">oci compute instance list --profile LAB_READER \
+  --region '&lt;region&gt;' --compartment-id '&lt;compartment-ocid&gt;' \
+  --query 'data[].&quot;display-name&quot;'</code></pre></div>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">A successful read tests one operation</p><p>Review all memberships and inherited grants, especially tenancy-wide ones. There is no need to test with a destructive operation.</p></aside>
+          </section>
+          <section class="article-section" id="launch" tabindex="-1">
+          <h2>What does a launch need beyond read access?</h2>
+          <p>A capacity retry submits a launch request. The launch also needs access to the image, a new network interface, a subnet and boot storage. When reviewing Oracle’s launch policy example, check the network and compute compartments separately. The single read statement above is for practicing inventory queries.</p>
+          <table class="guide-comparison text-columns">
+    <caption>Match access to the job</caption>
+    <thead><tr><th scope="col">Task</th><th scope="col">Check</th><th scope="col">Leave off initially</th></tr></thead>
+    <tbody><tr><th scope="row">Inventory</th><td><span aria-hidden="true">Check</span>Read instances, regions and related resources</td><td><span aria-hidden="true">Leave off initially</span>Launch, power and terminate</td></tr><tr><th scope="row">Launch in an existing subnet</th><td><span aria-hidden="true">Check</span>Read resources, launch and attach networking</td><td><span aria-hidden="true">Leave off initially</span>Network creation and termination</td></tr><tr><th scope="row">Reboot a VM</th><td><span aria-hidden="true">Check</span>Inventory and power actions</td><td><span aria-hidden="true">Leave off initially</span>Launch and user administration</td></tr></tbody>
+  </table>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
+          <h2>Switch an existing tenant in OCI-Start</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI Tenants</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">…</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Restrict API access</span></div>
+          <ol class="article-steps"><li>For a tenant using ordinary credentials, secure the original configuration and matching private key first. Future permission updates require them. For a new import choose Create restricted API.</li><li>Choose a dedicated username and review the defaults. For an existing subnet keep Resource inventory, Create instances and capacity retry, and their dependencies. Clear unneeded power, billing and traffic permissions. Generated statements use <code>in tenancy</code>. Selected operations can apply across the tenancy. If access must be limited to Lab, keep the manually scoped policy and stop before submitting the switch.</li><li>Wait for Restricted API in the tenant list. Sync the original region and check instances and tasks. Use Update cloud permissions for missing access. After a timeout check the mode before retrying.</li></ol>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">What happens to the old key?</p><p>The panel replaces its stored credentials. The original OCI user and key remain. If a key may be exposed, revoke that fingerprint in OCI immediately, review Audit and replace affected credentials.</p></aside>
+          <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
+          </section>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/groups/create-groups.htm" target="_blank" rel="noopener noreferrer">Create a group<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/users/create-user-accounts.htm" target="_blank" rel="noopener noreferrer">Create a user<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/policymgmt/managingpolicies_topic-To_create_a_policy.htm" target="_blank" rel="noopener noreferrer">Create an IAM policy<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/policiescommon/commonpolicies.htm" target="_blank" rel="noopener noreferrer">Policies for reading and launching instances<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/Reference/corepolicyreference.htm" target="_blank" rel="noopener noreferrer">Core service permissions<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/compute/instance/list.html" target="_blank" rel="noopener noreferrer">List instances with the CLI<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./budget-alerts.html"><span class="pager-dir">← Previous</span><span class="pager-title">21 · Monthly budgets and email alerts</span></a>
+          <a class="pager-card pager-next" href="./a1-launch-errors.html"><span class="pager-dir">Next →</span><span class="pager-title">23 · Arm launch errors</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="On this page">
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#scope">Choose a known instance for the test</a>
+            <a href="#group">Create a group for the new identity</a>
+            <a href="#user">Add a dedicated user to that group</a>
+            <a href="#policy">Grant access to instances in Lab</a>
+            <a href="#statement">Enter one statement in the manual editor</a>
+            <a href="#check">Verify which user made the request</a>
+            <a href="#launch">What does a launch need beyond read access?</a>
+            <a href="#oci-start">Switch an existing tenant in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a>
+          </nav>
+        </aside>
+      </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="Enlarge screenshot">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">Full size <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="Close preview" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../../">Home</a>
+          <a href="../../assets/guides/NOTICE.txt">Console screenshots and licenses</a>
+          <a href="./">Guides</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>Released under the Apache-2.0 License · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="../guides.js?v=6" defer></script>
+</body>
+</html>

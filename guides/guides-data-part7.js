@@ -130,7 +130,7 @@ window.OCI_GUIDES.push(
           callout: {
             type: "warn",
             title: "试用结束前检查所有 A1",
-            text: "不打算升级时，先备份，再把租户内所有 A1 的合计配置降到免费范围。若到期仍超额，Oracle 会停用该租户下全部 A1，30 天后删除。闲置的免费实例也可能被回收，重要数据要另存。"
+            text: "不打算升级时，先备份，再把租户内所有 A1 的合计配置降到免费范围。若到期仍超额，Oracle 会停用该租户下全部 A1，30 天后删除。闲置的免费实例也可能被回收，重要数据要另存。收到提醒时，[按实例编号核对七天的监控数据](./always-free-idle.html)。"
           }
         },
         {
@@ -172,7 +172,7 @@ window.OCI_GUIDES.push(
             "**计算和软件授权**。付费规格看 OCPU、内存和运行时间。选择 Oracle 提供许可的 Windows Server 或 Marketplace 的 Paid 镜像，还可能单收授权费。数据库服务也要核对版本、许可和容量。",
             "**磁盘性能和备份**。付费卷要看容量和性能单位（VPU），默认 Balanced 为每 GB 10 VPU。调高性能前重看估算。引导卷和数据盘的免费备份合计最多 5 份，Oracle 服务条款还列出合计 500 GB 上限。检查定时备份会保留几份。",
             "**对象存储**。上传到存储桶的文件另算。纯免费账号试用结束后，三种存储层合计 20 GB。付费账号按标准、低频、归档各 10 GB 核对。每月前 50,000 次对象存储 API 请求在免费范围内。试用到期不升级时，如果所有桶合计超过 20 GB，Oracle 会删除全部对象，请提前导出。",
-            "**公网和跨区流量**。从电脑上传到云端属于入站，普通公网入站免费。访客下载你网站上的文件属于出站，租户每月前 10 TB 公网出站免费，多台机器共用。超额看流量发出地的费率。跨区域复制还要核对传输和目标端存储。",
+            "**公网和跨区流量**。从电脑上传到云端属于入站，普通公网入站免费。访客下载你网站上的文件属于出站，租户每月前 10 TB 公网出站免费，[多台机器共用，按月查用量](./monthly-egress.html)。超额看流量发出地的费率。跨区域复制还要核对传输和目标端存储。",
             "**负载均衡**。新账号的一个免费灵活负载均衡器要求最小、最大带宽都设为 10 Mbps。再建一个同类负载均衡器或提高带宽，可能产生费用。另有一个网络负载均衡器的免费名额。"
           ]
         },
@@ -357,7 +357,7 @@ window.OCI_GUIDES.push(
           callout: {
             type: "warn",
             title: "Check all A1 instances before the trial ends",
-            text: "If you plan to stay on Free Tier, back up your data and bring the combined A1 allocation within the free limits before the trial expires. If you’re still over the limit at expiry, Oracle disables all A1 instances in the tenancy and deletes them after 30 days. Oracle may also reclaim idle free instances. Keep a separate copy of important data."
+            text: "If you plan to stay on Free Tier, back up your data and bring the combined A1 allocation within the free limits before the trial expires. If you’re still over the limit at expiry, Oracle disables all A1 instances in the tenancy and deletes them after 30 days. Oracle may also reclaim idle free instances. Keep a separate copy of important data. For an idle notice, [check the instance and seven days of metrics](./always-free-idle.html)."
           }
         },
         {
@@ -399,7 +399,7 @@ window.OCI_GUIDES.push(
             "**Compute and software licenses.** For paid shapes, check OCPUs, memory and running time. Windows Server with an Oracle-provided license and Marketplace images marked Paid may add separate license charges. For databases, also check the edition, licensing and capacity.",
             "**Volume performance and backups.** Paid volumes have separate charges for capacity and performance units (VPUs). The default Balanced setting uses 10 VPUs per GB. Check the estimate before increasing performance. You can keep up to 5 free boot and block volume backups combined. Oracle’s service terms also set a 500 GB total limit. Check how many copies your backup schedule retains.",
             "**Object Storage.** Files in buckets have their own allowance. After the trial, free accounts get 20 GB across all three storage tiers combined. On paid accounts, check each tier separately. Standard, Infrequent Access and Archive each include 10 GB. The first 50,000 Object Storage API requests per month are free. If you end the trial without upgrading and have more than 20 GB in buckets, Oracle will delete all your objects. Export them first.",
-            "**Internet and cross-region transfers.** Uploads from your computer to OCI are inbound. Ordinary inbound internet traffic is free. Visitors downloading files from your site generate outbound traffic. The first 10 TB of outbound internet traffic each month is free across the tenancy. Rates for additional traffic depend on the source region. For cross-region copies, check both transfer costs and storage at the destination.",
+            "**Internet and cross-region transfers.** Uploads from your computer to OCI are inbound. Ordinary inbound internet traffic is free. Visitors downloading files from your site generate outbound traffic. The first 10 TB of outbound internet traffic each month is free across the tenancy. [Check shared usage across VMs](./monthly-egress.html). Rates for additional traffic depend on the source region. For cross-region copies, check both transfer costs and storage at the destination.",
             "**Load balancing.** New accounts qualify for one free Flexible Load Balancer with both minimum and maximum bandwidth set to 10 Mbps. Adding a second one or increasing bandwidth may cost extra. One Network Load Balancer qualifies separately."
           ]
         },

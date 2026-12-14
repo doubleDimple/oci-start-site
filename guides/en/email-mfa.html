@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>Why is email missing from my OCI sign-in options? | OCI-Start</title>
+  <meta name="description" content="Password recovery messages arrive, yet the Console still asks for a phone. Check the user profile, domain factors and sign-on rule separately.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://oci.objboy.com/guides/en/email-mfa.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/email-mfa.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/email-mfa.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/email-mfa.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why is email missing from my OCI sign-in options? | OCI-Start">
+  <meta property="og:description" content="Password recovery messages arrive, yet the Console still asks for a phone. Check the user profile, domain factors and sign-on rule separately.">
+  <meta property="og:url" content="https://oci.objboy.com/guides/en/email-mfa.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/email-mfa-profile.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why is email missing from my OCI sign-in options? | OCI-Start">
+  <meta name="twitter:description" content="Password recovery messages arrive, yet the Console still asks for a phone. Check the user profile, domain factors and sign-on rule separately.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/email-mfa-profile.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Why is email missing from my OCI sign-in options?","description":"Password recovery messages arrive, yet the Console still asks for a phone. Check the user profile, domain factors and sign-on rule separately.","url":"https://oci.objboy.com/guides/en/email-mfa.html","articleSection":"Account security","image":["https://oci.objboy.com/assets/guides/email-mfa-profile.png","https://oci.objboy.com/assets/guides/email-mfa-factors.png","https://oci.objboy.com/assets/guides/mfa-bypass-code-alternative.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Identity/mfa/manage-2-step-verification.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/mfa/configure-multi-factor-authentication-settings.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/mfa/configure-email-settings.htm","https://docs.oracle.com/en-us/iaas/Content/Security/Reference/iam_security_topic-iam_mfa_with_identity_domains.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/usersettings/sign-in-identity-domain-alternative-login-method.htm"],"inLanguage":"en","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/email-mfa.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Email MFA and recovery email","item":"https://oci.objboy.com/guides/en/email-mfa.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+  <link rel="stylesheet" href="../../styles.css?v=14">
+  <link rel="stylesheet" href="../../sections.css?v=19">
+  <link rel="stylesheet" href="../guides.css?v=10">
+</head>
+<body class="reader-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../../" aria-label="OCI-Start home">
+        <img src="../../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../#features">Features</a>
+        <a href="../../#screenshots">Platforms</a>
+        <a href="../../#quick-start">Get Started</a>
+        <a href="../../#all-features">All Features</a>
+        <a href="./" aria-current="page">Guides</a>
+        <a href="../../#faq">FAQ</a>
+        <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer"><span>Docs</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="../email-mfa.html" data-target-lang="zh" lang="zh-CN" aria-label="切换为中文">中文</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">Switch to dark theme</span>
+          <span class="sr-only label-to-light">Switch to light theme</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="Navigation menu">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="Close navigation menu" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../../#features">Features</a></li>
+          <li><a href="../../#screenshots">Platforms</a></li>
+          <li><a href="../../#quick-start">Get Started</a></li>
+          <li><a href="../../#all-features">All Features</a></li>
+          <li><a href="./">Guides</a></li>
+          <li><a href="../../#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="Guides">
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>Home region and latency</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Account security</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>Identity domain email</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>Restrict API access</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>Lost phone and MFA recovery</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>Administrator handover</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>Console sign-in problems</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html" aria-current="page"><span class="s-num">29</span><span>Email MFA and recovery email</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Troubleshooting</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>Serial console, VNC and recovery</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>Idle notices and metrics</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>Create a Linux VM</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>Adjust CPU and memory</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>Expand a boot volume</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>Arm launch errors</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Storage</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>Boot volume recovery</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>Attach a data volume</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>Private bucket transfers</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>Mount a data volume at boot</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Networking</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN wizard and subnet routes</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>Moving a reserved public IP</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>Test AMD Micro bandwidth</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Costs</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>Internet egress and alerts</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>All guides<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a><div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>Home region and latency</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Account security</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>Identity domain email</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>Restrict API access</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>Lost phone and MFA recovery</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>Administrator handover</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>Console sign-in problems</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html" aria-current="page"><span class="s-num">29</span><span>Email MFA and recovery email</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Troubleshooting</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>Serial console, VNC and recovery</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>Idle notices and metrics</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>Create a Linux VM</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>Adjust CPU and memory</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>Expand a boot volume</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>Arm launch errors</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Storage</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>Boot volume recovery</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>Attach a data volume</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>Private bucket transfers</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>Mount a data volume at boot</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Networking</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN wizard and subnet routes</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>Moving a reserved public IP</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>Test AMD Micro bandwidth</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Costs</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>Internet egress and alerts</span></a></li>
+          </ul>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="On this page"><a href="#profile">Read the two headings under Security</a>
+            <a href="#domain">Check whether the domain offers Email</a>
+            <a href="#rule">The box is checked. Why is the choice missing?</a>
+            <a href="#test">Test one sign-in while keeping your session</a>
+            <a href="#oci-start">Review the email factor in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">Account security</span>
+                <span>29 / 31</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>5 min read</span>
+                <span>Updated <time datetime="2026-12-14">2026-12-14</time></span>
+              </div>
+              <h1>Why is email missing from my OCI sign-in options?</h1>
+              <p class="article-summary">Password recovery messages arrive, yet the Console still asks for a phone. Check the user profile, domain factors and sign-on rule separately.</p>
+            </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>Before you begin</div>
+              <p>Suppose your work address is the primary email on your OCI profile and a personal mailbox is registered for recovery. When email is allowed as a second factor, Oracle sends the one-time passcode to your primary address. Check that inbox first.</p>
+            </div>
+          </header>
+          <section class="article-section" id="profile" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>Read the two headings under Security</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Profile menu</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">User settings</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">My profile</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Security</span></div>
+          <p>Check the primary email in My profile. Open Security and find <strong>Recovery Options</strong>. Its Recovery Email is used to recover the account. Scroll to <strong>2-Step Verification</strong> to see the methods available for sign-in.</p>
+          <p>If only the mobile app and a security key appear below, keep the working method. Review the next section with the domain administrator. Re-entering a recovery address won’t add a sign-in method.</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/email-mfa-profile.png" target="_blank" rel="noopener" title="Enlarge screenshot">
+              <img src="../../assets/guides/email-mfa-profile.png" width="1910" height="731" loading="lazy" decoding="async" alt="This profile has Recovery Email above and only Mobile App and FIDO Authenticator below. Look for Email in the lower section."><svg class="guide-shot-marks" viewBox="0 0 1910 731" aria-hidden="true" focusable="false"><rect x="6" y="187" width="223" height="45" rx="3"/><rect x="3" y="401" width="252" height="43" rx="3"/></svg>
+            </a>
+            <figcaption><span>This profile has Recovery Email above and only Mobile App and FIDO Authenticator below. Look for Email in the lower section. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/security/blob/cbc143724558df13324f67fd8d081923db4f1659/oci-iam-radiusproxy-mfa-db/validate/images/mfaoptions.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/email-mfa-profile.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="domain" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>Check whether the domain offers Email</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Identity &amp; Security</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Domains</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Your domain</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Authentication</span></div>
+          <p>An identity domain administrator or security administrator should open the domain used for sign-in. Under Authentication choose <strong>Enable or Disable factors</strong>. A factor is a way to prove identity. Record existing choices, especially working mobile and security key methods.</p>
+          <p>Where the organization permits email and the domain supports it, keep the other methods selected, enable Email, save and confirm. Under Authentication, use Edit on the Email row to review passcode length and validity in minutes. Activation and password reset messages have separate expiry settings.</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/email-mfa-factors.png" target="_blank" rel="noopener" title="Enlarge screenshot">
+              <img src="../../assets/guides/email-mfa-factors.png" width="652" height="589" loading="lazy" decoding="async" alt="Oracle’s example leaves Email unchecked. The box locates it. Your Console may show the factors in a side panel."><svg class="guide-shot-marks" viewBox="0 0 652 589" aria-hidden="true" focusable="false"><rect x="205" y="157" width="116" height="68" rx="3"/></svg>
+            </a>
+            <figcaption><span>Oracle’s example leaves Email unchecked. The box locates it. Your Console may show the factors in a side panel. <span class="guide-credit"><a href="https://docs.oracle.com/en-us/iaas/Content/Security/Reference/iam_security_topic-iam_mfa_with_identity_domains.htm" target="_blank" rel="noopener noreferrer">Oracle</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/email-mfa-factors.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Preserve stronger sign-in requirements</p><p>A compromised inbox can expose both password resets and passcodes. Oracle recommends stronger Console factors. Respect existing restrictions and consider a FIDO key or a separately stored bypass code.</p></aside>
+          </section>
+          <section class="article-section" id="rule" tabindex="-1">
+          <h2>The box is checked. Why is the choice missing?</h2>
+          <p>Enabling a factor makes it available in the domain. Under Domain policies → Sign-on policies, have the administrator check the Console policy and the rule matching your group. A specified-factors rule can narrow the choices. Corporate SSO may apply its own requirements.</p>
+          <p>Refresh 2-Step Verification under Security. If Email offers Configure, follow the prompts to verify the primary address. If already available, test it. For an enrollment limit, ask the administrator to review that limit while retaining your only working method.</p>
+          </section>
+          <section class="article-section" id="test" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>Test one sign-in while keeping your session</h2>
+          <ol class="article-steps"><li>Open a private window, enter the same cloud account and select the same domain. At the mobile prompt select Show alternative login methods.</li><li>If Email appears, select it, check the displayed address and request a code. OTP means one-time passcode. Enter it only on the Oracle page where you initiated the request.</li><li>After sign-in confirm the profile identity. For missing mail check spam, quarantine and <a href="./domain-security-alerts.html">domain delivery records</a>. Allow for delays and request a fresh code if the previous one expired.</li></ol>
+          </div>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/mfa-bypass-code-alternative.png" target="_blank" rel="noopener" title="Enlarge screenshot">
+              <img src="../../assets/guides/mfa-bypass-code-alternative.png" width="1280" height="615" loading="lazy" decoding="async" alt="Open the bottom link to see methods available for this challenge. Keep the current device enrolled."><svg class="guide-shot-marks" viewBox="0 0 1280 615" aria-hidden="true" focusable="false"><rect x="521" y="485" width="233" height="38" rx="3"/></svg>
+            </a>
+            <figcaption><span>Open the bottom link to see methods available for this challenge. Keep the current device enrolled. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/sso-multi-factor-authentication.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/mfa-bypass-code-alternative.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
+          <h2>Review the email factor in OCI-Start</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI Tenants</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">User management</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Multi-factor auth</span></div>
+          <p>With domain security access, refresh the Email verification status. Enabling it here affects other users in the tenant. To check your own email address, open My profile and leave Reset MFA alone.</p>
+          <p>Even when enabled, perform the independent sign-in test above. If your phone is already gone and no alternative works, follow <a href="./lost-mfa-phone.html">the lost phone guide</a> for administrator and support options.</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
+          </section>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/mfa/manage-2-step-verification.htm" target="_blank" rel="noopener noreferrer">Manage your verification methods<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/mfa/configure-multi-factor-authentication-settings.htm" target="_blank" rel="noopener noreferrer">Domain MFA settings<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/mfa/configure-email-settings.htm" target="_blank" rel="noopener noreferrer">Email destination and passcode validity<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Security/Reference/iam_security_topic-iam_mfa_with_identity_domains.htm" target="_blank" rel="noopener noreferrer">Console authentication recommendations<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/usersettings/sign-in-identity-domain-alternative-login-method.htm" target="_blank" rel="noopener noreferrer">Choose an alternative login method<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./amd-micro-bandwidth.html"><span class="pager-dir">← Previous</span><span class="pager-title">28 · Test AMD Micro bandwidth</span></a>
+          <a class="pager-card pager-next" href="./monthly-egress.html"><span class="pager-dir">Next →</span><span class="pager-title">30 · Internet egress and alerts</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="On this page">
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#profile">Read the two headings under Security</a>
+            <a href="#domain">Check whether the domain offers Email</a>
+            <a href="#rule">The box is checked. Why is the choice missing?</a>
+            <a href="#test">Test one sign-in while keeping your session</a>
+            <a href="#oci-start">Review the email factor in OCI-Start</a>
+            <a href="#official-docs">Oracle documentation</a>
+          </nav>
+        </aside>
+      </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="Enlarge screenshot">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">Full size <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="Close preview" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../../">Home</a>
+          <a href="../../assets/guides/NOTICE.txt">Console screenshots and licenses</a>
+          <a href="./">Guides</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>Released under the Apache-2.0 License · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="../guides.js?v=6" defer></script>
+</body>
+</html>

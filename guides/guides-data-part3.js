@@ -74,7 +74,7 @@ window.OCI_GUIDES.push(
             "到「存储」核对引导卷大小和性能。练习机没有额外数据盘需求时，先保留默认大小。进入「复查」，把规格、镜像、引导卷这三项和预估费用逐一对上。网络流量等用量还会单独计费。"
           ],
           steps: [
-            "确认费用在预算内，点一次「创建」。页面超时时先回实例列表按名称查找，避免重复创建。",
+            "确认费用在预算内，点一次「创建」。页面超时时先回实例列表按名称查找，避免重复创建。如果返回了错误，先[核对错误码再决定是否重试](./a1-launch-errors.html)。",
             "等状态变成 Running，核对实例详情里的镜像、OCPU、内存和引导卷。在 Networking 页检查主网卡有没有公网 IPv4。",
             "从自己的电脑[用保存的 SSH 私钥登录](./instance-init-checklist.html)。看到终端提示符后，执行 `uname -m`，确认输出与软件要求的 `x86_64` 或 `aarch64` 一致。"
           ]
@@ -151,7 +151,7 @@ window.OCI_GUIDES.push(
             "Under Storage, check boot volume size and performance. The default size is a starting point for a test VM with no extra storage requirements. In Review, check the shape, image and boot volume against the estimate. Usage such as network traffic is billed separately."
           ],
           steps: [
-            "If the estimate fits your budget, select Create once. If the page times out, look up the name in Instances before submitting another request.",
+            "If the estimate fits your budget, select Create once. If the page times out, look up the name in Instances before submitting another request. [Check any launch errors](./a1-launch-errors.html) before retrying.",
             "When the VM is Running, check its image, OCPUs, memory and boot volume. On the Networking tab, verify the public IPv4 on the primary VNIC.",
             "[Sign in over SSH](./instance-init-checklist.html) with the private key on your computer. Run `uname -m` to confirm the architecture matches the required `x86_64` or `aarch64` build."
           ]

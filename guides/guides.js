@@ -95,7 +95,8 @@
       var visible = 0;
       articles.forEach(function (article) {
         var matches = selectedStage === "all" || article.dataset.stage === selectedStage;
-        article.hidden = !matches || !article.textContent.toLowerCase().includes(query);
+        var searchable = article.textContent + " " + (article.dataset.terms || "");
+        article.hidden = !matches || !searchable.toLowerCase().includes(query);
         if (!article.hidden) visible++;
       });
       count.textContent = count.dataset.tpl.replace("{n}", String(visible)).replace("{total}", String(articles.length));
@@ -204,6 +205,24 @@
     planner.querySelector("caption span").hidden = true;
     fields.hidden = false;
   });
+
+  /* The SSH example transfers 32 MiB. Mbps and MB/s use decimal units. */
+  var transfer = document.querySelector(".transfer-time");
+  if (transfer) {
+    var elapsed = transfer.querySelector("input");
+    var speed = transfer.querySelector("output");
+    var showSpeed = function () {
+      var seconds = elapsed.valueAsNumber;
+      var rate = 32 * 1024 * 1024 / 1000000 / seconds;
+      var valid = seconds > 0 && Number.isFinite(rate * 8);
+      elapsed.setAttribute("aria-invalid", String(!valid));
+      speed.value = valid ? (rate * 8).toFixed(2) + " Mbps · " + rate.toFixed(2) + " MB/s"
+        : speed.dataset.invalid;
+    };
+    elapsed.addEventListener("input", showSpeed);
+    showSpeed();
+    transfer.hidden = false;
+  }
 
   /* ---------- Code copy buttons ---------- */
   document.addEventListener("click", function (event) {

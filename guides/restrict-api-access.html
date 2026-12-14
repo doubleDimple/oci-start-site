@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>甲骨文 API 只用来查实例、抢机，怎么限制权限？ | 甲骨文云 OCI | OCI-Start</title>
+  <meta name="description" content="已经导入了管理员的私钥，能换成专用账号吗？先在控制台给一个用户开通只读查询，再看创建实例还要哪些权限。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://oci.objboy.com/guides/restrict-api-access.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/restrict-api-access.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/restrict-api-access.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/restrict-api-access.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="甲骨文 API 只用来查实例、抢机，怎么限制权限？ | 甲骨文云 OCI | OCI-Start">
+  <meta property="og:description" content="已经导入了管理员的私钥，能换成专用账号吗？先在控制台给一个用户开通只读查询，再看创建实例还要哪些权限。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/restrict-api-access.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/api-limited-user.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="甲骨文 API 只用来查实例、抢机，怎么限制权限？ | 甲骨文云 OCI | OCI-Start">
+  <meta name="twitter:description" content="已经导入了管理员的私钥，能换成专用账号吗？先在控制台给一个用户开通只读查询，再看创建实例还要哪些权限。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/api-limited-user.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"甲骨文 API 只用来查实例、抢机，怎么限制权限？","description":"已经导入了管理员的私钥，能换成专用账号吗？先在控制台给一个用户开通只读查询，再看创建实例还要哪些权限。","url":"https://oci.objboy.com/guides/restrict-api-access.html","articleSection":"账号安全","image":["https://oci.objboy.com/assets/guides/api-limited-user.png","https://oci.objboy.com/assets/guides/api-limited-group.png","https://oci.objboy.com/assets/guides/api-limited-policies.png","https://oci.objboy.com/assets/guides/api-limited-editor.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Identity/groups/create-groups.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/users/create-user-accounts.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/policymgmt/managingpolicies_topic-To_create_a_policy.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/policiescommon/commonpolicies.htm","https://docs.oracle.com/en-us/iaas/Content/Identity/Reference/corepolicyreference.htm","https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/compute/instance/list.html"],"inLanguage":"zh-CN","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/restrict-api-access.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"给 API 限权与一键降权","item":"https://oci.objboy.com/guides/restrict-api-access.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=10">
+</head>
+<body class="reader-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/restrict-api-access.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>身份域邮件通知</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html" aria-current="page"><span class="s-num">22</span><span>给 API 限权与一键降权</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>手机丢失后的 MFA 恢复</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>新增管理员与交接</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>控制台登录排查</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>邮箱 MFA 与恢复邮箱</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>串口、VNC 与引导卷恢复</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>闲置回收与监控指标</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>扩容引导卷</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>ARM 开机失败排查</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>私有桶与文件传输</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>数据盘挂载与开机自动挂载</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>保留公网 IP 与迁移</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>AMD 免费机带宽实测方法</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>公网出站流量与预警</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>身份域邮件通知</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html" aria-current="page"><span class="s-num">22</span><span>给 API 限权与一键降权</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>手机丢失后的 MFA 恢复</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>新增管理员与交接</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>控制台登录排查</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>邮箱 MFA 与恢复邮箱</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>串口、VNC 与引导卷恢复</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>闲置回收与监控指标</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>扩容引导卷</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>ARM 开机失败排查</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>私有桶与文件传输</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>数据盘挂载与开机自动挂载</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>保留公网 IP 与迁移</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>AMD 免费机带宽实测方法</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>公网出站流量与预警</span></a></li>
+          </ul>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#scope">拿一台测试机做对照</a>
+            <a href="#group">建一个组，先别把管理员加进去</a>
+            <a href="#user">新用户只勾刚才那个组</a>
+            <a href="#policy">让 LabReaders 能读到 Lab 的实例</a>
+            <a href="#statement">打开手动编辑器，只写一条授权</a>
+            <a href="#check">怎么知道这次用的确实是新用户？</a>
+            <a href="#launch">能看实例了，为什么还不能抢机？</a>
+            <a href="#oci-start">在 OCI-Start 给现有租户一键降权</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">账号安全</span>
+                <span>22 / 31</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 8 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-14">2026-12-14</time></span>
+              </div>
+              <h1>甲骨文 API 只用来查实例、抢机，怎么限制权限？</h1>
+              <p class="article-summary">已经导入了管理员的私钥，能换成专用账号吗？先在控制台给一个用户开通只读查询，再看创建实例还要哪些权限。</p>
+            </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>给管理员再生成一把密钥，两把密钥能做的事还是一样的。每次查机器，OCI 都要问两句话。「这条请求是谁发的？」它核对签名，认出用户。「这个人能看哪几台机器？」它再去查用户属于哪些组、策略给了哪些权限。要把日常操作和管理员权限分开，得从用户开始。</p>
+            </div>
+          </header>
+          <section class="article-section" id="scope" tabindex="-1">
+          <h2>拿一台测试机做对照</h2>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例详情</span></div>
+          <p>假设你在根区间下面有一个叫 <code>Lab</code> 的区间，里面有台 <code>web-01</code>。区间（Compartment）是 OCI 把资源分开管理的地方。点进这台机器，记下区域和所在区间，再到「身份与安全 → 区间」复制 <strong>Lab 的 OCID</strong>。这串编号以 <code>ocid1.compartment.</code> 开头。</p>
+          <p>下面用默认身份域演示。先做一个只读练习，目标是让专用用户列出这台机器。如果只想把已经导入的租户改成受限模式，读完权限对照表就可以<a href="#oci-start">直接去切换</a>，不用手工和自动各建一套。</p>
+          </section>
+          <section class="article-section" id="group" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>建一个组，先别把管理员加进去</h2>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">身份与安全</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Default</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">用户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">组</span></div>
+          <p>用有权管理用户、组和策略的账号操作。在「组」这张表点 <strong>创建组</strong>，名称填 <code>LabReaders</code>，描述写「查询 Lab 的实例」。先让用户列表空着，点创建。旧版界面的 Groups 在域详情左侧。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/api-limited-group.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/api-limited-group.png" width="1280" height="725" loading="lazy" decoding="async" alt="图中示例名是 oci-group。这里填 LabReaders，下方 Users 暂时不选。">
+            </a>
+            <figcaption><span>图中示例名是 oci-group。这里填 LabReaders，下方 Users 暂时不选。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/identity-access-management/iam/images/id-domains-create-group.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/api-limited-group.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="user" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>新用户只勾刚才那个组</h2>
+          <p>回到同一页上方的「用户」，点 <strong>创建</strong>。填写姓名和自己管理的邮箱。若要用 <code>lab-reader</code> 作为用户名，关掉「使用电子邮件地址作为用户名」，再分别填写用户名和邮箱。</p>
+          <p>在 Groups 搜索 <code>LabReaders</code>，只勾这一行。创建后重新点开用户，看组成员身份。一个人可以同时在好几个组里。把管理员放进只读组，原有的管理权限依然有效。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/api-limited-user.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/api-limited-user.png" width="1280" height="735" loading="lazy" decoding="async" alt="对照最下面的 Groups。示例只选业务组，Administrators 留空。">
+            </a>
+            <figcaption><span>对照最下面的 Groups。示例只选业务组，Administrators 留空。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/identity-access-management/iam/images/id-domains-create-user.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/api-limited-user.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="policy" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>让 LabReaders 能读到 Lab 的实例</h2>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">身份与安全</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">策略</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">创建策略</span></div>
+          <p>回到「身份与安全」，在 Identity 下面打开 Policies。把策略所在区间选在根区间，点「创建策略」，取名 <code>ReadLabInstances</code>，补一句用途说明。</p>
+          <p>这里有两个位置容易弄混。上方的区间决定这条策略放在哪儿，下面那句 <code>in compartment Lab</code> 决定授权管到哪儿。示例假设 Lab 直接位于根区间，权限也会传给它的子区间。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/api-limited-policies.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/api-limited-policies.png" width="1280" height="569" loading="lazy" decoding="async" alt="从 Identity 下的 Policies 进入，域内的密码策略管的是登录密码。">
+            </a>
+            <figcaption><span>从 Identity 下的 Policies 进入，域内的密码策略管的是登录密码。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/identity-access-management/iam/images/iam-policies.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/api-limited-policies.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="statement" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>打开手动编辑器，只写一条授权</h2>
+          <p>打开 Show manual editor，按实际组名和区间名改下面这一行，再点创建。<code>read instances</code> 允许读取实例信息，包含用户提供的元数据。不要在元数据里存密码。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/api-limited-editor.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/api-limited-editor.png" width="1280" height="643" loading="lazy" decoding="async" alt="红框是手动编辑开关。原图的示例给服务授权，练习时请用下方给用户组的语句。"><svg class="guide-shot-marks" viewBox="0 0 1280 643" aria-hidden="true" focusable="false"><rect x="166" y="334" width="171" height="31" rx="3"/></svg>
+            </a>
+            <figcaption><span>红框是手动编辑开关。原图的示例给服务授权，练习时请用下方给用户组的语句。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/host-ha-website-oci-services/os-management/images/osm-create-policy2.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/api-limited-editor.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <div class="guide-code"><div class="guide-code-head"><span>默认域 · 只读示例</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-21-4" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-21-4">Allow group LabReaders to read instances in compartment Lab</code></pre></div>
+          </section>
+          <section class="article-section" id="check" tabindex="-1">
+          <h2>怎么知道这次用的确实是新用户？</h2>
+          <p>按<a href="./api-key-least-privilege.html">获取 API 配置和私钥</a>给专用用户配置签名密钥。若由管理员代办，从用户列表点进专用用户的详情再添加。核对配置的 <code>user</code> 和指纹，别又复制成了右上角管理员自己的。</p>
+          <p>如果电脑装了 Oracle 的命令行工具（OCI CLI），在本机的 <code>~/.oci/config</code> 末尾另起一段，把新配置第一行的 <code>[DEFAULT]</code> 改成 <code>[LAB_READER]</code>，填好专用用户的私钥路径。原来的配置段保留。</p>
+          <p>把命令里的 <code>&lt;region&gt;</code> 换成实例所在的区域标识，例如 <code>ap-tokyo-1</code>，把 <code>&lt;compartment-ocid&gt;</code> 换成 Lab 的 OCID。两处都去掉尖括号。运行后，列表里应该能看到 <code>web-01</code>。空列表先查区域和区间，遇到权限错误就查组和策略，刚改完可以等几分钟再试。</p>
+          <div class="guide-code"><div class="guide-code-head"><span>在自己的电脑上查询</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-21-5" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-21-5">oci compute instance list --profile LAB_READER \
+  --region '&lt;region&gt;' --compartment-id '&lt;compartment-ocid&gt;' \
+  --query 'data[].&quot;display-name&quot;'</code></pre></div>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">查询成功只验证了这一次读取</p><p>还要复查其他组和已有策略，尤其是租户范围的授权。验证权限不用去点「终止实例」。</p></aside>
+          </section>
+          <section class="article-section" id="launch" tabindex="-1">
+          <h2>能看实例了，为什么还不能抢机？</h2>
+          <p>抢机就是在有容量时创建新实例。OCI 还要读取镜像、创建网卡、使用子网并准备启动盘。查看官方「创建实例」授权示例时，把网络和实例各自在哪个区间也对上。上面的只读语句单独用来练习查询。</p>
+          <table class="guide-comparison text-columns">
+    <caption>按你实际要做的事选权限</caption>
+    <thead><tr><th scope="col">想做的事</th><th scope="col">需要核对</th><th scope="col">可以先关掉</th></tr></thead>
+    <tbody><tr><th scope="row">只看机器</th><td><span aria-hidden="true">需要核对</span>实例、区域和相关资源查询</td><td><span aria-hidden="true">可以先关掉</span>创建、开关机、删除</td></tr><tr><th scope="row">在已有子网抢机</th><td><span aria-hidden="true">需要核对</span>查询、创建实例及关联网络权限</td><td><span aria-hidden="true">可以先关掉</span>自动建网、删除实例</td></tr><tr><th scope="row">重启已有机器</th><td><span aria-hidden="true">需要核对</span>查询和实例电源操作</td><td><span aria-hidden="true">可以先关掉</span>新建机器和用户管理</td></tr></tbody>
+  </table>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>在 OCI-Start 给现有租户一键降权</h2>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">OCI 租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">…</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">一键降权</span></div>
+          <ol class="article-steps"><li>已有普通 API 的租户，先把原始配置和配套私钥安全备份，确认以后能找到。后续更新授权还需要原始 API。首次导入时直接选「创建受限 API」即可。</li><li>填专用用户名，逐项检查默认勾选。只在现有子网开机，保留「基础资源查询」「创建实例与抢机」及联动项。不用的开关机、账单和流量查询可以取消。注意，面板自动生成的策略用的是 <code>in tenancy</code>，选中的操作可能覆盖整个租户。如果只允许管理 Lab，请保留手工限定的区间范围，先别提交降权。</li><li>提交后等租户列表显示「受限 API」，同步原区域，对照实例和任务。缺权限时用「更新云端权限」。页面超时先查模式，避免重复提交。</li></ol>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">原来的密钥去哪了？</p><p>面板替换本地凭证，云端原用户和密钥仍在。若怀疑旧私钥已泄露，立即在 OCI 撤销对应指纹，检查审计记录，并给受影响的任务换凭证。</p></aside>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/groups/create-groups.htm" target="_blank" rel="noopener noreferrer">建立用户组<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/users/create-user-accounts.htm" target="_blank" rel="noopener noreferrer">创建专用用户<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/policymgmt/managingpolicies_topic-To_create_a_policy.htm" target="_blank" rel="noopener noreferrer">创建 IAM 策略<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/policiescommon/commonpolicies.htm" target="_blank" rel="noopener noreferrer">查询和创建实例的授权示例<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/Reference/corepolicyreference.htm" target="_blank" rel="noopener noreferrer">计算与网络操作所需权限<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/compute/instance/list.html" target="_blank" rel="noopener noreferrer">用命令行列出实例<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./budget-alerts.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">21 · 月度预算与邮件预警</span></a>
+          <a class="pager-card pager-next" href="./a1-launch-errors.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">23 · ARM 开机失败排查</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#scope">拿一台测试机做对照</a>
+            <a href="#group">建一个组，先别把管理员加进去</a>
+            <a href="#user">新用户只勾刚才那个组</a>
+            <a href="#policy">让 LabReaders 能读到 Lab 的实例</a>
+            <a href="#statement">打开手动编辑器，只写一条授权</a>
+            <a href="#check">怎么知道这次用的确实是新用户？</a>
+            <a href="#launch">能看实例了，为什么还不能抢机？</a>
+            <a href="#oci-start">在 OCI-Start 给现有租户一键降权</a>
+            <a href="#official-docs">Oracle 官方文档</a>
+          </nav>
+        </aside>
+      </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=6" defer></script>
+</body>
+</html>

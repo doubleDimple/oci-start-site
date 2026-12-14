@@ -212,14 +212,14 @@ function formatInline(str) {
   safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
   safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   safe = safe.replace(/\[([^\]]+)\]\((#[a-z0-9-]+|\.\/[a-z0-9-]+\.html)\)/g, '<a href="$2">$1</a>');
-  return safe.replace(/\[([^\]]+)\]\((https:\/\/(?:cloud\.oracle\.com|signup\.oraclecloud\.com)\/)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  return safe.replace(/\[([^\]]+)\]\((https:\/\/(?:cloud\.oracle\.com|signup\.oraclecloud\.com|www\.oracle\.com\/corporate\/contact)\/)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
 }
 
 function renderShell({ lang, title, description, canonicalUrl, altZhUrl, altEnUrl, ogType, ogImage, jsonLd, altSwitchHref, mainHtml }) {
   const t = UI[lang];
   const rootPrefix = lang === "en" ? "../../" : "../";
-  const guidesCssHref = lang === "en" ? "../guides.css?v=9" : "./guides.css?v=9";
-  const guidesJsHref = lang === "en" ? "../guides.js?v=5" : "./guides.js?v=5";
+  const guidesCssHref = lang === "en" ? "../guides.css?v=10" : "./guides.css?v=10";
+  const guidesJsHref = lang === "en" ? "../guides.js?v=6" : "./guides.js?v=6";
   const homeHref = rootPrefix;
   const guidesIndexHref = "./";
 
@@ -443,7 +443,11 @@ function generateIndexPage(lang) {
     const d = g[lang];
     const cover = coverFile(g, lang);
     const { width, height } = SHOTS[cover];
-    return `<article class="guide-card" data-stage="${g.stage}">
+    // A reader can paste an error code from a troubleshooting table into search.
+    const terms = d.sections.flatMap(({ comparison }) =>
+      comparison?.textColumns ? comparison.rows.map(([label]) => label) : []);
+    const extra = terms.length ? ` data-terms="${esc(terms.join(" "))}"` : "";
+    return `<article class="guide-card" data-stage="${g.stage}"${extra}>
           <div class="guide-card-body">
             <div class="guide-card-meta">
               <span class="guide-card-num">${esc(g.num)}</span>
@@ -556,13 +560,26 @@ function renderVolumePlanner(lang) {
   </div>`;
 }
 
-function renderComparison({ caption, headings, rows }) {
+function renderTransferTime(lang) {
+  const en = lang === "en";
+  return `<div class="transfer-time" hidden>
+    <label>${en ? "Seconds to receive 32 MiB" : "接收 32 MiB 用了几秒？"}
+      <input type="number" inputmode="decimal" required min="0" step="any" value="6" id="elapsed-seconds">
+    </label>
+    <output for="elapsed-seconds" data-invalid="${en ? "Enter a time greater than zero." : "请输入大于零的秒数。"}"></output>
+  </div>`;
+}
+
+function renderComparison({ caption, headings, rows, textColumns }) {
   const header = headings.map((label) => `<th scope="col">${esc(label)}</th>`).join("");
   const body = rows.map(([label, ...values]) => {
-    const cells = values.map((value) => `<td>${esc(value)}</td>`).join("");
+    const cells = values.map((value, index) => {
+      const mobileHeading = textColumns ? `<span aria-hidden="true">${esc(headings[index + 1])}</span>` : "";
+      return `<td>${mobileHeading}${esc(value)}</td>`;
+    }).join("");
     return `<tr><th scope="row">${esc(label)}</th>${cells}</tr>`;
   });
-  return `<table class="guide-comparison">
+  return `<table class="guide-comparison${textColumns ? " text-columns" : ""}">
     <caption>${esc(caption)}</caption>
     <thead><tr>${header}</tr></thead>
     <tbody>${body.join("")}</tbody>
@@ -635,6 +652,7 @@ function generateArticlePage(guide, idx, lang) {
         );
       }
       if (sec.volumePlanner) parts.push(renderVolumePlanner(lang));
+      if (sec.transferTime) parts.push(renderTransferTime(lang));
       if (sec.comparison) parts.push(renderComparison(sec.comparison));
       if (sec.callout) {
         parts.push(

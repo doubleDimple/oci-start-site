@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>甲骨文 ARM 一直开不出来，什么时候值得重试？ | 甲骨文云 OCI | OCI-Start</title>
+  <meta name="description" content="看到 Out of host capacity、LimitExceeded、QuotaExceeded 或 429 时，分别去哪儿查？用一台 1 核 6 GB 的 A1 把下一步说清楚。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://oci.objboy.com/guides/a1-launch-errors.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/a1-launch-errors.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/a1-launch-errors.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/a1-launch-errors.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="甲骨文 ARM 一直开不出来，什么时候值得重试？ | 甲骨文云 OCI | OCI-Start">
+  <meta property="og:description" content="看到 Out of host capacity、LimitExceeded、QuotaExceeded 或 429 时，分别去哪儿查？用一台 1 核 6 GB 的 A1 把下一步说清楚。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/a1-launch-errors.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/a1-capacity-shape.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="甲骨文 ARM 一直开不出来，什么时候值得重试？ | 甲骨文云 OCI | OCI-Start">
+  <meta name="twitter:description" content="看到 Out of host capacity、LimitExceeded、QuotaExceeded 或 429 时，分别去哪儿查？用一台 1 核 6 GB 的 A1 把下一步说清楚。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/a1-capacity-shape.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"甲骨文 ARM 一直开不出来，什么时候值得重试？","description":"看到 Out of host capacity、LimitExceeded、QuotaExceeded 或 429 时，分别去哪儿查？用一台 1 核 6 GB 的 A1 把下一步说清楚。","url":"https://oci.objboy.com/guides/a1-launch-errors.html","articleSection":"创建与扩容","image":["https://oci.objboy.com/assets/guides/a1-capacity-shape.png","https://oci.objboy.com/assets/guides/a1-capacity-limits.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-out-of-host-capacity.htm","https://docs.oracle.com/en-us/iaas/Content/General/service-limits/view-tenancy.htm","https://docs.oracle.com/en-us/iaas/Content/API/References/apierrors.htm","https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/a1-launch-errors.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"ARM 开机失败排查","item":"https://oci.objboy.com/guides/a1-launch-errors.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=10">
+</head>
+<body class="reader-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/a1-launch-errors.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>身份域邮件通知</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>给 API 限权与一键降权</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>手机丢失后的 MFA 恢复</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>新增管理员与交接</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>控制台登录排查</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>邮箱 MFA 与恢复邮箱</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>串口、VNC 与引导卷恢复</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>闲置回收与监控指标</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>扩容引导卷</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html" aria-current="page"><span class="s-num">23</span><span>ARM 开机失败排查</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>私有桶与文件传输</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>数据盘挂载与开机自动挂载</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>保留公网 IP 与迁移</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>AMD 免费机带宽实测方法</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>公网出站流量与预警</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>身份域邮件通知</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>给 API 限权与一键降权</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>手机丢失后的 MFA 恢复</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>新增管理员与交接</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>控制台登录排查</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>邮箱 MFA 与恢复邮箱</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>串口、VNC 与引导卷恢复</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>闲置回收与监控指标</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>扩容引导卷</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html" aria-current="page"><span class="s-num">23</span><span>ARM 开机失败排查</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>私有桶与文件传输</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>数据盘挂载与开机自动挂载</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>保留公网 IP 与迁移</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>AMD 免费机带宽实测方法</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>公网出站流量与预警</span></a></li>
+          </ul>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#request">先确认你在申请哪一台机器</a>
+            <a href="#message">把报错里最有用的几个字找出来</a>
+            <a href="#limit">Available 明明有 2，怎么还报错？</a>
+            <a href="#retry">只有容量不足，下一次怎么试？</a>
+            <a href="#oci-start">在 OCI-Start 只停出错的那条任务</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">创建与扩容</span>
+                <span>23 / 31</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 6 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-14">2026-12-14</time></span>
+              </div>
+              <h1>甲骨文 ARM 一直开不出来，什么时候值得重试？</h1>
+              <p class="article-summary">看到 Out of host capacity、LimitExceeded、QuotaExceeded 或 429 时，分别去哪儿查？用一台 1 核 6 GB 的 A1 把下一步说清楚。</p>
+            </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>昨晚挂上任务，今天早上看，失败次数又多了几百次。此时最有用的是最近一条完整报错。哪怕只多了一个词，接下来的操作也可能从「再等一等」变成「先把任务停下来」。</p>
+            </div>
+          </header>
+          <section class="article-section" id="request" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>先确认你在申请哪一台机器</h2>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">创建实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">映像和规格</span></div>
+          <p>对照上一次的请求，先看右上角的区域，再记下区间、可用性域（AD）、镜像、规格和磁盘大小。AD 是一个区域里独立的机房分区。同一区域有几个 AD 时，它们能分配的机器可能不同。</p>
+          <p>本例要的是 <code>VM.Standard.A1.Flex</code>，1 OCPU、6 GB 内存，镜像要支持 Arm。若刚才点完「创建」页面一直在转，先回实例列表，切到相同区域和区间，用名称和创建时间找一遍。已经有一台 Provisioning 的，就等它完成。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/a1-capacity-shape.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/a1-capacity-shape.png" width="1280" height="449" loading="lazy" decoding="async" alt="红框里能同时看到 A1.Flex、1 OCPU 和 6 GB。Always Free-eligible 表示有资格使用免费额度，库存还要等提交时确认。">
+            </a>
+            <figcaption><span>红框里能同时看到 A1.Flex、1 OCPU 和 6 GB。Always Free-eligible 表示有资格使用免费额度，库存还要等提交时确认。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-visualizer-path-analyzer/lab2/images/compute-instanceshape.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/a1-capacity-shape.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="message" tabindex="-1">
+          <h2>把报错里最有用的几个字找出来</h2>
+          <p>展开错误详情，保留时间、错误码、Message 和请求编号 <code>opc-request-id</code>。错误码说明是哪类问题，Message 常会点出具体资源。比如报的是存储容量，光把 CPU 从 2 调成 1 解决不了。</p>
+          <table class="guide-comparison text-columns">
+    <caption>创建失败后，先做哪一步</caption>
+    <thead><tr><th scope="col">报错</th><th scope="col">哪里卡住了</th><th scope="col">先做什么</th></tr></thead>
+    <tbody><tr><th scope="row">Out of host capacity</th><td><span aria-hidden="true">哪里卡住了</span>当前放置条件下没有合适主机</td><td><span aria-hidden="true">先做什么</span>稍后再试，或检查其他 AD</td></tr><tr><th scope="row">LimitExceeded</th><td><span aria-hidden="true">哪里卡住了</span>租户的某项服务限额</td><td><span aria-hidden="true">先做什么</span>按报错中的资源名查余量</td></tr><tr><th scope="row">QuotaExceeded</th><td><span aria-hidden="true">哪里卡住了</span>管理员给区间设了上限</td><td><span aria-hidden="true">先做什么</span>请管理员核对区间配额</td></tr><tr><th scope="row">429 TooManyRequests</th><td><span aria-hidden="true">哪里卡住了</span>短时间请求太多</td><td><span aria-hidden="true">先做什么</span>暂停重复任务，逐步拉长间隔</td></tr><tr><th scope="row">401 NotAuthenticated</th><td><span aria-hidden="true">哪里卡住了</span>请求签名未通过验证</td><td><span aria-hidden="true">先做什么</span>核对指纹、私钥和时钟</td></tr><tr><th scope="row">NotAuthorizedOrNotFound</th><td><span aria-hidden="true">哪里卡住了</span>资源找不到或用户没有权限</td><td><span aria-hidden="true">先做什么</span>核对区域、资源编号和授权</td></tr></tbody>
+  </table>
+          </section>
+          <section class="article-section" id="limit" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>Available 明明有 2，怎么还报错？</h2>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">治理和管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">租户管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">限制、配额和使用情况</span></div>
+          <ol class="article-steps"><li>选 Compute，把 Scope 切到报错对应的区域或 AD，Compartment 选目标区间。在 Resource 里搜 A1，分别看核心和内存相关的项目。若报错指向卷，再选 Block Volume 查对应项。</li><li>看清单位。假设还剩 2 个核心，内存却只剩 4 GB，申请 1 核 6 GB 仍差 2 GB。读完 Service Limit（上限）、Usage（已用）、Available（可用）再决定改哪项。</li></ol>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/a1-capacity-limits.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/a1-capacity-limits.png" width="1280" height="431" loading="lazy" decoding="async" alt="这张官方图用 E2 举例。跟着看 Service、Scope、Resource 和右边的 Available，查 ARM 时要换到 A1 的行。">
+            </a>
+            <figcaption><span>这张官方图用 E2 举例。跟着看 Service、Scope、Resource 和右边的 Available，查 ARM 时要换到 A1 的行。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/converged/blob/d92d2ad3d0afc61f52482d7121953a268078ec2c/microservices-cicd/setup/images/service-limit-example.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/a1-capacity-limits.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">这里还剩多少，跟免费额度是两笔账</p><p>问 Available「我还能申请几个核」，它能答你「2 个」。接着问「现在有空机器吗」，得看创建时的主机容量。想知道新机器是否在免费范围内，还得<a href="./concepts-free-tier.html">把已有实例和云盘加起来</a>。</p></aside>
+          </section>
+          <section class="article-section" id="retry" tabindex="-1">
+          <h2>只有容量不足，下一次怎么试？</h2>
+          <p>确认是主机容量不足后，如果手动指定了故障域（Fault domain，AD 内更小的放置范围），在业务允许时改回自动选择。区域里还有支持 A1 的其他 AD，可以换一个。只有一个 AD 就稍后再试。</p>
+          <p>换 AD 后，重新检查子网是否覆盖那里，已有卷能不能在目标 AD 使用。为了试库存顺手换到副区或其他 Flex 规格前，先看<a href="./first-day-account.html">跨区域费用</a>。碰到 429 时先减慢所有并行请求。</p>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>在 OCI-Start 只停出错的那条任务</h2>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">OCI-Start</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">开机任务</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">配置详情</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实时日志</span></div>
+          <ol class="article-steps"><li>按账号、区域和架构找到分组，点「配置详情」。按任务编号打开「实时日志」。连接后等下一条记录，刚打开的空白页不代表之前没跑过。</li><li>报权限或限额错误时，对这条配置点「停止任务」，分别查<a href="./restrict-api-access.html">受限 API</a>或「查看配额」。停止调度会保留已有实例。不要用「批量停止」代替，它会影响其他账号。</li><li>修改循环间隔时看清单位是秒。每日时段用面板服务端时区。确认列表没有重复的实例，再启动这一条，最后回控制台核对 Running 状态和数量。</li></ol>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-out-of-host-capacity.htm" target="_blank" rel="noopener noreferrer">主机容量不足<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/General/service-limits/view-tenancy.htm" target="_blank" rel="noopener noreferrer">查看租户限额<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/API/References/apierrors.htm" target="_blank" rel="noopener noreferrer">错误代码与重试建议<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm" target="_blank" rel="noopener noreferrer">免费实例可用范围<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./restrict-api-access.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">22 · 给 API 限权与一键降权</span></a>
+          <a class="pager-card pager-next" href="./always-free-idle.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">24 · 闲置回收与监控指标</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#request">先确认你在申请哪一台机器</a>
+            <a href="#message">把报错里最有用的几个字找出来</a>
+            <a href="#limit">Available 明明有 2，怎么还报错？</a>
+            <a href="#retry">只有容量不足，下一次怎么试？</a>
+            <a href="#oci-start">在 OCI-Start 只停出错的那条任务</a>
+            <a href="#official-docs">Oracle 官方文档</a>
+          </nav>
+        </aside>
+      </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=6" defer></script>
+</body>
+</html>

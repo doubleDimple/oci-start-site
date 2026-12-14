@@ -214,7 +214,7 @@ window.OCI_GUIDES.push(
           code: { label: "Linux", content: "lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT\nls -l /dev/oracleoci/ 2>/dev/null" },
           list: [
             "第二行只在系统提供固定设备路径时有输出。对照控制台里记下的路径，看它指向哪个实际设备。",
-            "新空盘的 FSTYPE 和 MOUNTPOINT 通常留空。要让应用向目录写入，还要为确认无数据的新盘建立文件系统并挂载。遇到已有分区或文件系统，先查明用途，避免格式化旧盘。"
+            "新空盘的 FSTYPE 和 MOUNTPOINT 通常留空。要让应用向目录写入，还要为确认无数据的新盘建立文件系统并挂载。遇到已有分区或文件系统，先查明用途，避免格式化旧盘。确认是刚创建的空盘，再继续[挂载到 Linux 并设置开机自动挂载](./mount-data-volume.html)。"
           ]
         },
         {
@@ -277,7 +277,7 @@ window.OCI_GUIDES.push(
           code: { label: "Linux", content: "lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT\nls -l /dev/oracleoci/ 2>/dev/null" },
           list: [
             "The second command produces output on systems with consistent device paths. Match the path you recorded in the Console to its actual device.",
-            "A new blank disk typically has empty FSTYPE and MOUNTPOINT fields. To write to a directory you still need to create and mount a file system on the confirmed empty disk. Investigate any existing partitions or file systems before formatting."
+            "A new blank disk typically has empty FSTYPE and MOUNTPOINT fields. To write to a directory you still need to create and mount a file system on the confirmed empty disk. Investigate any existing partitions or file systems before formatting. For a verified new disk, continue to [mount it in Linux and configure automatic mounting](./mount-data-volume.html)."
           ]
         },
         {

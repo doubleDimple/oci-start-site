@@ -100,7 +100,7 @@ window.OCI_GUIDES.push(
           consolePath: ["OCI-Start", "OCI 租户管理", "API 导入"],
           paragraphs: [
             "到这里，控制台的操作就完成了。如果想在一个面板里管理多个租户，打开自己信任的 OCI-Start 网页版，点「API 导入」。手里是专用用户的密钥时，选「直接导入原 API」，面板会保存这份凭证，沿用该用户的权限。",
-            "如果手上是管理员的密钥，建议选「创建受限 API」。这会在云端创建或更新专用用户，需要有管理用户、组和策略的权限。逐项检查默认勾选的操作，比如只查实例时就取消开关机和创建实例。"
+            "如果手上是管理员的密钥，建议选「创建受限 API」。这会在云端创建或更新专用用户，需要有管理用户、组和策略的权限。逐项检查默认勾选的操作，比如只查实例时就取消开关机和创建实例。已经导入了管理员密钥的租户，可以再[切换到受限 API](./restrict-api-access.html)。"
           ],
           steps: [
             "把刚才复制的配置粘进「账号配置」。等右边填好用户、指纹、租户和区域，给账号起一个好认的名字。",
@@ -213,7 +213,7 @@ window.OCI_GUIDES.push(
           consolePath: ["OCI-Start", "Tenant list", "API import"],
           paragraphs: [
             "With the configuration and private key ready, open **API import** on an OCI-Start installation you trust. If the key already belongs to a dedicated user, choose **Import the original API**. OCI-Start stores those credentials and keeps the user’s current permissions.",
-            "For an administrator key, prefer **Create a restricted API**. This creates or updates a dedicated user in OCI and requires permission to manage users, groups and policies. Review the default selections. For example, clear the power and launch permissions if you only need to list instances."
+            "For an administrator key, prefer **Create a restricted API**. This creates or updates a dedicated user in OCI and requires permission to manage users, groups and policies. Review the default selections. For example, clear the power and launch permissions if you only need to list instances. Existing tenants can [switch to restricted credentials](./restrict-api-access.html) after import."
           ],
           steps: [
             "Paste the copied text into **Account configuration**. Check the user, fingerprint, tenancy and region that appear on the right and enter a recognizable account name.",
@@ -311,7 +311,7 @@ window.OCI_GUIDES.push(
           heading: "试用到期前再查一次",
           paragraphs: [
             "试用赠金可以支付额外资源。准备继续用免费账户时，先备份数据，再核对所有 A1 的合计配置。若试用结束时仍超额且没有升级，OCI 会停用该租户下的全部 A1 实例，30 天后删除。",
-            "升级到 PAYG 后，按同一租户 A1 月度免费档可规划合计 4 核 24 GB。详见[主区和副区各开一台 2+12 的费用](./first-day-account.html)。遇到 `Out of host capacity` 表示当前没有合适的主机容量，可换同区域内支持该规格的可用性域或稍后重试。"
+            "升级到 PAYG 后，按同一租户 A1 月度免费档可规划合计 4 核 24 GB。详见[主区和副区各开一台 2+12 的费用](./first-day-account.html)。遇到 `Out of host capacity` 表示当前没有合适的主机容量，可换同区域内支持该规格的可用性域或稍后重试。其他报错见[开机失败对照表](./a1-launch-errors.html)。"
           ]
         },
         {
@@ -389,7 +389,7 @@ window.OCI_GUIDES.push(
           heading: "Check again before the trial ends",
           paragraphs: [
             "Trial credits can cover additional resources. If you plan to stay on the free tier, back up your data and check your combined A1 allocation before the trial expires. Exceeding the limit at expiry without upgrading can disable all A1 instances in the tenancy and lead to deletion after 30 days.",
-            "After upgrading to PAYG, the monthly A1 tier can cover a combined 4 OCPUs and 24 GB. See [the cost of two A1 VMs in different regions](./first-day-account.html). An `Out of host capacity` error means suitable hosts are unavailable. Try another supported availability domain in the same region or retry later."
+            "After upgrading to PAYG, the monthly A1 tier can cover a combined 4 OCPUs and 24 GB. See [the cost of two A1 VMs in different regions](./first-day-account.html). An `Out of host capacity` error means suitable hosts are unavailable. Try another supported availability domain in the same region or retry later. See the [launch error guide](./a1-launch-errors.html) for other messages."
           ]
         },
         {
@@ -476,7 +476,7 @@ window.OCI_GUIDES.push(
           heading: "怎样比较两条线路",
           paragraphs: [
             "白天和常用时段各测三轮，每轮用同一种方法。比如晚上甲区连续测出 80 毫秒、超时、350 毫秒，乙区则是 110、112、115 毫秒。如果你主要在晚上远程操作，乙区的表现更稳定。",
-            "耗时包含建立连接和服务响应的时间，无法据此推断实例带宽、丢包率或 A1 可用容量。选定候选区域后，还要核对目标服务和规格是否在当地提供。"
+            "耗时包含建立连接和服务响应的时间，无法据此推断实例带宽、丢包率或 A1 可用容量。手里有 AMD 免费机的话，可以[测一次实际下载速度](./amd-micro-bandwidth.html)。选定候选区域后，还要核对目标服务和规格是否在当地提供。"
           ]
         },
         {
@@ -546,7 +546,7 @@ window.OCI_GUIDES.push(
           heading: "Compare consistency at the times you use the service",
           paragraphs: [
             "Run three rounds during the day and three during your usual working hours, using the same method throughout. Suppose one region returns 80 ms, a timeout and 350 ms in the evening. Another returns 110, 112 and 115 ms. The second has been more consistent for evening access.",
-            "Request times include connection setup and service response time. They tell you little about a VM’s bandwidth, packet loss or available A1 capacity. Check that each shortlisted region offers the services and shapes you need."
+            "Request times include connection setup and service response time. They tell you little about a VM’s bandwidth, packet loss or available A1 capacity. On an AMD Micro you can also [time a download](./amd-micro-bandwidth.html). Check that each shortlisted region offers the services and shapes you need."
           ]
         },
         {
@@ -576,7 +576,7 @@ window.OCI_GUIDES.push(
       title: "OCI 密码为什么 120 天就到期？查清账号用的是哪条策略",
       shortTitle: "密码有效期与管理员交接",
       summary: "同一个域里，两个人的密码有效期可能不同。按用户组查到生效的规则，再决定是否调整到期天数。",
-      note: "如果今天已经登不进去，先在登录页点「忘记密码」，按提示找回账号。下面的步骤供身份域管理员检查本地账号。通过公司单点登录的用户，请向公司的身份服务管理员确认密码规则。",
+      note: "如果今天已经登不进去，先按[登录排查步骤](./console-sign-in.html)确认卡在哪一屏。密码过期时，在登录页点「忘记密码」。下面的步骤供身份域管理员检查本地账号。通过公司单点登录的用户，请向公司的身份服务管理员确认密码规则。",
       tags: ["身份域", "密码策略", "用户组"],
       sections: [
         {
@@ -613,7 +613,7 @@ window.OCI_GUIDES.push(
           id: "create-admin",
           heading: "交接管理员时，先试一次独立登录",
           paragraphs: [
-            "仅修改密码周期无需新建管理员。如果确实要交接整个租户，请现任管理员保留当前登录窗口，和接手人分别完成下面的操作。"
+            "仅修改密码周期无需新建管理员。如果确实要[交接整个租户](./admin-handover.html)，请现任管理员保留当前登录窗口，和接手人分别完成下面的操作。"
           ],
           steps: [
             "现任管理员在默认域的「用户管理 → 用户」里点「创建」，填写接手人的姓名和邮箱。只有对方需要管理整个租户时，才把账号加入 Administrators 组。",
@@ -636,7 +636,7 @@ window.OCI_GUIDES.push(
       title: "Why does my OCI password expire after 120 days?",
       shortTitle: "Password expiry and admin access",
       summary: "Trace a user’s group memberships to the password policy that applies, then check the expiry interval before changing it.",
-      note: "Already locked out by an expired password? Use Forgot Password on the sign-in page. The steps below are for identity domain administrators managing local accounts. For corporate single sign-on, check with the team that manages your identity provider.",
+      note: "[Check which sign-in screen failed](./console-sign-in.html). For an expired password use Forgot Password on the sign-in page. The steps below are for identity domain administrators managing local accounts. For corporate single sign-on, check with the team that manages your identity provider.",
       tags: ["Identity domains", "Password policy", "Groups"],
       sections: [
         {
@@ -673,7 +673,7 @@ window.OCI_GUIDES.push(
           id: "create-admin",
           heading: "Verify access before an administrator handover",
           paragraphs: [
-            "You can change the expiry interval without creating another administrator. If you’re handing over the tenancy, keep the current session open while the incoming administrator checks access."
+            "You can change the expiry interval without creating another administrator. If you’re [handing over the tenancy](./admin-handover.html), keep the current session open while the incoming administrator checks access."
           ],
           steps: [
             "In the default domain, open User management → Users → Create. Enter the incoming administrator’s name and email. Add the user to Administrators only if they need full control of the tenancy.",
@@ -741,7 +741,7 @@ window.OCI_GUIDES.push(
           heading: "收不到推送时怎么登录",
           steps: [
             "输入用户名和密码后，在等待手机确认的页面底部点「显示其他登录方法」（Show alternative login methods）。",
-            "选择已登记的备用方式，或者点「使用绕过码」，输入预存的代码并验证。若两者都没有，联系身份域管理员核验身份后申请临时绕过码。唯一管理员无法登录时，可联系 Oracle 支持。",
+            "选择已登记的备用方式，或者点「使用绕过码」，输入预存的代码并验证。若两者都没有，联系身份域管理员核验身份后申请临时绕过码。如果[手机丢失且没有可用的绕过码](./lost-mfa-phone.html)，文中也列出了唯一管理员联系官方支持的入口。",
             "进入控制台后，回到「安全性 → 两步验证」，添加新设备。保留原窗口，另开隐私窗口用新设备登录一次。验证通过后移除旧设备。"
           ],
           shot: {
@@ -753,7 +753,7 @@ window.OCI_GUIDES.push(
           id: "email-mfa",
           heading: "个人页面没有绕过码或邮箱选项",
           paragraphs: [
-            "先确认已经完成两步验证注册。仍找不到选项时，请管理员核对该身份域允许的验证因素和控制台登录规则。账号有恢复邮箱，也可能无法用邮件验证码登录。",
+            "先确认已经完成两步验证注册。仍找不到选项时，请管理员核对该身份域允许的验证因素和控制台登录规则。账号有恢复邮箱，也可能无法用邮件验证码登录。可以[逐项检查邮箱 MFA 设置](./email-mfa.html)。",
             "请管理员在目标域打开 Authentication → Enable or Disable factors，核对 Bypass code 和 Email 是否启用。个人仍需回到自己的「安全性」页面生成代码。"
           ],
           shot: {
@@ -809,7 +809,7 @@ window.OCI_GUIDES.push(
           heading: "Sign in without a push notification",
           steps: [
             "Enter your username and password. While the page is waiting for your phone, select Show alternative login methods.",
-            "Select an enrolled backup method or choose Use a bypass code and enter the saved code. If neither is available, ask a domain administrator to verify your identity and issue a temporary code. If you’re the only administrator, contact Oracle Support.",
+            "Select an enrolled backup method or choose Use a bypass code and enter the saved code. If neither is available, ask a domain administrator to verify your identity and issue a temporary code. See [lost phone recovery](./lost-mfa-phone.html) for the support route if you’re the only administrator.",
             "Return to Security → 2-Step Verification and enroll your new device. Keep that session open while testing the new device in a private window. Remove the old device once the test succeeds."
           ],
           shot: {
@@ -821,7 +821,7 @@ window.OCI_GUIDES.push(
           id: "email-mfa",
           heading: "If bypass codes or email are missing",
           paragraphs: [
-            "Confirm that you’ve enrolled in two-step verification. Ask your administrator to check the factors allowed in your domain and the Console sign-on rule. A recovery email address alone doesn’t enable email verification at sign-in.",
+            "Confirm that you’ve enrolled in two-step verification. Ask your administrator to check the factors allowed in your domain and the Console sign-on rule. A recovery email address alone doesn’t enable email verification at sign-in. [Review the email MFA settings](./email-mfa.html).",
             "An administrator can check Bypass code and Email under Authentication → Enable or Disable factors in the relevant domain. Each user still needs to generate a code on their own Security page."
           ],
           shot: {

@@ -494,5 +494,203 @@
         48
       ]
     ]
+  },
+  "api-limited-group.png": {
+    "width": 1280,
+    "height": 725,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/identity-access-management/iam/images/id-domains-create-group.png"
+  },
+  "api-limited-user.png": {
+    "width": 1280,
+    "height": 735,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/identity-access-management/iam/images/id-domains-create-user.png"
+  },
+  "api-limited-policies.png": {
+    "width": 1280,
+    "height": 569,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/identity-access-management/iam/images/iam-policies.png"
+  },
+  "api-limited-editor.png": {
+    "width": 1280,
+    "height": 643,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/host-ha-website-oci-services/os-management/images/osm-create-policy2.png",
+    "highlights": [
+      [
+        166,
+        334,
+        171,
+        31
+      ]
+    ]
+  },
+  "a1-capacity-shape.png": {
+    "width": 1280,
+    "height": 449,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-visualizer-path-analyzer/lab2/images/compute-instanceshape.png"
+  },
+  "a1-capacity-limits.png": {
+    "width": 1280,
+    "height": 431,
+    "source": "https://github.com/oracle-livelabs/converged/blob/d92d2ad3d0afc61f52482d7121953a268078ec2c/microservices-cicd/setup/images/service-limit-example.png"
+  },
+  "idle-instance-monitoring.png": {
+    "width": 1280,
+    "height": 407,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/create-compute/images/compute-monitoring.png"
+  },
+  "idle-metrics-mean.png": {
+    "width": 1280,
+    "height": 781,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/auto-scaling/images/autoscaling-scalein-metrics.png",
+    "highlights": [
+      [
+        251,
+        447,
+        115,
+        37
+      ]
+    ]
+  },
+  "lost-mfa-alternative.png": {
+    "width": 1280,
+    "height": 618,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/sso2-multi-factor-authentication.png",
+    "highlights": [
+      [
+        522,
+        523,
+        224,
+        34
+      ]
+    ]
+  },
+  "lost-mfa-enrolled.png": {
+    "width": 763,
+    "height": 874,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/firstlogin_verification_enrolled.png",
+    "highlights": [
+      [
+        276,
+        344,
+        259,
+        77
+      ]
+    ]
+  },
+  "admin-default-domain.png": {
+    "width": 1049,
+    "height": 428,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/identity-access-management/iam/images/id-domains-default.png"
+  },
+  "admin-users.png": {
+    "width": 1280,
+    "height": 601,
+    "source": "https://github.com/oracle-livelabs/developer/blob/3513dda0d803077ac3a6b0c4f208ed05d7564094/java-management-oac-integration/oac-instance-setup/images/identity-domain-list-users.png"
+  },
+  "admin-groups.png": {
+    "width": 1280,
+    "height": 588,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/id-groups.png",
+    "highlights": [
+      [
+        307,
+        442,
+        137,
+        39
+      ]
+    ]
+  },
+  "login-account-help.png": {
+    "width": 1280,
+    "height": 552,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/cloud-oracle.png",
+    "highlights": [
+      [
+        80,
+        193,
+        420,
+        67
+      ],
+      [
+        83,
+        302,
+        252,
+        30
+      ]
+    ]
+  },
+  "login-domain-picker.png": {
+    "width": 1280,
+    "height": 732,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/cloud-login-default-ls.png"
+  },
+  "login-password-help.png": {
+    "width": 833,
+    "height": 865,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/labs/cloud-login/images/cloud-login-direct-signin-details.png",
+    "highlights": [
+      [
+        171,
+        470,
+        146,
+        26
+      ]
+    ]
+  },
+  "email-mfa-profile.png": {
+    "width": 1910,
+    "height": 731,
+    "source": "https://github.com/oracle-livelabs/security/blob/cbc143724558df13324f67fd8d081923db4f1659/oci-iam-radiusproxy-mfa-db/validate/images/mfaoptions.png",
+    "highlights": [
+      [
+        6,
+        187,
+        223,
+        45
+      ],
+      [
+        3,
+        401,
+        252,
+        43
+      ]
+    ]
+  },
+  "email-mfa-factors.png": {
+    "width": 652,
+    "height": 589,
+    "source": "https://docs.oracle.com/en-us/iaas/Content/Security/Reference/iam_security_topic-iam_mfa_with_identity_domains.htm",
+    "highlights": [
+      [
+        205,
+        157,
+        116,
+        68
+      ]
+    ]
+  },
+  "network-metrics-entry.jpg": {
+    "width": 1280,
+    "height": 589,
+    "source": "https://github.com/oracle-livelabs/common/blob/676ae214a760599a4aeeedce5311968aed11b732/images/console/metrics-explorer-icon.jpg"
+  },
+  "data-mount-attached.png": {
+    "width": 1031,
+    "height": 573,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/cleanup/images/attached-block-volumes.png",
+    "highlights": [
+      [
+        77,
+        218,
+        114,
+        38
+      ],
+      [
+        171,
+        438,
+        255,
+        70
+      ]
+    ]
   }
 }

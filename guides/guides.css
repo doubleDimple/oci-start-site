@@ -541,7 +541,7 @@ html:has(.reader-page) { scroll-behavior: auto; }
   gap: 10px 16px;
   align-items: end;
 }
-.volume-fields input {
+:is(.volume-fields, .transfer-time) input {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -553,7 +553,24 @@ html:has(.reader-page) { scroll-behavior: auto; }
   background: var(--bg-elv);
   font: 550 1rem var(--sans);
 }
-.volume-fields input[aria-invalid="true"] { border-color: var(--brand); }
+:is(.volume-fields, .transfer-time) input[aria-invalid="true"] { border-color: var(--brand); }
+.transfer-time:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 20px;
+  padding: 16px;
+  border-inline-start: 3px solid var(--brand);
+  background: var(--bg-soft);
+  font-size: .94rem;
+}
+.transfer-time label { min-width: 0; }
+.transfer-time output {
+  padding-block: 8px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+}
 .volume-fields [role="alert"] { grid-column: 1 / -1; color: var(--brand); }
 .volume-planner table, .guide-comparison { width: 100%; table-layout: fixed; border-collapse: collapse; }
 :is(.volume-planner, .guide-comparison) caption { text-align: start; color: var(--text-2); padding-block: 10px; text-wrap: balance; }
@@ -567,6 +584,21 @@ html:has(.reader-page) { scroll-behavior: auto; }
 .volume-planner .is-over td:last-child { color: var(--brand); }
 .guide-comparison thead th { vertical-align: bottom; text-wrap: balance; }
 .guide-comparison td { font-family: var(--mono); }
+.guide-comparison.text-columns :is(th, td) { text-align: start; vertical-align: top; font-family: inherit; }
+.guide-comparison.text-columns th:first-child { width: 34%; }
+.guide-comparison.text-columns td:last-child { font-weight: 500; text-wrap: wrap; }
+.text-columns td > span { display: none; }
+@media (max-width: 640px) {
+  /* Keep diagnostic codes on their own line above the explanation and action. */
+  .guide-comparison.text-columns { display: block; font-size: .92rem; }
+  .text-columns caption, .text-columns tbody { display: block; }
+  .text-columns thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .text-columns tbody tr { display: grid; gap: 7px; padding: 14px 0; border-bottom: 1px solid var(--divider); }
+  .guide-comparison.text-columns tbody :is(th, td) { border: 0; padding: 0; }
+  .guide-comparison.text-columns tbody th:first-child { width: auto; }
+  .text-columns td { display: grid; grid-template-columns: 32% 1fr; gap: 10px; }
+  .text-columns td > span { display: block; color: var(--text-2); }
+}
 @media (max-width: 480px) {
   .guide-comparison { font-size: .81rem; }
   .guide-comparison th:first-child { width: 40%; }

@@ -17,6 +17,9 @@ https://github.com/oracle-livelabs/adb
 https://github.com/oracle-livelabs/analytics-ai
 https://github.com/oracle-livelabs/database
 https://github.com/oracle-livelabs/oci-migration
+https://github.com/oracle-livelabs/converged
+https://github.com/oracle-livelabs/developer
+https://github.com/oracle-livelabs/security
 
 Oracle documentation
 Oracle screenshots are copyright Oracle and/or its affiliates.

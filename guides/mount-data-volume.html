@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>OCI 数据盘显示 Attached，为什么 df 看不到？怎么挂载到 Linux？ | OCI-Start</title>
+  <meta name="description" content="接着上次的 50 GB 新盘，认准设备，创建 ext4 文件系统，用 UUID 挂到 /srv/web-data。保存自动挂载配置后先在当前会话里验证。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://oci.objboy.com/guides/mount-data-volume.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/mount-data-volume.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/mount-data-volume.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/mount-data-volume.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OCI 数据盘显示 Attached，为什么 df 看不到？怎么挂载到 Linux？ | OCI-Start">
+  <meta property="og:description" content="接着上次的 50 GB 新盘，认准设备，创建 ext4 文件系统，用 UUID 挂到 /srv/web-data。保存自动挂载配置后先在当前会话里验证。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/mount-data-volume.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/data-mount-attached.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OCI 数据盘显示 Attached，为什么 df 看不到？怎么挂载到 Linux？ | OCI-Start">
+  <meta name="twitter:description" content="接着上次的 50 GB 新盘，认准设备，创建 ext4 文件系统，用 UUID 挂到 /srv/web-data。保存自动挂载配置后先在当前会话里验证。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/data-mount-attached.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"OCI 数据盘显示 Attached，为什么 df 看不到？怎么挂载到 Linux？","description":"接着上次的 50 GB 新盘，认准设备，创建 ext4 文件系统，用 UUID 挂到 /srv/web-data。保存自动挂载配置后先在当前会话里验证。","url":"https://oci.objboy.com/guides/mount-data-volume.html","articleSection":"存储与备份","image":["https://oci.objboy.com/assets/guides/data-mount-attached.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/attach-compute-volume-attachment.htm","https://docs.oracle.com/en-us/iaas/Content/Block/References/consistentdevicepaths.htm","https://docs.oracle.com/en-us/iaas/Content/Block/References/fstaboptions.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/mount-data-volume.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"数据盘挂载与开机自动挂载","item":"https://oci.objboy.com/guides/mount-data-volume.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=10">
+</head>
+<body class="reader-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/mount-data-volume.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>身份域邮件通知</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>给 API 限权与一键降权</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>手机丢失后的 MFA 恢复</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>新增管理员与交接</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>控制台登录排查</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>邮箱 MFA 与恢复邮箱</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>串口、VNC 与引导卷恢复</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>闲置回收与监控指标</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>扩容引导卷</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>ARM 开机失败排查</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>私有桶与文件传输</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html" aria-current="page"><span class="s-num">31</span><span>数据盘挂载与开机自动挂载</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>保留公网 IP 与迁移</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>AMD 免费机带宽实测方法</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>公网出站流量与预警</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>身份域邮件通知</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>给 API 限权与一键降权</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>手机丢失后的 MFA 恢复</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>新增管理员与交接</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>控制台登录排查</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>邮箱 MFA 与恢复邮箱</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>串口、VNC 与引导卷恢复</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>闲置回收与监控指标</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>扩容引导卷</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>ARM 开机失败排查</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>私有桶与文件传输</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html" aria-current="page"><span class="s-num">31</span><span>数据盘挂载与开机自动挂载</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>保留公网 IP 与迁移</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>AMD 免费机带宽实测方法</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>公网出站流量与预警</span></a></li>
+          </ul>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#attachment">先对上实例、卷和附加类型</a>
+            <a href="#identify">两块盘都是 50 GB，怎么分清？</a>
+            <a href="#signatures">把候选盘再单独查一次</a>
+            <a href="#format">只对确认过的新空盘建一次文件系统</a>
+            <a href="#fstab">把 UUID 和目录写到同一行</a>
+            <a href="#verify">先不重启，试着只挂这一块盘</a>
+            <a href="#test">能看到目录，还要确认文件写到了新盘</a>
+            <a href="#oci-start">OCI-Start 显示已挂载，Linux 里还要看什么？</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">存储与备份</span>
+                <span>31 / 31</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 8 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-14">2026-12-14</time></span>
+              </div>
+              <h1><span class="title-part">OCI 数据盘显示 Attached，为什么 df 看不到？</span><span class="title-part">怎么挂载到 Linux？</span></h1>
+              <p class="article-summary">接着上次的 50 GB 新盘，认准设备，创建 ext4 文件系统，用 UUID 挂到 /srv/web-data。保存自动挂载配置后先在当前会话里验证。</p>
+            </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>同一块新盘，控制台显示 Attached，意思是「我把盘接到这台机器上了」。问 lsblk，它说「我看见这块盘了」。再问 df，它只报已经挂载的文件系统。新盘还是空的，得先建文件系统，再把它挂到一个目录，df 才能报出可用空间。</p>
+            </div>
+          </header>
+          <section class="article-section" id="attachment" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>先对上实例、卷和附加类型</h2>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">存储</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">块存储卷</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">web-data</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">已附加的实例</span></div>
+          <p>接着<a href="./attach-data-volume.html">第 16 篇附加数据盘</a>。本例用一台支持 systemd 的 Ubuntu 或 Oracle Linux 测试机，<code>web-data</code> 是刚新建、未写过数据、只附加给这一台的<strong>半虚拟化读写空盘</strong>。以下用整块盘建一个 ext4 文件系统，不另分区。</p>
+          <p>打开卷详情，核对卷 OCID、容量和实例名，记下附加时选的 Device path。看到 iSCSI、共享盘、备份还原盘、克隆盘或别人的旧盘，到这里先停。已有数据要按原来的文件系统和布局处理。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/data-mount-attached.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/data-mount-attached.png" width="1031" height="573" loading="lazy" decoding="async" alt="看 Attached instances 表的 State 和 Attachment type。官方图里是 iSCSI，正好示范为什么只看到 Attached 还不够。本文接下来要求 Paravirtualized。"><svg class="guide-shot-marks" viewBox="0 0 1031 573" aria-hidden="true" focusable="false"><rect x="77" y="218" width="114" height="38" rx="3"/><rect x="171" y="438" width="255" height="70" rx="3"/></svg>
+            </a>
+            <figcaption><span>看 Attached instances 表的 State 和 Attachment type。官方图里是 iSCSI，正好示范为什么只看到 Attached 还不够。本文接下来要求 Paravirtualized。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/cleanup/images/attached-block-volumes.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/data-mount-attached.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="identify" tabindex="-1">
+          <h2>两块盘都是 50 GB，怎么分清？</h2>
+          <p>登录刚才核对的实例，把输出与加盘前的清单比较。第一条找出根目录正在用的设备。第二条显示设备之间的关系。沿着挂着 <code>/</code> 的分区或逻辑卷往上看，整条链上的磁盘都要排除。</p>
+          <p>系统支持固定路径时，第三条会显示类似 <code>/dev/oracleoci/oraclevdb</code> 指向哪个实际设备。用控制台中记录的路径核实。设备名可能因重启变化，不能凭字母顺序猜。</p>
+          <div class="guide-code"><div class="guide-code-head"><span>只读检查</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-30-1" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-30-1">findmnt -no SOURCE,FSTYPE /
+lsblk -o NAME,SIZE,TYPE,FSTYPE,UUID,MOUNTPOINT
+ls -l /dev/oracleoci/ 2&gt;/dev/null</code></pre></div>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">空白一栏不能证明里面没数据</p><p>找不到固定路径、又没有接盘前的清单，或者同容量的设备仍然分不清，就停在这里。先查卷来源和附加记录。旧盘先备份，别用格式化来试。</p></aside>
+          </section>
+          <section class="article-section" id="signatures" tabindex="-1">
+          <h2>把候选盘再单独查一次</h2>
+          <p>在同一个终端中，把第一行引号内的占位符换成已核实的新盘完整路径。<code>disk</code> 是给这个路径起的临时变量名。下面三行只读取设备信息。<code>wipefs</code> 在这里不带擦除选项，只列出识别到的签名。</p>
+          <div class="guide-code"><div class="guide-code-head"><span>核对整盘、子设备和签名</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-30-2" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-30-2">disk='/dev/REPLACE_WITH_VERIFIED_NEW_DISK'
+lsblk -o NAME,SIZE,TYPE,FSTYPE,UUID,MOUNTPOINT &quot;$disk&quot;
+sudo wipefs &quot;$disk&quot;</code></pre></div>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">可以继续的条件</p><p>必须确认它是刚创建的空卷，只有一行 disk，没有分区、文件系统、挂载点、签名和报错。若出现 ext4、xfs、LVM2_member、gpt 等任何标记，停下。未发现签名也不能替代来源核对。</p></aside>
+          </section>
+          <section class="article-section" id="format" tabindex="-1">
+          <h2>只对确认过的新空盘建一次文件系统</h2>
+          <p><strong>格式化会破坏原有数据。</strong> 再用 <code>echo &quot;$disk&quot;</code> 对一遍设备路径。满足上一节全部条件，且已有所需备份后，才在同一终端手动输入 <code>sudo mkfs.ext4 -L webdata &quot;$disk&quot;</code>。只执行一次。遇到已有文件系统、设备忙或其他异常提示，取消操作，别加参数强制执行。</p>
+          <p>完成后执行下面的只读检查。TYPE 应该是 ext4。复制 UUID 等号后引号内的值。UUID 是这个文件系统自己的编号，重启后磁盘换了设备名，Linux 仍能凭它找到文件系统。</p>
+          <div class="guide-code"><div class="guide-code-head"><span>读取文件系统编号</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-30-3" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-30-3">sudo blkid &quot;$disk&quot;</code></pre></div>
+          </section>
+          <section class="article-section" id="fstab" tabindex="-1">
+          <h2>把 UUID 和目录写到同一行</h2>
+          <p><code>/etc/fstab</code> 记录开机时哪些文件系统应该挂到哪里。本例使用全新的 <code>/srv/web-data</code>。先运行 <code>sudo mkdir /srv/web-data</code>。若提示目录已存在，先确认没有挂载、文件或应用在用，另选一个新的空目录更稳妥。挂载会暂时遮住目录里原来的文件。</p>
+          <p>执行 <code>sudo cp -a /etc/fstab /etc/fstab.before-web-data</code> 留一份备份，若已有同名备份就改用新文件名。用 <code>sudoedit /etc/fstab</code> 打开原文件。确认 UUID 和目标目录都没被其他行用到，才在末尾加下面这一行，把占位符换成刚才的 UUID，不带引号。</p>
+          <div class="guide-code"><div class="guide-code-head"><span>配置文件中的一行，别粘到终端执行</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-30-4" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-30-4">UUID=REPLACE_WITH_YOUR_UUID /srv/web-data ext4 defaults,_netdev,nofail 0 2</code></pre></div>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">两个选项各管什么？</p><p>_netdev 提醒系统按依赖网络的存储安排挂载顺序。nofail 允许系统在数据盘缺席时继续启动。此时目录仍可能存在，所以写入数据前还得查它实际挂在了哪里。</p></aside>
+          </section>
+          <section class="article-section" id="verify" tabindex="-1">
+          <h2>先不重启，试着只挂这一块盘</h2>
+          <p>保存后先验证配置，再让 systemd 重新读取。下面的 <code>&amp;&amp;</code> 让前一步出错时后续操作停下来。只给 mount 一个目录，正好能检验它能否按 fstab 找到正确的盘。</p>
+          <div class="guide-code"><div class="guide-code-head"><span>逐项核对输出</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-30-5" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-30-5">sudo findmnt --verify --verbose &amp;&amp;
+sudo systemctl daemon-reload &amp;&amp;
+sudo mount /srv/web-data &amp;&amp;
+findmnt --mountpoint /srv/web-data -o TARGET,SOURCE,FSTYPE,UUID &amp;&amp;
+df -hT / /srv/web-data</code></pre></div>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">有错误就先保持当前会话</p><p>核对输出里的 UUID、ext4 和目录。df 应该分别列出 / 和 /srv/web-data，新空间在后一行，根目录的容量会保持原样。若报错，别重启或再格式化。对照备份修正或注释刚加的那一行，重新验证、重载，查明原因再继续。</p></aside>
+          </section>
+          <section class="article-section" id="test" tabindex="-1">
+          <h2>能看到目录，还要确认文件写到了新盘</h2>
+          <p>确认 UUID 一致后，用下面的命令在挂载点建一个临时空文件，然后看这个文件属于哪个文件系统。记下输出的文件名，测试完成只清理这个空文件。</p>
+          <div class="guide-code"><div class="guide-code-head"><span>验证写入位置</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-30-6" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-30-6">findmnt --mountpoint /srv/web-data &amp;&amp;
+probe=$(sudo mktemp /srv/web-data/check.XXXXXX) &amp;&amp;
+echo &quot;$probe&quot; &amp;&amp;
+findmnt -T &quot;$probe&quot; -o TARGET,SOURCE,FSTYPE,UUID</code></pre></div>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">下次启动后再查一次</p><p>在安排好的重启后，应用写入前再执行 findmnt --mountpoint /srv/web-data，确认目录挂在新盘上。普通用户写不了时，按实际服务账号给子目录授权，别把整块盘设为所有人可写。</p></aside>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>OCI-Start 显示已挂载，Linux 里还要看什么？</h2>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">OCI-Start（Redwood）</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">块存储与快照</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">独立数据盘</span></div>
+          <p>选原来的租户和区域，点刷新，在 <code>web-data</code> 这一行核对关联实例。这里回答「盘接给了哪台机器」。登录这台机器后，<code>findmnt</code> 才能回答「哪个目录正在用这块盘」。</p>
+          <p>云端已经附加，系统里却查不到目录时，回到上一节核对 UUID 和配置。别重复点挂载，也别先分离正在使用的卷。</p>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/attach-compute-volume-attachment.htm" target="_blank" rel="noopener noreferrer">附加块存储卷<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/References/consistentdevicepaths.htm" target="_blank" rel="noopener noreferrer">固定设备路径与 Linux 设备名<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/References/fstaboptions.htm" target="_blank" rel="noopener noreferrer">UUID 与自动挂载选项<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./monthly-egress.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">30 · 公网出站流量与预警</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#attachment">先对上实例、卷和附加类型</a>
+            <a href="#identify">两块盘都是 50 GB，怎么分清？</a>
+            <a href="#signatures">把候选盘再单独查一次</a>
+            <a href="#format">只对确认过的新空盘建一次文件系统</a>
+            <a href="#fstab">把 UUID 和目录写到同一行</a>
+            <a href="#verify">先不重启，试着只挂这一块盘</a>
+            <a href="#test">能看到目录，还要确认文件写到了新盘</a>
+            <a href="#oci-start">OCI-Start 显示已挂载，Linux 里还要看什么？</a>
+            <a href="#official-docs">Oracle 官方文档</a>
+          </nav>
+        </aside>
+      </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=6" defer></script>
+</body>
+</html>

@@ -36,7 +36,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
   <link rel="stylesheet" href="../styles.css?v=14">
   <link rel="stylesheet" href="../sections.css?v=19">
-  <link rel="stylesheet" href="./guides.css?v=9">
+  <link rel="stylesheet" href="./guides.css?v=10">
 </head>
 <body class="reader-page">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -118,6 +118,11 @@
             <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>密码有效期与管理员交接</span></a></li>
             <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA 与绕过码</span></a></li>
             <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>身份域邮件通知</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>给 API 限权与一键降权</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>手机丢失后的 MFA 恢复</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>新增管理员与交接</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>控制台登录排查</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>邮箱 MFA 与恢复邮箱</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -127,6 +132,7 @@
             <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>安全列表与端口放行</span></a></li>
             <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>公网 IPv4 与 IPv6</span></a></li>
             <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>串口、VNC 与引导卷恢复</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>闲置回收与监控指标</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -135,6 +141,7 @@
             <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>创建 Linux 实例</span></a></li>
             <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>调整 CPU 与内存</span></a></li>
             <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>扩容引导卷</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>ARM 开机失败排查</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -143,6 +150,7 @@
             <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>引导卷备份与还原</span></a></li>
             <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>创建并附加数据盘</span></a></li>
             <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>私有桶与文件传输</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>数据盘挂载与开机自动挂载</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -150,6 +158,7 @@
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN 向导与子网路由</span></a></li>
             <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>保留公网 IP 与迁移</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>AMD 免费机带宽实测方法</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -157,6 +166,7 @@
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>公网出站流量与预警</span></a></li>
           </ul>
         </div>
         </aside>
@@ -179,6 +189,11 @@
             <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>密码有效期与管理员交接</span></a></li>
             <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA 与绕过码</span></a></li>
             <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>身份域邮件通知</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>给 API 限权与一键降权</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>手机丢失后的 MFA 恢复</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>新增管理员与交接</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>控制台登录排查</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>邮箱 MFA 与恢复邮箱</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -188,6 +203,7 @@
             <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>安全列表与端口放行</span></a></li>
             <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>公网 IPv4 与 IPv6</span></a></li>
             <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>串口、VNC 与引导卷恢复</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>闲置回收与监控指标</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -196,6 +212,7 @@
             <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>创建 Linux 实例</span></a></li>
             <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>调整 CPU 与内存</span></a></li>
             <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>扩容引导卷</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>ARM 开机失败排查</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -204,6 +221,7 @@
             <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>引导卷备份与还原</span></a></li>
             <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>创建并附加数据盘</span></a></li>
             <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>私有桶与文件传输</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>数据盘挂载与开机自动挂载</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -211,6 +229,7 @@
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN 向导与子网路由</span></a></li>
             <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>保留公网 IP 与迁移</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>AMD 免费机带宽实测方法</span></a></li>
           </ul>
         </div>
         <div class="sidebar-group">
@@ -218,6 +237,7 @@
           <ul class="sidebar-list">
             <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
             <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>公网出站流量与预警</span></a></li>
           </ul>
         </div></div>
             </details>
@@ -244,7 +264,7 @@
             <div>
               <div class="article-meta-bar">
                 <span class="article-stage">入门基础</span>
-                <span>01 / 21</span>
+                <span>01 / 31</span>
                 <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 12 分钟阅读</span>
                 <span>更新于 <time datetime="2026-12-13">2026-12-13</time></span>
               </div>
@@ -312,7 +332,7 @@
           <div class="console-path" aria-label="控制台路径"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">创建实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">镜像和配置</span></div>
           <p>只想搭个小网站，可以先开一台。看一下软件提供的安装包，支持 <code>arm64</code> 就可以考虑 A1，只有 <code>x86_64</code> 版本时再看 AMD。</p>
           <ul class="article-bullets"><li><strong>未升级的免费账号</strong>。Arm 选 <code>VM.Standard.A1.Flex</code>，在主区域按 <strong>2 OCPU、12 GB</strong> 规划。可以开一台 2+12，也可拆成两台 1+6。按 31 天算，两种方案都用 1,488 OCPU 小时和 8,928 GB 内存小时，在每月 1,500 和 9,000 的免费用量内。</li><li><strong>已升级的 PAYG 账号</strong>。按 Oracle 付费租户价目表，同一租户每月前 <strong>3,000 OCPU 小时、18,000 GB 内存小时</strong> 的 A1 用量免费。整月运行可以开一台 4+24，也可以<a href="#lowest-cost">分到主区和副区</a>。升级前后的两份额度不能相加。</li><li><strong>AMD Micro</strong> 认准 <code>VM.Standard.E2.1.Micro</code>，另有最多两台。常说的「1+1」容易让人以为每台有一整个 OCPU。实际每台有 1 GB 内存，CPU 基线为 1/8 OCPU，可突发使用更多算力。其他 AMD 规格要单独查价。</li><li><strong>三台组合</strong>可以是一台 2+12 的 A1 加两台 AMD Micro。还要看实际库存、服务限额和磁盘余量。遇到 <code>Out of host capacity</code>，可稍后重试或换主区域里支持该规格的可用性域。直接换成另一种 Flex 规格可能就要付费了。</li></ul>
-          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">试用结束前检查所有 A1</p><p>不打算升级时，先备份，再把租户内所有 A1 的合计配置降到免费范围。若到期仍超额，Oracle 会停用该租户下全部 A1，30 天后删除。闲置的免费实例也可能被回收，重要数据要另存。</p></aside>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">试用结束前检查所有 A1</p><p>不打算升级时，先备份，再把租户内所有 A1 的合计配置降到免费范围。若到期仍超额，Oracle 会停用该租户下全部 A1，30 天后删除。闲置的免费实例也可能被回收，重要数据要另存。收到提醒时，<a href="./always-free-idle.html">按实例编号核对七天的监控数据</a>。</p></aside>
           </section>
           <section class="article-section" id="storage" tabindex="-1">
           <h2>三台机器还能加一块数据盘吗？</h2>
@@ -373,7 +393,7 @@
           <section class="article-section" id="charge-list" tabindex="-1">
           <h2>常见资源分别怎么收费？</h2>
           <p>下面这些项目在试用时可能消耗赠金，转为 PAYG 后就要看实际应付金额。建一台普通 Linux 虚拟机，无需顺手把它们都开通。</p>
-          <ul class="article-bullets"><li><strong>计算和软件授权</strong>。付费规格看 OCPU、内存和运行时间。选择 Oracle 提供许可的 Windows Server 或 Marketplace 的 Paid 镜像，还可能单收授权费。数据库服务也要核对版本、许可和容量。</li><li><strong>磁盘性能和备份</strong>。付费卷要看容量和性能单位（VPU），默认 Balanced 为每 GB 10 VPU。调高性能前重看估算。引导卷和数据盘的免费备份合计最多 5 份，Oracle 服务条款还列出合计 500 GB 上限。检查定时备份会保留几份。</li><li><strong>对象存储</strong>。上传到存储桶的文件另算。纯免费账号试用结束后，三种存储层合计 20 GB。付费账号按标准、低频、归档各 10 GB 核对。每月前 50,000 次对象存储 API 请求在免费范围内。试用到期不升级时，如果所有桶合计超过 20 GB，Oracle 会删除全部对象，请提前导出。</li><li><strong>公网和跨区流量</strong>。从电脑上传到云端属于入站，普通公网入站免费。访客下载你网站上的文件属于出站，租户每月前 10 TB 公网出站免费，多台机器共用。超额看流量发出地的费率。跨区域复制还要核对传输和目标端存储。</li><li><strong>负载均衡</strong>。新账号的一个免费灵活负载均衡器要求最小、最大带宽都设为 10 Mbps。再建一个同类负载均衡器或提高带宽，可能产生费用。另有一个网络负载均衡器的免费名额。</li></ul>
+          <ul class="article-bullets"><li><strong>计算和软件授权</strong>。付费规格看 OCPU、内存和运行时间。选择 Oracle 提供许可的 Windows Server 或 Marketplace 的 Paid 镜像，还可能单收授权费。数据库服务也要核对版本、许可和容量。</li><li><strong>磁盘性能和备份</strong>。付费卷要看容量和性能单位（VPU），默认 Balanced 为每 GB 10 VPU。调高性能前重看估算。引导卷和数据盘的免费备份合计最多 5 份，Oracle 服务条款还列出合计 500 GB 上限。检查定时备份会保留几份。</li><li><strong>对象存储</strong>。上传到存储桶的文件另算。纯免费账号试用结束后，三种存储层合计 20 GB。付费账号按标准、低频、归档各 10 GB 核对。每月前 50,000 次对象存储 API 请求在免费范围内。试用到期不升级时，如果所有桶合计超过 20 GB，Oracle 会删除全部对象，请提前导出。</li><li><strong>公网和跨区流量</strong>。从电脑上传到云端属于入站，普通公网入站免费。访客下载你网站上的文件属于出站，租户每月前 10 TB 公网出站免费，<a href="./monthly-egress.html">多台机器共用，按月查用量</a>。超额看流量发出地的费率。跨区域复制还要核对传输和目标端存储。</li><li><strong>负载均衡</strong>。新账号的一个免费灵活负载均衡器要求最小、最大带宽都设为 10 Mbps。再建一个同类负载均衡器或提高带宽，可能产生费用。另有一个网络负载均衡器的免费名额。</li></ul>
           </section>
           <section class="article-section" id="regions" tabindex="-1">
           <div class="guide-instructions">
@@ -491,6 +511,6 @@
     </div>
   </footer>
 
-  <script src="./guides.js?v=5" defer></script>
+  <script src="./guides.js?v=6" defer></script>
 </body>
 </html>
