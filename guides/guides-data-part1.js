@@ -114,7 +114,7 @@ window.OCI_GUIDES.push(
           callout: {
             type: "tip",
             title: "还没有实例，列表为空也正常",
-            text: "可以先在「租户详情」里选一个区域，点「同步」更新资源。准备新建实例时，有创建权限的用户可以从该区域的「添加开机」进入配置页。提交前先核对下一篇里的免费额度。"
+            text: "可以先在「租户详情」里选一个区域，点[「同步」更新资源](./find-existing-instance.html)。准备新建实例时，有创建权限的用户可以从该区域的「添加开机」进入配置页。提交前先核对下一篇里的免费额度。"
           }
         },
         {
@@ -227,7 +227,7 @@ window.OCI_GUIDES.push(
           callout: {
             type: "tip",
             title: "An empty instance list can be correct",
-            text: "In Tenant details, select Sync for the region to refresh its resources. If you have permission to launch instances, Add boot task opens the setup form for that region. Check the Free Tier limits in the next guide before submitting."
+            text: "In Tenant details, select [Sync for the region](./find-existing-instance.html) to refresh its resources. If you have permission to launch instances, Add boot task opens the setup form for that region. Check the Free Tier limits in the next guide before submitting."
           }
         },
         {

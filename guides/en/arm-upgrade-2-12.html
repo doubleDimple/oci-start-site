@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>Resize an Oracle Cloud A1 from 1 OCPU and 6 GB to 2 and 12 GB | OCI-Start</title>
+  <meta name="description" content="Count the other A1 VMs, plan a reboot and enter the new totals. If the host is full, restrict any retries to an approved maintenance window.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://oci.objboy.com/guides/en/arm-upgrade-2-12.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/arm-upgrade-2-12.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/arm-upgrade-2-12.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/arm-upgrade-2-12.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Resize an Oracle Cloud A1 from 1 OCPU and 6 GB to 2 and 12 GB | OCI-Start">
+  <meta property="og:description" content="Count the other A1 VMs, plan a reboot and enter the new totals. If the host is full, restrict any retries to an approved maintenance window.">
+  <meta property="og:url" content="https://oci.objboy.com/guides/en/arm-upgrade-2-12.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/a1-capacity-shape.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Resize an Oracle Cloud A1 from 1 OCPU and 6 GB to 2 and 12 GB | OCI-Start">
+  <meta name="twitter:description" content="Count the other A1 VMs, plan a reboot and enter the new totals. If the host is full, restrict any retries to an approved maintenance window.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/a1-capacity-shape.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Resize an Oracle Cloud A1 from 1 OCPU and 6 GB to 2 and 12 GB","description":"Count the other A1 VMs, plan a reboot and enter the new totals. If the host is full, restrict any retries to an approved maintenance window.","url":"https://oci.objboy.com/guides/en/arm-upgrade-2-12.html","articleSection":"Compute","image":["https://oci.objboy.com/assets/guides/a1-capacity-shape.png","https://oci.objboy.com/assets/guides/a1-resize-edit.png","https://oci.objboy.com/assets/guides/oci-resize-entry-en.png","https://oci.objboy.com/assets/guides/oci-resize-en.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resizinginstances.htm","https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm","https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-out-of-host-capacity.htm","https://docs.oracle.com/en-us/iaas/Content/General/Concepts/servicelimits.htm"],"inLanguage":"en","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/arm-upgrade-2-12.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"A1 from 1 + 6 to 2 + 12","item":"https://oci.objboy.com/guides/en/arm-upgrade-2-12.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+  <link rel="stylesheet" href="../../styles.css?v=14">
+  <link rel="stylesheet" href="../../sections.css?v=19">
+  <link rel="stylesheet" href="../guides.css?v=10">
+</head>
+<body class="reader-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../../" aria-label="OCI-Start home">
+        <img src="../../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../#features">Features</a>
+        <a href="../../#screenshots">Platforms</a>
+        <a href="../../#quick-start">Get Started</a>
+        <a href="../../#all-features">All Features</a>
+        <a href="./" aria-current="page">Guides</a>
+        <a href="../../#faq">FAQ</a>
+        <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer"><span>Docs</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="../arm-upgrade-2-12.html" data-target-lang="zh" lang="zh-CN" aria-label="切换为中文">中文</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">Switch to dark theme</span>
+          <span class="sr-only label-to-light">Switch to light theme</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="Navigation menu">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="Close navigation menu" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../../#features">Features</a></li>
+          <li><a href="../../#screenshots">Platforms</a></li>
+          <li><a href="../../#quick-start">Get Started</a></li>
+          <li><a href="../../#all-features">All Features</a></li>
+          <li><a href="./">Guides</a></li>
+          <li><a href="../../#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="Guides">
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>Home region and latency</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Account security</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>Identity domain email</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>Restrict API access</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>Lost phone and MFA recovery</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>Administrator handover</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>Console sign-in problems</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>Email MFA and recovery email</span></a></li>
+            <li><a class="sidebar-link" href="./instance-stop-audit.html"><span class="s-num">35</span><span>Investigate a shutdown</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Troubleshooting</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>Serial console, VNC and recovery</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>Idle notices and metrics</span></a></li>
+            <li><a class="sidebar-link" href="./arm-start-capacity.html"><span class="s-num">32</span><span>Restart a stopped Arm VM</span></a></li>
+            <li><a class="sidebar-link" href="./find-existing-instance.html"><span class="s-num">33</span><span>Find a missing instance</span></a></li>
+            <li><a class="sidebar-link" href="./instance-event-email.html"><span class="s-num">41</span><span>Instance event emails</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>Create a Linux VM</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>Adjust CPU and memory</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>Expand a boot volume</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>Arm launch errors</span></a></li>
+            <li><a class="sidebar-link" href="./arm-upgrade-2-12.html" aria-current="page"><span class="s-num">34</span><span>A1 from 1 + 6 to 2 + 12</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Storage</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>Boot volume recovery</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>Attach a data volume</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>Private bucket transfers</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>Mount a data volume at boot</span></a></li>
+            <li><a class="sidebar-link" href="./unattached-volumes.html"><span class="s-num">37</span><span>Review unattached disks</span></a></li>
+            <li><a class="sidebar-link" href="./temporary-download-link.html"><span class="s-num">40</span><span>Temporary download links</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Networking</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN wizard and subnet routes</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>Moving a reserved public IP</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>Test AMD Micro bandwidth</span></a></li>
+            <li><a class="sidebar-link" href="./domain-to-public-ip.html"><span class="s-num">38</span><span>Point a domain to a VM</span></a></li>
+            <li><a class="sidebar-link" href="./https-auto-renew.html"><span class="s-num">39</span><span>HTTPS and renewal</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Costs</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>Internet egress and alerts</span></a></li>
+            <li><a class="sidebar-link" href="./free-trial-checklist.html"><span class="s-num">36</span><span>Before trial credits expire</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>All guides<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a><div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>Home region and latency</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Account security</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>Identity domain email</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>Restrict API access</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>Lost phone and MFA recovery</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>Administrator handover</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>Console sign-in problems</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>Email MFA and recovery email</span></a></li>
+            <li><a class="sidebar-link" href="./instance-stop-audit.html"><span class="s-num">35</span><span>Investigate a shutdown</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Troubleshooting</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>Serial console, VNC and recovery</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>Idle notices and metrics</span></a></li>
+            <li><a class="sidebar-link" href="./arm-start-capacity.html"><span class="s-num">32</span><span>Restart a stopped Arm VM</span></a></li>
+            <li><a class="sidebar-link" href="./find-existing-instance.html"><span class="s-num">33</span><span>Find a missing instance</span></a></li>
+            <li><a class="sidebar-link" href="./instance-event-email.html"><span class="s-num">41</span><span>Instance event emails</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>Create a Linux VM</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>Adjust CPU and memory</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>Expand a boot volume</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>Arm launch errors</span></a></li>
+            <li><a class="sidebar-link" href="./arm-upgrade-2-12.html" aria-current="page"><span class="s-num">34</span><span>A1 from 1 + 6 to 2 + 12</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Storage</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>Boot volume recovery</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>Attach a data volume</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>Private bucket transfers</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>Mount a data volume at boot</span></a></li>
+            <li><a class="sidebar-link" href="./unattached-volumes.html"><span class="s-num">37</span><span>Review unattached disks</span></a></li>
+            <li><a class="sidebar-link" href="./temporary-download-link.html"><span class="s-num">40</span><span>Temporary download links</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Networking</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN wizard and subnet routes</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>Moving a reserved public IP</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>Test AMD Micro bandwidth</span></a></li>
+            <li><a class="sidebar-link" href="./domain-to-public-ip.html"><span class="s-num">38</span><span>Point a domain to a VM</span></a></li>
+            <li><a class="sidebar-link" href="./https-auto-renew.html"><span class="s-num">39</span><span>HTTPS and renewal</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Costs</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>Internet egress and alerts</span></a></li>
+            <li><a class="sidebar-link" href="./free-trial-checklist.html"><span class="s-num">36</span><span>Before trial credits expire</span></a></li>
+          </ul>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="On this page"><a href="#target">Identify the two values on the A1</a>
+            <a href="#totals">Add up every A1 in the tenancy</a>
+            <a href="#window">Allow time for a website restart</a>
+            <a href="#result">Check the VM after saving</a>
+            <a href="#oci-start">Open CPU and memory settings in OCI-Start</a>
+            <a href="#panel-window">Decide who will check an unattended resize</a>
+            <a href="#official-docs">Oracle documentation</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">Compute</span>
+                <span>34 / 41</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>7 min read</span>
+                <span>Updated <time datetime="2026-12-14">2026-12-14</time></span>
+              </div>
+              <h1>Resize an Oracle Cloud A1 from 1 OCPU and 6 GB to 2 and 12 GB</h1>
+              <p class="article-summary">Count the other A1 VMs, plan a reboot and enter the new totals. If the host is full, restrict any retries to an approved maintenance window.</p>
+            </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>Before you begin</div>
+              <p>If you enter 1 and 6 expecting an extra CPU and 6 GB of RAM, the VM can look exactly the same afterward. Both fields ask, “What should this VM have in total?” The target is 2 and 12. First check whether a second Arm VM already uses part of your allowance.</p>
+            </div>
+          </header>
+          <section class="article-section" id="target" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>Identify the two values on the A1</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Compute</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instances</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Instance details</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Shape configuration</span></div>
+          <p>Open <code>web-01</code> and check the whole shape name, <code>VM.Standard.A1.Flex</code>. Flex allows CPU and memory changes within shape limits. Read <code>OCPU count</code> and <code>Memory (GB)</code>. The 50 GB beside the boot volume is disk space.</p>
+          <p>Check what actually hurts. Long CPU saturation during builds or processes killed for lack of memory can justify resizing. For <code>No space left on device</code>, check disk space and inodes first. See <a href="./expand-boot-volume.html">boot volume expansion</a>.</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/a1-capacity-shape.png" target="_blank" rel="noopener" title="Enlarge screenshot">
+              <img src="../../assets/guides/a1-capacity-shape.png" width="1280" height="449" loading="lazy" decoding="async" alt="Use this selection screen to identify A1.Flex, 1 OCPU and 6 GB. Edit the existing VM from its details page.">
+            </a>
+            <figcaption><span>Use this selection screen to identify A1.Flex, 1 OCPU and 6 GB. Edit the existing VM from its details page. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-visualizer-path-analyzer/lab2/images/compute-instanceshape.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/a1-capacity-shape.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="totals" tabindex="-1">
+          <h2>Add up every A1 in the tenancy</h2>
+          <p>This example uses eligible A1s in the home region of an Always Free tenancy. Oracle lists 1,500 OCPU-hours and 9,000 GB-hours per month, equivalent to 2 OCPUs and 12 GB in total. Spare memory allowance cannot cover CPU usage.</p>
+          <p>Review each compartment and list all provisioned A1s. Over 31 days, one 2 + 12 VM uses <code>2 × 744 = 1,488</code> OCPU-hours and <code>12 × 744 = 8,928</code> GB-hours. Include any other A1 usage earlier in the month.</p>
+          <table class="guide-comparison text-columns">
+    <caption>Changing only web-01 from 1 + 6 to 2 + 12</caption>
+    <thead><tr><th scope="col">Other A1s</th><th scope="col">New total</th><th scope="col">Decision</th></tr></thead>
+    <tbody><tr><th scope="row">None</th><td><span aria-hidden="true">New total</span>2 OCPUs, 12 GB</td><td><span aria-hidden="true">Decision</span>Fits the example. Check this month’s usage too.</td></tr><tr><th scope="row">One at 1 + 6</th><td><span aria-hidden="true">New total</span>3 OCPUs, 18 GB</td><td><span aria-hidden="true">Decision</span>Both exceed the example. Keep the current size.</td></tr><tr><th scope="row">One at 1 + 1</th><td><span aria-hidden="true">New total</span>3 OCPUs, 13 GB</td><td><span aria-hidden="true">Decision</span>Even the small VM puts both totals over.</td></tr></tbody>
+  </table>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Check the rest of the bill</p><p>Volumes, backups and networking have their own meters. Check subscription terms, usage and prices for trial or paid accounts before relying on an eligibility badge.</p></aside>
+          </section>
+          <section class="article-section" id="window" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>Allow time for a website restart</h2>
+          <p>A running VM reboots during a shape change. Verify the backup, record the old size and check how services start. Drain traffic or show a maintenance page. Let transactions finish and shut down slow applications cleanly.</p>
+          <ol class="article-steps"><li>Select <code>Edit</code> on the instance and <code>Edit shape</code> in <code>Shape summary</code>. Keep the original A1.Flex selected.</li><li>Enter <code>2</code> OCPUs and <code>12</code> GB of memory. Review units, cost estimates and the reboot notice. Save once during maintenance. See <a href="./resize-instance-shape.html">other shapes</a> for more examples.</li></ol>
+          </div>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/a1-resize-edit.png" target="_blank" rel="noopener" title="Enlarge screenshot">
+              <img src="../../assets/guides/a1-resize-edit.png" width="1280" height="448" loading="lazy" decoding="async" alt="Find Edit shape at the top right of Shape summary. The lab VM uses E4. Keep your A1 selected.">
+            </a>
+            <figcaption><span>Find Edit shape at the top right of Shape summary. The lab VM uses E4. Keep your A1 selected. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/multicloud/blob/9262b8cde8c0f60b3647d83c6759a613f64a8dfe/weblogic-to-oci/scale-wls/images/scale-compute-edit-shape.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/a1-resize-edit.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="result" tabindex="-1">
+          <h2>Check the VM after saving</h2>
+          <p>For <code>Out of host capacity</code>, refresh the original VM. If it still runs at 1 + 6, return it to service and schedule another attempt. If stopped, <a href="./arm-start-capacity.html">start the original VM</a> first. Fix quota and permission errors separately.</p>
+          <p>Verify the same OCID with 2 OCPUs and 12 GB in the Console. Run these in the VM’s Linux shell outside a container. Expect two available processors on A1. The <code>Mem</code> total can be lower due to unit conversion and reserved memory. Test a real login to the site.</p>
+          <div class="guide-code"><div class="guide-code-head"><span>Check available processors and memory inside the VM</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-33-3" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-33-3">nproc
+free -h</code></pre></div>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-instructions">
+          <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
+          <h2>Open CPU and memory settings in OCI-Start</h2>
+          <p>To do the change in OCI-Start, find Tokyo’s <code>web-01</code> in the instance list. Open the row menu and select Adjust CPU / memory. If the Console change already succeeded, refresh here to verify it.</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/oci-resize-entry-en.png" target="_blank" rel="noopener" title="Enlarge screenshot">
+              <img src="../../assets/guides/oci-resize-entry-en.png" width="1440" height="912" loading="lazy" decoding="async" alt="The VM still shows 1 C / 6 GB. Adjust CPU / memory and Expand boot volume are separate actions."><svg class="guide-shot-marks" viewBox="0 0 1440 912" aria-hidden="true" focusable="false"><rect x="1189" y="289" width="160" height="67" rx="3"/></svg>
+            </a>
+            <figcaption><span>The VM still shows 1 C / 6 GB. Adjust CPU / memory and Expand boot volume are separate actions. <span class="guide-credit">OCI-Start · Demo data</span></span>
+              <a class="guide-shot-link" href="../../assets/guides/oci-resize-entry-en.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="panel-window" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>Decide who will check an unattended resize</h2>
+          <p>Verify the OCID and enter <code>2</code> and <code>12</code>. Leave polling off for a single attempt. Enable it only if a later change is safe. Any successful retry can trigger a reboot.</p>
+          <ol class="article-steps"><li>The example uses <code>300</code> seconds and <code>2-4</code> in server time. Windows cannot span midnight. A change started just before 04:00 may finish later.</li><li>Before maintenance ends, pause any pending task if a later reboot is unsafe. Even after completion, <a href="#result">check the result</a> in OCI and in the application.</li></ol>
+          </div>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/oci-resize-en.png" target="_blank" rel="noopener" title="Enlarge screenshot">
+              <img src="../../assets/guides/oci-resize-en.png" width="1440" height="912" loading="lazy" decoding="async" alt="The top fields are the new totals. The Chinese polling controls below determine when attempts may start, not when a reboot finishes."><svg class="guide-shot-marks" viewBox="0 0 1440 912" aria-hidden="true" focusable="false"><rect x="948" y="231" width="176" height="36" rx="3"/><rect x="1189" y="231" width="176" height="36" rx="3"/><rect x="933" y="288" width="474" height="164" rx="3"/></svg>
+            </a>
+            <figcaption><span>The top fields are the new totals. The Chinese polling controls below determine when attempts may start, not when a reboot finishes. <span class="guide-credit">OCI-Start · Demo data</span></span>
+              <a class="guide-shot-link" href="../../assets/guides/oci-resize-en.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
+          </section>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/resizinginstances.htm" target="_blank" rel="noopener noreferrer">Change the shape of an instance<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm" target="_blank" rel="noopener noreferrer">A1 allowances and configuration totals<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/troubleshooting-out-of-host-capacity.htm" target="_blank" rel="noopener noreferrer">Out of host capacity<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/General/Concepts/servicelimits.htm" target="_blank" rel="noopener noreferrer">Review service limits and usage<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./find-existing-instance.html"><span class="pager-dir">← Previous</span><span class="pager-title">33 · Find a missing instance</span></a>
+          <a class="pager-card pager-next" href="./instance-stop-audit.html"><span class="pager-dir">Next →</span><span class="pager-title">35 · Investigate a shutdown</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="On this page">
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#target">Identify the two values on the A1</a>
+            <a href="#totals">Add up every A1 in the tenancy</a>
+            <a href="#window">Allow time for a website restart</a>
+            <a href="#result">Check the VM after saving</a>
+            <a href="#oci-start">Open CPU and memory settings in OCI-Start</a>
+            <a href="#panel-window">Decide who will check an unattended resize</a>
+            <a href="#official-docs">Oracle documentation</a>
+          </nav>
+        </aside>
+      </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="Enlarge screenshot">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">Full size <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="Close preview" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../../">Home</a>
+          <a href="../../assets/guides/NOTICE.txt">Console screenshots and licenses</a>
+          <a href="./">Guides</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>Released under the Apache-2.0 License · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="../guides.js?v=6" defer></script>
+</body>
+</html>

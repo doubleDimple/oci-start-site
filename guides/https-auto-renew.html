@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>如何给甲骨文上的网站申请免费 HTTPS 证书并设置自动续期？ | 甲骨文云 OCI | OCI-Start</title>
+  <meta name="description" content="先让浏览器能访问 80 和 443，再给 Ubuntu 上的 Nginx 申请证书，演练一次续期。已经用面板管理站点和 Cloudflare DNS 的读者也有对应操作。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://oci.objboy.com/guides/https-auto-renew.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/https-auto-renew.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/https-auto-renew.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/https-auto-renew.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="如何给甲骨文上的网站申请免费 HTTPS 证书并设置自动续期？ | 甲骨文云 OCI | OCI-Start">
+  <meta property="og:description" content="先让浏览器能访问 80 和 443，再给 Ubuntu 上的 Nginx 申请证书，演练一次续期。已经用面板管理站点和 Cloudflare DNS 的读者也有对应操作。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/https-auto-renew.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/https-ingress.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="如何给甲骨文上的网站申请免费 HTTPS 证书并设置自动续期？ | 甲骨文云 OCI | OCI-Start">
+  <meta name="twitter:description" content="先让浏览器能访问 80 和 443，再给 Ubuntu 上的 Nginx 申请证书，演练一次续期。已经用面板管理站点和 Cloudflare DNS 的读者也有对应操作。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/https-ingress.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"如何给甲骨文上的网站申请免费 HTTPS 证书并设置自动续期？","description":"先让浏览器能访问 80 和 443，再给 Ubuntu 上的 Nginx 申请证书，演练一次续期。已经用面板管理站点和 Cloudflare DNS 的读者也有对应操作。","url":"https://oci.objboy.com/guides/https-auto-renew.html","articleSection":"云网络","image":["https://oci.objboy.com/assets/guides/https-ingress.png","https://oci.objboy.com/assets/guides/vcn-firewall-ports-ingress.png","https://oci.objboy.com/assets/guides/oci-cert-zh.png","https://oci.objboy.com/assets/guides/oci-issued-zh.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm","https://letsencrypt.org/docs/challenge-types/","https://letsencrypt.org/docs/ipv6-support/","https://snapcraft.io/install/certbot/ubuntu","https://eff-certbot.readthedocs.io/en/stable/using.html","https://nginx.org/en/docs/http/request_processing.html"],"inLanguage":"zh-CN","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/https-auto-renew.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"网站 HTTPS 与自动续期","item":"https://oci.objboy.com/guides/https-auto-renew.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=10">
+</head>
+<body class="reader-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/https-auto-renew.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>身份域邮件通知</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>给 API 限权与一键降权</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>手机丢失后的 MFA 恢复</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>新增管理员与交接</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>控制台登录排查</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>邮箱 MFA 与恢复邮箱</span></a></li>
+            <li><a class="sidebar-link" href="./instance-stop-audit.html"><span class="s-num">35</span><span>用审计日志查关机记录</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>串口、VNC 与引导卷恢复</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>闲置回收与监控指标</span></a></li>
+            <li><a class="sidebar-link" href="./arm-start-capacity.html"><span class="s-num">32</span><span>ARM 关机后无法启动</span></a></li>
+            <li><a class="sidebar-link" href="./find-existing-instance.html"><span class="s-num">33</span><span>找回列表里缺少的实例</span></a></li>
+            <li><a class="sidebar-link" href="./instance-event-email.html"><span class="s-num">41</span><span>实例变动邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>扩容引导卷</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>ARM 开机失败排查</span></a></li>
+            <li><a class="sidebar-link" href="./arm-upgrade-2-12.html"><span class="s-num">34</span><span>A1 从 1+6 扩到 2+12</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>私有桶与文件传输</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>数据盘挂载与开机自动挂载</span></a></li>
+            <li><a class="sidebar-link" href="./unattached-volumes.html"><span class="s-num">37</span><span>判断未附加的云盘能否删除</span></a></li>
+            <li><a class="sidebar-link" href="./temporary-download-link.html"><span class="s-num">40</span><span>私有文件的临时下载链接</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>保留公网 IP 与迁移</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>AMD 免费机带宽实测方法</span></a></li>
+            <li><a class="sidebar-link" href="./domain-to-public-ip.html"><span class="s-num">38</span><span>域名指向公网 IP</span></a></li>
+            <li><a class="sidebar-link" href="./https-auto-renew.html" aria-current="page"><span class="s-num">39</span><span>网站 HTTPS 与自动续期</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>公网出站流量与预警</span></a></li>
+            <li><a class="sidebar-link" href="./free-trial-checklist.html"><span class="s-num">36</span><span>试用到期前的资源清单</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>身份域邮件通知</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>给 API 限权与一键降权</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>手机丢失后的 MFA 恢复</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>新增管理员与交接</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>控制台登录排查</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>邮箱 MFA 与恢复邮箱</span></a></li>
+            <li><a class="sidebar-link" href="./instance-stop-audit.html"><span class="s-num">35</span><span>用审计日志查关机记录</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>串口、VNC 与引导卷恢复</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>闲置回收与监控指标</span></a></li>
+            <li><a class="sidebar-link" href="./arm-start-capacity.html"><span class="s-num">32</span><span>ARM 关机后无法启动</span></a></li>
+            <li><a class="sidebar-link" href="./find-existing-instance.html"><span class="s-num">33</span><span>找回列表里缺少的实例</span></a></li>
+            <li><a class="sidebar-link" href="./instance-event-email.html"><span class="s-num">41</span><span>实例变动邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>扩容引导卷</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>ARM 开机失败排查</span></a></li>
+            <li><a class="sidebar-link" href="./arm-upgrade-2-12.html"><span class="s-num">34</span><span>A1 从 1+6 扩到 2+12</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>私有桶与文件传输</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>数据盘挂载与开机自动挂载</span></a></li>
+            <li><a class="sidebar-link" href="./unattached-volumes.html"><span class="s-num">37</span><span>判断未附加的云盘能否删除</span></a></li>
+            <li><a class="sidebar-link" href="./temporary-download-link.html"><span class="s-num">40</span><span>私有文件的临时下载链接</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>保留公网 IP 与迁移</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>AMD 免费机带宽实测方法</span></a></li>
+            <li><a class="sidebar-link" href="./domain-to-public-ip.html"><span class="s-num">38</span><span>域名指向公网 IP</span></a></li>
+            <li><a class="sidebar-link" href="./https-auto-renew.html" aria-current="page"><span class="s-num">39</span><span>网站 HTTPS 与自动续期</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>公网出站流量与预警</span></a></li>
+            <li><a class="sidebar-link" href="./free-trial-checklist.html"><span class="s-num">36</span><span>试用到期前的资源清单</span></a></li>
+          </ul>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#path">先选谁负责续期</a>
+            <a href="#ports">在控制台核对 80 和 443</a>
+            <a href="#preflight">先打开普通网页，再申请证书</a>
+            <a href="#issue">全新环境下，用 Nginx 插件签发</a>
+            <a href="#test">现在就演练续期，别等到期那天</a>
+            <a href="#oci-start">在 OCI-Start 用 Cloudflare 做 DNS 验证</a>
+            <a href="#panel-site">证书有效，站点用上了吗？</a>
+            <a href="#official-docs">官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">云网络</span>
+                <span>39 / 41</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 9 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-14">2026-12-14</time></span>
+              </div>
+              <h1>如何给甲骨文上的网站申请免费 HTTPS 证书并设置自动续期？</h1>
+              <p class="article-summary">先让浏览器能访问 80 和 443，再给 Ubuntu 上的 Nginx 申请证书，演练一次续期。已经用面板管理站点和 Cloudflare DNS 的读者也有对应操作。</p>
+            </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>浏览器第一次见到你的网站，会先问「你怎么证明自己就是这个域名？」网站递出证书，浏览器核对签发方、名字和有效期。还有个容易忘的细节，证书有到期日。今天能打开网页，和下次能自动换上新证书，得分两次验收。</p>
+            </div>
+          </header>
+          <section class="article-section" id="path" tabindex="-1">
+          <h2>先选谁负责续期</h2>
+          <p>如果你按<a href="./domain-to-public-ip.html">域名解析教程</a>把域名直接指向实例，服务器是 Ubuntu 22.04 或 24.04、宿主机运行 Nginx，能用 sudo 和 snap，走下面的 Certbot 流程。DNS 继续留在原服务商即可。</p>
+          <p>另一条路适合已经用面板托管 Nginx、域名由 Cloudflare 权威 DNS 托管的站点。先看<a href="#ports">网络入口</a>，再跳到<a href="#oci-start">面板签发</a>。同一个站点只选一个续期工具，避免两个程序轮流改配置。</p>
+          <p>如果 443 在负载均衡器或 CDN 上终止，先查那里使用的证书。本篇演示浏览器直连 Nginx 的网站。文中的 <code>www.example.com</code> 必须换成你控制的完整域名。</p>
+          </section>
+          <section class="article-section" id="ports" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>在控制台核对 80 和 443</h2>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">主 VNIC</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">子网</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">安全</span></div>
+          <p>顺着实例主网卡找到关联的网络安全组或子网安全列表。HTTP-01 验证员会按域名走公网 <code>80</code> 端口，取一段临时校验内容。证书装好后，访客要从 <code>443</code> 进来。</p>
+          <ol class="article-steps"><li>对面向所有人的 IPv4 网站，检查有状态入站规则，来源 <code>0.0.0.0/0</code>，协议 TCP，源端口不限，目标端口分别为 80、443。仅添加缺少的规则，注意安全列表还会影响同子网的其他机器。</li><li>核对系统防火墙。域名有 AAAA 记录时，IPv6 也要能到正确的站点。若走 DNS-01，签发本身无需开放 80，但公开 HTTPS 仍需 443。</li></ol>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/https-ingress.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/https-ingress.png" width="1402" height="811" loading="lazy" decoding="async" alt="443 填在右侧目标端口。左侧源端口留空。图中是另一个实验的安全列表，先确认自己的网卡实际使用哪一组规则。"><svg class="guide-shot-marks" viewBox="0 0 1402 811" aria-hidden="true" focusable="false"><rect x="956" y="427" width="416" height="79" rx="3"/></svg>
+            </a>
+            <figcaption><span>443 填在右侧目标端口。左侧源端口留空。图中是另一个实验的安全列表，先确认自己的网卡实际使用哪一组规则。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/cloudtestdrive/blob/1f28fa60792d542b0b8697f81458fbfe111c5490/cloud-native/livelabs/standalone/kubeflow/images/SLIngress443.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/https-ingress.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="preflight" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>先打开普通网页，再申请证书</h2>
+          <p>从外部电脑访问 <code>http://www.example.com/</code>，看见自己的页面再继续。若返回了另一个站点，先修正 Nginx 的 <code>server_name</code>。HTTP 验证需要从公网访问 <code>/.well-known/acme-challenge/</code> 下的临时文件，登录墙或错误的转发可能挡住它。</p>
+          <p>登录服务器，先执行下面两行。第一行应显示配置检查成功。第二行查看是否已有 Certbot。若有输出，核实安装来源和原来的续期任务，保留原有管理方式。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/vcn-firewall-ports-ingress.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/vcn-firewall-ports-ingress.png" width="1280" height="838" loading="lazy" decoding="async" alt="HTTP-01 验证要走目标端口 80。图中是面向公网的网站规则，其他服务端口保持原来的限制。"><svg class="guide-shot-marks" viewBox="0 0 1280 838" aria-hidden="true" focusable="false"><rect x="601" y="437" width="614" height="77" rx="3"/></svg>
+            </a>
+            <figcaption><span>HTTP-01 验证要走目标端口 80。图中是面向公网的网站规则，其他服务端口保持原来的限制。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/compute-service/images/ingress-rule.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/vcn-firewall-ports-ingress.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <div class="guide-code"><div class="guide-code-head"><span>在 Ubuntu 主机上检查当前环境</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-38-2" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-38-2">sudo nginx -t
+command -v certbot</code></pre></div>
+          </section>
+          <section class="article-section" id="issue" tabindex="-1">
+          <h2>全新环境下，用 Nginx 插件签发</h2>
+          <p>下面假设没有其他证书工具管理此站。插件会修改 Nginx 配置，先把配置目录备份到只有管理员能访问的位置。命令里的时间戳用于区分每次备份。逐行执行，遇到错误先停下来。</p>
+          <p>把域名换好，再按提示填常用邮箱、阅读并确认服务条款。这里只申请 <code>www</code>。还想覆盖根域名时，先让根域名也能正确访问，再给同一条签发命令追加 <code>-d example.com</code>。</p>
+          <div class="guide-code"><div class="guide-code-head"><span>备份、安装、签发并重新检查配置</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-38-3" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-38-3">sudo cp -a /etc/nginx &quot;/root/nginx-$(date +%Y%m%d-%H%M%S)&quot;
+sudo snap install certbot --classic
+sudo /snap/bin/certbot --nginx -d www.example.com
+sudo nginx -t</code></pre></div>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">报 unauthorized 时先查访问路径</p><p>逐一核对 A、AAAA、80 端口和报错里的挑战路径。不要靠连续提交生产签发来测试。证书私钥只留在受保护的位置，求助时别把密钥文件贴出去。</p></aside>
+          </section>
+          <section class="article-section" id="test" tabindex="-1">
+          <h2>现在就演练续期，别等到期那天</h2>
+          <p>在新浏览器窗口打开 <code>https://www.example.com/</code>。确认地址栏没有证书警告，查看证书覆盖的域名、到期日，再点一次登录。样式或图片丢失时，检查页面是否还引用了 HTTP 资源。</p>
+          <p>回服务器查看证书清单、执行模拟续期，最后找名称含 <code>certbot</code> 且有下次执行时间的计时器。<code>--dry-run</code> 用测试环境验证续期流程，不会替换线上证书。若模拟成功却没有排程，继续检查 snap 的服务和定时器。</p>
+          <div class="guide-code"><div class="guide-code-head"><span>检查域名、续期测试和系统定时器</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-38-4" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-38-4">sudo /snap/bin/certbot certificates
+sudo /snap/bin/certbot renew --dry-run
+systemctl list-timers --all '*certbot*'</code></pre></div>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">HTTP-01 还要回来敲门</p><p>继续用 HTTP-01 自动续期就保留 80 的验证通路。再给公网证书设到期提醒，换 IP、改 DNS 或改反向代理后重做测试。</p></aside>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-instructions">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>在 OCI-Start 用 Cloudflare 做 DNS 验证</h2>
+          <p>这是独立的第二种做法。当前 NG 管理标为 Beta。先核对域名的权威 DNS 确实由 Cloudflare 托管，已接入的账号能读取对应区域并修改验证所需的 DNS 记录。凭据尽量只授权目标区域。</p>
+          <p>DNS-01 会在域名下临时写一条 TXT 记录。验证方来查这段约定的文字，确认申请者能控制域名。如果上一节的域名仍在 OCI DNS，这个 Cloudflare 流程写不到权威区域，请沿用上面的 Certbot 路线。</p>
+          <ol class="article-steps"><li>打开「NG 管理 → SSL 证书 → 申请证书」，选 Let's Encrypt。输入完整域名后按回车，让它成为一个域名标签。</li><li>填通知邮箱，核对「自动续期」，确认后点「立即签发」。等待任务结束，再回证书列表。</li></ol>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/oci-cert-zh.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/oci-cert-zh.png" width="1440" height="912" loading="lazy" decoding="async" alt="先看完整域名是否已变成标签，再看自动续期开关。这里没有输入真实密钥。"><svg class="guide-shot-marks" viewBox="0 0 1440 912" aria-hidden="true" focusable="false"><rect x="432" y="346" width="576" height="38" rx="3"/><rect x="432" y="541" width="48" height="38" rx="3"/></svg>
+            </a>
+            <figcaption><span>先看完整域名是否已变成标签，再看自动续期开关。这里没有输入真实密钥。 <span class="guide-credit">OCI-Start · 演示数据</span></span>
+              <a class="guide-shot-link" href="../assets/guides/oci-cert-zh.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="panel-site" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>证书有效，站点用上了吗？</h2>
+          <p>在「站点管理」里编辑对应站点，启用 HTTPS，选覆盖该域名的有效证书，预览配置并通过语法检查后再应用。回证书列表看「关联站点」。这列为空时，先检查绑定关系。</p>
+          <p>当前面板会为开启自动续期、剩余不足 30 天的 Let's Encrypt 证书安排续期。仍要保持后台和 DNS 授权有效。续期后从外网核对实际证书的新到期日，确认访客拿到了新的那一张。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/oci-issued-zh.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/oci-issued-zh.png" width="1440" height="912" loading="lazy" decoding="async" alt="域名、有效状态、自动续期和关联站点要一起看。图中的日期和剩余天数仅供演示。"><svg class="guide-shot-marks" viewBox="0 0 1440 912" aria-hidden="true" focusable="false"><rect x="237" y="185" width="132" height="27" rx="3"/><rect x="932" y="189" width="48" height="38" rx="3"/></svg>
+            </a>
+            <figcaption><span>域名、有效状态、自动续期和关联站点要一起看。图中的日期和剩余天数仅供演示。 <span class="guide-credit">OCI-Start · 演示数据</span></span>
+              <a class="guide-shot-link" href="../assets/guides/oci-issued-zh.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm" target="_blank" rel="noopener noreferrer">Oracle 网络安全规则<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://letsencrypt.org/docs/challenge-types/" target="_blank" rel="noopener noreferrer">Let's Encrypt 域名验证方式<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://letsencrypt.org/docs/ipv6-support/" target="_blank" rel="noopener noreferrer">Let's Encrypt 的 IPv6 验证<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://snapcraft.io/install/certbot/ubuntu" target="_blank" rel="noopener noreferrer">Ubuntu 安装 Certbot<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://eff-certbot.readthedocs.io/en/stable/using.html" target="_blank" rel="noopener noreferrer">Certbot 的 Nginx 插件和续期测试<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://nginx.org/en/docs/http/request_processing.html" target="_blank" rel="noopener noreferrer">Nginx 如何匹配域名<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./domain-to-public-ip.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">38 · 域名指向公网 IP</span></a>
+          <a class="pager-card pager-next" href="./temporary-download-link.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">40 · 私有文件的临时下载链接</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#path">先选谁负责续期</a>
+            <a href="#ports">在控制台核对 80 和 443</a>
+            <a href="#preflight">先打开普通网页，再申请证书</a>
+            <a href="#issue">全新环境下，用 Nginx 插件签发</a>
+            <a href="#test">现在就演练续期，别等到期那天</a>
+            <a href="#oci-start">在 OCI-Start 用 Cloudflare 做 DNS 验证</a>
+            <a href="#panel-site">证书有效，站点用上了吗？</a>
+            <a href="#official-docs">官方文档</a>
+          </nav>
+        </aside>
+      </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=6" defer></script>
+</body>
+</html>

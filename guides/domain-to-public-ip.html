@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>甲骨文服务器有了公网 IP，怎么绑定自己的域名？ | 甲骨文云 OCI | OCI-Start</title>
+  <meta name="description" content="给 www 加一条 A 记录。先找真正负责应答的 DNS 服务商，再用指定 IP 的请求和正常访问做对照，找出域名为什么还在显示旧站。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://oci.objboy.com/guides/domain-to-public-ip.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/domain-to-public-ip.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/domain-to-public-ip.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/domain-to-public-ip.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="甲骨文服务器有了公网 IP，怎么绑定自己的域名？ | 甲骨文云 OCI | OCI-Start">
+  <meta property="og:description" content="给 www 加一条 A 记录。先找真正负责应答的 DNS 服务商，再用指定 IP 的请求和正常访问做对照，找出域名为什么还在显示旧站。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/domain-to-public-ip.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/dns-add.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="甲骨文服务器有了公网 IP，怎么绑定自己的域名？ | 甲骨文云 OCI | OCI-Start">
+  <meta name="twitter:description" content="给 www 加一条 A 记录。先找真正负责应答的 DNS 服务商，再用指定 IP 的请求和正常访问做对照，找出域名为什么还在显示旧站。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/dns-add.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"甲骨文服务器有了公网 IP，怎么绑定自己的域名？","description":"给 www 加一条 A 记录。先找真正负责应答的 DNS 服务商，再用指定 IP 的请求和正常访问做对照，找出域名为什么还在显示旧站。","url":"https://oci.objboy.com/guides/domain-to-public-ip.html","articleSection":"云网络","image":["https://oci.objboy.com/assets/guides/dns-add.png","https://oci.objboy.com/assets/guides/dns-nameservers.png","https://oci.objboy.com/assets/guides/dns-publish.png","https://oci.objboy.com/assets/guides/oci-domain-zh.png","https://oci.objboy.com/assets/guides/oci-add-zh.png","https://oci.objboy.com/assets/guides/oci-records-zh.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/DNS/Concepts/gettingstarted_topic-Delegating_Your_Zone.htm","https://docs.oracle.com/en-us/iaas/Content/DNS/Tasks/record-add.htm","https://docs.oracle.com/en-us/iaas/Content/DNS/Tasks/record-edit.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/domain-to-public-ip.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"域名指向公网 IP","item":"https://oci.objboy.com/guides/domain-to-public-ip.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=10">
+</head>
+<body class="reader-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/domain-to-public-ip.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>身份域邮件通知</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>给 API 限权与一键降权</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>手机丢失后的 MFA 恢复</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>新增管理员与交接</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>控制台登录排查</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>邮箱 MFA 与恢复邮箱</span></a></li>
+            <li><a class="sidebar-link" href="./instance-stop-audit.html"><span class="s-num">35</span><span>用审计日志查关机记录</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>串口、VNC 与引导卷恢复</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>闲置回收与监控指标</span></a></li>
+            <li><a class="sidebar-link" href="./arm-start-capacity.html"><span class="s-num">32</span><span>ARM 关机后无法启动</span></a></li>
+            <li><a class="sidebar-link" href="./find-existing-instance.html"><span class="s-num">33</span><span>找回列表里缺少的实例</span></a></li>
+            <li><a class="sidebar-link" href="./instance-event-email.html"><span class="s-num">41</span><span>实例变动邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>扩容引导卷</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>ARM 开机失败排查</span></a></li>
+            <li><a class="sidebar-link" href="./arm-upgrade-2-12.html"><span class="s-num">34</span><span>A1 从 1+6 扩到 2+12</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>私有桶与文件传输</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>数据盘挂载与开机自动挂载</span></a></li>
+            <li><a class="sidebar-link" href="./unattached-volumes.html"><span class="s-num">37</span><span>判断未附加的云盘能否删除</span></a></li>
+            <li><a class="sidebar-link" href="./temporary-download-link.html"><span class="s-num">40</span><span>私有文件的临时下载链接</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>保留公网 IP 与迁移</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>AMD 免费机带宽实测方法</span></a></li>
+            <li><a class="sidebar-link" href="./domain-to-public-ip.html" aria-current="page"><span class="s-num">38</span><span>域名指向公网 IP</span></a></li>
+            <li><a class="sidebar-link" href="./https-auto-renew.html"><span class="s-num">39</span><span>网站 HTTPS 与自动续期</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>公网出站流量与预警</span></a></li>
+            <li><a class="sidebar-link" href="./free-trial-checklist.html"><span class="s-num">36</span><span>试用到期前的资源清单</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>身份域邮件通知</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>给 API 限权与一键降权</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>手机丢失后的 MFA 恢复</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>新增管理员与交接</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>控制台登录排查</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>邮箱 MFA 与恢复邮箱</span></a></li>
+            <li><a class="sidebar-link" href="./instance-stop-audit.html"><span class="s-num">35</span><span>用审计日志查关机记录</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>串口、VNC 与引导卷恢复</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>闲置回收与监控指标</span></a></li>
+            <li><a class="sidebar-link" href="./arm-start-capacity.html"><span class="s-num">32</span><span>ARM 关机后无法启动</span></a></li>
+            <li><a class="sidebar-link" href="./find-existing-instance.html"><span class="s-num">33</span><span>找回列表里缺少的实例</span></a></li>
+            <li><a class="sidebar-link" href="./instance-event-email.html"><span class="s-num">41</span><span>实例变动邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>扩容引导卷</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>ARM 开机失败排查</span></a></li>
+            <li><a class="sidebar-link" href="./arm-upgrade-2-12.html"><span class="s-num">34</span><span>A1 从 1+6 扩到 2+12</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>私有桶与文件传输</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>数据盘挂载与开机自动挂载</span></a></li>
+            <li><a class="sidebar-link" href="./unattached-volumes.html"><span class="s-num">37</span><span>判断未附加的云盘能否删除</span></a></li>
+            <li><a class="sidebar-link" href="./temporary-download-link.html"><span class="s-num">40</span><span>私有文件的临时下载链接</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>保留公网 IP 与迁移</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>AMD 免费机带宽实测方法</span></a></li>
+            <li><a class="sidebar-link" href="./domain-to-public-ip.html" aria-current="page"><span class="s-num">38</span><span>域名指向公网 IP</span></a></li>
+            <li><a class="sidebar-link" href="./https-auto-renew.html"><span class="s-num">39</span><span>网站 HTTPS 与自动续期</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>公网出站流量与预警</span></a></li>
+            <li><a class="sidebar-link" href="./free-trial-checklist.html"><span class="s-num">36</span><span>试用到期前的资源清单</span></a></li>
+          </ul>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#origin">先让网站认得新域名</a>
+            <a href="#authority">买域名的地方一定管解析吗？</a>
+            <a href="#record">给 www 填一条 A 记录</a>
+            <a href="#publish">点完添加，还有一次发布</a>
+            <a href="#oci-start">在 OCI-Start 打开现有的 DNS 区域</a>
+            <a href="#panel-add">只在没有 www 时填写新增表单</a>
+            <a href="#panel-check">最后一行读成一句完整的话</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">云网络</span>
+                <span>38 / 41</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 7 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-14">2026-12-14</time></span>
+              </div>
+              <h1>甲骨文服务器有了公网 IP，怎么绑定自己的域名？</h1>
+              <p class="article-summary">给 www 加一条 A 记录。先找真正负责应答的 DNS 服务商，再用指定 IP 的请求和正常访问做对照，找出域名为什么还在显示旧站。</p>
+            </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>你把网站地址发给朋友，总不能让他记住一串数字。浏览器也有个通讯录，叫 DNS。你输入 www.example.com，它去问「这个名字现在该找哪个地址？」找到地址以后，网站还得认得来访者喊的这个名字。我们把这两件事分开验证。</p>
+            </div>
+          </header>
+          <section class="article-section" id="origin" tabindex="-1">
+          <h2>先让网站认得新域名</h2>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">计算</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">实例详情</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">主 VNIC</span></div>
+          <p>在 <code>web-01</code> 上找公网 IPv4。本文用保留给文档的 <code>192.0.2.20</code> 和 <code>www.example.com</code> 举例，命令、截图里的域名和 IP 都要换成你自己的。假定是直连公网的普通网站，没有 CDN、代理或负载均衡。</p>
+          <p>先让站点配置接受这个域名，例如 Nginx 里对应站点的 <code>server_name</code>。用外部电脑的终端测试下面这条命令。<code>--resolve</code> 只给这次访问指定 IP，仍带着完整域名去敲门，公众的解析暂时不动。</p>
+          <div class="guide-code"><div class="guide-code-head"><span>在装有 curl 的电脑上预览站点</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-37-0" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-37-0">curl -i --resolve www.example.com:80:192.0.2.20 http://www.example.com/</code></pre></div>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">先核对页面内容</p><p>看到预期站名或页面内容再继续。出现默认欢迎页就回去检查站点配置。连接超时先查<a href="./public-ip-ipv6.html">公网 IP</a>和<a href="./vcn-firewall-ports.html">80 端口</a>。若返回跳转，读清 Location 指向哪里。</p></aside>
+          </section>
+          <section class="article-section" id="authority" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>买域名的地方一定管解析吗？</h2>
+          <p>域名注册商负责登记，权威名称服务器负责对外回答。打开注册商的 Nameservers 设置，或在装有 dig 的终端运行下方命令。把返回的整组 NS 和托管平台给这个域名分配的 NS 对照，末尾的点可以忽略。</p>
+          <p>如果域名一直托管在其他服务商，就在那里添加 A 记录。下面的 Oracle 路径适用于已委派给 OCI 公网 DNS 的区域。服务器放在甲骨文，域名依然可以放在原来的服务商。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/dns-nameservers.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/dns-nameservers.png" width="1280" height="643" loading="lazy" decoding="async" alt="这里列出 OCI 分配给示例区域的名称服务器。要和自己域名的实际 NS 对照。">
+            </a>
+            <figcaption><span>这里列出 OCI 分配给示例区域的名称服务器。要和自己域名的实际 NS 对照。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/host-ha-website-oci-services/dns/images/dns-zone-provisioning.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/dns-nameservers.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <div class="guide-code"><div class="guide-code-head"><span>查询根域名的名称服务器</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-37-1" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-37-1">dig +short NS example.com</code></pre></div>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">此次只加一条记录</p><p>无需为此改 NS。贸然切换整套名称服务器可能让原来的收信记录、域名验证和其他子域名一起失效。</p></aside>
+          </section>
+          <section class="article-section" id="record" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>给 www 填一条 A 记录</h2>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">网络</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">DNS 管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">区域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">公共区域</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">记录</span></div>
+          <p>打开你的 <code>example.com</code> 区域，选 <code>Manage records</code>。先搜 <code>www</code>，有现成的 A 记录就记下旧值，确认用途后编辑。若已有指向其他服务的 CNAME，先核对原业务，不要直接叠加 A 记录。</p>
+          <ol class="article-steps"><li>空白的新名字选 <code>Add record</code>。若名称框右边已带 <code>.example.com</code>，左边只填 <code>www</code>。最终预览应当只有一个完整域名。</li><li>Type 选 <code>A</code>，Address 填公网 IPv4。地址栏只填数字和点，去掉 <code>http://</code>、端口和路径。AAAA 留给实际可用的 IPv6。</li><li>TTL 是允许缓存答案的秒数。示例选 <code>300</code>，即五分钟。旧答案如果原本允许缓存一小时，刚调低 TTL 也无法追回已经发出去的答案。</li></ol>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/dns-add.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/dns-add.png" width="1280" height="645" loading="lazy" decoding="async" alt="图中 Name 留空，演示根域名，TTL 是 3600。本文要给 www 加记录，名称栏填 www，TTL 示例用 300。">
+            </a>
+            <figcaption><span>图中 Name 留空，演示根域名，TTL 是 3600。本文要给 www 加记录，名称栏填 www，TTL 示例用 300。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/host-ha-website-oci-services/dns/images/dns-add-record.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/dns-add.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="publish" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>点完添加，还有一次发布</h2>
+          <p>在 OCI 控制台点 <code>Publish changes</code>，核对待发布差异只有这一次修改，再点 <code>Confirm publish changes</code>。根域名 <code>example.com</code> 和 <code>www.example.com</code> 是两个名字，这次只处理后者。</p>
+          <p>执行下方四行。第一行把 <code>ns1.example.net</code> 换成上一步查到的一台权威 NS。它先答对、本地还答旧 IP，就等旧缓存到期。若两处都错，回去看区域、主机名和发布结果。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/dns-publish.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/dns-publish.png" width="1280" height="643" loading="lazy" decoding="async" alt="在左下角发布待处理的记录。先读变更清单，避免连同其他人的修改一起发布。">
+            </a>
+            <figcaption><span>在左下角发布待处理的记录。先读变更清单，避免连同其他人的修改一起发布。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/host-ha-website-oci-services/dns/images/dns-publish-record.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/dns-publish.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <div class="guide-code"><div class="guide-code-head"><span>比较权威答案、本地答案和网页内容</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-37-3" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-37-3">dig @ns1.example.net www.example.com A +short
+dig +short A www.example.com
+dig +short AAAA www.example.com
+curl -i http://www.example.com/</code></pre></div>
+          <aside class="guide-callout" data-type="tip"><p class="guide-callout-title">一台手机正常，另一台总进旧站</p><p>查第三行是否还指向旧的 IPv6，再看是否留下多条 A 记录。第四行拿掉了强制指定 IP，能打开目标网页后就可继续<a href="./https-auto-renew.html">配置 HTTPS</a>。</p></aside>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-instructions">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>在 OCI-Start 打开现有的 DNS 区域</h2>
+          <p>进入「OCI 云服务扩展 → OCI DNS 解析」，选托管这个公网区域的租户。找到根域名这一行，点「解析记录」。如果权威 NS 在其他平台，继续在那个平台操作。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/oci-domain-zh.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/oci-domain-zh.png" width="1440" height="912" loading="lazy" decoding="async" alt="左边核对 example.com，右边点解析记录。已存在的区域无需再创建。"><svg class="guide-shot-marks" viewBox="0 0 1440 912" aria-hidden="true" focusable="false"><rect x="242" y="364" width="307" height="52" rx="3"/><rect x="1180" y="376" width="64" height="26" rx="3"/></svg>
+            </a>
+            <figcaption><span>左边核对 example.com，右边点解析记录。已存在的区域无需再创建。 <span class="guide-credit">OCI-Start · 演示数据</span></span>
+              <a class="guide-shot-link" href="../assets/guides/oci-domain-zh.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="panel-add" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>只在没有 www 时填写新增表单</h2>
+          <p>若刚才已在控制台发布，跳到<a href="#panel-check">核对结果</a>。第一次添加时点「添加记录」，把主机记录的默认 <code>@</code> 换成 <code>www</code>。这里的 <code>@</code> 代表根域名。选 A、TTL 填 300，记录值填机器的公网 IPv4。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/oci-add-zh.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/oci-add-zh.png" width="1440" height="912" loading="lazy" decoding="async" alt="这是提交前的表单。上框只填 www，下框换成自己的公网地址。"><svg class="guide-shot-marks" viewBox="0 0 1440 912" aria-hidden="true" focusable="false"><rect x="967" y="120" width="446" height="36" rx="3"/><rect x="967" y="338" width="446" height="36" rx="3"/></svg>
+            </a>
+            <figcaption><span>这是提交前的表单。上框只填 www，下框换成自己的公网地址。 <span class="guide-credit">OCI-Start · 演示数据</span></span>
+              <a class="guide-shot-link" href="../assets/guides/oci-add-zh.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="panel-check" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>最后一行读成一句完整的话</h2>
+          <p>「有人来问 <code>www.example.com</code> 的 IPv4，就回答 <code>192.0.2.20</code>，可以记住 300 秒。」读顺了，再从外网做一次正常访问。以后换机换 IP，记得回来更新这一行，或提前规划<a href="./reserved-public-ip.html">预留公网 IP</a>。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/oci-records-zh.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/oci-records-zh.png" width="1440" height="912" loading="lazy" decoding="async" alt="结果行的完整域名、类型、TTL 和记录值都要对上。上方的 NS 在这套演示数据中也是占位值。"><svg class="guide-shot-marks" viewBox="0 0 1440 912" aria-hidden="true" focusable="false"><rect x="697" y="326" width="216" height="53" rx="3"/><rect x="1088" y="326" width="228" height="53" rx="3"/></svg>
+            </a>
+            <figcaption><span>结果行的完整域名、类型、TTL 和记录值都要对上。上方的 NS 在这套演示数据中也是占位值。 <span class="guide-credit">OCI-Start · 演示数据</span></span>
+              <a class="guide-shot-link" href="../assets/guides/oci-records-zh.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/DNS/Concepts/gettingstarted_topic-Delegating_Your_Zone.htm" target="_blank" rel="noopener noreferrer">查明域名由哪些名称服务器托管<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/DNS/Tasks/record-add.htm" target="_blank" rel="noopener noreferrer">给 DNS 区域添加记录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/DNS/Tasks/record-edit.htm" target="_blank" rel="noopener noreferrer">修改和发布现有记录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./unattached-volumes.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">37 · 判断未附加的云盘能否删除</span></a>
+          <a class="pager-card pager-next" href="./https-auto-renew.html"><span class="pager-dir">下一篇 →</span><span class="pager-title">39 · 网站 HTTPS 与自动续期</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#origin">先让网站认得新域名</a>
+            <a href="#authority">买域名的地方一定管解析吗？</a>
+            <a href="#record">给 www 填一条 A 记录</a>
+            <a href="#publish">点完添加，还有一次发布</a>
+            <a href="#oci-start">在 OCI-Start 打开现有的 DNS 区域</a>
+            <a href="#panel-add">只在没有 www 时填写新增表单</a>
+            <a href="#panel-check">最后一行读成一句完整的话</a>
+            <a href="#official-docs">Oracle 官方文档</a>
+          </nav>
+        </aside>
+      </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=6" defer></script>
+</body>
+</html>

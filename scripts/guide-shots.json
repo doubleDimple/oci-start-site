@@ -692,5 +692,937 @@
         70
       ]
     ]
+  },
+  "arm-stopped.png": {
+    "width": 1068,
+    "height": 727,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/compute-service/cs/images/instance-stopped.png",
+    "highlights": [
+      [
+        315,
+        60,
+        69,
+        33
+      ],
+      [
+        52,
+        316,
+        493,
+        37
+      ]
+    ]
+  },
+  "arm-start.png": {
+    "width": 1068,
+    "height": 723,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/compute-service/cs/images/instance-start.png"
+  },
+  "arm-running.png": {
+    "width": 1067,
+    "height": 728,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/compute-service/cs/images/instance-running.png",
+    "highlights": [
+      [
+        316,
+        59,
+        74,
+        35
+      ]
+    ]
+  },
+  "find-instance-region.png": {
+    "width": 1068,
+    "height": 799,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-get-started-core-services/cleanup/images/tenancy-explorer-resources.png",
+    "highlights": [
+      [
+        10,
+        371,
+        202,
+        29
+      ],
+      [
+        755,
+        429,
+        298,
+        41
+      ]
+    ]
+  },
+  "a1-resize-edit.png": {
+    "width": 1280,
+    "height": 448,
+    "source": "https://github.com/oracle-livelabs/multicloud/blob/9262b8cde8c0f60b3647d83c6759a613f64a8dfe/weblogic-to-oci/scale-wls/images/scale-compute-edit-shape.png"
+  },
+  "audit-search.png": {
+    "width": 1280,
+    "height": 713,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/faaas/provision/images/console-search-audit.png"
+  },
+  "audit-filters.png": {
+    "width": 1280,
+    "height": 707,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/faaas/provision/images/audit-trail.png"
+  },
+  "volume-available.png": {
+    "width": 1280,
+    "height": 659,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/block-volume/images/block-volume-available.png",
+    "highlights": [
+      [
+        119,
+        331,
+        148,
+        34
+      ]
+    ]
+  },
+  "dns-add.png": {
+    "width": 1280,
+    "height": 645,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/host-ha-website-oci-services/dns/images/dns-add-record.png"
+  },
+  "dns-publish.png": {
+    "width": 1280,
+    "height": 643,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/host-ha-website-oci-services/dns/images/dns-publish-record.png"
+  },
+  "dns-nameservers.png": {
+    "width": 1280,
+    "height": 643,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/host-ha-website-oci-services/dns/images/dns-zone-provisioning.png"
+  },
+  "https-ingress.png": {
+    "width": 1402,
+    "height": 811,
+    "source": "https://github.com/oracle-livelabs/cloudtestdrive/blob/1f28fa60792d542b0b8697f81458fbfe111c5490/cloud-native/livelabs/standalone/kubeflow/images/SLIngress443.png",
+    "highlights": [
+      [
+        956,
+        427,
+        416,
+        79
+      ]
+    ]
+  },
+  "par-menu.png": {
+    "width": 1280,
+    "height": 772,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/object-storage/object-storage/images/create-par.png"
+  },
+  "par-object.png": {
+    "width": 1280,
+    "height": 598,
+    "source": "https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-palo-alto-p6a-standalone-hub-and-spoke/lab-5-osn-access-centralized-sgw-firewall-inspection/images/configure-pre-authenticated-request.png"
+  },
+  "ons-topic.png": {
+    "width": 1280,
+    "height": 521,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/using-events-and-notifications/using-events-and-notifications/images/click_create_topic.png"
+  },
+  "ons-subscription.png": {
+    "width": 1280,
+    "height": 640,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/using-events-and-notifications/using-events-and-notifications/images/create_subscription.png"
+  },
+  "ons-active.png": {
+    "width": 870,
+    "height": 521,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/using-events-and-notifications/using-events-and-notifications/images/create_subscription5.png",
+    "highlights": [
+      [
+        100,
+        307,
+        80,
+        30
+      ]
+    ]
+  },
+  "vm-events-rule.png": {
+    "width": 1280,
+    "height": 791,
+    "source": "https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/using-events-and-notifications/using-events-and-notifications/images/create_rule2.png",
+    "highlights": [
+      [
+        244,
+        286,
+        607,
+        88
+      ],
+      [
+        32,
+        641,
+        1234,
+        66
+      ]
+    ]
+  },
+  "oci-audit-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        363,
+        93,
+        1036,
+        42
+      ],
+      [
+        722,
+        249,
+        183,
+        44
+      ]
+    ]
+  },
+  "oci-audit-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        363,
+        93,
+        1036,
+        42
+      ],
+      [
+        722,
+        249,
+        183,
+        44
+      ]
+    ]
+  },
+  "oci-boot-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        251,
+        497,
+        150,
+        64
+      ],
+      [
+        827,
+        497,
+        136,
+        64
+      ]
+    ]
+  },
+  "oci-boot-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        251,
+        499,
+        184,
+        64
+      ],
+      [
+        822,
+        499,
+        124,
+        64
+      ]
+    ]
+  },
+  "oci-bucket-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        554,
+        276,
+        330,
+        28
+      ],
+      [
+        1327,
+        273,
+        36,
+        34
+      ]
+    ]
+  },
+  "oci-bucket-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        554,
+        276,
+        330,
+        28
+      ],
+      [
+        1327,
+        273,
+        36,
+        34
+      ]
+    ]
+  },
+  "oci-cert-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        432,
+        346,
+        576,
+        38
+      ],
+      [
+        432,
+        541,
+        48,
+        38
+      ]
+    ]
+  },
+  "oci-cert-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        432,
+        346,
+        576,
+        38
+      ],
+      [
+        432,
+        541,
+        48,
+        38
+      ]
+    ]
+  },
+  "oci-credits-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        828,
+        632,
+        85,
+        87
+      ],
+      [
+        917,
+        644,
+        336,
+        44
+      ]
+    ]
+  },
+  "oci-credits-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        810,
+        632,
+        98,
+        68
+      ],
+      [
+        912,
+        644,
+        357,
+        25
+      ]
+    ]
+  },
+  "oci-domain-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        242,
+        361,
+        287,
+        52
+      ],
+      [
+        1164,
+        374,
+        62,
+        23
+      ]
+    ]
+  },
+  "oci-domain-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        242,
+        364,
+        307,
+        52
+      ],
+      [
+        1180,
+        376,
+        64,
+        26
+      ]
+    ]
+  },
+  "oci-events-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        256,
+        427,
+        180,
+        27
+      ]
+    ]
+  },
+  "oci-events-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        256,
+        489,
+        180,
+        27
+      ]
+    ]
+  },
+  "oci-instances-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        435,
+        181,
+        198,
+        65
+      ],
+      [
+        1320,
+        196,
+        36,
+        34
+      ]
+    ]
+  },
+  "oci-instances-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        440,
+        181,
+        212,
+        65
+      ],
+      [
+        1320,
+        196,
+        36,
+        34
+      ]
+    ]
+  },
+  "oci-notify-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        256,
+        342,
+        348,
+        27
+      ],
+      [
+        750,
+        350,
+        116,
+        24
+      ]
+    ]
+  },
+  "oci-notify-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        256,
+        402,
+        380,
+        27
+      ],
+      [
+        782,
+        410,
+        116,
+        24
+      ]
+    ]
+  },
+  "oci-records-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        697,
+        326,
+        213,
+        53
+      ],
+      [
+        1082,
+        326,
+        225,
+        53
+      ]
+    ]
+  },
+  "oci-records-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        697,
+        326,
+        216,
+        53
+      ],
+      [
+        1088,
+        326,
+        228,
+        53
+      ]
+    ]
+  },
+  "oci-resize-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        948,
+        231,
+        176,
+        36
+      ],
+      [
+        1189,
+        231,
+        176,
+        36
+      ],
+      [
+        933,
+        288,
+        474,
+        164
+      ]
+    ]
+  },
+  "oci-resize-entry-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        1189,
+        289,
+        160,
+        67
+      ]
+    ]
+  },
+  "oci-resize-entry-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        1189,
+        289,
+        160,
+        48
+      ]
+    ]
+  },
+  "oci-resize-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        948,
+        231,
+        176,
+        36
+      ],
+      [
+        1189,
+        231,
+        176,
+        36
+      ],
+      [
+        933,
+        288,
+        474,
+        164
+      ]
+    ]
+  },
+  "oci-share-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        474,
+        225,
+        492,
+        27
+      ],
+      [
+        874,
+        345,
+        104,
+        38
+      ]
+    ]
+  },
+  "oci-share-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        474,
+        225,
+        492,
+        27
+      ],
+      [
+        890,
+        345,
+        88,
+        38
+      ]
+    ]
+  },
+  "oci-start-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        482,
+        458,
+        476,
+        146
+      ]
+    ]
+  },
+  "oci-start-row-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        435,
+        300,
+        198,
+        65
+      ],
+      [
+        1285,
+        315,
+        36,
+        34
+      ]
+    ]
+  },
+  "oci-start-row-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        439,
+        300,
+        211,
+        65
+      ],
+      [
+        1285,
+        315,
+        36,
+        34
+      ]
+    ]
+  },
+  "oci-start-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        482,
+        446,
+        476,
+        146
+      ]
+    ]
+  },
+  "oci-sync-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        491,
+        177,
+        173,
+        70
+      ],
+      [
+        1277,
+        194,
+        36,
+        34
+      ]
+    ]
+  },
+  "oci-sync-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        491,
+        177,
+        199,
+        70
+      ],
+      [
+        1277,
+        194,
+        36,
+        34
+      ]
+    ]
+  },
+  "oci-volume-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        251,
+        497,
+        101,
+        64
+      ],
+      [
+        778,
+        497,
+        198,
+        64
+      ]
+    ]
+  },
+  "oci-volume-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        251,
+        499,
+        122,
+        64
+      ],
+      [
+        760,
+        499,
+        211,
+        64
+      ]
+    ]
+  },
+  "oci-audit-entry-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        1025,
+        483,
+        160,
+        48
+      ]
+    ]
+  },
+  "oci-audit-entry-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        1025,
+        423,
+        160,
+        48
+      ]
+    ]
+  },
+  "oci-inventory-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        625,
+        181,
+        132,
+        66
+      ],
+      [
+        625,
+        300,
+        132,
+        65
+      ],
+      [
+        749,
+        240,
+        162,
+        66
+      ]
+    ]
+  },
+  "oci-inventory-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        641,
+        181,
+        117,
+        66
+      ],
+      [
+        641,
+        300,
+        117,
+        65
+      ],
+      [
+        751,
+        240,
+        173,
+        66
+      ]
+    ]
+  },
+  "oci-issued-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        237,
+        185,
+        132,
+        27
+      ],
+      [
+        918,
+        189,
+        48,
+        38
+      ]
+    ]
+  },
+  "oci-issued-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        237,
+        185,
+        132,
+        27
+      ],
+      [
+        932,
+        189,
+        48,
+        38
+      ]
+    ]
+  },
+  "oci-add-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        967,
+        120,
+        446,
+        36
+      ],
+      [
+        967,
+        338,
+        446,
+        36
+      ]
+    ]
+  },
+  "oci-add-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        967,
+        120,
+        446,
+        36
+      ],
+      [
+        967,
+        338,
+        446,
+        36
+      ]
+    ]
+  },
+  "oci-rule-en.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        896,
+        337,
+        528,
+        79
+      ],
+      [
+        896,
+        450,
+        528,
+        38
+      ]
+    ]
+  },
+  "oci-rule-zh.png": {
+    "width": 1440,
+    "height": 912,
+    "highlights": [
+      [
+        896,
+        337,
+        528,
+        79
+      ],
+      [
+        896,
+        450,
+        528,
+        38
+      ]
+    ]
   }
 }

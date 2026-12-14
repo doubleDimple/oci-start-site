@@ -538,7 +538,7 @@ window.OCI_GUIDES.push(
           consolePath: ["存储", "块存储卷", "web-data", "已附加的实例"],
           paragraphs: [
             "接着[第 16 篇附加数据盘](./attach-data-volume.html)。本例用一台支持 systemd 的 Ubuntu 或 Oracle Linux 测试机，`web-data` 是刚新建、未写过数据、只附加给这一台的**半虚拟化读写空盘**。以下用整块盘建一个 ext4 文件系统，不另分区。",
-            "打开卷详情，核对卷 OCID、容量和实例名，记下附加时选的 Device path。看到 iSCSI、共享盘、备份还原盘、克隆盘或别人的旧盘，到这里先停。已有数据要按原来的文件系统和布局处理。"
+            "打开卷详情，核对卷 OCID、容量和实例名，记下附加时选的 Device path。看到 iSCSI、共享盘、备份还原盘、克隆盘或[别人的旧盘](./unattached-volumes.html)，到这里先停。已有数据要按原来的文件系统和布局处理。"
           ],
           shot: {
             file: "data-mount-attached.png",
@@ -660,7 +660,7 @@ window.OCI_GUIDES.push(
           consolePath: ["Storage", "Block Volumes", "web-data", "Attached instances"],
           paragraphs: [
             "Continue from [attaching the data volume](./attach-data-volume.html). Use a systemd-based Ubuntu or Oracle Linux test VM. Here `web-data` is a **new, unused, paravirtualized read/write volume** attached exclusively to this VM. This exercise uses one ext4 file system on the whole device without a partition table.",
-            "Compare the volume OCID, size and VM, and note the Device path selected at attachment. Stop here for iSCSI, shared, restored, cloned or previously used disks. Existing data requires its original layout and file system."
+            "Compare the volume OCID, size and VM, and note the Device path selected at attachment. Stop here for iSCSI, shared, restored, cloned or [previously used disks](./unattached-volumes.html). Existing data requires its original layout and file system."
           ],
           shot: {
             file: "data-mount-attached.png",

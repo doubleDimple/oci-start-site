@@ -385,7 +385,7 @@ curl -I --connect-timeout 5 http://127.0.0.1/`
           steps: [
             "保持 Stateless 关闭，使用有状态规则。源类型选 CIDR。",
             "仅供自己测试，Source CIDR 填自己的公网出口地址加 `/32`。确实要公开 HTTP 网站时，才使用图里的 `0.0.0.0/0`。",
-            "协议选 TCP，Source Port Range 留空，Destination Port Range 填 `80`，点 Add Ingress Rules 保存。HTTPS 用 `443`，需要有对应的 TLS 服务监听。"
+            "协议选 TCP，Source Port Range 留空，Destination Port Range 填 `80`，点 Add Ingress Rules 保存。[HTTPS](./https-auto-renew.html) 用 `443`，需要有对应的 TLS 服务监听。"
           ],
           shot: {
             file: "vcn-firewall-ports-ingress.png",
@@ -463,7 +463,7 @@ curl -I --connect-timeout 5 http://127.0.0.1/`
           steps: [
             "Leave Stateless off to track responses. Choose CIDR as the source type.",
             "For a personal test use your public IP followed by `/32` in Source CIDR. Use the pictured `0.0.0.0/0` only for a publicly accessible HTTP site.",
-            "Choose TCP. Leave Source Port Range empty, enter `80` in Destination Port Range and select Add Ingress Rules. HTTPS requires a TLS listener and port `443`."
+            "Choose TCP. Leave Source Port Range empty, enter `80` in Destination Port Range and select Add Ingress Rules. [HTTPS](./https-auto-renew.html) requires a TLS listener and port `443`."
           ],
           shot: {
             file: "vcn-firewall-ports-ingress.png",

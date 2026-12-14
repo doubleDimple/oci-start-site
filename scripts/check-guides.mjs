@@ -48,6 +48,7 @@ for (const url of discovered) {
   const [title] = matches(html, /<title>([^<]+)<\/title>/g);
   const [summary] = matches(html, /<meta name="description" content="([^"]+)"/g);
   assert(title && !titles.has(title), "Missing or duplicate title " + url);
+  assert.doesNotMatch(title, /OCI-Start.*\| OCI-Start$/i, "Redundant brand suffix " + url);
   assert(summary && !summaries.has(summary), "Missing or duplicate description " + url);
   titles.add(title);
   summaries.add(summary);

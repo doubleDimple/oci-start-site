@@ -242,7 +242,7 @@ window.OCI_GUIDES.push(
           heading: "确认新网卡和网站都已切换",
           steps: [
             "刷新 B 的 IP 管理页，核对 Public IP address 一栏里的数字和 Reserved 标记。回到 A，确认它已不再使用这个公网地址。",
-            "从外部网络访问网站，同时查看 B 的访问日志，确认新请求确实到了 B。只有首次换用新地址时，才需要把旧的 DNS A 记录改成新值。",
+            "从外部网络访问网站，同时查看 B 的访问日志，确认新请求确实到了 B。只有首次换用新地址时，才需要把旧的 [DNS A 记录](./domain-to-public-ip.html)改成新值。",
             "如需回退，保留 A 的服务，在 A 原来的私有 IP 上重新选中同一保留地址。涉及数据库写入时，先核对两端数据状态。"
           ],
           shot: {
@@ -336,7 +336,7 @@ window.OCI_GUIDES.push(
           heading: "Verify the new VNIC and the website",
           steps: [
             "Refresh IP administration on B. Check the number and the Reserved label under Public IP address. Confirm that A no longer shows the same public IP.",
-            "Visit the website from an external network and watch B’s access log for the request. Update an old DNS A record if you switched to a different address for the first time.",
+            "Visit the website from an external network and watch B’s access log for the request. Update an old [DNS A record](./domain-to-public-ip.html) if you switched to a different address for the first time.",
             "If you need to roll back, keep A available and select the same reservation on A’s original private IP. Check data consistency first if the application accepts writes."
           ],
           shot: {

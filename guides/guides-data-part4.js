@@ -361,7 +361,7 @@ window.OCI_GUIDES.push(
           callout: {
             type: "warn",
             title: "自己下载时别点「分享链接」",
-            text: "分享链接会给持有链接的人临时读取权限。核查桶是否公开时，以 OCI 控制台实际显示的 Visibility 为准。"
+            text: "[分享链接](./temporary-download-link.html)会给持有链接的人临时读取权限。核查桶是否公开时，以 OCI 控制台实际显示的 Visibility 为准。"
           }
         }
       ]
@@ -424,7 +424,7 @@ window.OCI_GUIDES.push(
           callout: {
             type: "warn",
             title: "Use Download for your own copy",
-            text: "Share link grants temporary read access to anyone who has the link. Verify the bucket’s actual Visibility in the OCI Console."
+            text: "[Share link](./temporary-download-link.html) grants temporary read access to anyone who has the link. Verify the bucket’s actual Visibility in the OCI Console."
           }
         }
       ]

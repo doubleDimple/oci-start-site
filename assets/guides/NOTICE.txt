@@ -3,7 +3,8 @@ Screenshot credits for the OCI-Start guides
 
 控制台截图来自 Oracle LiveLabs 和 Oracle 官方文档，图下注明出处。部分红框由本站在页面上叠加，原图保持不变。
 教程和图注由 OCI-Start 项目提供。Oracle 未赞助或背书本项目。
-OCI-Start 的导入界面使用示例数据，未使用真实租户密钥。
+OCI-Start 的截图来自项目实际 Web 界面，使用演示数据。未使用真实租户密钥。
+OCI-Start screenshots show the project's web interface with demo data and no real tenancy keys.
 
 Oracle LiveLabs
 Copyright (c) 2022 Oracle and/or its affiliates.
@@ -20,6 +21,11 @@ https://github.com/oracle-livelabs/oci-migration
 https://github.com/oracle-livelabs/converged
 https://github.com/oracle-livelabs/developer
 https://github.com/oracle-livelabs/security
+
+Oracle LiveLabs cloudtestdrive
+Copyright (c) 2023 Oracle and/or its affiliates.
+Distributed under the Universal Permissive License (UPL), Version 1.0.
+https://github.com/oracle-livelabs/cloudtestdrive
 
 Oracle documentation
 Oracle screenshots are copyright Oracle and/or its affiliates.

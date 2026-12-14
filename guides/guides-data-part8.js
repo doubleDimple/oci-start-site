@@ -282,7 +282,7 @@ window.OCI_GUIDES.push(
           heading: "先确认你在申请哪一台机器",
           consolePath: ["计算", "实例", "创建实例", "映像和规格"],
           paragraphs: [
-            "对照上一次的请求，先看右上角的区域，再记下区间、可用性域（AD）、镜像、规格和磁盘大小。AD 是一个区域里独立的机房分区。同一区域有几个 AD 时，它们能分配的机器可能不同。",
+            "对照上一次的请求，先看右上角的区域，再记下区间、可用性域（AD）、镜像、规格和磁盘大小。AD 是一个区域里独立的机房分区。同一区域有几个 AD 时，它们能分配的机器可能不同。如果原机已经是 Stopped，请看[原机启动失败](./arm-start-capacity.html)。",
             "本例要的是 `VM.Standard.A1.Flex`，1 OCPU、6 GB 内存，镜像要支持 Arm。若刚才点完「创建」页面一直在转，先回实例列表，切到相同区域和区间，用名称和创建时间找一遍。已经有一台 Provisioning 的，就等它完成。"
           ],
           shot: {
@@ -360,7 +360,7 @@ window.OCI_GUIDES.push(
           heading: "Identify the exact request",
           consolePath: ["Compute", "Instances", "Create instance", "Image and shape"],
           paragraphs: [
-            "Note the region at the top right, compartment, availability domain (AD), image, shape and disk size from the last request. An AD is an isolated location within a region. Capacity can vary across ADs in the same region.",
+            "Note the region at the top right, compartment, availability domain (AD), image, shape and disk size from the last request. An AD is an isolated location within a region. Capacity can vary across ADs in the same region. For an existing VM in Stopped state, see [starting the original VM](./arm-start-capacity.html).",
             "Here the target is `VM.Standard.A1.Flex` with 1 OCPU, 6 GB of memory and an Arm-compatible image. If Create appeared to hang, return to Instances in the same region and compartment. Check the name and creation time. Give any matching Provisioning instance time to finish."
           ],
           shot: {
@@ -451,7 +451,7 @@ window.OCI_GUIDES.push(
           heading: "有两台都叫 web，先对编号",
           consolePath: ["计算", "实例", "目标实例", "详细信息"],
           paragraphs: [
-            "从保存的[控制台入口](https://cloud.oracle.com/)登录。把通知里的日期、区域和资源编号抄下来，检查通知说的是免费实例闲置、试用到期，还是其他维护。下面只讲 **Idle Always Free compute instances**。",
+            "从保存的[控制台入口](https://cloud.oracle.com/)登录。把通知里的日期、区域和资源编号抄下来，检查通知说的是免费实例闲置、试用到期，还是其他维护。下面只讲 **Idle Always Free compute instances**。只发现实例被关机，却没收到闲置通知，可以先[查关机记录](./instance-stop-audit.html)。",
             "切到通知里的区域，选对区间，点进实例。展开 OCID，核对 `ocid1.instance.` 开头的完整编号。若通知没有列出编号，按区域、区间、规格逐台核对，别凭同名就停机。Running 表示此刻在运行，通知里还要看生效时间。"
           ],
           shot: {
@@ -533,7 +533,7 @@ window.OCI_GUIDES.push(
           heading: "Tell two VMs named web apart",
           consolePath: ["Compute", "Instances", "Select the VM", "Details"],
           paragraphs: [
-            "Sign in through the [Console](https://cloud.oracle.com/). Note the dates, region and resource identifier in the notice. Check whether it concerns idle Always Free compute, trial expiry or maintenance. This guide covers **idle Always Free compute**.",
+            "Sign in through the [Console](https://cloud.oracle.com/). Note the dates, region and resource identifier in the notice. Check whether it concerns idle Always Free compute, trial expiry or maintenance. This guide covers **idle Always Free compute**. If the VM stopped without an idle notice, [check the shutdown record](./instance-stop-audit.html).",
             "Switch to the region and compartment, open the instance and compare its complete `ocid1.instance.` OCID. If no ID is listed, narrow the candidates by region, compartment and shape. Leave similar names alone until identified. Running describes the present state. Check the effective date in the notice."
           ],
           shot: {

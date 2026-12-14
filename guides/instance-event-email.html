@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>如何设置甲骨文实例开机、关机、删除邮件通知？ | 甲骨文云 OCI | OCI-Start</title>
+  <meta name="description" content="创建通知主题、确认邮箱，再把计算实例的动作和终止事件接进来。先发测试消息，再验证真实事件，排查为什么只收到第一封。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://oci.objboy.com/guides/instance-event-email.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/instance-event-email.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/instance-event-email.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/instance-event-email.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="如何设置甲骨文实例开机、关机、删除邮件通知？ | 甲骨文云 OCI | OCI-Start">
+  <meta property="og:description" content="创建通知主题、确认邮箱，再把计算实例的动作和终止事件接进来。先发测试消息，再验证真实事件，排查为什么只收到第一封。">
+  <meta property="og:url" content="https://oci.objboy.com/guides/instance-event-email.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/vm-events-rule.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="如何设置甲骨文实例开机、关机、删除邮件通知？ | 甲骨文云 OCI | OCI-Start">
+  <meta name="twitter:description" content="创建通知主题、确认邮箱，再把计算实例的动作和终止事件接进来。先发测试消息，再验证真实事件，排查为什么只收到第一封。">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/vm-events-rule.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"如何设置甲骨文实例开机、关机、删除邮件通知？","description":"创建通知主题、确认邮箱，再把计算实例的动作和终止事件接进来。先发测试消息，再验证真实事件，排查为什么只收到第一封。","url":"https://oci.objboy.com/guides/instance-event-email.html","articleSection":"连接与排错","image":["https://oci.objboy.com/assets/guides/vm-events-rule.png","https://oci.objboy.com/assets/guides/ons-topic.png","https://oci.objboy.com/assets/guides/ons-subscription.png","https://oci.objboy.com/assets/guides/ons-active.png","https://oci.objboy.com/assets/guides/oci-notify-zh.png","https://oci.objboy.com/assets/guides/oci-rule-zh.png","https://oci.objboy.com/assets/guides/oci-events-zh.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Notification/Tasks/create-topic.htm","https://docs.oracle.com/en-us/iaas/Content/Notification/Tasks/create-subscription-basic.htm","https://docs.oracle.com/en-us/iaas/Content/Notification/Tasks/publishingmessages.htm","https://docs.oracle.com/en-us/iaas/Content/Events/Task/create-events-rule.htm","https://docs.oracle.com/en-us/iaas/Content/Events/Reference/eventsproducers.htm","https://docs.oracle.com/en-us/iaas/Content/Events/Concepts/eventsgetstarted.htm"],"inLanguage":"zh-CN","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/instance-event-email.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"实战教程","item":"https://oci.objboy.com/guides/"},{"@type":"ListItem","position":3,"name":"实例变动邮件通知","item":"https://oci.objboy.com/guides/instance-event-email.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=2">
+  <link rel="stylesheet" href="../styles.css?v=14">
+  <link rel="stylesheet" href="../sections.css?v=19">
+  <link rel="stylesheet" href="./guides.css?v=10">
+</head>
+<body class="reader-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../" aria-label="OCI-Start 首页">
+        <img src="../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="../#features">功能概览</a>
+        <a href="../#screenshots">使用平台</a>
+        <a href="../#quick-start">快速开始</a>
+        <a href="../#all-features">功能清单</a>
+        <a href="./" aria-current="page">实战教程</a>
+        <a href="../#faq">常见问题</a>
+        <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer"><span>文档</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="./en/instance-event-email.html" data-target-lang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">切换到深色主题</span>
+          <span class="sr-only label-to-light">切换到浅色主题</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="导航菜单">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="移动导航">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="关闭导航菜单" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../#features">功能概览</a></li>
+          <li><a href="../#screenshots">使用平台</a></li>
+          <li><a href="../#quick-start">快速开始</a></li>
+          <li><a href="../#all-features">功能清单</a></li>
+          <li><a href="./">实战教程</a></li>
+          <li><a href="../#faq">常见问题</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start#readme" target="_blank" rel="noopener noreferrer">文档</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="实战教程">
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>身份域邮件通知</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>给 API 限权与一键降权</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>手机丢失后的 MFA 恢复</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>新增管理员与交接</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>控制台登录排查</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>邮箱 MFA 与恢复邮箱</span></a></li>
+            <li><a class="sidebar-link" href="./instance-stop-audit.html"><span class="s-num">35</span><span>用审计日志查关机记录</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>串口、VNC 与引导卷恢复</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>闲置回收与监控指标</span></a></li>
+            <li><a class="sidebar-link" href="./arm-start-capacity.html"><span class="s-num">32</span><span>ARM 关机后无法启动</span></a></li>
+            <li><a class="sidebar-link" href="./find-existing-instance.html"><span class="s-num">33</span><span>找回列表里缺少的实例</span></a></li>
+            <li><a class="sidebar-link" href="./instance-event-email.html" aria-current="page"><span class="s-num">41</span><span>实例变动邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>扩容引导卷</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>ARM 开机失败排查</span></a></li>
+            <li><a class="sidebar-link" href="./arm-upgrade-2-12.html"><span class="s-num">34</span><span>A1 从 1+6 扩到 2+12</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>私有桶与文件传输</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>数据盘挂载与开机自动挂载</span></a></li>
+            <li><a class="sidebar-link" href="./unattached-volumes.html"><span class="s-num">37</span><span>判断未附加的云盘能否删除</span></a></li>
+            <li><a class="sidebar-link" href="./temporary-download-link.html"><span class="s-num">40</span><span>私有文件的临时下载链接</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>保留公网 IP 与迁移</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>AMD 免费机带宽实测方法</span></a></li>
+            <li><a class="sidebar-link" href="./domain-to-public-ip.html"><span class="s-num">38</span><span>域名指向公网 IP</span></a></li>
+            <li><a class="sidebar-link" href="./https-auto-renew.html"><span class="s-num">39</span><span>网站 HTTPS 与自动续期</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>公网出站流量与预警</span></a></li>
+            <li><a class="sidebar-link" href="./free-trial-checklist.html"><span class="s-num">36</span><span>试用到期前的资源清单</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>全部教程<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>教程目录</a><div class="sidebar-group">
+          <p class="sidebar-group-title">入门基础</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>新账号开机与收费规则</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>获取 API 配置和私钥</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>核对实例与磁盘免费额度</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>主区域与延迟测试</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">账号安全</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>密码有效期与管理员交接</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA 与绕过码</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>身份域邮件通知</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>给 API 限权与一键降权</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>手机丢失后的 MFA 恢复</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>新增管理员与交接</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>控制台登录排查</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>邮箱 MFA 与恢复邮箱</span></a></li>
+            <li><a class="sidebar-link" href="./instance-stop-audit.html"><span class="s-num">35</span><span>用审计日志查关机记录</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">连接与排错</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>第一次 SSH 登录</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>安全列表与端口放行</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>公网 IPv4 与 IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>串口、VNC 与引导卷恢复</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>闲置回收与监控指标</span></a></li>
+            <li><a class="sidebar-link" href="./arm-start-capacity.html"><span class="s-num">32</span><span>ARM 关机后无法启动</span></a></li>
+            <li><a class="sidebar-link" href="./find-existing-instance.html"><span class="s-num">33</span><span>找回列表里缺少的实例</span></a></li>
+            <li><a class="sidebar-link" href="./instance-event-email.html" aria-current="page"><span class="s-num">41</span><span>实例变动邮件通知</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">创建与扩容</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>创建 Linux 实例</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>调整 CPU 与内存</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>扩容引导卷</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>ARM 开机失败排查</span></a></li>
+            <li><a class="sidebar-link" href="./arm-upgrade-2-12.html"><span class="s-num">34</span><span>A1 从 1+6 扩到 2+12</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">存储与备份</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>引导卷备份与还原</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>创建并附加数据盘</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>私有桶与文件传输</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>数据盘挂载与开机自动挂载</span></a></li>
+            <li><a class="sidebar-link" href="./unattached-volumes.html"><span class="s-num">37</span><span>判断未附加的云盘能否删除</span></a></li>
+            <li><a class="sidebar-link" href="./temporary-download-link.html"><span class="s-num">40</span><span>私有文件的临时下载链接</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">云网络</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN 向导与子网路由</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>保留公网 IP 与迁移</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>AMD 免费机带宽实测方法</span></a></li>
+            <li><a class="sidebar-link" href="./domain-to-public-ip.html"><span class="s-num">38</span><span>域名指向公网 IP</span></a></li>
+            <li><a class="sidebar-link" href="./https-auto-renew.html"><span class="s-num">39</span><span>网站 HTTPS 与自动续期</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">费用与预算</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>按资源追查费用</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>月度预算与邮件预警</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>公网出站流量与预警</span></a></li>
+            <li><a class="sidebar-link" href="./free-trial-checklist.html"><span class="s-num">36</span><span>试用到期前的资源清单</span></a></li>
+          </ul>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="本篇目录"><a href="#topic">在实例所在区域建一个通知主题</a>
+            <a href="#email">让收件人亲自确认订阅</a>
+            <a href="#delivery">先发一封不需要关机的测试邮件</a>
+            <a href="#rule">开机和新建实例，选的事件不同</a>
+            <a href="#verify">收到哪一封，能证明哪一步？</a>
+            <a href="#oci-start">在 OCI-Start 检查 ONS 主题和邮箱</a>
+            <a href="#panel-rule">打开实例事件模板，读一遍匹配条件</a>
+            <a href="#panel-check">保存后看目标和状态</a>
+            <a href="#official-docs">Oracle 官方文档</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">连接与排错</span>
+                <span>41 / 41</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>约 8 分钟阅读</span>
+                <span>更新于 <time datetime="2026-12-14">2026-12-14</time></span>
+              </div>
+              <h1>如何设置甲骨文实例开机、关机、删除邮件通知？</h1>
+              <p class="article-summary">创建通知主题、确认邮箱，再把计算实例的动作和终止事件接进来。先发测试消息，再验证真实事件，排查为什么只收到第一封。</p>
+            </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>开始前</div>
+              <p>「我明明收到过确认邮件，怎么机器关了却没消息？」这里有三个分工。Events 负责挑出要报告的事件，Topic 像一份收件名单，Subscription 把你的邮箱登记到名单里。确认邮件只办完了登记。还得告诉 Events，哪种消息应该送到这份名单。</p>
+            </div>
+          </header>
+          <section class="article-section" id="topic" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>在实例所在区域建一个通知主题</h2>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">可观测性和管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">通知</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">主题</span></div>
+          <p>假设测试机在东京。先从实例详情抄下区域、区间和 OCID，再把控制台切到东京。本文把主题和规则放在同一区域，便于核对。其他区域的实例要另外检查当地规则。</p>
+          <ol class="article-steps"><li>搜索 <code>Notifications</code>，打开 Topics，选好区间，点 <code>Create topic</code>。名称用 <code>vm-changes</code>。如已重名，改成自己认得的名称，后面保持一致。</li><li>创建后点进主题，记录 Topic OCID。多个管理员协作时，把接收人和用途写进内部值班记录，描述里别放敏感信息。</li></ol>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/ons-topic.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/ons-topic.png" width="1280" height="521" loading="lazy" decoding="async" alt="在 Topics 页创建主题。若菜单位置不同，直接搜 Notifications。">
+            </a>
+            <figcaption><span>在 Topics 页创建主题。若菜单位置不同，直接搜 Notifications。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/using-events-and-notifications/using-events-and-notifications/images/click_create_topic.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/ons-topic.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="email" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>让收件人亲自确认订阅</h2>
+          <p>在 <code>vm-changes</code> 详情页点 <code>Create subscription</code>，协议选 <code>Email</code>。示例用 <code>ops@example.com</code>，你需要填能打开、经授权接收运维通知的邮箱。</p>
+          <ol class="article-steps"><li>创建后先看到 <code>Pending</code>。收件人打开 OCI 发来的确认邮件，核对主题和订阅请求，再点确认链接。</li><li>回控制台刷新，等订阅变成 <code>Active</code>。一直等不到，先查邮箱拼写、垃圾邮件和企业邮箱隔离区。确认链接有效期为三天，过期后重新请求确认。</li></ol>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/ons-subscription.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/ons-subscription.png" width="1280" height="640" loading="lazy" decoding="async" alt="从主题详情创建订阅。官方图中的 Test-Topic 对应本文的 vm-changes。">
+            </a>
+            <figcaption><span>从主题详情创建订阅。官方图中的 Test-Topic 对应本文的 vm-changes。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/using-events-and-notifications/using-events-and-notifications/images/create_subscription.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/ons-subscription.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="delivery" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>先发一封不需要关机的测试邮件</h2>
+          <p>选一个只含测试收件人的主题，先检查有没有其他会自动执行操作的订阅。在主题操作菜单中选 <code>Publish message</code>，标题写 <code>vm-changes mail test</code>，内容写当前时间。收件箱能找到这段文字，才说明主题到邮箱这一段能通。</p>
+          <p>这封测试信绕过了事件规则。它能到，下一步再去设置「谁负责投递实例消息」。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/ons-active.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/ons-active.png" width="870" height="521" loading="lazy" decoding="async" alt="检查的是 Email 订阅本身的 ACTIVE 状态。只看到主题 Active 还不够。"><svg class="guide-shot-marks" viewBox="0 0 870 521" aria-hidden="true" focusable="false"><rect x="100" y="307" width="80" height="30" rx="3"/></svg>
+            </a>
+            <figcaption><span>检查的是 Email 订阅本身的 ACTIVE 状态。只看到主题 Active 还不够。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/using-events-and-notifications/using-events-and-notifications/images/create_subscription5.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/ons-active.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="rule" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>开机和新建实例，选的事件不同</h2>
+          <div class="console-path" aria-label="控制台路径"><span class="console-path-step">可观测性和管理</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">事件服务</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">规则</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">创建规则</span></div>
+          <p>搜索 <code>Events Service</code>，选能覆盖测试机的区间，新建规则 <code>vm-changes-mail</code>。条件选择 <code>Event Type</code>，服务选 <code>Compute</code>。先用结束事件，免得开始和结束各收到一封。</p>
+          <ol class="article-steps"><li><strong>已有实例开机、关机</strong>选 <code>Instance Action End</code>，事件名尾部是 <code>instanceaction.end</code>。它也可能包含重启等动作，收到邮件要看详情。</li><li><strong>删除实例</strong>选 <code>Terminate Instance End</code>，尾部是 <code>terminateinstance.end</code>。若还关心创建新机器，再加 <code>Launch Instance End</code>。不同控制台版本的词序可能不同。</li><li>在 Actions 里选 <code>Notifications</code>，核对主题所在区间并选 <code>vm-changes</code>。检查规则预览和启用状态，保存。只想看一台时，按可用的资源 ID 属性或标签缩小范围，再验证匹配结果。</li></ol>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/vm-events-rule.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/vm-events-rule.png" width="1280" height="791" loading="lazy" decoding="async" alt="上框选事件，下框选通知主题。旧版实验勾的是新建和终止的开始、结束，原机开关还要选 Instance Action End。"><svg class="guide-shot-marks" viewBox="0 0 1280 791" aria-hidden="true" focusable="false"><rect x="244" y="286" width="607" height="88" rx="3"/><rect x="32" y="641" width="1234" height="66" rx="3"/></svg>
+            </a>
+            <figcaption><span>上框选事件，下框选通知主题。旧版实验勾的是新建和终止的开始、结束，原机开关还要选 Instance Action End。 <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/using-events-and-notifications/using-events-and-notifications/images/create_rule2.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../assets/guides/vm-events-rule.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="verify" tabindex="-1">
+          <h2>收到哪一封，能证明哪一步？</h2>
+          <p>等下一次已安排的非生产实例操作，或用已有事件样例验证规则。记录动作时间，核对邮件里的事件类型、资源编号和区域。样例匹配只能验证条件，实际投递仍要等一次真实事件。</p>
+          <table class="guide-comparison text-columns">
+    <caption>按最后一次成功的位置排查</caption>
+    <thead><tr><th scope="col">收到的内容</th><th scope="col">已经确认</th><th scope="col">接下来查什么</th></tr></thead>
+    <tbody><tr><th scope="row">只有订阅确认信</th><td><span aria-hidden="true">已经确认</span>地址能收到确认请求</td><td><span aria-hidden="true">接下来查什么</span>订阅是否 Active，手动消息能否到达</td></tr><tr><th scope="row">能收到手动测试信</th><td><span aria-hidden="true">已经确认</span>主题能投给邮箱</td><td><span aria-hidden="true">接下来查什么</span>规则区域、区间、事件类型、启用状态和目标主题</td></tr><tr><th scope="row">收到 Instance Action End</th><td><span aria-hidden="true">已经确认</span>一条动作事件命中规则</td><td><span aria-hidden="true">接下来查什么</span>用实例 OCID 和时间查审计里的具体参数</td></tr></tbody>
+  </table>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">别用删除实例来测试</p><p>也别为了收邮件关掉正在提供服务的 A1，它可能暂时<a href="./arm-start-capacity.html">无法再次开机</a>。云端事件覆盖特定操作，网站进程自己退出仍需要独立的可用性监控。</p></aside>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-instructions">
+          <div class="guide-panel-label"><img src="../assets/brand/oci-start.svg" width="20" height="20" alt="">面板操作</div>
+          <h2>在 OCI-Start 检查 ONS 主题和邮箱</h2>
+          <p>进入「OCI 安全与事件 → ONS 通知主题」。ONS 是这里对通知服务的简称。选对账号和区域，找到 <code>vm-changes</code>。如果前面已经创建，就复用它，别再给同一邮箱加第二份订阅。</p>
+          <p>第一次在面板操作时，新建主题、点「新增订阅」、选 EMAIL，完成邮箱确认后再刷新。看到 <code>EMAIL · ACTIVE</code>，可以用「发测试消息」验证投递。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/oci-notify-zh.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/oci-notify-zh.png" width="1440" height="912" loading="lazy" decoding="async" alt="左边是 vm-changes，右边是示例订阅和生效状态。发送前检查所有订阅目标。"><svg class="guide-shot-marks" viewBox="0 0 1440 912" aria-hidden="true" focusable="false"><rect x="256" y="402" width="380" height="27" rx="3"/><rect x="782" y="410" width="116" height="24" rx="3"/></svg>
+            </a>
+            <figcaption><span>左边是 vm-changes，右边是示例订阅和生效状态。发送前检查所有订阅目标。 <span class="guide-credit">OCI-Start · 演示数据</span></span>
+              <a class="guide-shot-link" href="../assets/guides/oci-notify-zh.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="panel-rule" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>打开实例事件模板，读一遍匹配条件</h2>
+          <p>若控制台已经建好规则，跳过创建。否则切到「Events 云事件规则」，点「实例异常停机 / 终止 / 抢占中断」。名称改为 <code>vm-changes-mail</code>，绑定 <code>vm-changes</code>，检查「创建后立即启用」。</p>
+          <p>模板还包括抢占中断。只要动作和终止两类时，可选自定义条件，核对下面两项。模板和自定义条件选一种即可。保存前检查规则所在区间和通知范围。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/oci-rule-zh.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/oci-rule-zh.png" width="1440" height="912" loading="lazy" decoding="async" alt="上框是模板的匹配条件，下框是接收通知的 Topic。请检查默认选中的主题名称。"><svg class="guide-shot-marks" viewBox="0 0 1440 912" aria-hidden="true" focusable="false"><rect x="896" y="337" width="528" height="79" rx="3"/><rect x="896" y="450" width="528" height="38" rx="3"/></svg>
+            </a>
+            <figcaption><span>上框是模板的匹配条件，下框是接收通知的 Topic。请检查默认选中的主题名称。 <span class="guide-credit">OCI-Start · 演示数据</span></span>
+              <a class="guide-shot-link" href="../assets/guides/oci-rule-zh.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <div class="guide-code"><div class="guide-code-head"><span>自定义条件示例，包含开关、重启等动作及终止</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-40-6" data-label-copy="复制" data-label-ok="已复制" data-label-fail="复制失败">复制</button></div><pre><code id="guide-code-40-6">{
+  &quot;eventType&quot;: [
+    &quot;com.oraclecloud.computeapi.instanceaction.end&quot;,
+    &quot;com.oraclecloud.computeapi.terminateinstance.end&quot;
+  ]
+}</code></pre></div>
+          </section>
+          <section class="article-section" id="panel-check" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>保存后看目标和状态</h2>
+          <p>列表里找到 <code>vm-changes-mail</code>，确认目标指向 <code>vm-changes</code>、状态已启用。截图使用内置模板，条件有三项。自己用上面的自定义条件时会看到两项。</p>
+          <p>下次邮件来了，按时间和实例编号去<a href="./instance-stop-audit.html">审计日志查动作</a>，再判断是预定维护还是意外操作。</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../assets/guides/oci-events-zh.png" target="_blank" rel="noopener" title="查看大图">
+              <img src="../assets/guides/oci-events-zh.png" width="1440" height="912" loading="lazy" decoding="async" alt="一行里从左到右看规则名、事件条件、目标主题和启用状态。"><svg class="guide-shot-marks" viewBox="0 0 1440 912" aria-hidden="true" focusable="false"><rect x="256" y="489" width="180" height="27" rx="3"/></svg>
+            </a>
+            <figcaption><span>一行里从左到右看规则名、事件条件、目标主题和启用状态。 <span class="guide-credit">OCI-Start · 演示数据</span></span>
+              <a class="guide-shot-link" href="../assets/guides/oci-events-zh.png" target="_blank" rel="noopener">查看原图 ↗</a>
+            </figcaption>
+          </figure>
+          <a class="guide-connect" href="./api-key-least-privilege.html">查看如何获取 API 密钥并导入租户 →</a>
+          </section>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle 官方文档</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Notification/Tasks/create-topic.htm" target="_blank" rel="noopener noreferrer">创建通知主题<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Notification/Tasks/create-subscription-basic.htm" target="_blank" rel="noopener noreferrer">订阅和确认邮箱<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Notification/Tasks/publishingmessages.htm" target="_blank" rel="noopener noreferrer">向主题发送消息<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Events/Task/create-events-rule.htm" target="_blank" rel="noopener noreferrer">创建事件规则并选择动作<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Events/Reference/eventsproducers.htm" target="_blank" rel="noopener noreferrer">计算实例的事件类型<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Events/Concepts/eventsgetstarted.htm" target="_blank" rel="noopener noreferrer">事件与通知操作示例<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./temporary-download-link.html"><span class="pager-dir">← 上一篇</span><span class="pager-title">40 · 私有文件的临时下载链接</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="本篇目录">
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>本篇目录</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#topic">在实例所在区域建一个通知主题</a>
+            <a href="#email">让收件人亲自确认订阅</a>
+            <a href="#delivery">先发一封不需要关机的测试邮件</a>
+            <a href="#rule">开机和新建实例，选的事件不同</a>
+            <a href="#verify">收到哪一封，能证明哪一步？</a>
+            <a href="#oci-start">在 OCI-Start 检查 ONS 主题和邮箱</a>
+            <a href="#panel-rule">打开实例事件模板，读一遍匹配条件</a>
+            <a href="#panel-check">保存后看目标和状态</a>
+            <a href="#official-docs">Oracle 官方文档</a>
+          </nav>
+        </aside>
+      </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="查看大图">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">查看原图 <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="关闭大图" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../" aria-label="OCI-Start 首页"><img src="../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../">返回首页</a>
+          <a href="../assets/guides/NOTICE.txt">控制台截图来源及许可</a>
+          <a href="./">实战教程</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>基于 Apache-2.0 协议发布 · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="./guides.js?v=6" defer></script>
+</body>
+</html>

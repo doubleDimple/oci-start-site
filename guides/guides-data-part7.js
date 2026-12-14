@@ -75,7 +75,7 @@ window.OCI_GUIDES.push(
           consolePath: ["账单和成本管理", "升级和管理付款", "订阅信息", "Plan Type"],
           paragraphs: [
             "卡里突然出现一笔待处理金额，先看银行记录是预授权还是已入账。注册验卡和升级都可能触发临时预授权。Oracle 会撤销验证授权，银行恢复可用额度的时间各有不同。",
-            "在控制台找 Upgrade and Manage Payment，已升级的账号可能显示 Manage Payment。看 Subscription Information 下的 **Plan Type**，查状态时无需点升级确认。回首页的 Cost analysis 卡片核对试用余额和到期日。"
+            "在控制台找 Upgrade and Manage Payment，已升级的账号可能显示 Manage Payment。看 Subscription Information 下的 **Plan Type**，查状态时无需点升级确认。回首页的 Cost analysis 卡片核对[试用余额和到期日](./free-trial-checklist.html)。"
           ],
           list: [
             "**Free Tier，试用中**。标准试用提供 300 美元赠金，最长 30 天，用完或到期就结束。比如你试了一台付费规格，产生 8 美元符合抵扣条件的费用，没有其他用量时，赠金余额会从 300 变成 292 美元。",
@@ -302,7 +302,7 @@ window.OCI_GUIDES.push(
           consolePath: ["Billing & Cost Management", "Upgrade and Manage Payment", "Subscription Information", "Plan Type"],
           paragraphs: [
             "If you see a pending amount on your card, check whether your bank lists it as an authorization hold or a posted charge. Oracle may place a temporary hold when you sign up or upgrade. Oracle reverses the authorization, and your bank determines when the funds become available again.",
-            "Open Upgrade and Manage Payment in the Console. Upgraded accounts may show Manage Payment. Check **Plan Type** under Subscription Information. You can check your plan without confirming an upgrade. On the home page, look for your remaining trial credits and expiration date in the Cost analysis card."
+            "Open Upgrade and Manage Payment in the Console. Upgraded accounts may show Manage Payment. Check **Plan Type** under Subscription Information. You can check your plan without confirming an upgrade. On the home page, look for your [remaining trial credits and expiration date](./free-trial-checklist.html) in the Cost analysis card."
           ],
           list: [
             "**Free Tier during the trial.** The standard trial includes $300 in credits for up to 30 days. It ends when you use up the credits or reach the expiration date, whichever comes first. If your only usage is $8 in eligible charges for a paid VM, your balance drops from $300 to $292.",

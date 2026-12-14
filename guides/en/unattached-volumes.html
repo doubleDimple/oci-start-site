@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="text-scale" content="scale">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const theme = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = theme || "light dark";
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (_) {}
+  </script>
+  <meta name="theme-color" id="themeColorLight" media="(prefers-color-scheme: light)" content="#f8f8f5">
+  <meta name="theme-color" id="themeColorDark" media="(prefers-color-scheme: dark)" content="#191b19">
+  <title>Can I delete an unattached Oracle Cloud volume? | OCI-Start</title>
+  <meta name="description" content="Review two data disks and two boot disks by ID. Understand Available, attachment and Linux mounts before deciding whether a 50 GB volume can go.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:site_name" content="OCI-Start">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://oci.objboy.com/guides/en/unattached-volumes.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/unattached-volumes.html">
+  <link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/unattached-volumes.html">
+  <link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/unattached-volumes.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Can I delete an unattached Oracle Cloud volume? | OCI-Start">
+  <meta property="og:description" content="Review two data disks and two boot disks by ID. Understand Available, attachment and Linux mounts before deciding whether a 50 GB volume can go.">
+  <meta property="og:url" content="https://oci.objboy.com/guides/en/unattached-volumes.html">
+  <meta property="og:image" content="https://oci.objboy.com/assets/guides/volume-available.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Can I delete an unattached Oracle Cloud volume? | OCI-Start">
+  <meta name="twitter:description" content="Review two data disks and two boot disks by ID. Understand Available, attachment and Linux mounts before deciding whether a 50 GB volume can go.">
+  <meta name="twitter:image" content="https://oci.objboy.com/assets/guides/volume-available.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Can I delete an unattached Oracle Cloud volume?","description":"Review two data disks and two boot disks by ID. Understand Available, attachment and Linux mounts before deciding whether a 50 GB volume can go.","url":"https://oci.objboy.com/guides/en/unattached-volumes.html","articleSection":"Storage","image":["https://oci.objboy.com/assets/guides/volume-available.png","https://oci.objboy.com/assets/guides/boot-volume-backup-storage.png","https://oci.objboy.com/assets/guides/oci-volume-en.png","https://oci.objboy.com/assets/guides/oci-boot-en.png"],"citation":["https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/terminatinginstance.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/detachingavolume.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/deletingavolume.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/delete-bv-boot-volume.htm","https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-restore-bv-boot-volume-backup.htm"],"inLanguage":"en","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"doubleDimple","url":"https://github.com/doubleDimple"},"publisher":{"@type":"Organization","name":"OCI-Start","url":"https://oci.objboy.com/"},"mainEntityOfPage":"https://oci.objboy.com/guides/en/unattached-volumes.html"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oci.objboy.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://oci.objboy.com/guides/en/"},{"@type":"ListItem","position":3,"name":"Review unattached disks","item":"https://oci.objboy.com/guides/en/unattached-volumes.html"}]}]</script>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=2">
+  <link rel="stylesheet" href="../../styles.css?v=14">
+  <link rel="stylesheet" href="../../sections.css?v=19">
+  <link rel="stylesheet" href="../guides.css?v=10">
+</head>
+<body class="reader-page">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="../../" aria-label="OCI-Start home">
+        <img src="../../assets/brand/oci-start.svg" alt="" width="34" height="34"><span>OCI-Start</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../../#features">Features</a>
+        <a href="../../#screenshots">Platforms</a>
+        <a href="../../#quick-start">Get Started</a>
+        <a href="../../#all-features">All Features</a>
+        <a href="./" aria-current="page">Guides</a>
+        <a href="../../#faq">FAQ</a>
+        <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer"><span>Docs</span> <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </nav>
+      <div class="nav-tools">
+        <a class="tool-btn lang-btn" id="langSwitchLink" href="../unattached-volumes.html" data-target-lang="zh" lang="zh-CN" aria-label="切换为中文">中文</a>
+        <button type="button" class="tool-btn theme-btn" id="themeBtn">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="sr-only label-to-dark">Switch to dark theme</span>
+          <span class="sr-only label-to-light">Switch to light theme</span>
+        </button>
+        <a class="gh-btn" href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.15c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> <span class="gh-label">GitHub</span>
+        </a>
+        <button type="button" class="tool-btn menu-btn" id="drawerOpenBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="nav-drawer" id="navDrawer" aria-label="Navigation menu">
+    <div class="nav-drawer-scroller">
+      <nav class="nav-drawer-sheet" aria-label="Mobile navigation">
+        <div class="nav-drawer-head">
+          <span class="nav-logo">
+            <img src="../../assets/brand/oci-start.svg" alt="" width="30" height="30">
+            <span>OCI-Start</span>
+          </span>
+          <button type="button" class="tool-btn" id="drawerCloseBtn" aria-label="Close navigation menu" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="nav-drawer-list">
+          <li><a href="../../#features">Features</a></li>
+          <li><a href="../../#screenshots">Platforms</a></li>
+          <li><a href="../../#quick-start">Get Started</a></li>
+          <li><a href="../../#all-features">All Features</a></li>
+          <li><a href="./">Guides</a></li>
+          <li><a href="../../#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-drawer-ext">
+          <a href="https://github.com/doubleDimple/oci-start/blob/master/README.en.md" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main" class="guides-shell" tabindex="-1">
+    <div class="container">
+      <div class="reader-layout">
+        <aside class="reader-sidebar" aria-label="Guides">
+          <a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a>
+          <div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>Home region and latency</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Account security</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>Identity domain email</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>Restrict API access</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>Lost phone and MFA recovery</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>Administrator handover</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>Console sign-in problems</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>Email MFA and recovery email</span></a></li>
+            <li><a class="sidebar-link" href="./instance-stop-audit.html"><span class="s-num">35</span><span>Investigate a shutdown</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Troubleshooting</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>Serial console, VNC and recovery</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>Idle notices and metrics</span></a></li>
+            <li><a class="sidebar-link" href="./arm-start-capacity.html"><span class="s-num">32</span><span>Restart a stopped Arm VM</span></a></li>
+            <li><a class="sidebar-link" href="./find-existing-instance.html"><span class="s-num">33</span><span>Find a missing instance</span></a></li>
+            <li><a class="sidebar-link" href="./instance-event-email.html"><span class="s-num">41</span><span>Instance event emails</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>Create a Linux VM</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>Adjust CPU and memory</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>Expand a boot volume</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>Arm launch errors</span></a></li>
+            <li><a class="sidebar-link" href="./arm-upgrade-2-12.html"><span class="s-num">34</span><span>A1 from 1 + 6 to 2 + 12</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Storage</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>Boot volume recovery</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>Attach a data volume</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>Private bucket transfers</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>Mount a data volume at boot</span></a></li>
+            <li><a class="sidebar-link" href="./unattached-volumes.html" aria-current="page"><span class="s-num">37</span><span>Review unattached disks</span></a></li>
+            <li><a class="sidebar-link" href="./temporary-download-link.html"><span class="s-num">40</span><span>Temporary download links</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Networking</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN wizard and subnet routes</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>Moving a reserved public IP</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>Test AMD Micro bandwidth</span></a></li>
+            <li><a class="sidebar-link" href="./domain-to-public-ip.html"><span class="s-num">38</span><span>Point a domain to a VM</span></a></li>
+            <li><a class="sidebar-link" href="./https-auto-renew.html"><span class="s-num">39</span><span>HTTPS and renewal</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Costs</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>Internet egress and alerts</span></a></li>
+            <li><a class="sidebar-link" href="./free-trial-checklist.html"><span class="s-num">36</span><span>Before trial credits expire</span></a></li>
+          </ul>
+        </div>
+        </aside>
+        <article class="reader-article">
+          <div class="mobile-reader-nav">
+            <details class="mobile-chapters" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>All guides<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="mobile-menu"><a class="sidebar-back" href="./"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Guide index</a><div class="sidebar-group">
+          <p class="sidebar-group-title">Basics</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./first-day-account.html"><span class="s-num">01</span><span>Your first VM and its costs</span></a></li>
+            <li><a class="sidebar-link" href="./api-key-least-privilege.html"><span class="s-num">02</span><span>API configuration and private key</span></a></li>
+            <li><a class="sidebar-link" href="./concepts-free-tier.html"><span class="s-num">03</span><span>Free compute and storage</span></a></li>
+            <li><a class="sidebar-link" href="./region-speed-test.html"><span class="s-num">04</span><span>Home region and latency</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Account security</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./iam-password-policy.html"><span class="s-num">05</span><span>Password expiry and admin access</span></a></li>
+            <li><a class="sidebar-link" href="./mfa-bypass-code.html"><span class="s-num">06</span><span>MFA and bypass codes</span></a></li>
+            <li><a class="sidebar-link" href="./domain-security-alerts.html"><span class="s-num">07</span><span>Identity domain email</span></a></li>
+            <li><a class="sidebar-link" href="./restrict-api-access.html"><span class="s-num">22</span><span>Restrict API access</span></a></li>
+            <li><a class="sidebar-link" href="./lost-mfa-phone.html"><span class="s-num">25</span><span>Lost phone and MFA recovery</span></a></li>
+            <li><a class="sidebar-link" href="./admin-handover.html"><span class="s-num">26</span><span>Administrator handover</span></a></li>
+            <li><a class="sidebar-link" href="./console-sign-in.html"><span class="s-num">27</span><span>Console sign-in problems</span></a></li>
+            <li><a class="sidebar-link" href="./email-mfa.html"><span class="s-num">29</span><span>Email MFA and recovery email</span></a></li>
+            <li><a class="sidebar-link" href="./instance-stop-audit.html"><span class="s-num">35</span><span>Investigate a shutdown</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Troubleshooting</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./instance-init-checklist.html"><span class="s-num">08</span><span>First SSH login</span></a></li>
+            <li><a class="sidebar-link" href="./vcn-firewall-ports.html"><span class="s-num">09</span><span>Security lists and web ports</span></a></li>
+            <li><a class="sidebar-link" href="./public-ip-ipv6.html"><span class="s-num">10</span><span>Public IPv4 and IPv6</span></a></li>
+            <li><a class="sidebar-link" href="./vnc-rescue-recovery.html"><span class="s-num">11</span><span>Serial console, VNC and recovery</span></a></li>
+            <li><a class="sidebar-link" href="./always-free-idle.html"><span class="s-num">24</span><span>Idle notices and metrics</span></a></li>
+            <li><a class="sidebar-link" href="./arm-start-capacity.html"><span class="s-num">32</span><span>Restart a stopped Arm VM</span></a></li>
+            <li><a class="sidebar-link" href="./find-existing-instance.html"><span class="s-num">33</span><span>Find a missing instance</span></a></li>
+            <li><a class="sidebar-link" href="./instance-event-email.html"><span class="s-num">41</span><span>Instance event emails</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Compute</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./create-linux-instance.html"><span class="s-num">12</span><span>Create a Linux VM</span></a></li>
+            <li><a class="sidebar-link" href="./resize-instance-shape.html"><span class="s-num">13</span><span>Adjust CPU and memory</span></a></li>
+            <li><a class="sidebar-link" href="./expand-boot-volume.html"><span class="s-num">14</span><span>Expand a boot volume</span></a></li>
+            <li><a class="sidebar-link" href="./a1-launch-errors.html"><span class="s-num">23</span><span>Arm launch errors</span></a></li>
+            <li><a class="sidebar-link" href="./arm-upgrade-2-12.html"><span class="s-num">34</span><span>A1 from 1 + 6 to 2 + 12</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Storage</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./boot-volume-backup.html"><span class="s-num">15</span><span>Boot volume recovery</span></a></li>
+            <li><a class="sidebar-link" href="./attach-data-volume.html"><span class="s-num">16</span><span>Attach a data volume</span></a></li>
+            <li><a class="sidebar-link" href="./private-bucket.html"><span class="s-num">17</span><span>Private bucket transfers</span></a></li>
+            <li><a class="sidebar-link" href="./mount-data-volume.html"><span class="s-num">31</span><span>Mount a data volume at boot</span></a></li>
+            <li><a class="sidebar-link" href="./unattached-volumes.html" aria-current="page"><span class="s-num">37</span><span>Review unattached disks</span></a></li>
+            <li><a class="sidebar-link" href="./temporary-download-link.html"><span class="s-num">40</span><span>Temporary download links</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Networking</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./vcn-wizard.html"><span class="s-num">18</span><span>VCN wizard and subnet routes</span></a></li>
+            <li><a class="sidebar-link" href="./reserved-public-ip.html"><span class="s-num">19</span><span>Moving a reserved public IP</span></a></li>
+            <li><a class="sidebar-link" href="./amd-micro-bandwidth.html"><span class="s-num">28</span><span>Test AMD Micro bandwidth</span></a></li>
+            <li><a class="sidebar-link" href="./domain-to-public-ip.html"><span class="s-num">38</span><span>Point a domain to a VM</span></a></li>
+            <li><a class="sidebar-link" href="./https-auto-renew.html"><span class="s-num">39</span><span>HTTPS and renewal</span></a></li>
+          </ul>
+        </div>
+        <div class="sidebar-group">
+          <p class="sidebar-group-title">Costs</p>
+          <ul class="sidebar-list">
+            <li><a class="sidebar-link" href="./cost-analysis.html"><span class="s-num">20</span><span>Trace costs to a resource</span></a></li>
+            <li><a class="sidebar-link" href="./budget-alerts.html"><span class="s-num">21</span><span>Monthly budgets and email alerts</span></a></li>
+            <li><a class="sidebar-link" href="./monthly-egress.html"><span class="s-num">30</span><span>Internet egress and alerts</span></a></li>
+            <li><a class="sidebar-link" href="./free-trial-checklist.html"><span class="s-num">36</span><span>Before trial credits expire</span></a></li>
+          </ul>
+        </div></div>
+            </details>
+            <details class="mobile-toc" name="guide-navigation">
+              <summary><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <nav class="mobile-menu" aria-label="On this page"><a href="#type">Identify the type of disk</a>
+            <a href="#attached">Available means the disk is ready</a>
+            <a href="#linux">What if Linux shows no mount point?</a>
+            <a href="#proof">Collect three pieces of evidence</a>
+            <a href="#oci-start">Compare two data disks in OCI-Start</a>
+            <a href="#panel-boot">Review detached boot disks separately</a>
+            <a href="#official-docs">Oracle documentation</a></nav>
+            </details>
+          </div>
+          <header class="article-intro">
+            <div>
+              <div class="article-meta-bar">
+                <span class="article-stage">Storage</span>
+                <span>37 / 41</span>
+                <span class="guide-time"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2"/></svg>6 min read</span>
+                <span>Updated <time datetime="2026-12-14">2026-12-14</time></span>
+              </div>
+              <h1>Can I delete an unattached Oracle Cloud volume?</h1>
+              <p class="article-summary">Review two data disks and two boot disks by ID. Understand Available, attachment and Linux mounts before deciding whether a 50 GB volume can go.</p>
+            </div>
+            <div class="author-note">
+              <div class="author-note-label"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 8h.01"/></svg>Before you begin</div>
+              <p>Unplug a portable drive and put it in a drawer. Ask it “Which computer are you connected to?” and it can answer “None.” Ask “Is this my only copy of the photos?” and it has no idea. An unattached label only answers the first question.</p>
+            </div>
+          </header>
+          <section class="article-section" id="type" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>Identify the type of disk</h2>
+          <div class="console-path" aria-label="Console path"><span class="console-path-step">Storage</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Block Storage</span><span class="console-path-sep" aria-hidden="true">→</span><span class="console-path-step">Block Volumes or Boot Volumes</span></div>
+          <p>Choose the correct region, compartment and availability domain. Open both <code>Block Volumes</code> and <code>Boot Volumes</code>. Uploads may be on a data disk, while the boot disk can hold site configuration, certificates and database exports.</p>
+          <p>By default OCI preserves a boot volume at termination, subject to the choices made then. The old VM can be gone while the disk remains. Record the volume name, OCID, size, creation time and tags. Two volumes called <code>web-old</code> still have distinct IDs.</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/boot-volume-backup-storage.png" target="_blank" rel="noopener" title="Enlarge screenshot">
+              <img src="../../assets/guides/boot-volume-backup-storage.png" width="1280" height="1056" loading="lazy" decoding="async" alt="Open Block Volumes and check both data and boot disks. Backups have separate lists.">
+            </a>
+            <figcaption><span>Open Block Volumes and check both data and boot disks. Backups have separate lists. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci-core/blob/c9afe8344a41669b45ddc618e8a2f25ba88f520e/oci-ignite-workshop/create-bv/bv/images/storage-block-storage.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/boot-volume-backup-storage.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="attached" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>Available means the disk is ready</h2>
+          <p>Open a data volume. The green <code>Available</code> badge describes its lifecycle. Select <code>Attached instances</code> and inspect every attached VM, connection state and device path. A busy website disk can also show Available.</p>
+          <ol class="article-steps"><li>If a record says <code>Attached</code>, note the instance ID and check with the owner. Wait for any attachment or detachment in progress.</li><li>If the list is empty, verify access to the related VMs and attachments and check for loading errors. Mark the volume for review while you check its history and backups.</li></ol>
+          </div>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/volume-available.png" target="_blank" rel="noopener" title="Enlarge screenshot">
+              <img src="../../assets/guides/volume-available.png" width="1280" height="659" loading="lazy" decoding="async" alt="The Available badge and the Attached instances tab answer different questions. Note the backup warning too."><svg class="guide-shot-marks" viewBox="0 0 1280 659" aria-hidden="true" focusable="false"><rect x="119" y="331" width="148" height="34" rx="3"/></svg>
+            </a>
+            <figcaption><span>The Available badge and the Attached instances tab answer different questions. Note the backup warning too. <span class="guide-credit"><a href="https://github.com/oracle-livelabs/oci/blob/a88488a7ad3aaa14f779420d4d056a626bab0809/oci-hol-ko/oci-core-fundamentals/block-volume/images/block-volume-available.png" target="_blank" rel="noopener noreferrer">Oracle LiveLabs</a></span></span>
+              <a class="guide-shot-link" href="../../assets/guides/volume-available.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="linux" tabindex="-1">
+          <h2>What if Linux shows no mount point?</h2>
+          <p>Here <code>web-data</code> is attached to <code>web-01</code>. OCI presents a device to the VM. Linux then makes a filesystem accessible at a directory, a step called mounting. The first can happen without the second.</p>
+          <p>Run these read-only checks on the confirmed VM. Inspect the disk and its partitions for filesystem types, UUIDs and mount points. A blank mount point can hide an unmounted partition, a logical volume or encryption. Some applications use raw devices.</p>
+          <div class="guide-code"><div class="guide-code-head"><span>Inspect devices and current mounts</span><button type="button" class="guide-copy-btn" data-copy-target="guide-code-36-2" data-label-copy="Copy" data-label-ok="Copied" data-label-fail="Failed">Copy</button></div><pre><code id="guide-code-36-2">lsblk -f
+findmnt</code></pre></div>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Keep formatting tools away from the original</p><p>Use the <a href="./mount-data-volume.html">mount guide</a> to identify the device. Avoid initializing, formatting or forcibly detaching a disk to find out what it contains.</p></aside>
+          </section>
+          <section class="article-section" id="proof" tabindex="-1">
+          <h2>Collect three pieces of evidence</h2>
+          <p>Suppose <code>archive-2025</code> has no attachments. Search <a href="./instance-stop-audit.html">Audit</a> by volume OCID for past attachments and detachments. Check migration notes for the owner. An empty history leaves the question open.</p>
+          <ol class="article-steps"><li><strong>Confirm ownership.</strong> The owner verifies the photo migration and checks that production, backup and archive jobs no longer need the disk.</li><li><strong>Prove the copy works.</strong> Match the source OCID and last write to a recent available backup. Restore important data separately and check recent files. Restored volumes can consume capacity and incur charges.</li><li><strong>Confirm retirement.</strong> Check retention requirements and owner approval. Verify the region, type, full ID and absence of new attachments one last time on this individual volume.</li></ol>
+          <aside class="guide-callout" data-type="warn"><p class="guide-callout-title">Keep it if any check is unresolved</p><p>Volume deletion permanently removes its contents. For an old OS, see <a href="./boot-volume-backup.html">boot volume backup and restore</a>. A successful backup status still needs a restore test.</p></aside>
+          </section>
+          <section class="article-section" id="oci-start" tabindex="-1">
+          <div class="guide-instructions">
+          <div class="guide-panel-label"><img src="../../assets/brand/oci-start.svg" width="20" height="20" alt="">In the panel</div>
+          <h2>Compare two data disks in OCI-Start</h2>
+          <p>In Redwood, open Block Storage and the data volume tab. Both disks are 50 GB and <code>AVAILABLE</code>. The first, <code>web-data</code>, lists a VM and device path. The second, <code>archive-2025</code>, has no attachment in the panel.</p>
+          <p>The column reports cloud attachment. Check the Linux mount for the first disk and ownership by ID for the second. Both provisioned volumes contribute to the displayed storage total.</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/oci-volume-en.png" target="_blank" rel="noopener" title="Enlarge screenshot">
+              <img src="../../assets/guides/oci-volume-en.png" width="1440" height="912" loading="lazy" decoding="async" alt="Both are AVAILABLE. Only web-data shows web-01. Investigate archive-2025 before taking action."><svg class="guide-shot-marks" viewBox="0 0 1440 912" aria-hidden="true" focusable="false"><rect x="251" y="497" width="101" height="64" rx="3"/><rect x="778" y="497" width="198" height="64" rx="3"/></svg>
+            </a>
+            <figcaption><span>Both are AVAILABLE. Only web-data shows web-01. Investigate archive-2025 before taking action. <span class="guide-credit">OCI-Start · Demo data</span></span>
+              <a class="guide-shot-link" href="../../assets/guides/oci-volume-en.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          </section>
+          <section class="article-section" id="panel-boot" tabindex="-1">
+          <div class="guide-instructions">
+          <h2>Review detached boot disks separately</h2>
+          <p>Switch to Boot Volumes and check the associated instance. Keep the boot disk for <code>web-01</code>. For the detached <code>web-old</code> disk, check whether the migration included scheduled jobs, configuration and old exports as well as site files.</p>
+          <p>A valid outcome here is two disks in use, two pending review and zero deletions today. Store the IDs and a review date so the next person can pick up where you left off.</p>
+          </div>
+          <figure class="guide-shot">
+            <a href="../../assets/guides/oci-boot-en.png" target="_blank" rel="noopener" title="Enlarge screenshot">
+              <img src="../../assets/guides/oci-boot-en.png" width="1440" height="912" loading="lazy" decoding="async" alt="web-old has no associated VM. Check backup source IDs and dates separately."><svg class="guide-shot-marks" viewBox="0 0 1440 912" aria-hidden="true" focusable="false"><rect x="251" y="497" width="150" height="64" rx="3"/><rect x="827" y="497" width="136" height="64" rx="3"/></svg>
+            </a>
+            <figcaption><span>web-old has no associated VM. Check backup source IDs and dates separately. <span class="guide-credit">OCI-Start · Demo data</span></span>
+              <a class="guide-shot-link" href="../../assets/guides/oci-boot-en.png" target="_blank" rel="noopener">Full size ↗</a>
+            </figcaption>
+          </figure>
+          <a class="guide-connect" href="./api-key-least-privilege.html">Get an API key and connect a tenancy →</a>
+          </section>
+          <aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
+            <h2 id="docs-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg>Oracle documentation</h2>
+            <ul><li><a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/terminatinginstance.htm" target="_blank" rel="noopener noreferrer">Volumes retained on termination<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/detachingavolume.htm" target="_blank" rel="noopener noreferrer">Detach a block volume<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/deletingavolume.htm" target="_blank" rel="noopener noreferrer">Consequences of deleting a block volume<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/delete-bv-boot-volume.htm" target="_blank" rel="noopener noreferrer">Consequences of deleting a boot volume<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li><li><a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-restore-bv-boot-volume-backup.htm" target="_blank" rel="noopener noreferrer">Restore a boot volume backup<svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></li></ul>
+          </aside>
+          <nav class="article-pager" aria-label="Guide pagination">
+          <a class="pager-card pager-prev" href="./free-trial-checklist.html"><span class="pager-dir">← Previous</span><span class="pager-title">36 · Before trial credits expire</span></a>
+          <a class="pager-card pager-next" href="./domain-to-public-ip.html"><span class="pager-dir">Next →</span><span class="pager-title">38 · Point a domain to a VM</span></a>
+          </nav>
+        </article>
+        <aside class="reader-toc" aria-label="On this page">
+          <p class="reader-toc-title"><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page</p>
+          <nav class="toc-nav" id="articleToc">
+            <a href="#type">Identify the type of disk</a>
+            <a href="#attached">Available means the disk is ready</a>
+            <a href="#linux">What if Linux shows no mount point?</a>
+            <a href="#proof">Collect three pieces of evidence</a>
+            <a href="#oci-start">Compare two data disks in OCI-Start</a>
+            <a href="#panel-boot">Review detached boot disks separately</a>
+            <a href="#official-docs">Oracle documentation</a>
+          </nav>
+        </aside>
+      </div>
+      <dialog class="shot-dialog guide-viewer" aria-label="Enlarge screenshot">
+        <div class="shot-dialog-bar">
+          <a class="guide-shot-link" target="_blank" rel="noopener">Full size <svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+          <form method="dialog"><button class="tool-btn" aria-label="Close preview" autofocus><svg class="guide-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+        </div>
+        <div class="shot-dialog-body" tabindex="0"><div class="zoom-image"></div></div>
+        <p class="shot-dialog-caption"></p>
+      </dialog>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-mast">
+        <a class="footer-logo" href="../../" aria-label="OCI-Start home"><img src="../../assets/brand/oci-start.svg" width="32" height="32" alt="">OCI-Start</a>
+        <p class="footer-links">
+          <a href="../../">Home</a>
+          <a href="../../assets/guides/NOTICE.txt">Console screenshots and licenses</a>
+          <a href="./">Guides</a>
+          <a href="https://github.com/doubleDimple/oci-start" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/doubleDimple/oci-start/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        </p>
+      </div>
+      <p class="footer-copy"><span>Released under the Apache-2.0 License · Copyright © 2024–present</span> <a href="https://github.com/doubleDimple" target="_blank" rel="noopener noreferrer">doubleDimple</a></p>
+    </div>
+  </footer>
+
+  <script src="../guides.js?v=6" defer></script>
+</body>
+</html>

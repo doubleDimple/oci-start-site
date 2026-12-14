@@ -618,4 +618,236 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/mount-data-volume.html"/>
     <image:image><image:loc>https://oci.objboy.com/assets/guides/data-mount-attached.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/arm-start-capacity.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/arm-start-capacity.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/arm-start-capacity.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/arm-start-capacity.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/arm-start.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/arm-stopped.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/arm-running.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-start-row-zh.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-start-zh.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/en/arm-start-capacity.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/arm-start-capacity.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/arm-start-capacity.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/arm-start-capacity.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/arm-start.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/arm-stopped.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/arm-running.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-start-row-en.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-start-en.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/find-existing-instance.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/find-existing-instance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/find-existing-instance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/find-existing-instance.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/find-instance-region.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/concepts-free-tier-instance-list.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-sync-zh.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-instances-zh.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/en/find-existing-instance.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/find-existing-instance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/find-existing-instance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/find-existing-instance.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/find-instance-region.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/concepts-free-tier-instance-list.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-sync-en.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-instances-en.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/arm-upgrade-2-12.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/arm-upgrade-2-12.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/arm-upgrade-2-12.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/arm-upgrade-2-12.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/a1-capacity-shape.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/a1-resize-edit.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-resize-entry-zh.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-resize-zh.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/en/arm-upgrade-2-12.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/arm-upgrade-2-12.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/arm-upgrade-2-12.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/arm-upgrade-2-12.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/a1-capacity-shape.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/a1-resize-edit.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-resize-entry-en.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-resize-en.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/instance-stop-audit.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/instance-stop-audit.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/instance-stop-audit.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/instance-stop-audit.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/audit-search.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/audit-filters.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-audit-entry-zh.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-audit-zh.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/en/instance-stop-audit.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/instance-stop-audit.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/instance-stop-audit.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/instance-stop-audit.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/audit-search.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/audit-filters.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-audit-entry-en.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-audit-en.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/free-trial-checklist.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/free-trial-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/free-trial-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/free-trial-checklist.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-tenancy.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/cost-analysis-report-settings.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-credits-zh.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-inventory-zh.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/en/free-trial-checklist.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/free-trial-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/free-trial-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/free-trial-checklist.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/first-day-tenancy.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/cost-analysis-report-settings.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-credits-en.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-inventory-en.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/unattached-volumes.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/unattached-volumes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/unattached-volumes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/unattached-volumes.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/volume-available.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/boot-volume-backup-storage.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-volume-zh.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-boot-zh.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/en/unattached-volumes.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/unattached-volumes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/unattached-volumes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/unattached-volumes.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/volume-available.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/boot-volume-backup-storage.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-volume-en.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-boot-en.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/domain-to-public-ip.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/domain-to-public-ip.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/domain-to-public-ip.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/domain-to-public-ip.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/dns-add.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/dns-nameservers.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/dns-publish.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-domain-zh.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-add-zh.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-records-zh.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/en/domain-to-public-ip.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/domain-to-public-ip.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/domain-to-public-ip.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/domain-to-public-ip.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/dns-add.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/dns-nameservers.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/dns-publish.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-domain-en.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-add-en.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-records-en.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/https-auto-renew.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/https-auto-renew.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/https-auto-renew.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/https-auto-renew.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/https-ingress.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/vcn-firewall-ports-ingress.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-cert-zh.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-issued-zh.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/en/https-auto-renew.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/https-auto-renew.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/https-auto-renew.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/https-auto-renew.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/https-ingress.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/vcn-firewall-ports-ingress.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-cert-en.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-issued-en.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/temporary-download-link.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/temporary-download-link.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/temporary-download-link.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/temporary-download-link.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/par-object.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/par-menu.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-bucket-zh.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-share-zh.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/en/temporary-download-link.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/temporary-download-link.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/temporary-download-link.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/temporary-download-link.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/par-object.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/par-menu.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-bucket-en.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-share-en.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/instance-event-email.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/instance-event-email.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/instance-event-email.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/instance-event-email.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/vm-events-rule.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/ons-topic.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/ons-subscription.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/ons-active.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-notify-zh.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-rule-zh.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-events-zh.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://oci.objboy.com/guides/en/instance-event-email.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://oci.objboy.com/guides/instance-event-email.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oci.objboy.com/guides/en/instance-event-email.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oci.objboy.com/guides/instance-event-email.html"/>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/vm-events-rule.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/ons-topic.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/ons-subscription.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/ons-active.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-notify-en.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-rule-en.png</image:loc></image:image>
+    <image:image><image:loc>https://oci.objboy.com/assets/guides/oci-events-en.png</image:loc></image:image>
+  </url>
 </urlset>

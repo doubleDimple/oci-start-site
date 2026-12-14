@@ -220,7 +220,7 @@ free -h`
           heading: "填目标总量，保存前再看一遍规格名",
           steps: [
             "展开要用的规格。只加内存时先保留原来的 OCPU，检查 Amount of memory 的范围是否覆盖目标值。",
-            "例如从 4 GB 调到 8 GB，内存框填 `8`。若上限不够，重新比较增加 OCPU 和换兼容规格的成本。目标组合还受区域容量和服务限额影响。",
+            "例如从 4 GB 调到 8 GB，内存框填 `8`。若上限不够，重新比较增加 OCPU 和换兼容规格的成本。目标组合还受区域容量和服务限额影响。A1 用户可以对照[从 1+6 调到 2+12 的例子](./arm-upgrade-2-12.html)算一下合计用量。",
             "对照保存前后的差异，点 Save changes，按提示确认重启。状态变化期间避免重复提交。"
           ],
           shot: {
@@ -290,7 +290,7 @@ free -h`
           heading: "Enter the target totals and double-check the shape name",
           steps: [
             "Expand the desired shape. For a memory-only change, leave the OCPU count alone and check whether Amount of memory covers your target.",
-            "To move from 4 GB to 8 GB, enter `8`. If that exceeds the limit, compare adding OCPUs with switching to a compatible shape. Regional capacity and service limits still apply.",
+            "To move from 4 GB to 8 GB, enter `8`. If that exceeds the limit, compare adding OCPUs with switching to a compatible shape. Regional capacity and service limits still apply. For A1, [work through a 1 + 6 to 2 + 12 resize](./arm-upgrade-2-12.html) to check the totals.",
             "Review what will change, select Save changes and acknowledge the reboot if prompted. Wait for completion before submitting another change."
           ],
           shot: {

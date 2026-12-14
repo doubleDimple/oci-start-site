@@ -367,7 +367,9 @@ function renderScreenshot({ file, caption }, lang) {
     ? `<svg class="guide-shot-marks" viewBox="0 0 ${width} ${height}" aria-hidden="true" focusable="false">${marks}</svg>`
     : "";
   const href = (lang === "en" ? "../../" : "../") + "assets/guides/" + file;
-  const credit = source ? (source.includes("oracle-livelabs") ? "Oracle LiveLabs" : "Oracle") : "OCI-Start";
+  const credit = source
+    ? (source.includes("oracle-livelabs") ? "Oracle LiveLabs" : "Oracle")
+    : (lang === "en" ? "OCI-Start · Demo data" : "OCI-Start · 演示数据");
   return `<figure class="guide-shot">
             <a href="${esc(href)}" target="_blank" rel="noopener" title="${esc(t.preview)}">
               <img src="${esc(href)}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${esc(caption)}">${overlay}
@@ -586,7 +588,7 @@ function renderComparison({ caption, headings, rows, textColumns }) {
   </table>`;
 }
 
-function renderDocs(groups, lang) {
+function renderDocs(groups, lang, heading) {
   const list = (docs) => `<ul>${docs.map((doc) =>
     `<li><a href="${esc(doc.url)}" target="_blank" rel="noopener noreferrer">${esc(doc[lang])}${icon("external")}</a></li>`
   ).join("")}</ul>`;
@@ -595,7 +597,7 @@ function renderDocs(groups, lang) {
       `<div><h3>${esc(group[lang])}</h3>${list(group.docs)}</div>`
     ).join("")}</div>`;
   return `<aside class="guide-docs" id="official-docs" aria-labelledby="docs-title" tabindex="-1">
-            <h2 id="docs-title">${icon("book")}${esc(UI[lang].docs)}</h2>
+            <h2 id="docs-title">${icon("book")}${esc(heading)}</h2>
             ${content}
           </aside>`;
 }
@@ -606,7 +608,9 @@ function generateArticlePage(guide, idx, lang) {
   const modified = guide.updated || guide.published;
   const sidebarHtml = buildSidebar(lang, guide.id);
   const docGroups = guide.docGroups || [{ docs: guide.docs }];
-  const tocHtml = [...d.sections, { id: "official-docs", heading: t.docs }]
+  const docsTitle = guide.docsLabel?.[lang] || t.docs;
+  const lastPanelSection = d.sections.findLast((sec) => sec.id === "oci-start" || sec.id.startsWith("panel-"));
+  const tocHtml = [...d.sections, { id: "official-docs", heading: docsTitle }]
     .map((sec) => `<a href="#${esc(sec.id)}">${esc(sec.toc || sec.heading)}</a>`)
     .join("\n            ");
 
@@ -662,7 +666,7 @@ function generateArticlePage(guide, idx, lang) {
           `</aside>`
         );
       }
-      if (sec.id === "oci-start") {
+      if (sec === lastPanelSection) {
         const isSetup = guide.id === API_GUIDE;
         const link = isSetup ? (lang === "en" ? "../../" : "../") + "#quick-start" : `./${API_GUIDE}.html`;
         parts.push(`<a class="guide-connect" href="${link}">${esc(isSetup ? t.setup : t.connect)} →</a>`);
@@ -729,7 +733,7 @@ function generateArticlePage(guide, idx, lang) {
             </div>
           </header>
           ${sectionsHtml}
-          ${renderDocs(docGroups, lang)}
+          ${renderDocs(docGroups, lang, docsTitle)}
           ${pagerParts.join("\n          ")}
         </article>
         <aside class="reader-toc" aria-label="${esc(t.tocTitle)}">
@@ -784,7 +788,11 @@ function generateArticlePage(guide, idx, lang) {
 
   return renderShell({
     lang,
-    title: [d.title, /\bOCI\b|Oracle Cloud|甲骨文云/i.test(d.title) ? "" : lang === "zh" ? "甲骨文云 OCI" : "Oracle Cloud", "OCI-Start"].filter(Boolean).join(" | "),
+    title: [
+      d.title,
+      /\bOCI\b|Oracle Cloud|甲骨文云/i.test(d.title) ? "" : lang === "zh" ? "甲骨文云 OCI" : "Oracle Cloud",
+      /OCI-Start/i.test(d.title) ? "" : "OCI-Start",
+    ].filter(Boolean).join(" | "),
     description: d.summary,
     canonicalUrl,
     altZhUrl,
